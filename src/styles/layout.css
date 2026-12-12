@@ -35,19 +35,22 @@ footer{position:relative;margin-top:var(--sp-7);padding-top:var(--sp-4);border-t
 .bot-says.on{opacity:1}
 @media (prefers-reduced-motion:reduce){ .perch.glad svg{animation:none} .bot{transition:none} }
 
-/* ---- folding the column away: one quiet button, at the top right of the column, or at the left edge once it is folded ---- */
+/* ---- folding the column away: a small leaf in pixels, at the top right of the column, or at the left edge once it is folded ---- */
 .z-fold{display:none}
 @media (min-width:1100px){
-  .z-fold{position:fixed;z-index:8;top:16px;left:calc(var(--panel-w) - 42px);display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none;color:var(--faint);cursor:pointer}
-  .z-fold:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
-  .z-fold svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.2}
-  .z-fold .pane{fill:currentColor;stroke:none;opacity:.22;transition:opacity .2s}
-  html.side-off .z-fold .pane{opacity:0}
+  .z-fold{position:fixed;z-index:8;top:19px;left:calc(var(--panel-w) - 38px);display:block;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
+  .z-fold svg{display:block;width:20px;height:20px;transform-origin:10% 90%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .z-fold .lf{fill:var(--leaf-fill)}
+  .z-fold .rb{fill:var(--leaf-rib)}
+  .z-fold:hover svg,.z-fold:focus-visible svg{transform:rotate(-12deg)}
+  .z-fold:focus-visible{outline-offset:4px;border-radius:4px}
+  html.side-off .z-fold svg{transform:scaleX(-1)}
+  html.side-off .z-fold:hover svg,html.side-off .z-fold:focus-visible svg{transform:scaleX(-1) rotate(-12deg)}
   html.side-off #z-top{transform:translateX(-100%);visibility:hidden}
   html.side-off main{margin-left:0;padding-left:max(var(--sp-8),calc((100vw - var(--text-w)) / 2))}
-  html.side-off .z-fold{left:14px}
+  html.side-off .z-fold{left:20px}
   html.side-ready #z-top{transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility .28s}
   html.side-ready main{transition:margin-left .28s cubic-bezier(.2,.7,.2,1),padding-left .28s cubic-bezier(.2,.7,.2,1)}
-  html.side-ready .z-fold{transition:left .28s cubic-bezier(.2,.7,.2,1),color .15s,background .15s}
+  html.side-ready .z-fold{transition:left .28s cubic-bezier(.2,.7,.2,1)}
 }
-@media (prefers-reduced-motion:reduce){ html.side-ready #z-top,html.side-ready main,html.side-ready .z-fold{transition:none} }
+@media (prefers-reduced-motion:reduce){ html.side-ready #z-top,html.side-ready main,html.side-ready .z-fold,.z-fold svg{transition:none} }
