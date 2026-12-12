@@ -18,8 +18,8 @@ const beside = page.view ? page.html : "";
 // every page has the same column on the left: the second brain's search, ways in and topics. A page can bring its own.
 const brain = page.desk || page.sub ? null : loadBrain();
 const sub = page.sub || (brain && brain.notes.length ? brainNav(brain, {}, SITE) : "");
-// the picture at the foot of the column: a night garden in two greens
-const pic = '<figure class="z-pic" aria-hidden="true"><img src="/images/night-garden.png" alt="" width="200" height="200" decoding="async"></figure>';
+// the picture at the foot of the column: a night garden in pixels. Its colours come from the tokens, so it is light on the light page and dark on the dark one.
+const pic = '<figure class="z-pic" aria-hidden="true"><span></span></figure>';
 const top = page.desk ? "" : navHtml(SITE, page.section, sub) + pic;
 const foot = page.desk ? "" : footHtml(SITE, new Date().getFullYear());
 ---

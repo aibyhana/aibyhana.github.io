@@ -65,10 +65,12 @@
 .sb-leaves{color:var(--leaf)}
 .sb-pot{color:var(--dim)}
 
-/* the picture at the foot of the column, under the plant: a night garden in pixels, in two greens */
+/* the picture at the foot of the column, under the plant: a night garden in pixels.
+   The file is only a mask of where the glow and the ground are; the colours come from the tokens. */
 .z-pic{display:none;margin:0}
 @media (min-width:1100px){
   .z-pic{display:block;margin-top:auto;padding-top:var(--sp-5)}
   .sb-plant + .z-pic{margin-top:var(--sp-3);padding-top:0}
-  .z-pic img{display:block;width:200px;height:200px;border-radius:var(--r);image-rendering:pixelated}
+  .z-pic span{position:relative;display:block;width:200px;height:200px;border-radius:var(--r);background:var(--pic-sky);overflow:hidden}
+  .z-pic span::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--pic-top),var(--pic-bottom));-webkit-mask:url("/images/night-garden-mask.png") center/100% 100% no-repeat;mask:url("/images/night-garden-mask.png") center/100% 100% no-repeat}
 }

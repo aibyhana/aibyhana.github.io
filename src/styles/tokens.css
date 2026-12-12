@@ -41,6 +41,11 @@
   /* code: a dark green block */
   --c-bg:#1b2a20; --c-bar:#15221a; --c-fg:#dfeadb; --c-line:#2f4636; --c-com:#7f978a;
   --c-key:#8fdca0; --c-fn:#c3e08a; --c-str:#d9d58f; --c-num:#e2b47c; --c-type:#86cdbd;
+
+  /* the picture in the column: a soft sky, and the glow and the ground a little greener than it */
+  --pic-sky:color-mix(in srgb,#5f9a4c 12%,var(--paper));
+  --pic-top:#c3dfb3;
+  --pic-bottom:#a2c993;
 }
 :root.neg{
   color-scheme:dark;
@@ -50,5 +55,8 @@
   --hl:color-mix(in srgb,var(--pop,#bfe9a8) 40%,var(--paper));
   --panel:color-mix(in srgb,#5f9a4c 9%,var(--paper));
   --bad:#e39a8a;
+  --pic-sky:color-mix(in srgb,#5f9a4c 10%,var(--paper));
+  --pic-top:#4f7a4a;
+  --pic-bottom:#5e8c56;
 }
 @media (max-width:760px){ :root{--fs-base:16px;--fs-xl:24px} }
