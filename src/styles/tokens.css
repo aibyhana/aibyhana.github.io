@@ -55,6 +55,8 @@
   --hl:color-mix(in srgb,var(--pop,#bfe9a8) 40%,var(--paper));
   --panel:color-mix(in srgb,#5f9a4c 9%,var(--paper));
   --bad:#e39a8a;
+  /* code: darker than the dark page, so a block stands out from it */
+  --c-bg:#0f1812; --c-bar:#0a110c; --c-line:#243529;
   --pic-sky:color-mix(in srgb,#5f9a4c 10%,var(--paper));
   --pic-top:#4f7a4a;
   --pic-bottom:#5e8c56;
