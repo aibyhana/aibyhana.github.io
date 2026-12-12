@@ -43,7 +43,3 @@ class Solution:
 ## Complexity
 
 Time is $O(n)$, since each element is checked and added once. Space is $O(n)$ for the set in the worst case, when there are no duplicates.
-
-
-This always builds the full set. The loop above can stop at the first duplicate.
-:::
