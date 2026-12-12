@@ -155,7 +155,7 @@
     {
       "key": "garden",
       "col": "right",
-      "show": true
+      "show": false
     },
     {
       "key": "bookmarks",
