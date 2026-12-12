@@ -58,16 +58,17 @@ export function footHtml(SITE, year) {
 // brain is the second brain, as brain.js reads it. Without it, in a preview, that part is left out.
 export function homePage(SITE, brain) {
   const W = SITE.words;
-  const head = (k, href) => '<div class="s-head k-' + k + '"><h2>' + esc(W[k] || "") + '</h2><a href="' + href + '">' + esc(W.all || "See all") + '<span class="s-sr"> ' + esc(W[k] || "") + "</span></a></div>";
-  const MARK = { seed: "", growing: " reading", settled: " read" };
+  // The home page is one list: what she wrote down, newest first. Notes and posts together, each with its first line.
+  // Research and the rest are one click away in the links on top.
+  const items = [];
+  if (shown(SITE, "brain") && brain) brain.byDate.forEach(n => items.push({ href: n.href, date: n.date, title: n.title, line: n.summary }));
+  if (shown(SITE, "blog")) of(SITE, "blog").forEach(p => items.push({ href: p.href, date: p.date, title: p.title, line: p.line }));
+  items.sort((x, y) => String(y.date || "").localeCompare(String(x.date || "")));
+  const MAX = 30;
   let html = '<h1 class="s-sr">' + esc(SITE.name) + "</h1>" + (SITE.what ? '<p class="h-what">' + esc(nice(SITE.what)) + "</p>" : "");
-  if (shown(SITE, "research") && of(SITE, "research").length) html += '<section class="s-sec">' + head("research", PATH.research) + sCards(of(SITE, "research").slice(0, 3)) + "</section>";
-  let left = "", right = "";
-  if (shown(SITE, "blog") && of(SITE, "blog").length) left = '<section class="s-sec">' + head("blog", PATH.blog) + sLog(of(SITE, "blog").slice(0, 4)) + "</section>";
-  // the notes she changed last: the day, the mark that says how far along the note is, its title, its topics
-  if (shown(SITE, "brain") && brain && brain.notes.length) right = '<section class="s-sec sb">' + head("brain", PATH.brain) + '<ol class="s-index s-log sb-rows sb-stack">' + brain.byDate.slice(0, 5).map(n =>
-    '<li><a href="' + attr(n.href) + '"><span class="s-when"><time datetime="' + attr(n.date) + '">' + (n.date ? niceDate(n.date) : "") + '</time></span><span><b class="s-t">' + (n.status in MARK ? '<i class="s-dot' + MARK[n.status] + '"></i>' : "") + "<span>" + esc(n.title) + "</span></b></span></a>" + tagPills(n) + "</li>").join("") + "</ol></section>";
-  if (left && right) html += '<div class="s-two"><div>' + left + "</div><div>" + right + "</div></div>"; else html += left + right;
+  html += items.length ? '<section class="s-sec h-feed">' + sLog(items.slice(0, MAX)) +
+    (items.length > MAX && brain ? '<p class="h-more"><a href="' + PATH.brain + 'notes/">' + esc(W.allNotes || "All notes") + "</a></p>" : "") + "</section>"
+    : "<p>" + esc(W.nothingYet || "Nothing here yet.") + "</p>";
   return { path: "/", title: SITE.title || SITE.name, section: "", home: true, html: '<section id="z-home">' + html + "</section>" };
 }
 

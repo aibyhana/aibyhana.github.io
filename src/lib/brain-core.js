@@ -39,10 +39,33 @@ function withoutCode(text) {
 }
 // a note as plain words, for search and for the line under a title
 export function plain(text) {
-  return withoutCode(text).replace(LINK(), (m, pic, to, part, words) => (pic ? "" : words || to))
+  // code blocks go; a word in `code` keeps its word. Table rules, captions, ::: boxes and $ around maths go too.
+  let fence = false;
+  const kept = String(text).replace(/\r\n?/g, "\n").split("\n").map(line => {
+    if (/^\s*(```|~~~)/.test(line)) { fence = !fence; return ""; }
+    return fence ? "" : line.replace(/`([^`]*)`/g, "$1");
+  }).join("\n");
+  return kept.replace(LINK(), (m, pic, to, part, words) => (pic ? "" : words || to))
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/^\s{0,3}>\s*\[!\w+\].*$/gm, "").replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, "")
-    .replace(/[*_~|=]/g, "").replace(/\s+/g, " ").trim();
+    .replace(/^\s{0,3}>\s*\[!\w+\].*$/gm, "").replace(/^\s*\|?[\s:|-]*-{3,}[\s:|-]*$/gm, "").replace(/^\s*:::.*$/gm, "")
+    .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.|:)\s+/gm, "").replace(/\$\$?([^$]+)\$\$?/g, "$1")
+    .replace(/\*\*|__|\*|~~|==|\|/g, " ").replace(/\s+/g, " ").trim();
+}
+// the line under a title in a list: the first paragraph of prose in a note, as plain words.
+// Headings, tables, code, pictures, quotes and boxed notes are passed over. Code and maths keep their words.
+export function firstWords(text) {
+  const tex = x => x.replace(/\\le\b/g, "≤").replace(/\\ge\b/g, "≥").replace(/\\times\b/g, "×").replace(/\\cdot\b/g, "·")
+    .replace(/\\[a-zA-Z]+/g, "").replace(/[{}^_]/g, "").replace(/\s+/g, " ").trim();
+  const blocks = String(text || "").replace(/(```|~~~)[\s\S]*?\1/g, "").split(/\n\s*\n/);
+  for (const b of blocks) {
+    const t = b.trim();
+    if (!t || /^(#{1,6}\s|\||:::|\$\$|>|!\[|-{3,}|\*{3,}|_{3,}|:\s|\[\^|<)/.test(t)) continue;
+    const s = t.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(LINK(), (m, pic, to, part, words) => (pic ? "" : words || to))
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/`([^`]*)`/g, "$1").replace(/\$([^$\n]+)\$/g, (m, x) => tex(x))
+      .replace(/^\s*([-*+]|\d+\.)\s+/gm, "").replace(/\*\*|__|\*|~~|==/g, "").replace(/\s+/g, " ").trim();
+    if (s) return s;
+  }
+  return "";
 }
 const cut = (s, n) => (s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, "") + "…");
 // the notes a text links to, each once: [{ id, name }]. Pictures and links written inside code do not count.
@@ -98,7 +121,7 @@ export function makeBrain(files, about) {
       id, title: String(meta.title || name), href: HOME + "notes/" + id + "/", path: f.path,
       date: day ? day[0] : f.day || "",
       status: ["seed", "growing", "settled"].includes(meta.status) ? meta.status : "",
-      tags: listOf(meta.tags), summary: String(meta.summary || "") || cut(text, 150), body, text,
+      tags: listOf(meta.tags), summary: String(meta.summary || "") || cut(firstWords(body) || text, 150), body, text,
       out: [], back: [],
     });
   }

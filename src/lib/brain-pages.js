@@ -46,6 +46,8 @@ function sub(B, at) {
       g.notes.map(n => '<li><a href="' + attr(n.href) + '"' + (n.id === at.note ? ' class="on" aria-current="page"' : "") + ">" + esc(n.title) + "</a></li>").join("") + "</ul></details>").join("") +
     "</div></div>";
 }
+// the same column for pages outside the second brain that list its notes, like the home page
+export const brainNav = (B, at) => sub(B, at || {});
 const page = (B, at, path, title, html, more) => Object.assign({ path, title, section: "brain", brain: true, sub: sub(B, at), html: '<section id="z-list" class="sb" data-brain>' + html + "</section>" }, more || {});
 const lede = t => (t ? '<p class="z-lede">' + esc(t) + "</p>" : "");
 
