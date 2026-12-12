@@ -95,7 +95,9 @@ export function brainNote(SITE, B, n) {
     (n.out.length ? "<section><h2>Links to</h2><ul>" + n.out.map(o => '<li><a href="' + attr(o.href) + '">' + esc(o.title) + "</a></li>").join("") + "</ul></section>" : "") +
     (linked ? graph(B, "local", "A map of the notes around " + n.title, n) : "");
   return page(B, { page: "note", note: n.id }, n.href, n.title,
-    '<article class="z-art sb-art"><h1 tabindex="-1">' + esc(n.title) + '</h1><p class="z-meta"><span><time datetime="' + attr(n.date) + '">' + niceDate(n.date) + "</time></span>" +
+    '<article class="z-art sb-art"><p class="sb-crumb"><a href="' + HOME + '">' + esc(nameOf(SITE)) + "</a>" +
+    (n.topics && n.topics[0] ? '<span> / </span><a href="' + attr(n.topics[0].href) + '">' + esc(n.topics[0].name) + "</a>" : "") + "</p>" +
+    '<h1 tabindex="-1">' + esc(n.title) + '</h1><p class="z-meta"><span><time datetime="' + attr(n.date) + '">' + niceDate(n.date) + "</time></span>" +
     (n.status in MARK ? "<span>" + stage(n) + esc(OPT.stages[n.status]) + "</span>" : "") +
     n.tags.map(t => '<span><a href="' + HOME + "topics/" + attr(slug(t)) + '/">#' + esc(t) + "</a></span>").join("") + "</p>" +
     '<div class="s-body">' + html + "</div>" +
