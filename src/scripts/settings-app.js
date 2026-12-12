@@ -6,6 +6,8 @@
 // In a preview it is a demo: changes last until the page is reloaded.
 //
 // B is what the page hands over: small helpers, the content as the site reads it, and reload().
+import { liveText } from "./live-editor.js";
+
 export function install(B) {
   const $ = B.$, $$ = B.$$, esc = B.esc, px = B.px;
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
@@ -42,7 +44,7 @@ export function install(B) {
     while (list.some(p => p.id === id)) id = base + "-" + n++;
     return id;
   }
-  function grow(t) { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
+  function grow(t) { if (t.live) return; t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
   // a button that asks once more before it acts
   function twice(b, label, fn) {
     if (b.dataset.armed) { delete b.dataset.armed; fn(); return; }
@@ -148,6 +150,7 @@ export function install(B) {
   /* ---------- writing help, shared by the diary and the long text boxes ---------- */
   // where the caret stands on the screen, measured on a hidden copy of the box
   function caretXY(t) {
+    if (t.live) return t.live.caret();
     const cs = getComputedStyle(t), m = document.createElement("div"), r = t.getBoundingClientRect();
     ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "boxSizing", "tabSize", "textIndent", "wordSpacing", "textTransform"].forEach(k => { m.style[k] = cs[k]; });
     m.style.position = "absolute"; m.style.visibility = "hidden"; m.style.left = "-9999px"; m.style.top = "0"; m.style.whiteSpace = "pre-wrap"; m.style.overflowWrap = "break-word"; m.style.width = r.width + "px";
@@ -167,6 +170,7 @@ export function install(B) {
   const PAIRS = { "*": "*", "`": "`", "[": "]" };
   function smart(t, opts) {
     opts = opts || {};
+    liveText(t);          // the text shows as it will read while it is written (live-editor.js)
     const fire = () => t.dispatchEvent(new Event("input", { bubbles: true }));
     const lineAt = () => { const v = t.value, a = v.lastIndexOf("\n", t.selectionStart - 1) + 1; let b = v.indexOf("\n", t.selectionStart); if (b < 0) b = v.length; return { a: a, b: b, text: v.slice(a, b), before: v.slice(a, t.selectionStart) }; };
     const wrap = (l, r, filler) => { const a = t.selectionStart, b = t.selectionEnd, sel = t.value.slice(a, b) || filler || ""; t.setRangeText(l + sel + r, a, b, "end"); t.setSelectionRange(a + l.length, a + l.length + sel.length); t.focus(); fire(); };
@@ -235,15 +239,25 @@ export function install(B) {
         t.setRangeText("\n" + m[1] + next, t.selectionStart, t.selectionEnd, "end"); fire();
         return;
       }
-      if (e.key === "Tab") {          // inside a list, Tab moves the line in and Shift+Tab moves it out. Anywhere else Tab still goes to the next box.
-        const v = t.value, a = v.lastIndexOf("\n", t.selectionStart - 1) + 1; let b = v.indexOf("\n", t.selectionEnd); if (b < 0) b = v.length;
-        const lines = v.slice(a, b).split("\n");
-        if (!lines.every(x => /^\s*(?:[-*+] |\d+[.)] )/.test(x))) return;
+      if (e.key === "Escape") { t.dataset.leave = "1"; return; }          // Esc, then Tab, goes on to the next box
+      if (e.key === "Tab") {          // Tab moves in, Shift+Tab moves out: a list by two spaces, anything else by four
+        if (t.dataset.leave) { delete t.dataset.leave; return; }
         e.preventDefault();
-        const s0 = t.selectionStart, s1 = t.selectionEnd, out = lines.map(x => e.shiftKey ? x.replace(/^ {1,2}/, "") : "  " + x), d0 = out[0].length - lines[0].length, d = out.join("\n").length - (b - a);
+        const v = t.value, s0 = t.selectionStart, s1 = t.selectionEnd, a = v.lastIndexOf("\n", s0 - 1) + 1;
+        let b = v.indexOf("\n", s1 > s0 && v[s1 - 1] === "\n" ? s1 - 1 : s1); if (b < 0) b = v.length;
+        const lines = v.slice(a, b).split("\n"), step = x => (/^\s*(?:[-*+] |\d+[.)] )/.test(x) ? 2 : 4);
+        const isList = /^\s*(?:[-*+] |\d+[.)] )/.test(lines[0]);
+        if (!e.shiftKey && s0 === s1 && !isList) {          // no words marked, not in a list: put the spaces where the caret is
+          const n = step(lines[0]) - ((s0 - a) % step(lines[0]) || 0);
+          t.setRangeText(" ".repeat(n || step(lines[0])), s0, s1, "end"); fire();
+          return;
+        }
+        const out = lines.map(x => e.shiftKey ? x.replace(new RegExp("^ {1," + step(x) + "}|^\\t"), "") : " ".repeat(step(x)) + x);
+        const d0 = out[0].length - lines[0].length, d = out.join("\n").length - (b - a);
         t.setRangeText(out.join("\n"), a, b, "preserve"); t.setSelectionRange(Math.max(a, s0 + d0), Math.max(a, s1 + d)); fire();
         return;
       }
+      delete t.dataset.leave;
       if (t.selectionStart !== t.selectionEnd && PAIRS[e.key]) { e.preventDefault(); wrap(e.key, PAIRS[e.key]); }          // typing * ` or [ over marked words wraps them
     });
     t.addEventListener("paste", e => {
@@ -1272,7 +1286,7 @@ export function install(B) {
       function insert(s) { text.setRangeText(s, text.selectionStart, text.selectionEnd, "end"); text.focus(); text.dispatchEvent(new Event("input", { bubbles: true })); }
       const TOOL = { Bold: () => wrap("**", "**", "bold"), Italic: () => wrap("*", "*", "italic"), Link: () => wrap("[", "](https://)", "words"), Heading: () => prefix("# "), List: () => prefix("- "), Quote: () => prefix("> "), Picture: () => $("#c-file", panel).click(),
         Mark: () => wrap("==", "==", "marked"), Code: () => wrap("\n```python\n", "\n```\n", "print(1)"), Table: () => insert("\n| Model | Shift |\n| --- | ---: |\n| A | 0.03 |\n: What the table shows.\n"), Note: () => insert("\n> [!NOTE]\n> The note.\n"),
-        Footnote: () => { let n = 1; while (text.value.indexOf("[^" + n + "]") >= 0) n++; insert("[^" + n + "]"); const at = text.selectionStart; text.value = text.value.replace(/\s*$/, "") + "\n\n[^" + n + "]: The note.\n"; text.setSelectionRange(at, at); text.dispatchEvent(new Event("input", { bubbles: true })); } };
+        Footnote: () => { let n = 1; while (text.value.indexOf("[^" + n + "]") >= 0) n++; insert("[^" + n + "]"); const at = text.selectionStart, v = text.value; text.setRangeText("\n\n[^" + n + "]: The note.\n", v.replace(/\s*$/, "").length, v.length, "preserve"); text.setSelectionRange(at, at); text.dispatchEvent(new Event("input", { bubbles: true })); } };
       $(".c-hint", panel).insertAdjacentElement("afterend", fmtHelp());
       $(".c-tools", panel).addEventListener("click", e => { const b = e.target.closest("button[data-tool]"); if (b) TOOL[b.dataset.tool](); });
       text.addEventListener("keydown", e => {
