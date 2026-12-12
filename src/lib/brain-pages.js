@@ -3,6 +3,7 @@
 // Every function takes the site object and the brain from brain.js, and returns a page for the layout.
 import { esc, attr, niceDate } from "./html.js";
 import { renderNote, renderText, graphOf, slug, tagPills } from "./brain.js";
+import { plantHtml } from "./plant.js";
 
 const HOME = "/brain/";
 // How the second brain shows is hers to set, in Settings under Second brain, Options. It is kept in site.json under "brain".
@@ -44,7 +45,7 @@ function sub(B, at) {
     link("graph", HOME + "graph/", "Graph") + link("about", HOME + "about/", "About") + "</ul>" +
     groups.map(g => "<details" + ((at.topic && at.topic === g.id) || g.notes.some(n => n.id === at.note) ? " open" : "") + "><summary>" + esc(g.name) + "<span>" + g.notes.length + "</span></summary><ul>" +
       g.notes.map(n => '<li><a href="' + attr(n.href) + '"' + (n.id === at.note ? ' class="on" aria-current="page"' : "") + ">" + esc(n.title) + "</a></li>").join("") + "</ul></details>").join("") +
-    "</div></div>";
+    "</div></div>" + plantHtml(B.notes.length);
 }
 // the same column for pages outside the second brain that list its notes, like the home page
 export const brainNav = (B, at) => sub(B, at || {});

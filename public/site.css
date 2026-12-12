@@ -1848,3 +1848,19 @@ footer{font-size:13px}
   .sb-side > div{position:sticky;top:34px;max-height:calc(100vh - 68px)}
   .sb-side .s-toc{display:block}
 }
+
+/* ================= a garden: green paper, a green highlighter, a plant at the foot of the column =================
+   The ink, the paper and the highlighter are set in Settings (site.json): a green-black ink, a pale green paper
+   and a light green highlighter. Every grey on the site is mixed from those two, so it is green too. */
+:root{--leaf:#4f8a3e}
+html.neg{--leaf:#93c983}
+@media (min-width:1100px){
+  html:has(.sb-nav) #z-top{background:color-mix(in srgb,#5f9a4c 7%,var(--paper))}
+}
+.sb-plant{display:none;margin:0}
+@media (min-width:1100px){
+  html:has(.sb-nav) .sb-plant{display:block;margin-top:auto;padding-top:28px}
+}
+.sb-plant pre{margin:0;padding:0;background:none;border:0;font:400 12.5px/1.15 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none;white-space:pre}
+.sb-leaves{color:var(--leaf)}
+.sb-pot{color:var(--dim)}
