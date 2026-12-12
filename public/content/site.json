@@ -1,9 +1,9 @@
 {
   "url": "https://aibyhana.github.io/",
   "repo": "aibyhana/aibyhana.github.io",
-  "title": "Hana's Notes",
+  "title": "Hana's Garden",
   "what": "Sharing what I learn along the way.",
-  "name": "Hana's Notes",
+  "name": "Hana's Garden",
   "intro": [
     "Purus dolor minim qui curabitur risus curabitur aliquip viverra pariatur reprehenderit non. Consequat morbi cursus semper lacus id irure eu magna cupidatat placerat lacus.",
     "Posuere morbi qui ultrices nisi eget diam vestibulum aute orci nisi. Laboris eget posuere non consequat feugiat elit incididunt deserunt placerat fugiat mollit.",
@@ -82,7 +82,7 @@
     "minutes": "{n} min read",
     "copy": "Copy",
     "copied": "Copied",
-    "brand": "Hana's Notes",
+    "brand": "Hana's Garden",
     "smaller": "Smaller text",
     "larger": "Larger text",
     "contact": "Contact",
@@ -118,13 +118,13 @@
     "readPaper": ""
   },
   "look": {
-    "paper": "#ffffff",
+    "paper": "#f5f9f2",
     "font": "lora",
     "flipped": false,
     "nav": true,
     "side": "none",
     "feed": "tiles",
-    "pop": "#fff76b",
+    "pop": "#bfe9a8",
     "robot": false,
     "plants": false,
     "inkPicker": true,
@@ -133,7 +133,7 @@
   "inks": [
     {
       "name": "Black",
-      "ink": "#1d1c1a"
+      "ink": "#1c2a20"
     }
   ],
   "home": [

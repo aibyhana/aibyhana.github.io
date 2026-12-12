@@ -1798,3 +1798,95 @@ html:not(.in-desk) main,html.reading:not(.in-desk) main{max-width:740px}
 #z .sb-crumb a,#z .sb-crumb a:visited{color:var(--dim);text-decoration:none}
 #z .sb-crumb a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair)}
 .s-code .l{min-height:1.6em}
+
+/* ================= reading beside the panel =================
+   The text starts a fixed step from the panel, so the eye goes from the list of notes straight into the note,
+   instead of crossing an empty field to a column in the middle. 15px text, and headings that stand out from it. */
+#z-top .s-name{font-size:15px}
+#z-top nav,#z-top nav a,#z-top nav a.s2{font-size:13.5px}
+#z-list > h1,.z-art h1,.reader h1,#view-programs h1,#view-cv h1{margin:0 0 6px !important;font-size:26px !important;line-height:1.2 !important}
+#z-list .z-art > .sb-crumb{font-size:12.5px}
+.z-lede,.a-role,.h-what,#z-home > .h-what{font-size:14.5px}
+.z-meta{font-size:13px}
+.s-body p,.s-body li,.reader .body p,.reader .body li,.reader .body blockquote{font-size:calc(15px*var(--rs,1));line-height:1.7}
+.s-body p,.reader .body p,.s-body ul,.s-body ol,.reader .body ul,.reader .body ol{margin-bottom:1em}
+.s-body h2,.reader .body h2{margin:2.1em 0 .5em;font-size:calc(18px*var(--rs,1)) !important;line-height:1.3 !important}
+.s-body h3,.reader .body h3{margin:1.7em 0 .4em;font-size:calc(15.5px*var(--rs,1)) !important}
+.s-body > :first-child{margin-top:22px}
+.s-code{margin-bottom:1.3em}
+.s-code pre{font-size:13px}
+.s-code figcaption{font-size:12px}
+.s-table{margin-bottom:1.3em}
+.s-table table{font-size:13.5px}
+.s-table figcaption,.s-figure figcaption{font-size:12.5px}
+.s-call{margin-bottom:1.3em}
+.s-head h2{font-size:14px}
+.s-head a{font-size:13px}
+.s-log a{grid-template-columns:86px minmax(0,1fr);padding:10px 0 11px}
+.s-log time{font-size:12px}
+.s-log .s-t{font-size:15.5px}
+.s-log .s-l{font-size:13.5px}
+.sb-side,.sb-side .s-toc li button{font-size:13px}
+footer{font-size:13px}
+.sb-nav,.sb-find input,.sb-menu{font-size:13.5px}
+#z .sb-links details ul a{font-size:13px}
+.sb-links summary{font-size:13.5px}
+@media (max-width:760px){ .s-body p,.s-body li,.reader .body p,.reader .body li{font-size:calc(16px*var(--rs,1))} }
+
+@media (min-width:1100px){
+  html:has(.sb-nav):not(.in-desk) main{padding:0 48px 32px 64px}
+  html:has(.sb-nav) #z-list,html:has(.sb-nav) #z-home{max-width:720px;margin:0}
+  html:has(.sb-nav) footer{max-width:720px;margin:0}
+  html:has(.sb-nav) #z-top nav a{font-size:13px}
+  /* until there is room beside the text, a note's links stand under it */
+  .sb-art > .sb-side{position:static;width:auto;margin-top:40px}
+  .sb-side > div{position:static;max-height:none}
+  .sb-side .s-toc{display:none}
+}
+@media (min-width:1360px){
+  .sb-art > .sb-side{position:absolute;top:34px;bottom:0;left:calc(100% + 56px);width:190px;margin:0}
+  .sb-side > div{position:sticky;top:34px;max-height:calc(100vh - 68px)}
+  .sb-side .s-toc{display:block}
+}
+
+/* ================= a garden: green paper, a green highlighter, a plant at the foot of the column =================
+   The ink, the paper and the highlighter are set in Settings (site.json): a green-black ink, a pale green paper
+   and a light green highlighter. Every grey on the site is mixed from those two, so it is green too. */
+:root{--leaf:#4f8a3e}
+html.neg{--leaf:#93c983}
+@media (min-width:1100px){
+  html:has(.sb-nav) #z-top{background:color-mix(in srgb,#5f9a4c 7%,var(--paper))}
+}
+.sb-plant{display:none;margin:0}
+@media (min-width:1100px){
+  html:has(.sb-nav) .sb-plant{display:block;margin-top:auto;padding-top:28px}
+}
+.sb-plant pre{margin:0;padding:0;background:none;border:0;font:400 12.5px/1.15 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none;white-space:pre}
+.sb-leaves{color:var(--leaf)}
+.sb-pot{color:var(--dim)}
+
+/* code in the garden's colours: a pale green block, deep greens for the words of the language,
+   olive for text in quotes, bark brown for numbers, teal for types, grey green for comments */
+.s-code{--d-bg:#e8f0e2;--d-bar:#dce7d4;--d-fg:#1f2e23;--d-line:#c3d4ba;--d-com:#7b907d;--d-cyan:#2d7469;--d-green:#2f7d3b;--d-orange:#9a5f22;--d-pink:#1f5e34;--d-purple:#7a5a1e;--d-yellow:#5f7a12}
+html.neg .s-code{--d-bg:#17211a;--d-bar:#121a14;--d-fg:#dbe8d6;--d-line:#2c3d30;--d-com:#71877a;--d-cyan:#7fc9b8;--d-green:#9bd88a;--d-orange:#e0b37a;--d-pink:#8fd19e;--d-purple:#d6c07a;--d-yellow:#c4d98a}
+.s-code figcaption{color:var(--d-com)}
+.s-code .k{font-weight:600}
+.s-copy:hover{background:var(--d-line)}
+
+/* a much smaller plant */
+.sb-plant pre{font-size:8px;line-height:1.1}
+@media (min-width:1100px){ html:has(.sb-nav) .sb-plant{padding-top:20px} }
+
+/* every page in the same frame: a project or a post starts at the same edge as a note, with the same small path over its title */
+html:has(.sb-nav) .z-art,html:has(.sb-nav) .reader{margin-left:0;margin-right:0;max-width:none}
+html:has(.sb-nav) #z-list > .z-crumb.back-to{position:static;display:block;margin:0 0 6px;padding:0;border:0;background:none;font-size:12.5px;line-height:1.4;color:var(--dim)}
+html:has(.sb-nav) #z-list > .z-crumb.back-to a{color:var(--dim);text-decoration:none}
+html:has(.sb-nav) #z-list > .z-crumb.back-to a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair)}
+html:has(.sb-nav) #z-list > .z-crumb.back-to .s-home{display:none}
+html:has(.sb-nav) #z-list > .z-crumb.back-to a::before{content:none}
+html:has(.sb-nav) #z-list > .z-crumb.back-to{box-shadow:none;border-bottom:0}
+html:has(.sb-nav) #z-list > .z-crumb.back-to::after,html:has(.sb-nav) #z-list > .z-crumb.back-to::before{content:none;display:none}
+
+/* code in a dark green block: deep forest behind, pale green text, the language's words in mint,
+   functions in a soft lime, text in quotes in wheat, numbers and True/False in bark, types in sea green */
+.s-code,html.neg .s-code{--d-bg:#1b2a20;--d-bar:#15221a;--d-fg:#dfeadb;--d-line:#2f4636;--d-com:#7f978a;--d-cyan:#86cdbd;--d-green:#c3e08a;--d-orange:#e2b47c;--d-pink:#8fdca0;--d-purple:#e2b47c;--d-yellow:#d9d58f}
