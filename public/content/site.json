@@ -150,7 +150,7 @@
     {
       "key": "brain",
       "col": "right",
-      "show": false
+      "show": true
     },
     {
       "key": "garden",
