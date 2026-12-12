@@ -176,6 +176,16 @@ html.in-desk main{max-width:calc(var(--u)*83.125);padding:0 clamp(20px,5vw,48px)
 .n-chips button[aria-pressed="true"]{border-color:var(--s-mark);background:var(--s-mark);color:var(--ink)}
 .n-count{margin:calc(var(--u)*0.5) 0 0;font-size:calc(var(--u)*0.9375);color:var(--dim)}
 #n-back-links .group-h{margin-top:calc(var(--u)*2.25)}
+/* a note is written on the same page as a post (see the composer below). The options of the second brain have no Write, Read or Focus. */
+#n-edit[data-kind="options"] .c-views,#n-edit[data-kind="options"] .c-focus{display:none}
+.desk .c-row .n-today{font-size:inherit}
+.n-topics{margin-top:0}
+.n-topics label{flex:1 1 auto}
+.desk .n-topics input[type=text]{width:100%;padding:calc(var(--u)*0.1875) calc(var(--u)*0.5625) calc(var(--u)*0.2188);font-size:calc(var(--u)*0.9282)}
+.sheet .n-chips{margin:0 0 calc(var(--u)*0.875)}
+.sheet .n-count{margin:calc(var(--u)*0.75) 0 0}
+.c-about{margin:0 0 calc(var(--u)*0.75);font-size:calc(var(--u)*0.9625);color:var(--dim)}
+html.desk-focus #n-back-links,html.desk-focus .sheet .n-chips{display:none}
 .c-bar{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*0.5) calc(var(--u)*1);margin:0 0 calc(var(--u)*1.125);font-size:calc(var(--u)*0.9625)}
 .desk .c-bar .linkish{color:var(--soft);font-weight:500;text-decoration:none}
 .desk .c-bar .linkish:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
