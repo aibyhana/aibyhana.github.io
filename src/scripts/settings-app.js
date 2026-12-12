@@ -452,9 +452,9 @@ export function install(B) {
     about: { label: "Profile", file: "content/site.json", note: "",
       schema: { type: "object", fields: [
         H("You"),
-        T("name", "Your name. It stands in the footer."),
-        T("title", "The title in the browser tab"),
-        T("what", "One line about you. It stands on top of the home page and of the About me page, and search engines and the feed use it."),
+        T("name", "The name of the site. It stands in the footer, in the feed and in search results."),
+        T("title", "The title in the browser tab, on the home page"),
+        T("what", "One line about the site. It stands over the list on the home page and on the About me page, and search engines and the feed use it."),
         T("intro", "About you. It is the text of the About me page. Leave an empty line between paragraphs. A {blue} in the text is not shown.", { type: "paras" }),
         H("Contact"),
         T("hello", "Your line next to the contact form", { type: "area" }),
@@ -466,7 +466,7 @@ export function install(B) {
     pages: { label: "Pages", file: "content/site.json", note: "",
       fill: d => { if (!(d.home && d.home.length)) d.home = B.defaults.home; },
       schema: { type: "object", fields: [
-        H("The pages"), N("Tick what the site has. Each one is a link beside the page, in this order. The home page shows the latest of Research, the Blog and the Second brain. Second brain is the part with your notes. They are written under Second brain, on the left. Garden draws every note, post and project as a plant. Bookmarks shows once the list holds one. Now and Programs have no link: Now is a part of About me, Programs a part of the CV."),
+        H("The pages"), N("Tick what the site has. The ticked pages are the small links at the top of the column on the left, under the name, in this order. The home page lists your notes and posts, newest first. Second brain is where your notes live; you write them under Second brain, on the left here. Garden shows every note, post and project as a plant in a pot. Bookmarks shows once the list holds one. Now and Programs are not links: Now is a part of About me, Programs a part of the CV."),
         T("home", "", { type: "home" }),
         H("The line under each page title"),
         T("sections", "", { type: "object", fields: [T("research", "Research"), T("blog", "Blog"), T("bookmarks", "Bookmarks", { opt: true }), T("about", "About me", { opt: true }), T("contact", "Contact", { opt: true })] }),
@@ -486,23 +486,21 @@ export function install(B) {
           H("Names of the pages, in the links and on the home page"), T("research", "Research"), T("blog", "Blog"), T("cv", "CV"), T("now", "Now, on the About me page"),
           H("Page titles"), T("researchTitle", "Research page"), T("blogTitle", "Blog page"), T("cvTitle", "CV page"), T("contactTitle", "Contact page"),
           H("Small labels"), T("rightNow", "Label of the clock line. Leave it empty to hide the clock."), T("updated", "Line under Now. {month} is filled in."),
-          T("fig", "Before the number of a drawing"), T("project", "Before a project link under a program, on the CV page"),
-          H("Posts"), T("latest", "The small flag on the newest post"), T("attn", "The word that shows when you point at the first paragraph"), T("abstract", "The word in front of your first paragraph"),
-          T("kindBlog", "Kind of posting: a blog entry"), T("kindResearch", "Kind of posting: a research project"), T("kindBook", "Kind of posting: a book"), T("kindPaper", "Kind of posting: a paper"),
-          T("backTo", "Link back from a project, book or paper. {kind} is the page it belongs to."), T("readPaper", "Link to a paper"), T("prevPost", "Before the previous posting"), T("nextPost", "Before the next posting"),
+          T("project", "Before a project link under a program, on the CV page"),
+          H("Posts and projects"), T("prevPost", "Before the previous posting"), T("nextPost", "Before the next posting"),
           H("Blog"), T("back", "Link back to the list"), T("older", "Before the older entry"), T("newer", "Before the newer entry"), T("halfWritten", "Heading over the drafts"), T("nothingYet", "When there are no entries"),
           H("CV headings"), T("experience", "Experience"), T("education", "Education"), T("cvResearch", "Research"), T("service", "Service"), T("training", "Training"), T("skills", "Skills"), T("languages", "Languages"),
           H("The pages About me and Bookmarks"), T("about", "About me, in the links"), T("aboutTitle", "Title of the About me page"),
           T("bookmarks", "Bookmarks, in the links and on the home page"), T("bookmarksTitle", "Title of the Bookmarks page"), T("allKinds", "The filter that shows every bookmark, and every post on the Blog page"),
           T("videoKind", "What a video is called when you gave it no kind"), T("play", "The link that plays a video on your page"),
-          H("The links and reading"), T("brand", "The name over the links. Leave it empty to show your own name."), T("contact", "The link to the contact form, among the links. Leave it empty to hide it."), T("all", "Link from a part of the home page to its page"),
+          H("The links and reading"), T("brand", "The name at the top of the column on the left. Leave it empty to use the name of the site."), T("contact", "The link to the contact form, among the links. Leave it empty to hide it."),
           T("contents", "Heading over the list of contents in a post"), T("minutes", "Reading time. {n} is the number of minutes."), T("copy", "Button on a code block"), T("copied", "The same button after a click"),
           T("smaller", "What a screen reader says for the A\u2212 button"), T("larger", "What a screen reader says for the A+ button"),
           H("The contact form"), T("contactName", "Over the box for the name"), T("contactEmail", "Over the box for the email"), T("contactText", "Over the box for the message"), T("contactSend", "The button"),
           T("contactSending", "While it sends"), T("contactSent", "After it was sent"), T("contactMail", "After the visitor's mail app opened"), T("contactFail", "When it could not be sent"),
           T("contactNeed", "When a box is empty or the email is not one"), T("contactDemo", "In a preview, where nothing is sent"), T("contactSubject", "Subject of the email. {name} is the visitor's name."),
           H("Footer and the rest"), T("copyright", "Footer line. {year} and {name} are filled in."), T("flip", "The flip button"), T("write", "The link to this page. Only you see it."),
-          T("skip", "Skip link for keyboard users"), T("portrait", "What a screen reader says for the pixel portrait. {name} is filled in."), T("photo", "What a screen reader says for your photo. {name} is filled in.")] }),
+          T("skip", "Skip link for keyboard users"), T("photo", "What a screen reader says for your photo. {name} is filled in.")] }),
         T("clock", "The clock under Now", { type: "object", fields: [
           T("place", "Place"), T("zone", "Time zone, like Europe/Paris"), T("line", "The line. {time} and {place} are filled in."),
           T("asleep", "From 23:00 to 6:00"), T("run", "From 6:00 to 8:00"), T("morning", "From 8:00 to 9:00 on weekdays"), T("work", "From 9:00 to 18:00 on weekdays"), T("evening", "After 18:00 on weekdays"), T("weekend", "On weekends")] })] } },
@@ -510,16 +508,17 @@ export function install(B) {
       fill: d => { const old = d.look || {}; d.look = Object.assign({}, B.defaults.look, d.paper ? { paper: d.paper } : {}, old.side ? {} : { side: old.portrait === false ? "none" : "portrait" }, old); delete d.look.portrait; if (d.look.side !== "portrait" && d.look.side !== "photo") d.look.side = "none"; d.look.photoAs = old.photoAs === "plain" || (!old.photoAs && old.photoDots === false) ? "plain" : "dots"; delete d.look.photoDots; if (!(d.home && d.home.length)) d.home = B.defaults.home; },
       saved: () => { try { localStorage.removeItem("ink"); } catch (e) { /* storage is optional */ } B.resetInk(); },      // so you see the site as a new visitor does
       schema: { type: "object", fields: [
-        H("Colours"), N("The first one is what visitors see first. The second one is the colour of the thin lines: the line under a link, and the marks here in Settings. With only one colour here, they are black. The others are for the colour list in the footer."),
+        H("Ink"), N("The first colour is the ink: the text, and every grey and thin line, which are mixed from the ink and the paper. Add more colours and they become a list in the footer, where a visitor can pick one."),
         T("inks", "", { type: "list", name: "colour", title: k => k.name, dot: k => k.ink, of: [T("name", "Name"), T("ink", "Colour", { type: "color" }),
           T("dark", "A dark page: this colour is the page and the text is light", { type: "check", opt: true }), T("stars", "Pixel stars on the dark page", { type: "check", opt: true })] }),
         T("look", "", { type: "object", fields: [
-          H("Paper and type"), T("paper", "Paper colour", { type: "color" }), T("pop", "Highlighter colour", { type: "color" }),
+          H("Paper, highlighter and type"), T("paper", "Paper colour. The column on the left is a shade greener.", { type: "color" }), T("pop", "Highlighter colour. It marks the page you are on, ==marked== words and what a search found.", { type: "color" }),
           T("font", "Font", { type: "select", options: Object.keys(B.fonts).map(k => [k, B.fonts[k].name]) }),
           T("flipped", "Start as a dark page, with ink and paper flipped", { type: "check" }),
           H("Your photo"), T("side", "On the About me page, beside your description", { type: "select", options: [["photo", "Your photo"], ["none", "Nothing. The description runs across the page."]] }),
           T("photoAs", "How the photo is shown", { type: "select", options: [["dots", "As dots, in the colour of the page"], ["plain", "As it is, in its own colours"]] }),
-          H("Small things"), T("robot", "The robot that walks on the line above the footer", { type: "check" }), T("inkPicker", "The colour list and the Flip button in the footer", { type: "check" })] })] } }
+          H("Small things"), T("plant", "The small plant at the foot of the column on the left. It grows as you write: more leaves at 5 and 15 notes, flowers at 40.", { type: "check" }),
+          T("inkPicker", "The colour list and the Flip button in the footer", { type: "check" }), T("robot", "The robot that walks on the line above the footer", { type: "check" })] })] } }
   };
 
   /* ---------- how the write page looks ---------- */
@@ -789,6 +788,37 @@ html.desk-focus .desk textarea.c-text{min-height:60vh;font-size:calc(var(--u)*1.
   .c-preview{padding:calc(var(--u)*1.125) calc(var(--u)*1)}
   .c-mode{flex-basis:auto}
 }
+/* ================= the garden: Settings in the same frame as the site =================
+   The same small type, the same pale green column on the left edge, the green highlighter on the open part,
+   and boxes and buttons with the same small rounding as the search box on the site. */
+html.in-desk{--u:calc(1rem/1.02/var(--fs,1))}
+@media (min-width:861px){
+  html.in-desk main{max-width:none;margin:0;padding:0 48px 0 0}
+  .desk{grid-template-columns:248px minmax(0,1fr);column-gap:64px;font-size:14px}
+  .set-side{height:100vh;padding:20px 18px 20px 22px;border-right:1px solid var(--hair);background:color-mix(in srgb,#5f9a4c 7%,var(--paper))}
+  .set-main{max-width:760px;padding-top:34px}
+}
+.set-brand a{font:600 15px/1.2 var(--font);letter-spacing:0}
+.set-title{margin:3px 0 22px;font-size:12.5px}
+.desk-tabs{gap:1px;margin-left:0}
+.set-group{margin:18px 0 4px;padding:0;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.desk-tabs button{padding:3px 2px 4px;border-radius:0;font-size:13.5px;color:var(--dim)}
+.desk-tabs button:hover{background:none;color:var(--ink)}
+.desk-tabs button[aria-selected="true"]{color:var(--ink);background:linear-gradient(transparent 50%,var(--s-mark) 50% 92%,transparent 92%)}
+.set-foot{font-size:12.5px}
+.set-head{margin-bottom:22px}
+.set-head h1{font-size:26px !important;line-height:1.2}
+.set-head p{margin-top:4px;font-size:14px}
+.group-h{margin-top:28px;padding-top:20px;font-size:15px !important}
+.desk .lab{margin:14px 0 5px;font-size:12.5px}
+.desk-note{font-size:13.5px}
+.desk input[type=text],.desk input[type=password],.desk input[type=date],.desk input[type=search],.desk textarea,.desk select{padding:6px 10px 7px;border-radius:7px;font-size:14px}
+.desk select{padding-right:30px}
+.desk .color input[type=color]{width:32px;height:31px;border-radius:7px}
+.primary,.desk .c-foot .linkish,.desk .c-actions .linkish,.desk .set-act .linkish{padding:6px 14px 7px;border-radius:7px;font-size:13.5px}
+.c-foot{padding:10px 0 12px}
+.desk input[type=checkbox]{width:15px;height:15px}
+
 `;
 
   // what Settings holds: the group, then for each part its key, its name, the pattern it once had on the site (not shown any more) and one line about it
@@ -1341,14 +1371,14 @@ html.desk-focus .desk textarea.c-text{min-height:60vh;font-size:calc(var(--u)*1.
         try { aboutIntro = String(K.front(await store.read(K.ABOUT)).meta.intro || ""); } catch (e) { /* no About page yet */ }
         msg.textContent = "";
         const o = site.brain || {}, st = o.stages || {};
-        const data = { name: (site.words || {}).brain || B.defaults.words.brain || "Second brain", intro: o.intro != null ? o.intro : aboutIntro, map: o.map !== false, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
+        const data = { name: (site.words || {}).brain || B.defaults.words.brain || "Second brain", intro: o.intro != null ? o.intro : aboutIntro, map: o.map === true, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
           stages: { seed: st.seed || "A first thought", growing: st.growing || "Still growing", settled: st.settled || "Settled" } };
         opts = build({ type: "object", fields: [
           H("On the site"),
           T("name", "Its name, in the links beside the pages and as the title of its overview"),
           T("intro", "The line under the title of the overview", { type: "area" }),
           T("latest", "How many notes the overview lists under Changed last"),
-          T("map", "Show the map of notes on the overview", { type: "check", on: true }),
+          T("map", "Show the map of notes on the overview", { type: "check" }),
           T("edit", "Under a note, show the link that opens its file on GitHub", { type: "check", on: true }),
           H("The stages of a note"), N("A note says how far along it is. These are the names of the three stages, on the site and here."),
           T("stages", "", { type: "object", fields: [T("seed", "The first stage. Its mark is a ring."), T("growing", "The second. Its mark is half a dot."), T("settled", "The third. Its mark is a full dot.")] })] }, data);

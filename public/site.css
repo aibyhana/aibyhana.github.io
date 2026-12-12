@@ -1890,3 +1890,6 @@ html:has(.sb-nav) #z-list > .z-crumb.back-to::after,html:has(.sb-nav) #z-list > 
 /* code in a dark green block: deep forest behind, pale green text, the language's words in mint,
    functions in a soft lime, text in quotes in wheat, numbers and True/False in bark, types in sea green */
 .s-code,html.neg .s-code{--d-bg:#1b2a20;--d-bar:#15221a;--d-fg:#dfeadb;--d-line:#2f4636;--d-com:#7f978a;--d-cyan:#86cdbd;--d-green:#c3e08a;--d-orange:#e2b47c;--d-pink:#8fdca0;--d-purple:#e2b47c;--d-yellow:#d9d58f}
+
+/* the map of notes on the overview shows when it is ticked in Settings, Second brain, Options */
+.sb-graph.wide{display:block;height:200px;margin:20px 0 0}
