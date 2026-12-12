@@ -118,13 +118,13 @@
     "readPaper": ""
   },
   "look": {
-    "paper": "#eef5e9",
+    "paper": "#ffffff",
     "font": "times",
     "flipped": false,
     "nav": true,
     "side": "none",
     "feed": "tiles",
-    "pop": "#bfe9a8",
+    "pop": "#ffff00",
     "robot": false,
     "plants": false,
     "inkPicker": true,
@@ -132,8 +132,8 @@
   },
   "inks": [
     {
-      "name": "Forest",
-      "ink": "#1c2a20"
+      "name": "Black",
+      "ink": "#000000"
     }
   ],
   "home": [

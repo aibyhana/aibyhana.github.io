@@ -1,12 +1,13 @@
 /* ================= tokens: every colour, size and space on the site comes from here =================
    The ink (--a), the paper (--b) and the highlighter (--pop) are set in Settings, Appearance, and written onto the page.
    Every grey and line is mixed from the ink and the paper, so changing those two changes the whole site.
-   The look is a web page from the 90s: flat colours, square corners, underlined green links, and a rule
-   under each title and over the footer. Nothing fades, glows or casts a shadow. */
+   The look is a web page from the 90s: flat colours, square corners, a rule under each title and over the footer.
+   The colours are the ones of that time: black on white, blue links that turn purple once visited, a yellow
+   highlighter, a teal frame on the left as on a Windows 95 desktop, and code in white on navy. Nothing fades or glows. */
 :root{
   color-scheme:light;
-  --ink:var(--a,#1c2a20);
-  --paper:var(--b,#f5f9f2);
+  --ink:var(--a,#000000);
+  --paper:var(--b,#ffffff);
   --serif:var(--font,"Lora",Georgia,"Times New Roman",serif);
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
@@ -16,13 +17,25 @@
   --line:color-mix(in srgb,var(--ink) 14%,var(--paper));
   --line-strong:color-mix(in srgb,var(--ink) 32%,var(--paper));
   --wash:color-mix(in srgb,var(--ink) 4%,var(--paper));
-  --panel:color-mix(in srgb,#5f9a4c 7%,var(--paper));
-  --leaf:#4f8a3e;
-  --hl:color-mix(in srgb,var(--pop,#bfe9a8) 78%,var(--paper));
-  --hl-band:var(--hl);          /* the highlighter: one flat block of colour behind the words */
-  --link:#2f6e1f;               /* links: green and underlined, as links were */
-  --link-hover:#1d4a12;
-  --rule:#7fa777;               /* the 2px rules under a title and over the footer */
+  --panel:#e0f0f0;              /* a pale teal box: table heads, figures, the look beside the text in Settings */
+  --leaf:#008080;               /* the accent: teal */
+  --hl:var(--pop,#ffff00);      /* the highlighter: yellow, one flat block behind the words */
+  --hl-band:var(--hl);
+  --hl-ink:#000000;             /* words on the highlighter */
+  --link:#0000ee;               /* links: blue and underlined, purple once visited, red while clicked */
+  --link-hover:#0000aa;
+  --link-seen:#551a8b;
+  --link-now:#ff0000;
+  --rule:#008080;               /* the 2px rules under a title and over the footer */
+  --head:#008080;               /* page titles */
+  /* the frame on the left: teal, with white words and pale yellow links */
+  --side:#008080;
+  --side-edge:#004040;
+  --side-ink:#ffffff;
+  --side-dim:#b3e0e0;
+  --side-link:#ffff99;
+  --side-link-hover:#ffffff;
+  --side-line:#4da6a6;
   --bad:#9b3d2f;
 
   /* type: six sizes, used everywhere */
@@ -44,34 +57,41 @@
   --panel-w:248px;
   --text-w:720px;
 
-  /* code: a dark green block */
-  --c-bg:#1b2a20; --c-bar:#15221a; --c-fg:#dfeadb; --c-line:#2f4636; --c-com:#7f978a;
-  --c-key:#8fdca0; --c-fn:#c3e08a; --c-str:#d9d58f; --c-num:#e2b47c; --c-type:#86cdbd;
+  /* code: white on navy, as in an editor of the time */
+  --c-bg:#000080; --c-bar:#000060; --c-fg:#ffffff; --c-line:#3a3aa8; --c-com:#a8a8d8;
+  --c-key:#ffff00; --c-fn:#00ffff; --c-str:#00ff00; --c-num:#ff99ff; --c-type:#80ffff;
 
-  /* the picture in the column: a flat sky, and the glow and the ground in one flat green */
-  --pic-sky:color-mix(in srgb,#5f9a4c 12%,var(--paper));
-  --pic-top:#a9cf98;
-  --pic-bottom:#a9cf98;
+  /* the picture in the column: a flat darker teal sky, and the glow and the ground in one flat lighter teal */
+  --pic-sky:#006a6a;
+  --pic-top:#5fb3b3;
+  --pic-bottom:#5fb3b3;
   /* the leaf that folds the column */
   --leaf-fill:#a9cf98;
   --leaf-rib:#5f9a4c;
 }
 :root.neg{
   color-scheme:dark;
-  --ink:var(--b,#f5f9f2);
-  --paper:var(--a,#1c2a20);
-  --leaf:#93c983;
-  --hl:color-mix(in srgb,var(--pop,#bfe9a8) 40%,var(--paper));
-  --link:#a8dc92;
-  --link-hover:#d2f0c4;
-  --rule:#4f7a4a;
-  --panel:color-mix(in srgb,#5f9a4c 9%,var(--paper));
+  /* dark: white on black, cyan links, an olive highlighter, a darker teal frame */
+  --ink:var(--b,#ffffff);
+  --paper:var(--a,#000000);
+  --leaf:#00cccc;
+  --hl:#808000;
+  --hl-ink:#ffffff;
+  --link:#00ffff;
+  --link-hover:#99ffff;
+  --link-seen:#ff99ff;
+  --link-now:#ff6666;
+  --rule:#008080;
+  --head:#00cccc;
+  --panel:#002e2e;
+  --side:#004040;
+  --side-edge:#008080;
+  --side-dim:#8cc6c6;
+  --side-line:#2a7a7a;
   --bad:#e39a8a;
-  /* code: darker than the dark page, so a block stands out from it */
-  --c-bg:#0f1812; --c-bar:#0a110c; --c-line:#243529;
-  --pic-sky:color-mix(in srgb,#5f9a4c 10%,var(--paper));
-  --pic-top:#557f4f;
-  --pic-bottom:#557f4f;
+  --pic-sky:#003030;
+  --pic-top:#2f8f8f;
+  --pic-bottom:#2f8f8f;
   --leaf-fill:#5e8c56;
   --leaf-rib:#9fd08c;
 }
