@@ -288,9 +288,9 @@ html.desk-focus .set-side,html.desk-focus .set-head,html.desk-focus #sample-note
 html.desk-focus .desk{display:block}
 html.desk-focus .set-main{padding-top:calc(var(--u)*1)}
 html.desk-focus .composer{grid-template-columns:minmax(0,1fr)}
-html.desk-focus .composer .sheet{display:block;max-width:calc(var(--u)*58);margin:0 auto;padding:calc(var(--u)*2.5) 0 calc(var(--u)*1.25);border:0}
+html.desk-focus .composer .sheet{display:block;max-width:1280px;margin:0 auto;padding:calc(var(--u)*2.5) 0 calc(var(--u)*1.25);border:0}
 html.desk-focus .c-bar{position:fixed;z-index:20;top:calc(var(--u)*0.875);right:calc(var(--u)*1.375);margin:0}
-html.desk-focus .p-edit .c-foot{max-width:calc(var(--u)*58);margin-left:auto;margin-right:auto}
+html.desk-focus .p-edit .c-foot{max-width:1280px;margin-left:auto;margin-right:auto}
 html.desk-focus .desk textarea.c-text{min-height:60vh;font-size:calc(var(--u)*1.375)}
 /* the photo */
 .ph-now img{display:block;width:calc(var(--u)*11.25);height:auto;margin:0 0 calc(var(--u)*0.875);border-radius:calc(var(--u)*0.75)}
@@ -347,7 +347,7 @@ html.desk-focus .desk textarea.c-text{min-height:60vh;font-size:calc(var(--u)*1.
   .desk{grid-template-columns:248px minmax(0,1fr);column-gap:64px;font-size:14px}
   .set-side{height:100vh;padding:20px 18px 20px 22px;border-right:1px solid var(--hair);background:var(--panel)}
   .set-main{max-width:760px;padding-top:34px}
-  html.desk-focus .set-main{max-width:none}          /* focus: the post in the middle of the page */
+  html.desk-focus .desk[data-tab] .set-main{max-width:none}          /* focus: the post in the middle of the page */
   /* writing a post or a note: the page takes the width of the screen */
   .desk[data-edit="1"][data-tab="diary"] .set-main,.desk[data-note="1"][data-tab="brain"] .set-main{max-width:1480px}
   html.desk-focus main{padding-left:48px}
