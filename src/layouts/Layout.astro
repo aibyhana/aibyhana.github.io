@@ -1,6 +1,7 @@
 ---
 // The frame of every page: the head, the name and the links, the footer, the script.
 // The page itself comes in as ready HTML from src/lib/pages.js.
+import "../styles/index.css";
 import { FONTS } from "../lib/defaults.js";
 import { loadSite } from "../lib/load.js";
 import { navHtml, footHtml } from "../lib/pages.js";
@@ -17,7 +18,9 @@ const beside = page.view ? page.html : "";
 // every page has the same column on the left: the second brain's search, ways in and topics. A page can bring its own.
 const brain = page.desk || page.sub ? null : loadBrain();
 const sub = page.sub || (brain && brain.notes.length ? brainNav(brain, {}, SITE) : "");
-const top = page.desk ? "" : navHtml(SITE, page.section, sub);
+// the picture at the foot of the column: a night garden in two greens
+const pic = '<figure class="z-pic" aria-hidden="true"><img src="/images/night-garden.png" alt="" width="200" height="200" decoding="async"></figure>';
+const top = page.desk ? "" : navHtml(SITE, page.section, sub) + pic;
 const foot = page.desk ? "" : footHtml(SITE, new Date().getFullYear());
 ---
 <!doctype html>

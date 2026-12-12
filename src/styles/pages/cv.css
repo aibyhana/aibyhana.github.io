@@ -1,0 +1,15 @@
+/* ================= the CV: sections with a small heading, and entries with a title, a date line and points ================= */
+.cv-sec{padding-top:var(--sp-6)}
+.cv-sec h2{margin:0 0 var(--sp-3);padding-bottom:var(--sp-2);border-bottom:1px solid var(--line)}
+.job{margin:0 0 var(--sp-4)}
+.job:last-child{margin-bottom:0}
+.job p{margin:0;font-size:var(--fs-base);line-height:1.5}
+.job b{font-weight:600}
+.job .meta{margin-top:1px;font-size:var(--fs-xs);color:var(--dim)}
+.led{margin-top:2px;font-size:var(--fs-sm)}
+.dash{margin:var(--sp-1) 0 0}
+.dash li{position:relative;margin:0 0 2px;padding-left:var(--sp-4);font-size:var(--fs-base);line-height:1.55}
+.dash li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:1px;background:var(--dim)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px var(--sp-5);margin:0}
+.kv dt{font-weight:600}
+.kv dd{margin:0}

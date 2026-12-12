@@ -19,8 +19,7 @@ export function headHtml(SITE, page, FONTS) {
   return '<meta name="description" content="' + attr(about) + '">' + (page.desk ? '<meta name="robots" content="noindex">' : "") + aiTags(SITE) + ICON +
     '<link rel="alternate" type="application/rss+xml" title="' + attr(SITE.name) + '" href="/feed.xml">' +
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
-    (f.css ? '<link rel="stylesheet" id="site-font" href="' + attr(fontHref(f)) + '">' : "") +
-    '<link rel="stylesheet" href="/site.css">';
+    (f.css ? '<link rel="stylesheet" id="site-font" href="' + attr(fontHref(f)) + '">' : "");          // the site's own styles come from src/styles, through the layout
 }
 // the title in the browser tab
 export const tabTitle = (SITE, page) => page.home || !page.title ? (SITE.title || SITE.name) : page.title + " | " + (SITE.words.brand || SITE.name);
