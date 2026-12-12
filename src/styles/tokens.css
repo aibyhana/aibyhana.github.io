@@ -1,6 +1,8 @@
 /* ================= tokens: every colour, size and space on the site comes from here =================
    The ink (--a), the paper (--b) and the highlighter (--pop) are set in Settings, Appearance, and written onto the page.
-   Every grey and line is mixed from the ink and the paper, so changing those two changes the whole site. */
+   Every grey and line is mixed from the ink and the paper, so changing those two changes the whole site.
+   The look is a web page from the 90s: flat colours, square corners, underlined green links, and a rule
+   under each title and over the footer. Nothing fades, glows or casts a shadow. */
 :root{
   color-scheme:light;
   --ink:var(--a,#1c2a20);
@@ -17,16 +19,20 @@
   --panel:color-mix(in srgb,#5f9a4c 7%,var(--paper));
   --leaf:#4f8a3e;
   --hl:color-mix(in srgb,var(--pop,#bfe9a8) 78%,var(--paper));
-  --hl-band:linear-gradient(transparent 50%,var(--hl) 50% 92%,transparent 92%);
+  --hl-band:var(--hl);          /* the highlighter: one flat block of colour behind the words */
+  --link:#2f6e1f;               /* links: green and underlined, as links were */
+  --link-hover:#1d4a12;
+  --rule:#7fa777;               /* the 2px rules under a title and over the footer */
   --bad:#9b3d2f;
 
   /* type: six sizes, used everywhere */
-  --fs-xs:12px;        /* small labels, dates, captions, the footer */
-  --fs-sm:13.5px;      /* the column on the left, lines under titles, meta */
-  --fs-base:15px;      /* text */
-  --fs-md:16px;        /* titles in lists */
-  --fs-lg:18px;        /* headings in a text */
-  --fs-xl:26px;        /* page titles */
+  /* --fk is set by the font: Times is set a little larger, so its small letters are as tall as the others' */
+  --fs-xs:calc(12px * var(--fk,1));        /* small labels, dates, captions, the footer */
+  --fs-sm:calc(13.5px * var(--fk,1));      /* the column on the left, lines under titles, meta */
+  --fs-base:calc(15px * var(--fk,1));      /* text */
+  --fs-md:calc(16px * var(--fk,1));        /* titles in lists */
+  --fs-lg:calc(18px * var(--fk,1));        /* headings in a text */
+  --fs-xl:calc(28px * var(--fk,1));        /* page titles */
   --lh:1.7;
   --lh-tight:1.3;
 
@@ -34,7 +40,7 @@
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
 
   /* shape and widths */
-  --r:8px;
+  --r:0;                        /* square corners everywhere */
   --panel-w:248px;
   --text-w:720px;
 
@@ -42,10 +48,10 @@
   --c-bg:#1b2a20; --c-bar:#15221a; --c-fg:#dfeadb; --c-line:#2f4636; --c-com:#7f978a;
   --c-key:#8fdca0; --c-fn:#c3e08a; --c-str:#d9d58f; --c-num:#e2b47c; --c-type:#86cdbd;
 
-  /* the picture in the column: a soft sky, and the glow and the ground a little greener than it */
+  /* the picture in the column: a flat sky, and the glow and the ground in one flat green */
   --pic-sky:color-mix(in srgb,#5f9a4c 12%,var(--paper));
-  --pic-top:#c3dfb3;
-  --pic-bottom:#a2c993;
+  --pic-top:#a9cf98;
+  --pic-bottom:#a9cf98;
   /* the leaf that folds the column */
   --leaf-fill:#a9cf98;
   --leaf-rib:#5f9a4c;
@@ -56,14 +62,17 @@
   --paper:var(--a,#1c2a20);
   --leaf:#93c983;
   --hl:color-mix(in srgb,var(--pop,#bfe9a8) 40%,var(--paper));
+  --link:#a8dc92;
+  --link-hover:#d2f0c4;
+  --rule:#4f7a4a;
   --panel:color-mix(in srgb,#5f9a4c 9%,var(--paper));
   --bad:#e39a8a;
   /* code: darker than the dark page, so a block stands out from it */
   --c-bg:#0f1812; --c-bar:#0a110c; --c-line:#243529;
   --pic-sky:color-mix(in srgb,#5f9a4c 10%,var(--paper));
-  --pic-top:#4f7a4a;
-  --pic-bottom:#5e8c56;
+  --pic-top:#557f4f;
+  --pic-bottom:#557f4f;
   --leaf-fill:#5e8c56;
   --leaf-rib:#9fd08c;
 }
-@media (max-width:760px){ :root{--fs-base:16px;--fs-xl:24px} }
+@media (max-width:760px){ :root{--fs-base:calc(16px * var(--fk,1));--fs-xl:calc(24px * var(--fk,1))} }

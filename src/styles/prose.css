@@ -18,17 +18,17 @@
 .s-task .s-dot{display:inline-block;margin-right:.6em}
 .s-body blockquote,.reader .body blockquote{margin:0 0 1em;padding:2px 0 2px var(--sp-4);border-left:2px solid var(--line-strong);color:var(--dim);font-style:italic}
 .s-body blockquote > :last-child,.reader .body blockquote > :last-child{margin-bottom:0}
-.s-body hr,.reader .body hr{margin:var(--sp-6) 0;border:0;border-top:1px solid var(--line)}
+.s-body hr,.reader .body hr{margin:var(--sp-6) 0;border:0;border-top:2px solid var(--rule)}
 .s-body mark,.reader .body mark{padding:0 .08em;background:var(--hl-band);color:inherit}
 .s-body img,.reader .body img{display:block;max-width:100%;height:auto;border-radius:var(--r)}
 
 /* code inside a sentence */
-.s-body code,.reader .body code,.s-notes code{padding:.08em .32em;border-radius:4px;background:var(--wash);font:400 .86em/1.4 var(--mono)}
+.s-body code,.reader .body code,.s-notes code{padding:.08em .32em;border-radius:0;background:var(--wash);font:400 .86em/1.4 var(--mono)}
 
 /* a block of code: a dark green box with its name and a Copy button on top */
 .s-code{margin:0 0 1.3em;border-radius:var(--r);overflow:hidden;background:var(--c-bg);color:var(--c-fg)}
 .s-code figcaption{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);padding:5px 6px 5px var(--sp-4);background:var(--c-bar);color:var(--c-com);font:400 var(--fs-xs)/1.3 var(--mono)}
-.s-copy{flex:none;padding:3px var(--sp-2);border:1px solid var(--c-line);border-radius:6px;background:none;color:var(--c-fg);font:400 11.5px/1.3 var(--mono);cursor:pointer}
+.s-copy{flex:none;padding:3px var(--sp-2);border:1px solid var(--c-line);border-radius:0;background:none;color:var(--c-fg);font:400 11.5px/1.3 var(--mono);cursor:pointer}
 .s-copy:hover{background:var(--c-line)}
 .s-code pre{margin:0;padding:var(--sp-3) var(--sp-4) var(--sp-4);border:0;background:none;color:var(--c-fg);font:400 13px/1.6 var(--mono);tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--c-line) transparent}
 .s-code pre code,.reader .body .s-code pre code{padding:0;border-radius:0;background:none;color:inherit;font:inherit}
@@ -47,10 +47,8 @@
 .s-table{margin:0 0 1.3em}
 .s-scroll{overflow-x:auto}
 .s-table table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4;font-variant-numeric:lining-nums tabular-nums}
-.s-table th,.s-table td{padding:6px var(--sp-3) 7px;text-align:left;vertical-align:top}
-.s-table th{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:600}
-.s-table td{border-bottom:1px solid var(--line)}
-.s-table tbody tr:last-child td{border-bottom:1px solid var(--ink)}
+.s-table th,.s-table td{padding:5px var(--sp-3) 6px;border:1px solid var(--line-strong);text-align:left;vertical-align:top}
+.s-table th{background:var(--panel);font-weight:600}
 .s-table .r{text-align:right}
 .s-table .c{text-align:center}
 .s-table.s-keys tbody td:first-child{white-space:nowrap}
