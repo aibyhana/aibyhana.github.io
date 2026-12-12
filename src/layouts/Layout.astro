@@ -22,6 +22,11 @@ const sub = page.sub || (brain && brain.notes.length ? brainNav(brain, {}, SITE)
 const pic = '<figure class="z-pic" aria-hidden="true"><span></span></figure>';
 const top = page.desk ? "" : navHtml(SITE, page.section, sub) + pic;
 const foot = page.desk ? "" : footHtml(SITE, new Date().getFullYear());
+// the button that folds the column away and brings it back: a thin outline of a page with its column
+const fold = page.desk ? "" : '<button class="z-fold" id="z-fold" type="button" aria-controls="z-top" aria-expanded="true" aria-label="Hide the column" title="Hide the column ( [ )">' +
+  '<svg viewBox="0 0 16 16" aria-hidden="true"><rect class="pane" x="2.25" y="3.25" width="4" height="9.5" rx=".5"/><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M6.25 2.75v10.5"/></svg></button>';
+// a folded column stays folded on the next page, before anything is drawn
+const foldEarly = "try{if(localStorage.getItem('side')==='off')document.documentElement.classList.add('side-off')}catch(e){}";
 ---
 <!doctype html>
 <html lang="en" class={rootClass(SITE, page)} style={rootStyle(SITE, FONTS)}>
@@ -31,9 +36,11 @@ const foot = page.desk ? "" : footHtml(SITE, new Date().getFullYear());
     <title>{tabTitle(SITE, page)}</title>
     <Fragment set:html={headHtml(SITE, page, FONTS)} />
     <script is:inline set:html={earlyScript(SITE)}></script>
+    {!page.desk && <script is:inline set:html={foldEarly}></script>}
   </head>
   <body>
     <a class="skip" href="#main">{SITE.words.skip}</a>
+    <Fragment set:html={fold} />
     <main id="main" tabindex="-1">
       <div id="z">
         <header id="z-top" set:html={top}></header>
@@ -45,6 +52,7 @@ const foot = page.desk ? "" : footHtml(SITE, new Date().getFullYear());
     <script is:inline type="application/json" id="site-data" set:html={pageData(SITE, page, page.data)}></script>
     <script>
       import "../scripts/site.js";
+      import "../scripts/fold.js";
     </script>
   </body>
 </html>
