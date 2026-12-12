@@ -1,0 +1,68 @@
+/* ================= the column on the left: the name, the pages, search, the ways in, the topics, the picture ================= */
+.s-name{color:var(--ink);font-size:var(--fs-base);font-weight:600;line-height:1.3;text-decoration:none}
+.s-name:hover{text-decoration:none}
+#z-top nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--sp-3);font-size:var(--fs-sm);line-height:1.4}
+#z-top nav a{color:var(--dim);text-decoration:none}
+#z-top nav a:hover{color:var(--ink)}
+#z-top nav a.on{color:var(--ink);background:var(--hl-band)}
+#z-top nav .s-gap{display:none}
+@media (min-width:1100px){ #z-top nav{margin-top:var(--sp-1);gap:2px 10px;font-size:12.5px} }
+
+/* the part for the notes */
+.sb-nav{flex:0 0 100%;width:100%;margin-top:var(--sp-3);font-size:var(--fs-sm);line-height:1.35}
+@media (min-width:1100px){ .sb-nav{flex:none;margin-top:var(--sp-5)} }
+
+/* the search box. On a wide screen a small "/" says that the key opens it. */
+.sb-find{position:relative;display:flex;align-items:center;gap:var(--sp-2);margin:0}
+.sb-find input{flex:1;min-width:0;height:30px;padding:0 var(--sp-3) 0 28px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='4.6' fill='none' stroke='%238a957f' stroke-width='1.6'/%3E%3Cpath d='M10.4 10.4L14 14' stroke='%238a957f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 9px 50%/13px;color:var(--ink);font-size:var(--fs-sm)}
+.sb-find input::placeholder{color:var(--dim);opacity:1}
+.sb-find input::-webkit-search-cancel-button{display:none}
+.sb-find input:focus{outline:none;border-color:var(--ink)}
+.sb-menu{flex:none;padding:0;border:0;background:none;color:var(--dim);font-size:var(--fs-sm);cursor:pointer}
+.sb-menu:hover,.sb-nav.open .sb-menu{color:var(--ink)}
+@media (min-width:1100px){
+  .sb-menu{display:none}
+  .sb-find::after{content:"/";position:absolute;right:var(--sp-2);top:50%;translate:0 -50%;padding:0 5px 1px;border:1px solid var(--line-strong);border-radius:4px;font:11px/1.4 var(--mono);color:var(--dim);pointer-events:none}
+  .sb-find:focus-within::after{display:none}
+}
+
+/* what a search found, in place of the list below while you type */
+.sb-found{margin-top:var(--sp-3)}
+.sb-found li a{display:block;padding:3px 0;color:var(--dim);text-decoration:none}
+.sb-found li a:hover{color:var(--ink)}
+.sb-found p{margin:var(--sp-2) 0 0;font-size:var(--fs-xs);color:var(--dim)}
+
+/* the ways in, then a small label, then each topic with its notes */
+.sb-links{margin-top:var(--sp-4)}
+.sb-links.away{display:none}
+.sb-links a{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2);padding:4px 0;color:var(--dim);text-decoration:none}
+.sb-links a:hover{color:var(--ink)}
+.sb-links a.on{width:fit-content;justify-content:flex-start;gap:10px;color:var(--ink);background:var(--hl-band)}
+.sb-links a span,.sb-links summary span{font:11px/1 var(--mono);color:var(--faint)}
+.sb-links > ul > li:nth-child(3){display:none}
+.sb-links > ul::after{content:"Topics";display:block;margin:var(--sp-4) 0 var(--sp-1);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.sb-links details{margin-top:2px}
+.sb-links summary{display:flex;align-items:baseline;gap:7px;padding:4px 0;color:var(--ink);cursor:pointer;list-style:none}
+.sb-links summary::-webkit-details-marker{display:none}
+.sb-links summary::before{content:"";align-self:center;width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;rotate:-45deg;translate:0 -1px}
+.sb-links details[open] > summary::before{rotate:45deg;translate:0 -2px}
+.sb-links summary span{margin-left:auto}
+.sb-links details ul{margin:2px 0 var(--sp-2) 3px;border-left:1px solid var(--line)}
+.sb-links details ul a{padding:3px 0 3px var(--sp-3);font-size:13px}
+.sb-links details ul a.on{margin-left:-1px;padding-left:13px;border-left:1px solid var(--line);background:linear-gradient(transparent 50%,var(--hl) 50% 92%,transparent 92%) no-repeat 13px 0/calc(100% - 13px) 100%}
+
+/* a narrow screen: the topics fold away behind the Topics button */
+@media (max-width:1099px){
+  .sb-nav:has(.sb-menu:not([hidden])):not(.open) .sb-links{display:none}
+  .sb-links{columns:2 180px;column-gap:var(--sp-6)}
+  .sb-links > ul,.sb-links details{break-inside:avoid}
+}
+
+/* the picture at the foot of the column: a night garden in pixels.
+   The file is only a mask of where the glow and the ground are; the colours come from the tokens. */
+.z-pic{display:none;margin:0}
+@media (min-width:1100px){
+  .z-pic{display:block;margin-top:auto;padding-top:var(--sp-5)}
+  .z-pic span{position:relative;display:block;width:200px;height:200px;border-radius:var(--r);background:var(--pic-sky);overflow:hidden}
+  .z-pic span::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--pic-top),var(--pic-bottom));-webkit-mask:url("/images/night-garden-mask.png") center/100% 100% no-repeat;mask:url("/images/night-garden-mask.png") center/100% 100% no-repeat}
+}

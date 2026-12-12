@@ -1,0 +1,62 @@
+/* ================= tokens: every colour, size and space on the site comes from here =================
+   The ink (--a), the paper (--b) and the highlighter (--pop) are set in Settings, Appearance, and written onto the page.
+   Every grey and line is mixed from the ink and the paper, so changing those two changes the whole site. */
+:root{
+  color-scheme:light;
+  --ink:var(--a,#1c2a20);
+  --paper:var(--b,#f5f9f2);
+  --serif:var(--font,"Lora",Georgia,"Times New Roman",serif);
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  /* greys and lines */
+  --dim:color-mix(in srgb,var(--ink) 64%,var(--paper));
+  --faint:color-mix(in srgb,var(--ink) 40%,var(--paper));
+  --line:color-mix(in srgb,var(--ink) 14%,var(--paper));
+  --line-strong:color-mix(in srgb,var(--ink) 32%,var(--paper));
+  --wash:color-mix(in srgb,var(--ink) 4%,var(--paper));
+  --panel:color-mix(in srgb,#5f9a4c 7%,var(--paper));
+  --leaf:#4f8a3e;
+  --hl:color-mix(in srgb,var(--pop,#bfe9a8) 78%,var(--paper));
+  --hl-band:linear-gradient(transparent 50%,var(--hl) 50% 92%,transparent 92%);
+  --bad:#9b3d2f;
+
+  /* type: six sizes, used everywhere */
+  --fs-xs:12px;        /* small labels, dates, captions, the footer */
+  --fs-sm:13.5px;      /* the column on the left, lines under titles, meta */
+  --fs-base:15px;      /* text */
+  --fs-md:16px;        /* titles in lists */
+  --fs-lg:18px;        /* headings in a text */
+  --fs-xl:26px;        /* page titles */
+  --lh:1.7;
+  --lh-tight:1.3;
+
+  /* space: eight steps */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+
+  /* shape and widths */
+  --r:8px;
+  --panel-w:248px;
+  --text-w:720px;
+
+  /* code: a dark green block */
+  --c-bg:#1b2a20; --c-bar:#15221a; --c-fg:#dfeadb; --c-line:#2f4636; --c-com:#7f978a;
+  --c-key:#8fdca0; --c-fn:#c3e08a; --c-str:#d9d58f; --c-num:#e2b47c; --c-type:#86cdbd;
+
+  /* the picture in the column: a soft sky, and the glow and the ground a little greener than it */
+  --pic-sky:color-mix(in srgb,#5f9a4c 12%,var(--paper));
+  --pic-top:#c3dfb3;
+  --pic-bottom:#a2c993;
+}
+:root.neg{
+  color-scheme:dark;
+  --ink:var(--b,#f5f9f2);
+  --paper:var(--a,#1c2a20);
+  --leaf:#93c983;
+  --hl:color-mix(in srgb,var(--pop,#bfe9a8) 40%,var(--paper));
+  --panel:color-mix(in srgb,#5f9a4c 9%,var(--paper));
+  --bad:#e39a8a;
+  --pic-sky:color-mix(in srgb,#5f9a4c 10%,var(--paper));
+  --pic-top:#4f7a4a;
+  --pic-bottom:#5e8c56;
+}
+@media (max-width:760px){ :root{--fs-base:16px;--fs-xl:24px} }

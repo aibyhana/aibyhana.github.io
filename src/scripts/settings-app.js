@@ -452,9 +452,9 @@ export function install(B) {
     about: { label: "Profile", file: "content/site.json", note: "",
       schema: { type: "object", fields: [
         H("You"),
-        T("name", "Your name. It stands in the footer."),
-        T("title", "The title in the browser tab"),
-        T("what", "One line about you. It stands on top of the home page and of the About me page, and search engines and the feed use it."),
+        T("name", "The name of the site. It stands in the footer, in the feed and in search results."),
+        T("title", "The title in the browser tab, on the home page"),
+        T("what", "One line about the site. It stands over the list on the home page and on the About me page, and search engines and the feed use it."),
         T("intro", "About you. It is the text of the About me page. Leave an empty line between paragraphs. A {blue} in the text is not shown.", { type: "paras" }),
         H("Contact"),
         T("hello", "Your line next to the contact form", { type: "area" }),
@@ -466,7 +466,7 @@ export function install(B) {
     pages: { label: "Pages", file: "content/site.json", note: "",
       fill: d => { if (!(d.home && d.home.length)) d.home = B.defaults.home; },
       schema: { type: "object", fields: [
-        H("The pages"), N("Tick what the site has. Each one is a link beside the page, in this order. The home page shows the latest of Research, the Blog and the Second brain. Second brain is the part with your notes. They are written under Second brain, on the left. Garden draws every note, post and project as a plant. Bookmarks shows once the list holds one. Now and Programs have no link: Now is a part of About me, Programs a part of the CV."),
+        H("The pages"), N("Tick what the site has. The ticked pages are the small links at the top of the column on the left, under the name, in this order. The home page lists your notes and posts, newest first. Second brain is where your notes live; you write them under Second brain, on the left here. Garden shows every note, post and project as a plant in a pot. Bookmarks shows once the list holds one. Now and Programs are not links: Now is a part of About me, Programs a part of the CV."),
         T("home", "", { type: "home" }),
         H("The line under each page title"),
         T("sections", "", { type: "object", fields: [T("research", "Research"), T("blog", "Blog"), T("bookmarks", "Bookmarks", { opt: true }), T("about", "About me", { opt: true }), T("contact", "Contact", { opt: true })] }),
@@ -486,23 +486,21 @@ export function install(B) {
           H("Names of the pages, in the links and on the home page"), T("research", "Research"), T("blog", "Blog"), T("cv", "CV"), T("now", "Now, on the About me page"),
           H("Page titles"), T("researchTitle", "Research page"), T("blogTitle", "Blog page"), T("cvTitle", "CV page"), T("contactTitle", "Contact page"),
           H("Small labels"), T("rightNow", "Label of the clock line. Leave it empty to hide the clock."), T("updated", "Line under Now. {month} is filled in."),
-          T("fig", "Before the number of a drawing"), T("project", "Before a project link under a program, on the CV page"),
-          H("Posts"), T("latest", "The small flag on the newest post"), T("attn", "The word that shows when you point at the first paragraph"), T("abstract", "The word in front of your first paragraph"),
-          T("kindBlog", "Kind of posting: a blog entry"), T("kindResearch", "Kind of posting: a research project"), T("kindBook", "Kind of posting: a book"), T("kindPaper", "Kind of posting: a paper"),
-          T("backTo", "Link back from a project, book or paper. {kind} is the page it belongs to."), T("readPaper", "Link to a paper"), T("prevPost", "Before the previous posting"), T("nextPost", "Before the next posting"),
+          T("project", "Before a project link under a program, on the CV page"),
+          H("Posts and projects"), T("prevPost", "Before the previous posting"), T("nextPost", "Before the next posting"),
           H("Blog"), T("back", "Link back to the list"), T("older", "Before the older entry"), T("newer", "Before the newer entry"), T("halfWritten", "Heading over the drafts"), T("nothingYet", "When there are no entries"),
           H("CV headings"), T("experience", "Experience"), T("education", "Education"), T("cvResearch", "Research"), T("service", "Service"), T("training", "Training"), T("skills", "Skills"), T("languages", "Languages"),
           H("The pages About me and Bookmarks"), T("about", "About me, in the links"), T("aboutTitle", "Title of the About me page"),
           T("bookmarks", "Bookmarks, in the links and on the home page"), T("bookmarksTitle", "Title of the Bookmarks page"), T("allKinds", "The filter that shows every bookmark, and every post on the Blog page"),
           T("videoKind", "What a video is called when you gave it no kind"), T("play", "The link that plays a video on your page"),
-          H("The links and reading"), T("brand", "The name over the links. Leave it empty to show your own name."), T("contact", "The link to the contact form, among the links. Leave it empty to hide it."), T("all", "Link from a part of the home page to its page"),
+          H("The links and reading"), T("brand", "The name at the top of the column on the left. Leave it empty to use the name of the site."), T("contact", "The link to the contact form, among the links. Leave it empty to hide it."),
           T("contents", "Heading over the list of contents in a post"), T("minutes", "Reading time. {n} is the number of minutes."), T("copy", "Button on a code block"), T("copied", "The same button after a click"),
           T("smaller", "What a screen reader says for the A\u2212 button"), T("larger", "What a screen reader says for the A+ button"),
           H("The contact form"), T("contactName", "Over the box for the name"), T("contactEmail", "Over the box for the email"), T("contactText", "Over the box for the message"), T("contactSend", "The button"),
           T("contactSending", "While it sends"), T("contactSent", "After it was sent"), T("contactMail", "After the visitor's mail app opened"), T("contactFail", "When it could not be sent"),
           T("contactNeed", "When a box is empty or the email is not one"), T("contactDemo", "In a preview, where nothing is sent"), T("contactSubject", "Subject of the email. {name} is the visitor's name."),
           H("Footer and the rest"), T("copyright", "Footer line. {year} and {name} are filled in."), T("flip", "The flip button"), T("write", "The link to this page. Only you see it."),
-          T("skip", "Skip link for keyboard users"), T("portrait", "What a screen reader says for the pixel portrait. {name} is filled in."), T("photo", "What a screen reader says for your photo. {name} is filled in.")] }),
+          T("skip", "Skip link for keyboard users"), T("photo", "What a screen reader says for your photo. {name} is filled in.")] }),
         T("clock", "The clock under Now", { type: "object", fields: [
           T("place", "Place"), T("zone", "Time zone, like Europe/Paris"), T("line", "The line. {time} and {place} are filled in."),
           T("asleep", "From 23:00 to 6:00"), T("run", "From 6:00 to 8:00"), T("morning", "From 8:00 to 9:00 on weekdays"), T("work", "From 9:00 to 18:00 on weekdays"), T("evening", "After 18:00 on weekdays"), T("weekend", "On weekends")] })] } },
@@ -510,286 +508,20 @@ export function install(B) {
       fill: d => { const old = d.look || {}; d.look = Object.assign({}, B.defaults.look, d.paper ? { paper: d.paper } : {}, old.side ? {} : { side: old.portrait === false ? "none" : "portrait" }, old); delete d.look.portrait; if (d.look.side !== "portrait" && d.look.side !== "photo") d.look.side = "none"; d.look.photoAs = old.photoAs === "plain" || (!old.photoAs && old.photoDots === false) ? "plain" : "dots"; delete d.look.photoDots; if (!(d.home && d.home.length)) d.home = B.defaults.home; },
       saved: () => { try { localStorage.removeItem("ink"); } catch (e) { /* storage is optional */ } B.resetInk(); },      // so you see the site as a new visitor does
       schema: { type: "object", fields: [
-        H("Colours"), N("The first one is what visitors see first. The second one is the colour of the thin lines: the line under a link, and the marks here in Settings. With only one colour here, they are black. The others are for the colour list in the footer."),
+        H("Ink"), N("The first colour is the ink: the text, and every grey and thin line, which are mixed from the ink and the paper. Add more colours and they become a list in the footer, where a visitor can pick one."),
         T("inks", "", { type: "list", name: "colour", title: k => k.name, dot: k => k.ink, of: [T("name", "Name"), T("ink", "Colour", { type: "color" }),
           T("dark", "A dark page: this colour is the page and the text is light", { type: "check", opt: true }), T("stars", "Pixel stars on the dark page", { type: "check", opt: true })] }),
         T("look", "", { type: "object", fields: [
-          H("Paper and type"), T("paper", "Paper colour", { type: "color" }), T("pop", "Highlighter colour", { type: "color" }),
+          H("Paper, highlighter and type"), T("paper", "Paper colour. The column on the left is a shade greener.", { type: "color" }), T("pop", "Highlighter colour. It marks the page you are on, ==marked== words and what a search found.", { type: "color" }),
           T("font", "Font", { type: "select", options: Object.keys(B.fonts).map(k => [k, B.fonts[k].name]) }),
           T("flipped", "Start as a dark page, with ink and paper flipped", { type: "check" }),
           H("Your photo"), T("side", "On the About me page, beside your description", { type: "select", options: [["photo", "Your photo"], ["none", "Nothing. The description runs across the page."]] }),
           T("photoAs", "How the photo is shown", { type: "select", options: [["dots", "As dots, in the colour of the page"], ["plain", "As it is, in its own colours"]] }),
-          H("Small things"), T("robot", "The robot that walks on the line above the footer", { type: "check" }), T("inkPicker", "The colour list and the Flip button in the footer", { type: "check" })] })] } }
+          H("Small things"), T("inkPicker", "The colour list and the Flip button in the footer", { type: "check" }), T("robot", "The robot that walks on the line above the footer", { type: "check" })] })] } }
   };
 
   /* ---------- how the write page looks ---------- */
-  const CSS = `
-/* ================= Settings: a page of the site, for its owner =================
-   It is set like the rest of the site: the same type, the same column of links on the left with the highlighter on the open one,
-   the same paper, lines and round buttons. The column stands where the links of the site stand, so coming here from the site nothing jumps. */
-html.in-desk main{max-width:calc(var(--u)*83.125);padding:0 clamp(20px,5vw,48px) 0 clamp(20px,4vw,48px)}
-.desk,.slash{--ui:var(--font);--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--soft:color-mix(in srgb,var(--ink) 72%,var(--paper));--rad:calc(var(--u)*0.625)}
-.desk{display:grid;grid-template-columns:calc(var(--u)*14.5) minmax(0,1fr);align-items:start;min-height:100vh;font:400 calc(var(--u)*1.0312)/1.5 var(--ui);color:var(--ink)}
-.desk .reader{font-family:var(--font)}
-
-/* the column on the left: the name of the site, then the parts */
-.set-side{position:sticky;top:0;display:flex;flex-direction:column;height:100vh;padding:calc(var(--u)*2.75) calc(var(--u)*2.25) calc(var(--u)*1.5) 0}
-.set-brand{margin:0}
-.set-brand a{color:var(--ink);font:700 calc(var(--u)*1.3125)/1.1 var(--font);letter-spacing:-.01em;text-decoration:none}
-.set-brand a:hover{color:var(--ink);text-decoration:none}
-.set-title{margin:calc(var(--u)*0.375) 0 calc(var(--u)*1.75);font-size:calc(var(--u)*0.9688);color:var(--dim)}
-.desk-tabs{display:flex;flex-direction:column;gap:calc(var(--u)*0.25);min-height:0;margin:0 0 0 calc(var(--u)*-0.8125);padding-left:0;overflow:auto;scrollbar-width:none}
-.set-group{margin:calc(var(--u)*1.125) 0 calc(var(--u)*0.125);padding:0 calc(var(--u)*0.8125);font-size:calc(var(--u)*0.875);color:var(--dim)}
-.set-group:first-child{margin-top:0}
-.desk-tabs button{display:block;width:auto;align-self:flex-start;margin:0;padding:calc(var(--u)*0.1875) calc(var(--u)*0.8125) calc(var(--u)*0.3125);border:0;border-radius:999px;background:none;color:var(--ink);font:400 calc(var(--u)*1.0938)/1.2 var(--font);text-align:left;cursor:pointer}
-.desk-tabs button[hidden]{display:none}
-.desk-tabs button:hover{background:var(--panel)}
-.desk-tabs button[aria-selected="true"]{background:var(--s-mark)}
-.set-foot{margin-top:auto;padding-top:calc(var(--u)*1);font-size:calc(var(--u)*0.9062);line-height:1.45;color:var(--dim)}
-.desk-status{margin:0 0 calc(var(--u)*0.625)}
-.set-back{display:inline-block;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--uline)}
-.set-back::before{content:"\\2039";display:inline-block;margin-right:calc(var(--u)*0.4375);text-decoration:none}
-.set-back:hover{color:var(--ink);text-decoration-thickness:2px}
-
-/* the open part: its name, one line about it, and what can be done at once */
-.set-main{min-width:0;padding:calc(var(--u)*2.875) 0 0}
-.set-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:calc(var(--u)*0.875) calc(var(--u)*1.5);margin:0 0 calc(var(--u)*1.75)}
-.set-head[hidden],.desk-panel[hidden],.set-act:empty{display:none}
-.set-head h1{margin:0;font:400 clamp(calc(var(--u)*1.625),3vw,calc(var(--u)*2.125))/1.05 var(--font);letter-spacing:-.026em !important}
-.set-head h1:focus{outline:none}
-.set-head p{max-width:calc(var(--u)*36);margin:calc(var(--u)*0.5) 0 0;font-size:calc(var(--u)*1.125);line-height:1.4;color:var(--dim)}
-.desk-panel{padding-bottom:calc(var(--u)*1.5)}
-
-/* buttons, messages, and the bar at the bottom that saves */
-.desk .linkish{color:var(--soft);font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--edge)}
-.desk .linkish:hover{background:none;color:var(--ink);text-decoration-color:var(--ink)}
-.primary{padding:calc(var(--u)*0.4688) calc(var(--u)*1.125) calc(var(--u)*0.5);border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font:600 calc(var(--u)*0.9968)/1.3 var(--ui);cursor:pointer}
-.primary:hover{background:color-mix(in srgb,var(--ink) 84%,var(--paper));border-color:color-mix(in srgb,var(--ink) 84%,var(--paper))}
-.desk button[disabled]{opacity:.5;cursor:default}
-.c-actions{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*0.5) calc(var(--u)*0.75)}
-.c-msg{display:flex;align-items:center;gap:calc(var(--u)*0.5);min-height:1.5em;margin:0;font-size:calc(var(--u)*0.9625);color:var(--dim)}
-.c-msg .ani .f1{animation:none;visibility:visible}
-.c-msg .ani .f2{animation:none;visibility:hidden}
-.c-foot{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*0.5) calc(var(--u)*0.75);margin-top:calc(var(--u)*2);padding:calc(var(--u)*0.8125) 0 calc(var(--u)*0.9375);border-top:1px solid var(--hair);background:var(--paper)}
-.c-foot.due .c-msg{color:var(--ink);font-weight:500}
-.c-foot.due .c-msg:not(:empty)::before{content:"";width:calc(var(--u)*0.5);height:calc(var(--u)*0.5);border-radius:50%;background:var(--ink)}
-.c-foot #c-delete{margin-left:auto}
-/* the second choices beside a main button are quiet round buttons */
-.desk .c-foot .linkish,.desk .c-actions .linkish,.desk .set-act .linkish{padding:calc(var(--u)*0.4688) calc(var(--u)*1) calc(var(--u)*0.5);border:1px solid var(--edge);border-radius:999px;color:var(--ink);font:500 calc(var(--u)*0.9968)/1.3 var(--ui);text-decoration:none}
-.desk .c-foot .linkish:hover,.desk .c-actions .linkish:hover,.desk .set-act .linkish:hover{background:var(--panel);border-color:var(--soft)}
-
-/* boxes to fill in */
-.desk input[type=text],.desk input[type=password],.desk input[type=date],.desk input[type=search],.desk textarea,.desk select{box-sizing:border-box;width:100%;min-width:0;margin:0;padding:calc(var(--u)*0.5) calc(var(--u)*0.75) calc(var(--u)*0.5312);border:1px solid var(--edge);border-radius:var(--rad);background:var(--paper);box-shadow:none;color:var(--ink);font:400 calc(var(--u)*1.0312)/1.45 var(--ui);-webkit-appearance:none;appearance:none}
-.desk select{width:auto;max-width:100%;padding-right:calc(var(--u)*2.25);background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - calc(var(--u)*1.0625)) 55%,calc(100% - calc(var(--u)*0.75)) 55%;background-size:calc(var(--u)*0.3125) calc(var(--u)*0.3125),calc(var(--u)*0.3125) calc(var(--u)*0.3125);background-repeat:no-repeat;cursor:pointer}
-.desk textarea{display:block;resize:none;overflow:hidden}
-.desk input:hover,.desk textarea:hover,.desk select:hover{border-color:var(--soft)}
-.desk input:focus-visible,.desk textarea:focus-visible,.desk select:focus-visible{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px var(--s-mark)}
-.desk ::placeholder{color:inherit;opacity:.4}
-:root.neg .desk input,:root.neg .desk select{color-scheme:dark}
-.desk label{display:block}
-.desk .lab{display:block;margin:calc(var(--u)*1.125) 0 calc(var(--u)*0.375);font-size:calc(var(--u)*0.9282);font-weight:500;line-height:1.4;color:var(--soft)}
-.desk label.check{display:flex;align-items:center;gap:calc(var(--u)*0.625);margin:calc(var(--u)*0.625) 0;cursor:pointer}
-.desk input[type=checkbox]{flex:none;width:calc(var(--u)*1.0625);height:calc(var(--u)*1.0625);margin:0;accent-color:var(--ink);cursor:pointer}
-.desk input[type=range]{width:100%;accent-color:var(--ink)}
-.desk .color{display:flex;align-items:center;gap:calc(var(--u)*0.5)}
-.desk .color input[type=color]{flex:none;width:calc(var(--u)*2.5);height:calc(var(--u)*2.4375);padding:calc(var(--u)*0.1875);border:1px solid var(--edge);border-radius:var(--rad);background:var(--paper);cursor:pointer}
-.desk .color input[type=text]{width:8.5em;font-family:var(--s-mono);font-size:calc(var(--u)*0.9625)}
-.form{max-width:calc(var(--u)*44)}
-.desk-note{max-width:calc(var(--u)*40);margin:0 0 calc(var(--u)*0.875);font-size:calc(var(--u)*0.9968);color:var(--dim)}
-.group-h{margin:calc(var(--u)*2.25) 0 calc(var(--u)*0.125);padding-top:calc(var(--u)*1.75);border-top:1px solid var(--hair);font:600 calc(var(--u)*1.25)/1.3 var(--font) !important;letter-spacing:-.005em !important}
-.obj>.group-h:first-child,.form>.list:first-child{margin-top:0;padding-top:0;border-top:0}
-.group-h + .desk-note{margin-top:calc(var(--u)*0.3125)}
-.list + .obj > .group-h:first-child{margin-top:calc(var(--u)*2.25);padding-top:calc(var(--u)*1.75);border-top:1px solid var(--hair)}
-
-/* a list of things that each open into a form */
-.cards{border:1px solid var(--edge);border-radius:calc(var(--u)*0.75);background:var(--paper);overflow:hidden}
-.card + .card{border-top:1px solid var(--hair)}
-.card summary{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*0.6875) calc(var(--u)*1) calc(var(--u)*0.7188);cursor:pointer;list-style:none}
-.card summary::-webkit-details-marker{display:none}
-.card summary:hover{background:var(--panel)}
-.card[open]>summary{background:var(--panel)}
-.card-t{display:inline-flex;align-items:center;gap:calc(var(--u)*0.625);min-width:0;font-size:calc(var(--u)*1.0657);font-weight:600}
-.card-t::before{content:"";flex:none;width:calc(var(--u)*0.375);height:calc(var(--u)*0.375);border-right:1.5px solid var(--soft);border-bottom:1.5px solid var(--soft);rotate:-45deg;transition:rotate .15s}
-.card[open]>summary .card-t::before{rotate:45deg}
-.card summary[style*="--dot"] .card-t::after{content:"";flex:none;width:calc(var(--u)*0.875);height:calc(var(--u)*0.875);border:1px solid var(--edge);border-radius:50%;background:var(--dot)}
-.card-in{padding:calc(var(--u)*0.125) calc(var(--u)*1.125) calc(var(--u)*1.375);border-top:1px solid var(--hair)}
-.card-in .cards{margin-top:calc(var(--u)*0.5)}
-.card-in .group-h{margin-top:calc(var(--u)*1.625);padding-top:0;border-top:0;font-size:calc(var(--u)*1.0657) !important}
-/* Up, Down and Remove: small and quiet until you point at their row */
-.mini{display:flex;gap:calc(var(--u)*0.125);font-size:calc(var(--u)*0.8938);white-space:nowrap}
-.desk .mini .linkish{padding:calc(var(--u)*0.1562) calc(var(--u)*0.5) calc(var(--u)*0.1875);border-radius:calc(var(--u)*0.375);color:var(--dim);text-decoration:none}
-.desk .mini .linkish:hover{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
-.desk .add{display:inline-block;margin-top:calc(var(--u)*0.75);padding:calc(var(--u)*0.375) calc(var(--u)*0.9375) calc(var(--u)*0.4062);border:1px dashed var(--edge);border-radius:999px;color:var(--soft);font-size:calc(var(--u)*0.9625);font-weight:500;text-decoration:none}
-.desk .add::before{content:"+";margin-right:calc(var(--u)*0.4375)}
-.desk .add:hover{border-style:solid;border-color:var(--soft);color:var(--ink)}
-.pairs-rows{display:grid;gap:calc(var(--u)*0.5)}
-.pair{display:grid;grid-template-columns:minmax(0,calc(var(--u)*11.25)) minmax(0,1fr) auto;gap:0 calc(var(--u)*0.5);align-items:start}
-.pair .mini{padding-top:calc(var(--u)*0.5)}
-.pairs-rows:has(> .part){gap:0;border:1px solid var(--edge);border-radius:calc(var(--u)*0.75);overflow:hidden}
-.part{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 calc(var(--u)*1.25);align-items:center;padding:calc(var(--u)*0.5625) calc(var(--u)*1)}
-.part + .part{border-top:1px solid var(--hair)}
-.part:hover{background:var(--panel)}
-.part b{font-weight:500}
-.part label.check{margin:0;font-size:calc(var(--u)*0.9625);color:var(--soft)}
-.blocks textarea.long{min-height:calc(var(--u)*16.25);max-height:70vh;overflow-y:auto;font:400 calc(var(--u)*0.9625)/1.6 var(--s-mono)}
-.blocks-look{margin:calc(var(--u)*0.5) 0 0;font-size:calc(var(--u)*0.9625)}
-.blocks-view{margin:calc(var(--u)*0.75) 0 calc(var(--u)*0.25);padding:calc(var(--u)*1.375) calc(var(--u)*1.625) calc(var(--u)*0.5);border-radius:calc(var(--u)*0.75);background:var(--panel)}
-.blocks-view[hidden]{display:none}
-.desk .blocks-view.reader{max-width:calc(var(--u)*43.75)}
-.fmt-help{margin:calc(var(--u)*0.625) 0 calc(var(--u)*0.375);font-size:calc(var(--u)*0.9625)}
-.fmt-help summary{display:inline-block;cursor:pointer;color:var(--soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--edge);list-style:none}
-.fmt-help summary::-webkit-details-marker{display:none}
-.fmt-help summary:hover{color:var(--ink)}
-.fmt-help table{width:100%;margin-top:calc(var(--u)*0.625);border-collapse:collapse}
-.fmt-help td{padding:calc(var(--u)*0.4375) calc(var(--u)*0.875) calc(var(--u)*0.4375) 0;border-top:1px solid var(--hair);vertical-align:top}
-.fmt-help pre{margin:0;font:400 calc(var(--u)*0.8593)/1.45 var(--s-mono);white-space:pre-wrap}
-
-/* posts: the list */
-.p-list{max-width:calc(var(--u)*54)}
-.p-list .c-msg:empty{display:none}
-.p-list .c-msg{margin-bottom:calc(var(--u)*0.75)}
-.desk #e-find{max-width:calc(var(--u)*20);margin:0 0 calc(var(--u)*1);border-radius:999px;padding-left:calc(var(--u)*1)}
-#e-find[hidden]{display:none}
-.e-list{list-style:none;margin:0;padding:0;border:1px solid var(--edge);border-radius:calc(var(--u)*0.75);background:var(--paper);overflow:hidden}
-.e-list li{display:grid;grid-template-columns:minmax(0,1fr) auto calc(var(--u)*6.25) auto;gap:calc(var(--u)*0.125) calc(var(--u)*1.25);align-items:baseline;padding:calc(var(--u)*0.75) calc(var(--u)*1) calc(var(--u)*0.8125)}
-.e-list li + li{border-top:1px solid var(--hair)}
-.e-list li[hidden]{display:none}
-.e-list li:hover{background:var(--panel)}
-.e-main{min-width:0}
-.e-open{display:inline;margin:0;padding:0;border:0;background:none;color:var(--ink);font:600 calc(var(--u)*1.0657)/1.35 var(--ui);text-align:left;cursor:pointer}
-.e-open:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.e-teaser{display:block;margin-top:calc(var(--u)*0.125);font-size:calc(var(--u)*0.9625);color:var(--dim)}
-.e-state{padding:calc(var(--u)*0.0625) calc(var(--u)*0.5625) calc(var(--u)*0.0938);border-radius:999px;background:var(--panel);font-size:calc(var(--u)*0.825);font-weight:500;white-space:nowrap;color:var(--soft)}
-.e-state.draft{background:var(--s-mark);color:var(--ink)}
-.e-list .when{font-size:calc(var(--u)*0.9282);white-space:nowrap;color:var(--dim);font-variant-numeric:tabular-nums}
-.e-do{font-size:calc(var(--u)*0.8938)}
-.desk .e-do .linkish{padding:calc(var(--u)*0.1562) calc(var(--u)*0.5) calc(var(--u)*0.1875);border-radius:calc(var(--u)*0.375);color:var(--dim);text-decoration:none}
-.desk .e-do .linkish:hover{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
-.p-empty{margin:0;padding:calc(var(--u)*2.25) calc(var(--u)*1.25);border:1px dashed var(--edge);border-radius:calc(var(--u)*0.75);text-align:center;color:var(--dim)}
-
-/* posts: one post being written. The sheet you write on is in the type of the site. */
-.desk[data-edit="1"][data-tab="diary"] #head-diary,.desk[data-note="1"][data-tab="brain"] #head-brain{display:none}
-.n-more{margin:calc(var(--u)*1.5) 0 0;font-size:calc(var(--u)*0.9688)}
-/* writing stands apart from the rest: a line under Posts and Second brain */
-.set-group:nth-of-type(2){margin-top:calc(var(--u)*1.25);padding-top:calc(var(--u)*1.25);border-top:1px solid var(--hair)}
-.set-act{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*0.5) calc(var(--u)*0.75)}
-/* the second brain: the facts over the list, what to show, and the small helps in a note */
-.n-facts{margin:0 0 calc(var(--u)*1);color:var(--dim)}
-.n-facts:empty{display:none}
-.n-pick{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*0.5) calc(var(--u)*1.125);margin:0 0 calc(var(--u)*1);font-size:calc(var(--u)*0.9688);color:var(--dim)}
-.desk .n-pick input[type=search]{flex:1 1 calc(var(--u)*12);max-width:calc(var(--u)*18);padding-left:calc(var(--u)*1);border-radius:999px}
-.desk .n-pick label{display:inline-flex;align-items:center;gap:calc(var(--u)*0.5)}
-.desk .n-pick select{padding-top:calc(var(--u)*0.3125);padding-bottom:calc(var(--u)*0.3438);font-size:calc(var(--u)*0.9688)}
-#n-none{margin:calc(var(--u)*0.5) 0 0}
-#n-wanted .group-h{margin-top:calc(var(--u)*2.5)}
-.n-wanted b{font-weight:600}
-.n-row{display:flex;align-items:center;gap:calc(var(--u)*0.875)}
-.desk .n-row input{width:auto}
-.n-chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*0.375);margin:calc(var(--u)*0.5) 0 0}
-.n-chips button{margin:0;padding:calc(var(--u)*0.125) calc(var(--u)*0.6875) calc(var(--u)*0.1875);border:1px solid var(--edge);border-radius:999px;background:none;color:var(--soft);font:400 calc(var(--u)*0.9062)/1.3 var(--ui);cursor:pointer}
-.n-chips button:hover{border-color:var(--soft);color:var(--ink)}
-.n-chips button[aria-pressed="true"]{border-color:var(--s-mark);background:var(--s-mark);color:var(--ink)}
-.n-count{margin:calc(var(--u)*0.5) 0 0;font-size:calc(var(--u)*0.9375);color:var(--dim)}
-#n-back-links .group-h{margin-top:calc(var(--u)*2.25)}
-.c-bar{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*0.5) calc(var(--u)*1);margin:0 0 calc(var(--u)*1.125);font-size:calc(var(--u)*0.9625)}
-.desk .c-bar .linkish{color:var(--soft);font-weight:500;text-decoration:none}
-.desk .c-bar .linkish:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.c-back::before{content:"\\2039";display:inline-block;margin-right:calc(var(--u)*0.4375);text-decoration:none}
-.c-mode{margin:0 auto 0 0;padding:calc(var(--u)*0.0625) calc(var(--u)*0.5625) calc(var(--u)*0.0938);border-radius:999px;background:var(--panel);font-size:calc(var(--u)*0.825);font-weight:500;color:var(--soft)}
-.c-views{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:var(--panel)}
-.c-views button{margin:0;padding:calc(var(--u)*0.2188) calc(var(--u)*0.75) calc(var(--u)*0.25);border:0;border-radius:999px;background:none;color:var(--soft);font:500 calc(var(--u)*0.9282)/1.3 var(--ui);cursor:pointer}
-.c-views button:hover{color:var(--ink)}
-.c-views button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--hair),0 1px 2px color-mix(in srgb,var(--ink) 8%,transparent)}
-.c-io{display:inline-flex;flex-wrap:wrap;gap:calc(var(--u)*0.25) calc(var(--u)*1)}
-.composer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 calc(var(--u)*1.75);align-items:start}
-.composer[data-view="write"],.composer[data-view="read"]{grid-template-columns:minmax(0,1fr)}
-.composer[data-view="write"] .c-preview,.composer[data-view="read"] .sheet{display:none}
-.composer[data-view="write"] .sheet{max-width:calc(var(--u)*48)}
-.composer[data-view="read"] .c-preview{position:static;max-width:calc(var(--u)*46)}
-.sheet{padding:calc(var(--u)*1.625) calc(var(--u)*1.875) calc(var(--u)*1.75);border:1px solid var(--edge);border-radius:calc(var(--u)*0.875);background:var(--paper)}
-.sheet:focus-within{border-color:var(--soft)}
-.desk textarea.c-title{padding:0;border:0;border-radius:0;font:400 calc(var(--u)*2)/1.15 var(--font);letter-spacing:-.02em}
-.desk textarea.c-title:focus-visible,.desk textarea.c-text:focus-visible{box-shadow:none}
-.c-row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*0.25) calc(var(--u)*1.125);margin:calc(var(--u)*0.625) 0 calc(var(--u)*0.75);font-size:calc(var(--u)*0.9282);color:var(--dim)}
-.c-row label{display:inline-flex;align-items:center;gap:calc(var(--u)*0.5)}
-.desk .c-row input[type=date],.desk .c-row select{width:auto;padding:calc(var(--u)*0.1875) calc(var(--u)*0.5625) calc(var(--u)*0.2188);font-size:calc(var(--u)*0.9282)}
-.desk .c-row select{padding-right:calc(var(--u)*1.875)}
-.c-tools{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:calc(var(--u)*0.3125);margin:0 0 calc(var(--u)*0.375);padding:calc(var(--u)*0.5) 0;background:var(--paper);font-size:calc(var(--u)*0.8938)}
-.desk .c-tools .linkish{padding:calc(var(--u)*0.1875) calc(var(--u)*0.625) calc(var(--u)*0.2188);border-radius:calc(var(--u)*0.4375);background:var(--panel);color:var(--ink);font-weight:500;text-decoration:none}
-.desk .c-tools .linkish:hover{background:var(--s-mark);color:var(--ink)}
-.c-hint{margin:calc(var(--u)*0.375) 0 calc(var(--u)*0.25);font-size:calc(var(--u)*0.9282);color:var(--dim)}
-.c-hint kbd{padding:0 calc(var(--u)*0.3125) calc(var(--u)*0.0625);border:1px solid var(--edge);border-radius:calc(var(--u)*0.25);font:400 calc(var(--u)*0.8593) var(--s-mono);color:var(--ink)}
-.desk textarea.c-text{min-height:16em;margin-top:calc(var(--u)*0.875);padding:0;border:0;border-radius:0;font:400 calc(var(--u)*1.2375)/1.75 var(--font)}
-.sheet > .lab,.sheet label > .lab{margin-top:calc(var(--u)*1.25)}
-.c-preview{position:sticky;top:calc(var(--u)*1.5);padding:calc(var(--u)*1.5) calc(var(--u)*1.75) calc(var(--u)*1.25);border-radius:calc(var(--u)*0.875);background:var(--panel)}
-.c-label{margin:0 0 calc(var(--u)*1);font-size:calc(var(--u)*0.825);font-weight:600;color:var(--dim)}
-.c-preview .reader{max-width:none}
-.c-preview .reader h1{font-size:calc(var(--u)*2) !important;margin-bottom:calc(var(--u)*0.375) !important}
-.c-preview .reader > .meta{margin-bottom:calc(var(--u)*1.375) !important}
-.c-preview .reader .s-size{display:none}
-.p-edit .c-foot{margin-top:calc(var(--u)*1.5)}
-/* the menu that opens on "/" */
-.slash{position:fixed;z-index:60;min-width:calc(var(--u)*15);max-height:calc(var(--u)*18.25);overflow:auto;padding:calc(var(--u)*0.3125);border:1px solid var(--edge);border-radius:calc(var(--u)*0.75);background:var(--paper);box-shadow:0 calc(var(--u)*0.75) calc(var(--u)*2) calc(var(--u)*-0.75) color-mix(in srgb,var(--ink) 45%,transparent)}
-.slash button{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*1.25);width:100%;padding:calc(var(--u)*0.3438) calc(var(--u)*0.625) calc(var(--u)*0.375);border:0;border-radius:calc(var(--u)*0.4375);background:none;color:var(--ink);font:400 calc(var(--u)*0.9968)/1.3 var(--ui);text-align:left;cursor:pointer}
-.slash button i{font:400 calc(var(--u)*0.825)/1.3 var(--s-mono);font-style:normal;color:var(--dim);white-space:nowrap}
-.slash button.on,.slash button:hover{background:var(--panel)}
-/* focus: nothing on the page but the post */
-html.desk-focus .set-side,html.desk-focus .set-head,html.desk-focus #sample-note,html.desk-focus .c-views,html.desk-focus .c-io,html.desk-focus .c-mode,html.desk-focus .c-back,html.desk-focus .c-preview,html.desk-focus .fmt-help{display:none}
-html.desk-focus .desk{display:block}
-html.desk-focus .set-main{padding-top:calc(var(--u)*1)}
-html.desk-focus .composer{grid-template-columns:minmax(0,1fr)}
-html.desk-focus .composer .sheet{display:block;max-width:calc(var(--u)*45);margin:0 auto;padding:calc(var(--u)*2.5) 0 calc(var(--u)*1.25);border:0}
-html.desk-focus .c-bar{position:fixed;z-index:20;top:calc(var(--u)*0.875);right:calc(var(--u)*1.375);margin:0}
-html.desk-focus .p-edit .c-foot{max-width:calc(var(--u)*45);margin-left:auto;margin-right:auto}
-html.desk-focus .desk textarea.c-text{min-height:60vh;font-size:calc(var(--u)*1.375)}
-/* the photo */
-.ph-now img{display:block;width:calc(var(--u)*11.25);height:auto;margin:0 0 calc(var(--u)*0.875);border-radius:calc(var(--u)*0.75)}
-.ph-now canvas{display:block;margin:0 0 calc(var(--u)*0.875);image-rendering:pixelated}
-.pix-tools{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0 0 calc(var(--u)*0.875);padding:2px;border-radius:999px;background:var(--panel)}
-.pix-tools[hidden],.pix-old[hidden]{display:none}
-.pix-tools button{margin:0;padding:calc(var(--u)*0.25) calc(var(--u)*0.8125) calc(var(--u)*0.2812);border:0;border-radius:999px;background:none;color:var(--soft);font:500 calc(var(--u)*0.9282)/1.3 var(--ui);cursor:pointer}
-.pix-tools button:hover{color:var(--ink)}
-.pix-tools button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--hair),0 1px 2px color-mix(in srgb,var(--ink) 8%,transparent)}
-.ph-as span{margin-right:calc(var(--u)*0.875);font-size:calc(var(--u)*0.9625);color:var(--dim)}
-/* signing in */
-.sign{max-width:calc(var(--u)*34);padding:calc(var(--u)*1.375) calc(var(--u)*1.625) calc(var(--u)*1.5);border:1px solid var(--edge);border-radius:calc(var(--u)*0.875);background:var(--paper)}
-.sign p{margin:0 0 calc(var(--u)*0.75)}
-.sign ol{margin:0 0 calc(var(--u)*0.5);padding-left:1.3em;list-style:decimal;color:var(--soft)}
-.sign li{margin-bottom:calc(var(--u)*0.25)}
-.sign a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.2em}
-.sign .c-actions{margin-top:calc(var(--u)*1.125)}
-.sign .c-msg{margin-top:calc(var(--u)*0.625)}
-.sign .aside{margin:calc(var(--u)*1) 0 0;font-size:calc(var(--u)*0.9282);color:var(--dim)}
-.desk:has(> .set-lock){display:block}
-.set-lock{width:100%;max-width:calc(var(--u)*34);margin:0 auto;padding:8vh calc(var(--u)*1.25) calc(var(--u)*3)}
-.set-lock .set-brand{padding:0}
-.set-lock h1{margin:calc(var(--u)*1.75) 0 calc(var(--u)*0.375);font:400 calc(var(--u)*2.125)/1.05 var(--font);letter-spacing:-.026em !important}
-.desk-day{margin:0 0 calc(var(--u)*1.125);color:var(--dim)}
-/* narrower screens: the two columns of a post stack, then the panel of parts becomes a row on top */
-@media (max-width:1180px){ .c-views button[data-view="both"]{display:none} .composer{grid-template-columns:minmax(0,1fr)} .c-preview{position:static;margin-top:calc(var(--u)*1.5)} }
-@media (max-width:860px){
-  .desk{display:block}
-  .set-side{position:static;height:auto;padding:calc(var(--u)*1.125) 0 calc(var(--u)*0.75);border-bottom:1px solid var(--hair)}
-  .set-title,.set-group{display:none}
-  .desk-tabs{flex-direction:row;gap:calc(var(--u)*0.125);margin:calc(var(--u)*0.75) calc(var(--u)*-0.8125) 0;padding:0 0 calc(var(--u)*0.375)}
-  .desk-tabs button{flex:none;white-space:nowrap}
-  .set-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:calc(var(--u)*0.25) calc(var(--u)*1);margin-top:calc(var(--u)*0.25);padding-top:calc(var(--u)*0.375)}
-  .desk-status{margin:0}
-  .set-main{padding-top:calc(var(--u)*1.5)}
-  .set-head{margin-bottom:calc(var(--u)*1.25)}
-  .set-head h1{font-size:calc(var(--u)*1.5)}
-  .e-list li{grid-template-columns:minmax(0,1fr) auto;gap:calc(var(--u)*0.25) calc(var(--u)*0.875)}
-  .e-main{grid-column:1 / -1}
-  .e-list .when{justify-self:start;order:2}
-  .e-state{order:1;justify-self:start}
-  .e-do{order:3;grid-column:1 / -1}
-  .pair{grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*0.375);padding-bottom:calc(var(--u)*0.625)}
-  .part{grid-template-columns:minmax(0,1fr) auto;gap:calc(var(--u)*0.375) calc(var(--u)*0.875)}
-  .sheet{padding:calc(var(--u)*1.125) calc(var(--u)*1) calc(var(--u)*1.25)}
-  .c-preview{padding:calc(var(--u)*1.125) calc(var(--u)*1)}
-  .c-mode{flex-basis:auto}
-}
-`;
+  // how the page looks is in src/styles/settings.css
 
   // what Settings holds: the group, then for each part its key, its name, the pattern it once had on the site (not shown any more) and one line about it
   const NAV = [
@@ -819,7 +551,6 @@ html.desk-focus .desk textarea.c-text{min-height:60vh;font-size:calc(var(--u)*1.
     if (root.dataset.ready) { $$("textarea", root).forEach(t => { if (t.offsetParent) grow(t); }); return; }
     root.dataset.ready = "1";
     root.className = "desk";
-    if (!$("#desk-css")) { const st = el("style"); st.id = "desk-css"; st.textContent = CSS; document.head.appendChild(st); }
 
     let session = loadSession(), store = session ? githubStore(session) : demoStore(), posts = [];
     // The posts there are. Signed in, the folder on GitHub says so: every .md file in content/posts is one post.
@@ -1341,14 +1072,14 @@ html.desk-focus .desk textarea.c-text{min-height:60vh;font-size:calc(var(--u)*1.
         try { aboutIntro = String(K.front(await store.read(K.ABOUT)).meta.intro || ""); } catch (e) { /* no About page yet */ }
         msg.textContent = "";
         const o = site.brain || {}, st = o.stages || {};
-        const data = { name: (site.words || {}).brain || B.defaults.words.brain || "Second brain", intro: o.intro != null ? o.intro : aboutIntro, map: o.map !== false, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
+        const data = { name: (site.words || {}).brain || B.defaults.words.brain || "Second brain", intro: o.intro != null ? o.intro : aboutIntro, map: o.map === true, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
           stages: { seed: st.seed || "A first thought", growing: st.growing || "Still growing", settled: st.settled || "Settled" } };
         opts = build({ type: "object", fields: [
           H("On the site"),
           T("name", "Its name, in the links beside the pages and as the title of its overview"),
           T("intro", "The line under the title of the overview", { type: "area" }),
           T("latest", "How many notes the overview lists under Changed last"),
-          T("map", "Show the map of notes on the overview", { type: "check", on: true }),
+          T("map", "Show the map of notes on the overview", { type: "check" }),
           T("edit", "Under a note, show the link that opens its file on GitHub", { type: "check", on: true }),
           H("The stages of a note"), N("A note says how far along it is. These are the names of the three stages, on the site and here."),
           T("stages", "", { type: "object", fields: [T("seed", "The first stage. Its mark is a ring."), T("growing", "The second. Its mark is half a dot."), T("settled", "The third. Its mark is a full dot.")] })] }, data);

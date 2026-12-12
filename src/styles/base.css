@@ -1,0 +1,43 @@
+/* ================= base: the page itself, links, and the small things every page shares ================= */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-base)/var(--lh) var(--serif);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6,p,figure,blockquote,dl,dd{margin:0}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink)}
+ul,ol{margin:0;padding:0;list-style:none}
+img,svg,video,canvas{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none !important}
+::selection{background:var(--hl);color:var(--ink)}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+h1:focus,h2:focus,h3:focus,h4:focus,li:focus{outline:none}
+
+/* links: a thin line under them, darker when pointed at */
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--line-strong)}
+a:hover{color:var(--ink);text-decoration-color:currentColor}
+
+/* for screen readers and keyboards */
+.s-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;z-index:50;padding:var(--sp-2) var(--sp-3);background:var(--paper);color:var(--ink)}
+.skip:focus{left:var(--sp-2)}
+
+/* pixel drawings, and the two frames of the ones that move */
+.px{display:block;flex:none;fill:currentColor;shape-rendering:crispEdges}
+.ani .f2{visibility:hidden}
+.ani .f1{animation:f1 var(--t,1.6s) steps(1) var(--d,0s) infinite}
+.ani .f2{animation:f2 var(--t,1.6s) steps(1) var(--d,0s) infinite}
+@keyframes f1{0%{visibility:visible}50%{visibility:hidden}}
+@keyframes f2{0%{visibility:hidden}50%{visibility:visible}}
+@keyframes hop{40%{transform:translateY(-7px)}}
+
+/* the thin bar on top that shows how far you have read */
+#s-read{position:fixed;z-index:30;left:0;top:0;width:0;height:2px;background:var(--leaf);pointer-events:none}
+/* the bits that fly off a copied code block */
+.z-bit{position:fixed;z-index:40;width:6px;height:6px;background:var(--leaf);pointer-events:none;animation:z-bit .8s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes z-bit{to{translate:var(--dx) var(--dy);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .ani .f1,.ani .f2{animation:none}
+  .z-bit{display:none}
+  *{scroll-behavior:auto !important}
+}

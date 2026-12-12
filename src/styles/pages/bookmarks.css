@@ -1,0 +1,10 @@
+/* ================= Bookmarks: a plain list. A video can play here after a click. ================= */
+.b-list{border-top:1px solid var(--line)}
+.b-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2) var(--sp-6);align-items:baseline;padding:var(--sp-3) 0;border-bottom:1px solid var(--line)}
+.b-t{font-size:var(--fs-md);line-height:1.35;text-decoration:none}
+.b-t:hover{text-decoration:underline}
+.b-by{margin:2px 0 0;font-size:var(--fs-sm);color:var(--dim)}
+.b-why{margin:var(--sp-1) 0 0;font-size:var(--fs-base);line-height:1.55}
+.v-frame{grid-column:1 / -1;position:relative;aspect-ratio:16/9;width:100%;margin:var(--sp-2) 0 var(--sp-1);border-radius:var(--r);overflow:hidden;background:#000}
+.v-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:760px){ .b-card{grid-template-columns:minmax(0,1fr)} }

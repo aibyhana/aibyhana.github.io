@@ -1,0 +1,29 @@
+/* ================= About me: the text, the links, what she is doing now, and her photo if she wants one ================= */
+.a-page{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:var(--sp-7);align-items:start}
+.a-page.solo{grid-template-columns:minmax(0,1fr)}
+.s-bio p{margin:0 0 1em}
+.a-now{margin-top:var(--sp-6);scroll-margin-top:var(--sp-7)}
+.a-h{margin:0 0 var(--sp-2)}
+.n-list{margin:0;border-top:1px solid var(--line)}
+.n-list div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--sp-4);align-items:baseline;padding:var(--sp-2) 0 9px;border-bottom:1px solid var(--line)}
+.n-list dt{font-size:var(--fs-sm);color:var(--dim)}
+.n-list dd{margin:0;font-size:var(--fs-base);line-height:1.5}
+.n-list dd[data-clock]{color:var(--dim)}
+.n-updated{margin-top:var(--sp-2);font-size:var(--fs-xs);color:var(--dim)}
+/* the photo, as dots in the colour of the page or as it is */
+.s-photo{margin:0;text-align:center}
+.s-print{position:relative;display:inline-block}
+.s-sheet{position:relative;display:block;border-radius:var(--r);background:var(--panel);overflow:hidden;line-height:0}
+.s-sheet canvas{display:none;image-rendering:pixelated}
+.s-sheet canvas[data-dots]{display:block}
+.s-sheet canvas[data-dots] + img{display:none}
+.s-sheet img{display:block;width:220px;max-width:100%;height:auto}
+.s-photo figcaption{margin-top:var(--sp-3)}
+.s-nick{padding:0 .1em;border:0;background:none;color:var(--dim);font:italic 400 var(--fs-sm)/1.4 var(--serif);cursor:pointer}
+.s-nick:hover{color:var(--ink);background:var(--hl-band)}
+@media (max-width:760px){
+  .a-page{grid-template-columns:minmax(0,1fr)}
+  .s-photo{order:-1;text-align:left}
+  .s-sheet img{width:160px}
+  .n-list div{grid-template-columns:minmax(0,1fr);gap:0}
+}

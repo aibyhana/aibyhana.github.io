@@ -3,7 +3,6 @@
 // Every function takes the site object and the brain from brain.js, and returns a page for the layout.
 import { esc, attr, niceDate } from "./html.js";
 import { renderNote, renderText, graphOf, slug, tagPills } from "./brain.js";
-import { plantHtml } from "./plant.js";
 
 const HOME = "/brain/";
 // How the second brain shows is hers to set, in Settings under Second brain, Options. It is kept in site.json under "brain".
@@ -11,7 +10,7 @@ const HOME = "/brain/";
 let OPT = null;
 function options(SITE) {
   const o = SITE.brain || {}, s = o.stages || {};
-  return (OPT = { intro: o.intro, map: o.map !== false, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
+  return (OPT = { intro: o.intro, map: o.map === true, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
     stages: { seed: s.seed || "A first thought", growing: s.growing || "Still growing", settled: s.settled || "Settled" } });
 }
 const MARK = { seed: "", growing: " reading", settled: " read" };
@@ -45,10 +44,10 @@ function sub(B, at) {
     link("graph", HOME + "graph/", "Graph") + link("about", HOME + "about/", "About") + "</ul>" +
     groups.map(g => "<details" + ((at.topic && at.topic === g.id) || g.notes.some(n => n.id === at.note) ? " open" : "") + "><summary>" + esc(g.name) + "<span>" + g.notes.length + "</span></summary><ul>" +
       g.notes.map(n => '<li><a href="' + attr(n.href) + '"' + (n.id === at.note ? ' class="on" aria-current="page"' : "") + ">" + esc(n.title) + "</a></li>").join("") + "</ul></details>").join("") +
-    "</div></div>" + plantHtml(B.notes.length);
+    "</div></div>";
 }
 // the same column for pages outside the second brain that list its notes, like the home page
-export const brainNav = (B, at) => sub(B, at || {});
+export const brainNav = (B, at, SITE) => { if (SITE) options(SITE); return sub(B, at || {}); };
 const page = (B, at, path, title, html, more) => Object.assign({ path, title, section: "brain", brain: true, sub: sub(B, at), html: '<section id="z-list" class="sb" data-brain>' + html + "</section>" }, more || {});
 const lede = t => (t ? '<p class="z-lede">' + esc(t) + "</p>" : "");
 
