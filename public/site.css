@@ -1439,3 +1439,246 @@ html.reading main{padding-top:0}
 #z-home > .h-what + .s-sec{padding-top:calc(var(--u)*2.75)}
 @media (min-width:1100px){ .h-what{padding-top:calc(var(--u)*1.5)} }
 @media (max-width:760px){ .h-what{padding-top:calc(var(--u)*1.75);font-size:calc(var(--u)*1.3125)} #z-home > .h-what + .s-sec{padding-top:calc(var(--u)*2.25)} }
+
+/* ================= calm: the last layer. It only takes things away, so the words come first. =================
+   No yellow marker, no gradient, no round pills, no lines between the parts of a text.
+   The links in the column are grey; the page you are on is in ink. A note opens without the second brain's
+   search and list beside it, so nothing moves or calls while you read. To go back, use the links on the left. */
+:root{--s-mark:color-mix(in srgb,var(--ink) 7%,var(--paper));--hov:transparent;--glow:var(--panel);--note:transparent}
+html.neg{--s-mark:color-mix(in srgb,var(--ink) 12%,var(--paper));--glow:var(--panel)}
+
+/* the column of links */
+#z-top nav a,#z-top nav a.on,#z-top nav a:hover,#z-top nav a:not(.on):hover{background:none;border-radius:0}
+#z-top nav a{color:var(--dim)}
+#z-top nav a.on,#z-top nav a:hover,#z-top nav a.s2.on,#z-top nav a.s2:hover{color:var(--ink)}
+@media (min-width:1100px){ #z-top nav a{padding-left:0;padding-right:0;margin-left:0} }
+@media (max-width:1099px){ #z-top nav a.on{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em} }
+
+/* the second brain's search and list, under the links */
+.sb-find input{padding-left:0;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none}
+.sb-menu{padding:0;border:0;border-radius:0;color:var(--dim)}
+.sb-links a,.sb-links a.on,.sb-links a:hover,.sb-found li a,.sb-found li a:hover{background:none;border-radius:0}
+.sb-links a,.sb-found li a{margin-left:0;padding-left:0;padding-right:0;color:var(--dim)}
+.sb-links a.on,.sb-links a:hover,.sb-found li a:hover{color:var(--ink);font-weight:400}
+
+/* lists of notes and posts: the marks and topics are small and grey */
+.sb .s-dot{width:calc(var(--u)*0.5);height:calc(var(--u)*0.5);border-color:var(--dim);vertical-align:.08em}
+.sb .s-dot.read{background:var(--dim)}
+.sb .s-dot.reading{background:linear-gradient(90deg,var(--dim) 50%,transparent 50%)}
+.sb-tags a,.sb-rows li .sb-tags a{padding:0;border:0;border-radius:0;color:var(--dim)}
+.sb-tags a::before,.sb-topics a::before{content:"#"}
+.sb-tags a:hover,.sb-rows li .sb-tags a:hover{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+.sb-topics{gap:calc(var(--u)*0.5) calc(var(--u)*1.5)}
+.sb-topics a{padding:0;border:0;border-radius:0}
+.sb-topics a:hover{background:none;text-decoration:underline;text-underline-offset:.2em}
+.s-head a:hover{background:none}
+
+/* pictures and the map stand on a plain grey box. The big map on the overview is lower. */
+.s-grid li:first-child .s-fig,.z-art > .z-fig,.sb-graph.wide,.sb-graph.full,.gd-scene{background:var(--panel)}
+.sb-graph.wide{height:calc(var(--u)*11)}
+
+/* reading a note or a post */
+.s-body h2,.reader .body h2{margin-top:calc(var(--u)*2.5);padding-top:0;border-top:0}
+.s-call{padding:calc(var(--u)*0.125) 0 calc(var(--u)*0.125) calc(var(--u)*1.125);border:0;border-left:2px solid var(--hair);border-radius:0;background:none}
+.s-body .s-call .s-call-t,.reader .body .s-call .s-call-t{color:var(--ink)}
+.s-size button{min-width:0;padding:0 calc(var(--u)*0.25);border:0;border-radius:0;color:var(--dim)}
+.s-size button:hover{background:none;color:var(--ink)}
+.s-toc button.on{background:none;color:var(--ink);font-weight:600}
+.s-table{overflow-x:auto}
+.s-table th{background:none;border-top:1px solid var(--ink)}
+@media (max-width:760px){ .s-table table{min-width:0} }
+
+/* the footer */
+#z-foot select,#z-foot button{padding:0;border:0;border-radius:0;background:none;color:var(--dim);text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:.25em}
+#z-foot button:hover{color:var(--ink)}
+
+#z .sb-links a,#z .sb-found li a{color:var(--dim)}
+#z .sb-links a.on,#z .sb-links a:hover,#z .sb-found li a:hover{color:var(--ink)}
+.sb-topics a::before{content:none}
+@media (min-width:1100px){ .sb-nav{flex:0 0 auto} }
+
+/* ================= reading: one quiet column on every page =================
+   The name and a few links on one line on top, then the words. Nothing stands beside the text.
+   The text is 17px with a line of about 70 letters. Titles are only a little larger, headings in a text are at body size.
+   This layer comes last on purpose. To go back to the old frame, delete everything from here to the end. */
+html:not(.in-desk){--u:calc(1rem/.94/var(--fs,1))}
+html:not(.in-desk) main,html.reading:not(.in-desk) main{max-width:684px;margin:0 auto;padding:0 clamp(18px,5vw,32px) 40px}
+
+/* the line on top: the name on the left, the links on the right */
+#z-top{position:static;z-index:auto;width:auto;margin:0;display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding:34px 0 16px;border-bottom:1px solid var(--hair);overflow:visible}
+#z-top .s-name{margin:0;font-size:17px;font-weight:600;letter-spacing:0}
+#z-top nav{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:0;font-size:15px}
+#z-top nav a,#z-top nav a.s2{padding:0;margin:0;font-size:15px}
+#z-top nav .s-gap{display:none}
+#z-top nav a.on{text-decoration:none}
+
+/* titles */
+#z-list{padding-top:36px}
+#z-list > h1,.z-art h1,.reader h1,#view-programs h1,#view-cv h1{margin:0 0 8px !important;font:400 30px/1.2 var(--font) !important;letter-spacing:-.01em !important}
+.z-lede,.a-role{max-width:none;font-size:16px;line-height:1.55;color:var(--dim)}
+.z-meta{font-size:14px}
+.s-head{margin-bottom:8px}
+.s-head h2{font-size:16px;font-weight:600}
+.s-head a{font-size:14px}
+.s-sec{padding-top:36px}
+
+/* a text */
+.z-art,.reader,#z-list:has(> .z-art) > .z-crumb,#z-list:has(> .z-art) > .z-next{max-width:none;margin-left:0;margin-right:0}
+.s-body p,.s-body li,.reader .body p,.reader .body li,.reader .body blockquote{font-size:calc(17px*var(--rs,1));line-height:1.7}
+.s-body h2,.reader .body h2{margin:2em 0 .5em;font:600 calc(18px*var(--rs,1))/1.35 var(--font) !important}
+.s-body h3,.reader .body h3{margin:1.8em 0 .5em;font:600 calc(16px*var(--rs,1))/1.4 var(--font) !important}
+.s-body > :first-child{margin-top:28px}
+.s-code pre{font-size:13.5px}
+.s-table table{font-size:14.5px}
+.s-table figcaption,.s-figure figcaption{font-size:13.5px}
+
+/* what stands beside a note on a wide screen now stands under it, without the small map */
+.sb-art > .sb-side{position:static;width:auto;margin-top:48px}
+.sb-side > div{position:static;max-height:none;overflow:visible}
+.sb-side .s-toc,.sb-side .sb-graph{display:none}
+.sb-side{font-size:15px}
+
+/* lists: the date, the title, its first line. No marks, no topics. */
+.s-log a{grid-template-columns:96px minmax(0,1fr);gap:0 16px;padding:14px 0 15px}
+.s-log time{font-size:13px}
+.s-log .s-t{font-size:17px;line-height:1.35;letter-spacing:0}
+.s-log .s-l{margin-top:3px;font-size:15px;line-height:1.5}
+.sb .s-dot,.sb-rows .sb-tags{display:none}
+.sb-rows li{display:block}
+@media (max-width:760px){ .s-log a{grid-template-columns:minmax(0,1fr);gap:2px} }
+
+/* the home page */
+.h-what,#z-home > .h-what{max-width:none;padding-top:36px;font-size:16px;line-height:1.55;color:var(--dim)}
+#z-home > .h-what + .s-sec{padding-top:14px}
+.h-more{margin:20px 0 0;font-size:15px}
+
+/* the second brain's overview: a line of ways in, then the newest notes */
+.sb-ways{margin:12px 0 0;font-size:15px}
+.sb-ways a{text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:.25em}
+.sb-graph.wide{display:none}
+
+/* the footer */
+footer{font-size:14px;color:var(--dim)}
+
+/* research: two plates side by side in the column, one on a phone */
+#z .s-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+#z .s-grid li{grid-column:auto !important}
+.s-card .s-t{font-size:17px;line-height:1.3}
+.s-card .s-l{font-size:15px;line-height:1.5}
+.s-card .s-m{font-size:13.5px}
+@media (max-width:560px){ #z .s-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* ================= the second brain as a book of notes =================
+   On the home page and every page of the second brain, a column stands on the left: search on top, then the ways in,
+   then each topic with its notes under it, like the side of a documentation site. The text stands beside it.
+   On a wide screen a note also shows its headings on the right. On a phone the column folds behind the Topics button. */
+.sb-nav{display:block;margin-top:10px;font-size:15px;line-height:1.35}
+.sb-find input{padding:6px 0 7px;font-size:15px}
+.sb-menu{font-size:15px}
+.sb-links,.sb-found{margin-top:16px}
+.sb-links > ul{padding-bottom:12px;border-bottom:1px solid var(--hair)}
+#z .sb-links a{padding:4px 0 5px}
+.sb-links a span,.sb-links summary span{font-size:12px}
+.sb-links details{margin-top:14px}
+.sb-links summary{padding:4px 0;font-size:13px;letter-spacing:.02em;color:var(--dim)}
+.sb-links details ul{margin:4px 0 0 3px;border-left:1px solid var(--hair)}
+#z .sb-links details ul a{padding:4px 0 5px 12px}
+#z .sb-links details ul a.on{margin-left:-1px;padding-left:11px;border-left:2px solid var(--ink)}
+.sb-found li a{padding:4px 0 5px}
+.sb-found p{font-size:14px}
+@media (min-width:1100px){
+  html:has(.sb-nav):not(.in-desk) main{max-width:960px}
+  html:has(.sb-nav) #z{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start}
+  html:has(.sb-nav) #z-top{display:contents}
+  html:has(.sb-nav) #z-top .s-name,html:has(.sb-nav) #z-top nav{grid-row:1;align-self:stretch;display:flex;align-items:baseline;padding:34px 0 16px;border-bottom:1px solid var(--hair)}
+  html:has(.sb-nav) #z-top .s-name{grid-column:1}
+  html:has(.sb-nav) #z-top nav{grid-column:2;justify-content:flex-end}
+  html:has(.sb-nav) .sb-nav{grid-column:1;grid-row:2;position:sticky;top:0;max-height:100vh;overflow-y:auto;scrollbar-width:none;margin:0;padding:26px 24px 40px 0;border-top:0}
+  html:has(.sb-nav) .sb-nav::-webkit-scrollbar{display:none}
+  html:has(.sb-nav) #z-list,html:has(.sb-nav) #z-home{grid-column:2;grid-row:2;max-width:676px;padding-left:56px}
+  html:has(.sb-nav) footer{margin-left:276px;max-width:620px}
+}
+/* a wide screen: a note's headings on the right, small and grey, the one you are reading in ink */
+@media (min-width:1360px){
+  html:has(.sb-art):not(.in-desk) main{max-width:1200px}
+  .sb-art > .sb-side{position:absolute;top:6px;bottom:0;left:calc(100% + 48px);width:200px;margin:0;font-size:14px}
+  .sb-side > div{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow-y:auto;scrollbar-width:none}
+  .sb-side .s-toc{display:block;margin:0 0 24px}
+  .sb-side .s-toc summary{font-size:13px;color:var(--dim);letter-spacing:.02em;list-style:none}
+  .sb-side .s-toc li button{padding:3px 0;font-size:14px;color:var(--dim)}
+  .sb-side .s-toc li button.on,.sb-side .s-toc li button:hover{color:var(--ink);font-weight:400}
+  .sb-side h2{font-size:13px;font-weight:600;color:var(--dim);border-bottom:0}
+}
+.sb-menu:hover,.sb-nav.open .sb-menu{background:none;color:var(--ink)}
+@media (min-width:1360px){ .sb-side .s-toc summary{padding-left:0;margin-left:0} .sb-side .s-toc ol{padding-left:0;margin-left:0} }
+.sb > .z-lede{margin-bottom:0}
+.sb > .s-sec{padding-top:32px}
+
+/* ================= wider and smaller, with the highlighter back =================
+   The text is 16px in a column of 760px, so more of the screen is for reading.
+   The yellow highlighter marks where you are, like a marker stroke under the words: the page in the links on top,
+   the note in the column, the heading you are reading, ==marked words== in a note, and what a search found.
+   Pointing at a title in a list runs the highlighter across it. */
+:root{--s-mark:color-mix(in srgb,var(--pop) 78%,var(--paper));--hl-band:linear-gradient(transparent 50%,var(--s-mark) 50% 92%,transparent 92%)}
+html.neg{--s-mark:color-mix(in srgb,var(--pop) 40%,var(--paper))}
+
+/* sizes */
+#z-top .s-name{font-size:16px}
+#z-top nav,#z-top nav a,#z-top nav a.s2{font-size:14.5px}
+.sb-nav,.sb-find input,.sb-menu{font-size:14.5px}
+.sb-links summary{font-size:12.5px}
+#z-list > h1,.z-art h1,.reader h1,#view-programs h1,#view-cv h1{font-size:28px !important}
+.z-lede,.a-role,.h-what,#z-home > .h-what{font-size:15px}
+.z-meta{font-size:13.5px}
+.s-body p,.s-body li,.reader .body p,.reader .body li,.reader .body blockquote{font-size:calc(16px*var(--rs,1));line-height:1.7}
+.s-body h2,.reader .body h2{font-size:calc(17px*var(--rs,1)) !important}
+.s-body h3,.reader .body h3{font-size:calc(15.5px*var(--rs,1)) !important}
+.s-code pre{font-size:13px}
+.s-table table{font-size:14px}
+.s-log .s-t{font-size:16px}
+.s-log .s-l{font-size:14.5px}
+.s-log time{font-size:12.5px}
+.s-head h2{font-size:15px}
+.sb-side,.sb-side .s-toc li button{font-size:13.5px}
+
+/* a wider column */
+html:not(.in-desk) main,html.reading:not(.in-desk) main{max-width:860px}
+@media (min-width:1100px){
+  html:has(.sb-nav):not(.in-desk) main{max-width:1110px}
+  html:has(.sb-nav) #z{grid-template-columns:230px minmax(0,1fr)}
+  html:has(.sb-nav) #z-list,html:has(.sb-nav) #z-home{max-width:816px}
+  html:has(.sb-nav) footer{margin-left:286px;max-width:760px}
+}
+@media (min-width:1360px){
+  html:has(.sb-art):not(.in-desk) main{max-width:1110px}
+  .sb-art > .sb-side{position:static;width:auto;margin-top:48px}
+  .sb-side > div{position:static;max-height:none}
+  .sb-side .s-toc{display:none}
+}
+@media (min-width:1460px){
+  html:has(.sb-art):not(.in-desk) main{max-width:1360px}
+  .sb-art > .sb-side{position:absolute;top:6px;bottom:0;left:calc(100% + 48px);width:200px;margin:0}
+  .sb-side > div{position:sticky;top:26px;max-height:calc(100vh - 52px)}
+  .sb-side .s-toc{display:block}
+}
+
+/* the highlighter */
+#z-top nav a.on,#z .sb-links a.on,.s-toc button.on,.sb-side .s-toc li button.on{background:var(--hl-band);color:var(--ink)}
+#z .sb-links a.on{width:fit-content;justify-content:flex-start;gap:10px;padding-left:2px;padding-right:4px;margin-left:-2px}
+#z .sb-links details ul a.on{margin-left:-1px;padding-left:13px;border-left:1px solid var(--hair);background:none}
+#z .sb-links details ul a.on::after{content:"";position:absolute}
+#z .sb-links details ul a.on{background:linear-gradient(transparent 50%,var(--s-mark) 50% 92%,transparent 92%) no-repeat 13px 0/calc(100% - 13px) 100%}
+.s-body mark,.reader .body mark{padding:0 .08em;background:var(--hl-band);color:inherit}
+.sb .s-l mark,.sb-found mark,.sb-hits mark{background:var(--hl-band);color:inherit}
+.s-body .s-call .s-call-t,.reader .body .s-call .s-call-t{display:inline;padding:0 .1em;background:var(--hl-band)}
+.s-log .s-t > span{background:linear-gradient(transparent 50%,var(--s-mark) 50% 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.s-log a:hover .s-t > span,.s-log a:focus-visible .s-t > span{background-size:100% 100%}
+.s-card:hover .s-t > span{background:var(--hl-band)}
+@media (prefers-reduced-motion:reduce){ .s-log .s-t > span{transition:none} }
+
+/* the small marks of how far along a note is, back in the lists */
+.sb .s-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-color:var(--ink)}
+.sb .s-dot.read{background:var(--ink)}
+.sb .s-dot.reading{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.s-log a:hover,.s-log a:hover .s-t,.s-log a:hover .s-t > span{text-decoration:none}
+.s-toc li button{width:fit-content}
