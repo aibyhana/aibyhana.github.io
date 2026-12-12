@@ -1,8 +1,11 @@
 // What stands in the head of every page, and what the script in the browser is told.
 import { attr } from "./html.js";
 
-// the icon in the browser tab: the small leaf in pixels from the top of the column, on a clear ground
-const ICON = "<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%238cc47a' d='M7 1h3v1h-3zM5 2h5v1h-5zM4 3h3v1h-3zM8 3h2v1h-2zM3 4h3v1h-3zM7 4h3v1h-3zM2 5h3v1h-3zM6 5h3v1h-3zM2 6h2v1h-2zM5 6h3v1h-3zM1 7h2v1h-2zM4 7h3v1h-3zM1 8h1v1h-1zM3 8h2v1h-2z'/%3E%3Cpath fill='%233d7a35' d='M7 3h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM4 6h1v1h-1zM3 7h1v1h-1zM2 8h1v1h-1zM0 9h1v1h-1z'/%3E%3C/svg%3E\">";
+// the icon in the browser tab: the small leaf in pixels from the top of the column. It is public/favicon.svg,
+// with favicon.ico and apple-touch-icon.png beside it for browsers and phones that take no SVG.
+// A browser keeps an icon it has seen for a long time. A new V makes it fetch the icon again: change V when the icon changes.
+const V = "leaf-2";
+const ICON = '<link rel="icon" href="/favicon.ico?v=' + V + '" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=' + V + '"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=' + V + '">';
 
 // where the font of the site comes from, together with the one for code
 export const fontHref = f => "https://fonts.googleapis.com/css2?family=" + f.css + "&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap";
