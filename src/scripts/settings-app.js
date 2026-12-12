@@ -275,6 +275,60 @@ export function install(B) {
     });
     return { wrap: wrap, close: close };
   }
+  /* ---------- what a post and a note share: the formatting buttons, and the ways to see the text ---------- */
+  // the buttons over the text. more.picture adds a Picture button, more.links one for [[a link to a note]].
+  function toolbar(text, more) {
+    more = more || {};
+    const bar = el("div", "c-tools"), put = () => { text.focus(); text.dispatchEvent(new Event("input", { bubbles: true })); };
+    bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Formatting");
+    const wrap = (before, after, filler) => {
+      const a = text.selectionStart, b = text.selectionEnd, sel = text.value.slice(a, b) || filler;
+      text.setRangeText(before + sel + after, a, b, "end"); text.setSelectionRange(a + before.length, a + before.length + sel.length); put();
+    };
+    const prefix = mark => {
+      const v = text.value, a = v.lastIndexOf("\n", text.selectionStart - 1) + 1, b = text.selectionEnd;
+      text.setRangeText(v.slice(a, b).split("\n").map(l => mark + l).join("\n"), a, b, "end"); put();
+    };
+    const insert = words => { text.setRangeText(words, text.selectionStart, text.selectionEnd, "end"); put(); };
+    const TOOL = { Bold: () => wrap("**", "**", "bold"), Italic: () => wrap("*", "*", "italic"), Mark: () => wrap("==", "==", "marked"), Link: () => wrap("[", "](https://)", "words"),
+      Heading: () => prefix("# "), List: () => prefix("- "), Quote: () => prefix("> "), Code: () => wrap("\n```python\n", "\n```\n", "print(1)"),
+      Table: () => insert("\n| Model | Shift |\n| --- | ---: |\n| A | 0.03 |\n: What the table shows.\n"), Note: () => insert("\n> [!NOTE]\n> The note.\n"),
+      Footnote: () => { let n = 1; while (text.value.indexOf("[^" + n + "]") >= 0) n++; insert("[^" + n + "]"); const at = text.selectionStart, v = text.value; text.setRangeText("\n\n[^" + n + "]: The note.\n", v.replace(/\s*$/, "").length, v.length, "preserve"); text.setSelectionRange(at, at); text.dispatchEvent(new Event("input", { bubbles: true })); } };
+    if (more.links) TOOL["Note link"] = () => wrap("[[", "]]", "a note");
+    if (more.picture) TOOL.Picture = more.picture;
+    Object.keys(TOOL).forEach(name => { const b = el("button", "linkish", esc(name)); b.type = "button"; b.dataset.tool = name; bar.appendChild(b); });
+    bar.addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });          // the caret stays in the text
+    bar.addEventListener("click", e => { const b = e.target.closest("button[data-tool]"); if (b) TOOL[b.dataset.tool](); });
+    return { bar: bar, insert: insert };
+  }
+  // Write, Side by side, Read and Focus, in the bar over a post or a note. now() says which page, title and text are open.
+  const WAYS = id => '<span class="c-views" role="group" aria-label="How it is shown"><button type="button" data-view="write">Write</button><button type="button" data-view="both">Side by side</button><button type="button" data-view="read">Read</button></span>' +
+    '<button class="linkish c-focus" type="button" id="' + id + '" aria-pressed="false">Focus</button>';
+  function ways(bar, now) {
+    const group = $(".c-views", bar), btn = $(".c-focus", bar), html = document.documentElement, on = () => html.classList.contains("desk-focus");
+    const fit = n => { if (n.text) grow(n.text); if (n.title) grow(n.title); };
+    function view(v, keepIt) {
+      const n = now(); if (!n.composer) return;
+      n.composer.dataset.view = v; $$("button", group).forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v ? "true" : "false"));
+      if (keepIt) { try { localStorage.setItem("desk-view", v); } catch (e) { /* storage is optional */ } }
+      fit(n);
+    }
+    function first() {          // the way chosen last time. A narrow screen has no room for two columns.
+      let v = "both"; try { v = localStorage.getItem("desk-view") || "both"; } catch (e) { /* storage is optional */ }
+      if (["write", "both", "read"].indexOf(v) < 0) v = "both";
+      if (v === "both" && window.matchMedia && matchMedia("(max-width:1020px)").matches) v = "write";
+      view(v);
+    }
+    function focus(want) {
+      const n = now();
+      html.classList.toggle("desk-focus", want); btn.textContent = want ? "Leave focus" : "Focus"; btn.setAttribute("aria-pressed", want ? "true" : "false");
+      fit(n); if (want && n.text) { window.scrollTo(0, 0); (n.title && !n.title.value ? n.title : n.text).focus(); }
+    }
+    group.addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (b) view(b.dataset.view, true); });
+    btn.addEventListener("click", () => focus(!on()));
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && on()) focus(false); });
+    return { view: view, first: first, focus: focus, on: on };
+  }
   // a note written somewhere else: a Markdown file from Obsidian, an export from Notion, or any text file
   function noteIn(name, raw) {
     let t = String(raw).replace(/^﻿/, "").replace(/\r\n?/g, "\n"), meta = {}, pics = [];
@@ -876,7 +930,7 @@ export function install(B) {
         '<ul class="e-list" id="n-rows"></ul><p class="c-msg" id="n-none" hidden></p>' +
         '<div id="n-wanted"></div>' +
         '<p class="n-more"><button class="linkish" type="button" id="n-about">The About page of the second brain</button></p></div>' +
-        '<div class="p-edit" id="n-edit" hidden><div class="c-bar"><button class="linkish c-back" type="button" id="n-back">All notes</button><p class="c-mode" id="n-mode"></p></div>' +
+        '<div class="p-edit" id="n-edit" hidden><div class="c-bar"><button class="linkish c-back" type="button" id="n-back">All notes</button><p class="c-mode" id="n-mode"></p>' + WAYS("n-focus") + '</div>' +
         '<div class="form" id="n-form"></div><div class="form" id="n-back-links"></div>' +
         '<div class="c-foot"><div class="c-actions"><button class="primary" type="button" id="n-save">Save</button><button class="linkish" type="button" id="n-delete" hidden>Delete</button></div><p class="c-msg" id="n-say" role="status"></p></div></div>';
       act.innerHTML = '<button class="primary" type="button" id="n-new">New note</button><button class="linkish" type="button" id="n-options">Options</button>';
@@ -968,59 +1022,75 @@ export function install(B) {
       }
       [find, showSel, topicSel, orderSel].forEach(x => x.addEventListener("input", drawList));
 
-      const show = which => { list.hidden = which !== "list"; edit.hidden = which !== "edit"; act.hidden = which !== "list"; root.dataset.note = which === "edit" ? "1" : ""; window.scrollTo(0, 0); };
+      // a note is written on the same page as a post: Write, Side by side, Read and Focus work the same way
+      const look = ways($(".c-bar", edit), () => ({ composer: $(".composer", form), title: f && f.title, text: f && f.text }));
+      const show = which => { if (which !== "edit" && look.on()) look.focus(false); list.hidden = which !== "list"; edit.hidden = which !== "edit"; act.hidden = which !== "list"; root.dataset.note = which === "edit" ? "1" : ""; window.scrollTo(0, 0); };
       const due = () => { dirty = true; sayAt.textContent = "Not saved yet."; foot.classList.add("due"); };
       form.addEventListener("input", due);
       form.addEventListener("change", due);
-      const field = (text, node) => { const l = el("label"); l.appendChild(el("span", "lab", esc(text))); l.appendChild(node); form.appendChild(l); return node; };
-      const box = (type, value) => { const i = el("input"); i.type = type; i.value = value; return i; };
       const fire = node => node.dispatchEvent(new Event("input", { bubbles: true }));
 
       /* ---------- one note open: its name, a few lines about it, its text, and what links to it ----------
-         n is the note from the list, nothing for a new one, "about" for the About page. */
+         n is the note from the list, nothing for a new one, "about" for the About page.
+         It is laid out as a post is: the title, the date and the rest in one row, the buttons, the text, and beside it how it will look. */
       function openNote(n, text, title) {
         const about = n === "about", note = about ? null : n, parsed = K.front(text || ""), m = parsed.meta;
         view = "note"; cur = { note: note, meta: m, about: about }; f = {}; dirty = false;
-        form.innerHTML = ""; linked.innerHTML = "";
+        form.className = "n-write"; edit.dataset.kind = "note"; linked.innerHTML = "";
+        form.innerHTML = '<div class="composer"><div class="sheet">' +
+          (about ? '<p class="c-about">The About page of the second brain. Links to notes work in it.</p>'
+            : '<textarea class="c-title" id="n-title" rows="1" placeholder="Title" aria-label="Title. It is the name of the file, and other notes link to it by this name."></textarea>' +
+              '<div class="c-row"><label>Date <input id="n-date" type="date" aria-label="Date. The day you last worked on it."></label><button class="linkish n-today" type="button" id="n-today">Today</button>' +
+              '<label>Stage <select id="n-status" aria-label="How far along it is"></select></label></div>' +
+              '<div class="c-row n-topics"><label>Topics <input id="n-tags" type="text" placeholder="with commas between them" autocomplete="off"></label></div><p class="n-chips" id="n-chips" hidden></p>') +
+          '<div id="n-tools"></div>' +
+          '<p class="c-hint">Type <kbd>/</kbd> on a new line to put something in. <kbd>[[</kbd>a name<kbd>]]</kbd> links to another note, written or not.</p>' +
+          '<textarea class="c-text" id="n-text" aria-label="' + (about ? "The About page" : "The note") + '" placeholder="What did you learn?"></textarea>' +
+          '<p class="n-count" id="n-count"></p>' +
+          (about ? "" : '<label><span class="lab">One line that shows in lists. Optional. Without it, the first words of the note are used.</span><input id="n-summary" type="text" autocomplete="off"></label>' +
+            '<label class="check"><input type="checkbox" id="n-draft"><span>Keep it off the site for now</span></label>') +
+          '</div><div class="c-preview"><p class="c-label">How it will look</p><article class="reader"><h1 id="n-p-title"></h1><p class="meta" id="n-p-meta"></p><div class="body s-body" id="n-p-body"></div></article></div></div>';
+        const t = $("#n-text", form), composer = $(".composer", form);
+        t.value = parsed.body.replace(/\s+$/, "");
         if (!about) {
-          f.title = field("Title. It is the name of the file, and other notes link to it by this name.", box("text", note ? note.title : title || ""));
-          // the date, and a button that sets it to today
-          const dayRow = el("span", "n-row"), todayBtn = el("button", "linkish", "Today"); f.date = box("date", note ? note.date : today()); todayBtn.type = "button";
-          todayBtn.addEventListener("click", e => { e.preventDefault(); f.date.value = today(); fire(f.date); });
-          dayRow.append(f.date, todayBtn); field("Date. The day you last worked on it.", dayRow);
+          f.title = $("#n-title", form); f.title.value = note ? note.title : title || "";
+          f.title.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); t.focus(); } });
+          f.title.addEventListener("input", () => { if (/\n/.test(f.title.value)) f.title.value = f.title.value.replace(/\s*\n\s*/g, " "); grow(f.title); });
+          f.date = $("#n-date", form); f.date.value = note ? note.date : today();
+          $("#n-today", form).addEventListener("click", () => { f.date.value = today(); fire(f.date); });
+          f.status = $("#n-status", form); stages().forEach(o => { const op = el("option"); op.value = o[0]; op.textContent = o[1]; f.status.appendChild(op); });
+          f.status.value = note ? note.status : "seed"; if (f.status.selectedIndex < 0) f.status.selectedIndex = 0;
           // the topics, and the ones other notes already have, to pick from
-          f.tags = field("Topics, with commas between them", box("text", note ? note.tags.join(", ") : ""));
-          const used = Array.from(new Set(notes.reduce((all, x) => all.concat(x.tags), []))).sort((a, b) => a.localeCompare(b));
+          f.tags = $("#n-tags", form); f.tags.value = note ? note.tags.join(", ") : "";
+          const used = Array.from(new Set(notes.reduce((all, x) => all.concat(x.tags), []))).sort((a, b) => a.localeCompare(b)), chips = $("#n-chips", form);
           if (used.length) {
-            const chips = el("p", "n-chips"), paint = () => { const have = K.listOf(f.tags.value); $$("button", chips).forEach(b => b.setAttribute("aria-pressed", have.indexOf(b.textContent) >= 0 ? "true" : "false")); };
-            used.forEach(t => { const b = el("button", "", esc(t)); b.type = "button"; chips.appendChild(b); });
-            chips.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; e.preventDefault(); const have = K.listOf(f.tags.value), at = have.indexOf(b.textContent); if (at >= 0) have.splice(at, 1); else have.push(b.textContent); f.tags.value = have.join(", "); fire(f.tags); });
-            f.tags.addEventListener("input", paint); form.appendChild(chips); paint();
+            const paint = () => { const have = K.listOf(f.tags.value); $$("button", chips).forEach(b => b.setAttribute("aria-pressed", have.indexOf(b.textContent) >= 0 ? "true" : "false")); };
+            chips.innerHTML = used.map(x => '<button type="button">' + esc(x) + "</button>").join(""); chips.hidden = false;
+            chips.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const have = K.listOf(f.tags.value), at = have.indexOf(b.textContent); if (at >= 0) have.splice(at, 1); else have.push(b.textContent); f.tags.value = have.join(", "); fire(f.tags); });
+            f.tags.addEventListener("input", paint); paint();
           }
-          const s = el("select"); stages().forEach(o => { const op = el("option"); op.value = o[0]; op.textContent = o[1]; s.appendChild(op); });
-          s.value = note ? note.status : "seed"; if (s.selectedIndex < 0) s.selectedIndex = 0;
-          f.status = field("How far along it is", s);
-          f.summary = field("One line that shows in lists. Optional. Without it, the first words of the note are used.", box("text", String(m.summary || "")));
+          f.summary = $("#n-summary", form); f.summary.value = String(m.summary || "");
+          f.draft = $("#n-draft", form); f.draft.checked = String(m.draft) === "true";
         }
-        // the text, with the same writing help as a post, and a look at how it will read
-        const holder = el("div", "blocks"), t = area(parsed.body.replace(/\s+$/, "")), lookBtn = el("button", "linkish blocks-look", "Show how it will look"), lookAt = el("div", "reader blocks-view"), count = el("p", "n-count");
-        t.classList.add("long"); t.spellcheck = true; smart(t);
+        // the text, with the same writing help as a post
+        smart(t); f.text = t;
+        $("#n-tools", form).replaceWith(toolbar(t, { links: true }).bar);
+        $(".c-hint", form).insertAdjacentElement("afterend", fmtHelp());
+        t.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "s") { e.preventDefault(); saveNote(); } });
+        // beside it, how it will read. Under it, how long it is, which notes it links to, and which names have no note yet.
         const there = id => notes.find(x => idOf(x) === id && x !== note);
         const known = id => (there(id) ? "#" : "");          // a link to a note that is there, or to one that is not written yet
-        const paint = () => { lookAt.innerHTML = '<div class="body s-body">' + K.renderText(t.value, known).html + "</div>"; };
-        // under the text: how long it is, which notes it links to, and which names have no note yet
-        const tell = () => {
+        const pTitle = $("#n-p-title", form), pMeta = $("#n-p-meta", form), pBody = $("#n-p-body", form), count = $("#n-count", form);
+        const paint = () => {
+          pTitle.textContent = about ? "About" : f.title.value.trim() || "Title";
+          pMeta.textContent = about ? "" : [DAY.test(f.date.value) ? B.niceDate(f.date.value) : "", f.status.value ? label(f.status.value) : ""].filter(Boolean).join(" · ");
+          pBody.innerHTML = K.renderText(t.value, known).html || "<p>Your words show up here as you write.</p>";
           const out = K.linksOf(t.value), have = out.filter(l => there(l.id)).map(l => there(l.id).title), miss = out.filter(l => !there(l.id)).map(l => l.name);
           count.textContent = [plural(words(K.plain(t.value)), "word", "words"), have.length ? "Links to " + have.join(", ") : "No links to other notes yet", miss.length ? "Not written yet: " + miss.join(", ") : ""].filter(Boolean).join(". ") + ".";
         };
-        lookBtn.type = "button"; lookAt.hidden = true;
-        lookBtn.addEventListener("click", e => { e.preventDefault(); lookAt.hidden = !lookAt.hidden; lookBtn.textContent = lookAt.hidden ? "Show how it will look" : "Hide it"; if (!lookAt.hidden) paint(); });
-        t.addEventListener("input", () => { tell(); if (!lookAt.hidden) paint(); });
-        lookAt.addEventListener("click", e => e.preventDefault());          // inside a label, a click on the look must not jump to the text box, and its links lead nowhere here
-        holder.append(t, count, lookBtn, lookAt, fmtHelp());
-        field(about ? "The About page. Links to notes work in it." : "The note. Link to another note with [[its name]]. A name that has no note yet is allowed.", holder);
-        f.text = t; tell();
-        if (!about) { const c = el("label", "check"); f.draft = box("checkbox", ""); f.draft.checked = String(m.draft) === "true"; c.append(f.draft, el("span", "", "Keep it off the site for now")); form.appendChild(c); }
+        composer.addEventListener("input", paint); composer.addEventListener("change", paint);
+        pBody.addEventListener("click", e => e.preventDefault());          // its links lead nowhere here
+        paint(); look.first();
         // the notes that link to this one: each can be opened from here
         if (note && web.ins.get(note) && web.ins.get(note).length) {
           linked.innerHTML = '<h3 class="group-h">Linked from</h3><p class="desk-note">The notes that link to this one. A new title would break these links.</p><ul class="e-list">' +
@@ -1030,7 +1100,7 @@ export function install(B) {
         delBtn.hidden = !note; saveBtn.hidden = false;
         sayAt.textContent = ""; foot.classList.remove("due");
         show("edit");
-        requestAnimationFrame(() => { $$("textarea", form).forEach(grow); (f.title && !note ? (title ? t : f.title) : t).focus(); });
+        requestAnimationFrame(() => { if (f.title) grow(f.title); (f.title && !note && !title ? f.title : t).focus({ preventScroll: true }); });
       }
       async function openFile(n) {
         const path = n === "about" ? K.ABOUT : n.path;
@@ -1098,7 +1168,7 @@ export function install(B) {
           H("The stages of a note"), N("A note says how far along it is. These are the names of the three stages, on the site and here."),
           T("stages", "", { type: "object", fields: [T("seed", "The first stage. Its mark is a ring."), T("growing", "The second. Its mark is half a dot."), T("settled", "The third. Its mark is a full dot.")] })] }, data);
         view = "options"; cur = null; dirty = false;
-        form.innerHTML = ""; linked.innerHTML = ""; form.appendChild(opts.node);
+        form.className = "form"; edit.dataset.kind = "options"; form.innerHTML = ""; linked.innerHTML = ""; form.appendChild(opts.node);
         mode.textContent = "Options"; delBtn.hidden = true; saveBtn.hidden = false;
         sayAt.textContent = ""; foot.classList.remove("due");
         show("edit");
@@ -1157,13 +1227,12 @@ export function install(B) {
         '<div class="p-list" id="p-list"><p class="c-msg" id="p-msg" role="status"></p><div id="entries"></div></div>' +
         '<div class="p-edit" id="p-edit" hidden>' +
         '<div class="c-bar"><button class="linkish c-back" type="button" id="p-back">All posts</button><p class="c-mode" id="c-mode"></p>' +
-        '<span class="c-views" role="group" aria-label="How the post is shown"><button type="button" data-view="write">Write</button><button type="button" data-view="both">Side by side</button><button type="button" data-view="read">Read</button></span>' +
-        '<button class="linkish" type="button" id="c-focus" aria-pressed="false">Focus</button>' +
+        WAYS("c-focus") +
         '<span class="c-io"><button class="linkish" type="button" id="c-import">Bring in a note</button><input type="file" id="c-note" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden><button class="linkish" type="button" id="c-export">Save as a note</button></span></div>' +
         '<div class="composer" data-view="both"><div class="sheet">' +
         '<textarea class="c-title" id="c-title" rows="1" placeholder="Title" aria-label="Title"></textarea>' +
         '<div class="c-row"><label>Date <input id="c-date" type="date" aria-label="Date"></label><label>Topic <select id="c-topic" aria-label="Topic"></select></label><span id="c-count"></span><span id="c-kept"></span></div>' +
-        '<div class="c-tools" role="toolbar" aria-label="Formatting">' + ["Bold", "Italic", "Mark", "Link", "Heading", "List", "Quote", "Code", "Table", "Note", "Footnote", "Picture"].map(t => '<button class="linkish" type="button" data-tool="' + t + '">' + t + "</button>").join("") + '<input type="file" id="c-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden></div>' +
+        '<div id="c-tools"></div><input type="file" id="c-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>' +
         '<p class="c-hint">Type <kbd>/</kbd> on a new line to put something in. A picture can be pasted or dropped into the text.</p>' +
         '<textarea class="c-text" id="c-text" aria-label="The post" placeholder="' + PROMPTS[Math.floor(Date.now() / 864e5) % PROMPTS.length] + '"></textarea>' +
         '<label><span class="lab">One line under the title in the list of posts. Optional. A draft with this line shows on the Blog page under Half written.</span><input id="c-teaser" type="text" autocomplete="off"></label>' +
@@ -1271,24 +1340,10 @@ export function install(B) {
       title.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); text.focus(); } });
       title.addEventListener("input", () => { if (/\n/.test(title.value)) title.value = title.value.replace(/\s*\n\s*/g, " "); });
 
-      /* formatting */
-      function wrap(before, after, filler) {
-        const a = text.selectionStart, b = text.selectionEnd, sel = text.value.slice(a, b) || filler;
-        text.setRangeText(before + sel + after, a, b, "end");
-        text.setSelectionRange(a + before.length, a + before.length + sel.length);
-        text.focus(); text.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-      function prefix(mark) {
-        const v = text.value, a = v.lastIndexOf("\n", text.selectionStart - 1) + 1, b = text.selectionEnd;
-        const block = v.slice(a, b).split("\n").map(l => mark + l).join("\n");
-        text.setRangeText(block, a, b, "end"); text.focus(); text.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-      function insert(s) { text.setRangeText(s, text.selectionStart, text.selectionEnd, "end"); text.focus(); text.dispatchEvent(new Event("input", { bubbles: true })); }
-      const TOOL = { Bold: () => wrap("**", "**", "bold"), Italic: () => wrap("*", "*", "italic"), Link: () => wrap("[", "](https://)", "words"), Heading: () => prefix("# "), List: () => prefix("- "), Quote: () => prefix("> "), Picture: () => $("#c-file", panel).click(),
-        Mark: () => wrap("==", "==", "marked"), Code: () => wrap("\n```python\n", "\n```\n", "print(1)"), Table: () => insert("\n| Model | Shift |\n| --- | ---: |\n| A | 0.03 |\n: What the table shows.\n"), Note: () => insert("\n> [!NOTE]\n> The note.\n"),
-        Footnote: () => { let n = 1; while (text.value.indexOf("[^" + n + "]") >= 0) n++; insert("[^" + n + "]"); const at = text.selectionStart, v = text.value; text.setRangeText("\n\n[^" + n + "]: The note.\n", v.replace(/\s*$/, "").length, v.length, "preserve"); text.setSelectionRange(at, at); text.dispatchEvent(new Event("input", { bubbles: true })); } };
+      /* formatting: the buttons, and the shortcuts to save */
+      const tools = toolbar(text, { picture: () => $("#c-file", panel).click() }), insert = tools.insert;
+      $("#c-tools", panel).replaceWith(tools.bar);
       $(".c-hint", panel).insertAdjacentElement("afterend", fmtHelp());
-      $(".c-tools", panel).addEventListener("click", e => { const b = e.target.closest("button[data-tool]"); if (b) TOOL[b.dataset.tool](); });
       text.addEventListener("keydown", e => {
         if (!(e.ctrlKey || e.metaKey)) return;
         const k = e.key.toLowerCase();
@@ -1394,24 +1449,8 @@ export function install(B) {
       /* writing help: the "/" menu, lists that carry on, pictures pasted or dropped in */
       const pen = smart(text, { picture: () => $("#c-file", panel).click(), addPicture: addPicture, note: bringIn });
       /* three views of the entry, and a focus view with nothing but the text */
-      const composer = $(".composer", panel), views = $(".c-views", panel), focusBtn = $("#c-focus", panel);
-      function view(v, keepIt) {
-        composer.dataset.view = v; $$("button", views).forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v ? "true" : "false"));
-        if (keepIt) { try { localStorage.setItem("desk-view", v); } catch (e) { /* storage is optional */ } }
-        grow(text); grow(title);
-      }
-      views.addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (b) view(b.dataset.view, true); });
-      let first = "both"; try { first = localStorage.getItem("desk-view") || "both"; } catch (e) { /* storage is optional */ }
-      if (["write", "both", "read"].indexOf(first) < 0) first = "both";
-      if (first === "both" && window.matchMedia && matchMedia("(max-width:1020px)").matches) first = "write";          // a narrow screen has no room for two columns
-      view(first);
-      const focusOn = () => document.documentElement.classList.contains("desk-focus");
-      function focus(on) {
-        document.documentElement.classList.toggle("desk-focus", on); focusBtn.textContent = on ? "Leave focus" : "Focus"; focusBtn.setAttribute("aria-pressed", on ? "true" : "false");
-        grow(text); grow(title); if (on) { window.scrollTo(0, 0); (title.value ? text : title).focus(); }
-      }
-      focusBtn.addEventListener("click", () => focus(!focusOn()));
-      document.addEventListener("keydown", e => { if (e.key === "Escape" && focusOn()) focus(false); });
+      const composer = $(".composer", panel), look = ways($("#p-edit .c-bar", panel), () => ({ composer: composer, title: title, text: text }));
+      look.first();
       /* a note from somewhere else comes in, and an entry goes out as a note */
       function bringIn(file) {
         const go = () => {
@@ -1420,7 +1459,7 @@ export function install(B) {
           fr.onload = () => {
             const n = noteIn(file.name, fr.result);
             fill({ title: n.title, date: n.date || today(), text: n.text, teaser: n.teaser, topic: n.topic, draft: true });
-            dirty = true; keep(); if (composer.dataset.view === "read") view("write");
+            dirty = true; keep(); if (composer.dataset.view === "read") look.view("write");
             say(msg, "Brought in as a new entry. Read it through, then publish." + (n.pics.length ? " It names " + n.pics.length + (n.pics.length === 1 ? " picture" : " pictures") + ". Add them with Picture, where the marked lines are." : ""), true);
             title.scrollIntoView({ block: "center" });
           };
@@ -1446,7 +1485,7 @@ export function install(B) {
       /* the list of posts, or one post being written: one of the two shows */
       const listBox = $("#p-list", panel), editBox = $("#p-edit", panel), lmsg = $("#p-msg", panel), act = $("#act-diary", root);
       function show(m) {
-        if (m !== "edit" && focusOn()) focus(false);
+        if (m !== "edit" && look.on()) look.focus(false);
         listBox.hidden = m !== "list"; editBox.hidden = m !== "edit"; root.dataset.edit = m === "edit" ? "1" : "";
         if (m === "edit") { grow(text); grow(title); } else lmsg.textContent = "";
       }
