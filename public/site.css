@@ -1798,3 +1798,53 @@ html:not(.in-desk) main,html.reading:not(.in-desk) main{max-width:740px}
 #z .sb-crumb a,#z .sb-crumb a:visited{color:var(--dim);text-decoration:none}
 #z .sb-crumb a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair)}
 .s-code .l{min-height:1.6em}
+
+/* ================= reading beside the panel =================
+   The text starts a fixed step from the panel, so the eye goes from the list of notes straight into the note,
+   instead of crossing an empty field to a column in the middle. 15px text, and headings that stand out from it. */
+#z-top .s-name{font-size:15px}
+#z-top nav,#z-top nav a,#z-top nav a.s2{font-size:13.5px}
+#z-list > h1,.z-art h1,.reader h1,#view-programs h1,#view-cv h1{margin:0 0 6px !important;font-size:26px !important;line-height:1.2 !important}
+#z-list .z-art > .sb-crumb{font-size:12.5px}
+.z-lede,.a-role,.h-what,#z-home > .h-what{font-size:14.5px}
+.z-meta{font-size:13px}
+.s-body p,.s-body li,.reader .body p,.reader .body li,.reader .body blockquote{font-size:calc(15px*var(--rs,1));line-height:1.7}
+.s-body p,.reader .body p,.s-body ul,.s-body ol,.reader .body ul,.reader .body ol{margin-bottom:1em}
+.s-body h2,.reader .body h2{margin:2.1em 0 .5em;font-size:calc(18px*var(--rs,1)) !important;line-height:1.3 !important}
+.s-body h3,.reader .body h3{margin:1.7em 0 .4em;font-size:calc(15.5px*var(--rs,1)) !important}
+.s-body > :first-child{margin-top:22px}
+.s-code{margin-bottom:1.3em}
+.s-code pre{font-size:13px}
+.s-code figcaption{font-size:12px}
+.s-table{margin-bottom:1.3em}
+.s-table table{font-size:13.5px}
+.s-table figcaption,.s-figure figcaption{font-size:12.5px}
+.s-call{margin-bottom:1.3em}
+.s-head h2{font-size:14px}
+.s-head a{font-size:13px}
+.s-log a{grid-template-columns:86px minmax(0,1fr);padding:10px 0 11px}
+.s-log time{font-size:12px}
+.s-log .s-t{font-size:15.5px}
+.s-log .s-l{font-size:13.5px}
+.sb-side,.sb-side .s-toc li button{font-size:13px}
+footer{font-size:13px}
+.sb-nav,.sb-find input,.sb-menu{font-size:13.5px}
+#z .sb-links details ul a{font-size:13px}
+.sb-links summary{font-size:13.5px}
+@media (max-width:760px){ .s-body p,.s-body li,.reader .body p,.reader .body li{font-size:calc(16px*var(--rs,1))} }
+
+@media (min-width:1100px){
+  html:has(.sb-nav):not(.in-desk) main{padding:0 48px 32px 64px}
+  html:has(.sb-nav) #z-list,html:has(.sb-nav) #z-home{max-width:720px;margin:0}
+  html:has(.sb-nav) footer{max-width:720px;margin:0}
+  html:has(.sb-nav) #z-top nav a{font-size:13px}
+  /* until there is room beside the text, a note's links stand under it */
+  .sb-art > .sb-side{position:static;width:auto;margin-top:40px}
+  .sb-side > div{position:static;max-height:none}
+  .sb-side .s-toc{display:none}
+}
+@media (min-width:1360px){
+  .sb-art > .sb-side{position:absolute;top:34px;bottom:0;left:calc(100% + 56px);width:190px;margin:0}
+  .sb-side > div{position:sticky;top:34px;max-height:calc(100vh - 68px)}
+  .sb-side .s-toc{display:block}
+}
