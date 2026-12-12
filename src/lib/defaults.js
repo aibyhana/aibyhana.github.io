@@ -14,7 +14,7 @@ export const WORDS = {
   brain: "Second brain", garden: "Garden", flip: "Flip", write: "Settings", skip: "Skip to the page", copyright: "© {year} {name}.", portrait: "A pixel portrait of {name}", photo: "A photo of {name}"
 };
 export const CLOCK = { place: "", zone: "UTC", line: "It's {time} in {place}.", asleep: "", run: "", weekend: "", work: "", evening: "", morning: "" };
-export const LOOK = { paper: "#fdfcf8", font: "karla", flipped: false, nav: true, side: "none", feed: "tiles", pop: "#ffe45c", robot: false, plants: false, inkPicker: true, plant: true };
+export const LOOK = { paper: "#fdfcf8", font: "karla", flipped: false, nav: true, side: "none", feed: "tiles", pop: "#ffe45c", robot: false, plants: false, inkPicker: true };
 export const PAGES = ["research", "programs", "blog", "cv"];          // the parts of the home page that have a page of their own
 export const HOME = [["research", "left"], ["programs", "left"], ["now", "right"], ["blog", "right"], ["cv", "right"], ["hello", "right"]].map(p => ({ key: p[0], col: p[1], show: true }));
 // the fonts to choose from. Each sets the face and the overall size that suits it.

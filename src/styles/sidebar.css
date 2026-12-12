@@ -1,4 +1,4 @@
-/* ================= the column on the left: the name, the pages, search, the ways in, the topics, the plant ================= */
+/* ================= the column on the left: the name, the pages, search, the ways in, the topics, the picture ================= */
 .s-name{color:var(--ink);font-size:var(--fs-base);font-weight:600;line-height:1.3;text-decoration:none}
 .s-name:hover{text-decoration:none}
 #z-top nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--sp-3);font-size:var(--fs-sm);line-height:1.4}
@@ -58,19 +58,11 @@
   .sb-links > ul,.sb-links details{break-inside:avoid}
 }
 
-/* the plant at the foot of the column. It grows with the notes. */
-.sb-plant{display:none;margin:0}
-@media (min-width:1100px){ .sb-plant{display:block;margin-top:auto;padding-top:var(--sp-5)} }
-.sb-plant pre{margin:0;padding:0;border:0;background:none;font:400 8px/1.1 var(--mono);font-variant-ligatures:none;white-space:pre}
-.sb-leaves{color:var(--leaf)}
-.sb-pot{color:var(--dim)}
-
-/* the picture at the foot of the column, under the plant: a night garden in pixels.
+/* the picture at the foot of the column: a night garden in pixels.
    The file is only a mask of where the glow and the ground are; the colours come from the tokens. */
 .z-pic{display:none;margin:0}
 @media (min-width:1100px){
   .z-pic{display:block;margin-top:auto;padding-top:var(--sp-5)}
-  .sb-plant + .z-pic{margin-top:var(--sp-3);padding-top:0}
   .z-pic span{position:relative;display:block;width:200px;height:200px;border-radius:var(--r);background:var(--pic-sky);overflow:hidden}
   .z-pic span::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--pic-top),var(--pic-bottom));-webkit-mask:url("/images/night-garden-mask.png") center/100% 100% no-repeat;mask:url("/images/night-garden-mask.png") center/100% 100% no-repeat}
 }

@@ -3,16 +3,13 @@
 // Every function takes the site object and the brain from brain.js, and returns a page for the layout.
 import { esc, attr, niceDate } from "./html.js";
 import { renderNote, renderText, graphOf, slug, tagPills } from "./brain.js";
-import { plantHtml } from "./plant.js";
 
 const HOME = "/brain/";
 // How the second brain shows is hers to set, in Settings under Second brain, Options. It is kept in site.json under "brain".
 // Every page asks for the options first. The names of the three stages of a note are among them.
 let OPT = null;
-let PLANT = true;          // the small plant at the foot of the column. Off in Settings, Appearance.
 function options(SITE) {
   const o = SITE.brain || {}, s = o.stages || {};
-  PLANT = !SITE.look || SITE.look.plant !== false;
   return (OPT = { intro: o.intro, map: o.map === true, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
     stages: { seed: s.seed || "A first thought", growing: s.growing || "Still growing", settled: s.settled || "Settled" } });
 }
@@ -47,7 +44,7 @@ function sub(B, at) {
     link("graph", HOME + "graph/", "Graph") + link("about", HOME + "about/", "About") + "</ul>" +
     groups.map(g => "<details" + ((at.topic && at.topic === g.id) || g.notes.some(n => n.id === at.note) ? " open" : "") + "><summary>" + esc(g.name) + "<span>" + g.notes.length + "</span></summary><ul>" +
       g.notes.map(n => '<li><a href="' + attr(n.href) + '"' + (n.id === at.note ? ' class="on" aria-current="page"' : "") + ">" + esc(n.title) + "</a></li>").join("") + "</ul></details>").join("") +
-    "</div></div>" + (PLANT ? plantHtml(B.notes.length) : "");
+    "</div></div>";
 }
 // the same column for pages outside the second brain that list its notes, like the home page
 export const brainNav = (B, at, SITE) => { if (SITE) options(SITE); return sub(B, at || {}); };
