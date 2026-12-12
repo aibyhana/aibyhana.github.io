@@ -213,6 +213,61 @@ html.in-desk main{max-width:calc(var(--u)*83.125);padding:0 clamp(20px,5vw,48px)
 .c-preview .reader > .meta{margin-bottom:calc(var(--u)*1.375) !important}
 .c-preview .reader .s-size{display:none}
 .p-edit .c-foot{margin-top:calc(var(--u)*1.5)}
+/* the live text box (src/scripts/live-editor.js): Markdown that looks the way it will read.
+   The signs show only on the line the caret is on. The textarea it stands in for stays hidden. */
+.desk textarea.live-src{position:absolute !important;width:1px !important;height:1px !important;min-height:0 !important;margin:0 !important;padding:0 !important;border:0 !important;opacity:0;pointer-events:none;overflow:hidden;clip-path:inset(50%)}
+.desk .cm-editor.live{color:var(--ink);background:var(--paper);font:400 15px/1.65 var(--font)}
+.desk .cm-editor.live.cm-focused{outline:0}
+.desk .cm-editor.live .cm-scroller{font:inherit;line-height:inherit}
+.desk .cm-editor.live .cm-content{padding:0;caret-color:var(--ink)}
+.desk .cm-editor.live .cm-line{padding:0}
+.desk .cm-editor.live .cm-placeholder{color:var(--faint);font-style:italic}
+.desk .cm-editor.live ::selection,.desk .cm-editor.live .cm-line::selection{background:color-mix(in srgb,var(--pop,#bfe9a8) 55%,var(--paper))}
+/* the post: no box, the words sit on the page under the title */
+.desk .cm-editor.live.c-text{margin-top:calc(var(--u)*0.875);font-size:calc(var(--u)*1.2375);line-height:1.75}
+.desk .cm-editor.live.c-text .cm-content{min-height:16em}
+html.desk-focus .desk .cm-editor.live.c-text{font-size:calc(var(--u)*1.375)}
+html.desk-focus .desk .cm-editor.live.c-text .cm-content{min-height:60vh}
+/* a note, and the long texts of the pages: a box like the other fields */
+.desk .cm-editor.live.long{max-height:70vh;border:1px solid var(--edge);border-radius:var(--rad);transition:border-color .15s,box-shadow .15s}
+.desk .cm-editor.live.long:hover{border-color:var(--soft)}
+.desk .cm-editor.live.long.cm-focused{border-color:var(--ink);box-shadow:0 0 0 3px var(--s-mark)}
+.desk .cm-editor.live.long .cm-scroller{overflow:auto}
+.desk .cm-editor.live.long .cm-content{min-height:calc(var(--u)*16.25);padding:12px 16px 14px}
+/* how each kind of text looks: as on the site */
+.cm-editor.live .md-h{font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.cm-editor.live .md-h1{padding-top:.55em !important;font-size:1.55em;letter-spacing:-.02em}
+.cm-editor.live .md-h2{padding-top:.5em !important;font-size:1.3em}
+.cm-editor.live .md-h3{padding-top:.4em !important;font-size:1.12em}
+.cm-editor.live .md-h4,.cm-editor.live .md-h5,.cm-editor.live .md-h6{padding-top:.3em !important;font-size:1em}
+.cm-editor.live .md-b{font-weight:700}
+.cm-editor.live .md-i{font-style:italic}
+.cm-editor.live .md-s{color:var(--dim);text-decoration:line-through}
+.cm-editor.live .md-hl{padding:0 .04em;background:var(--hl-band)}
+.cm-editor.live .md-code{padding:.08em .32em;border-radius:4px;background:var(--wash);font:400 .86em/1.4 var(--mono)}
+.cm-editor.live .md-link{color:var(--leaf);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,var(--leaf) 45%,var(--paper))}
+.cm-editor.live .md-url{color:var(--faint);text-decoration:none}
+.cm-editor.live .md-sign{color:var(--faint);font-weight:400;font-style:normal}
+.cm-editor.live .md-fn{color:var(--leaf);font-size:.75em;vertical-align:.4em}
+.cm-editor.live .md-math{color:var(--leaf);font:400 .88em var(--mono)}
+.cm-editor.live .md-quote{padding-left:16px !important;border-left:3px solid var(--line-strong);color:var(--dim);font-style:italic}
+.cm-editor.live .md-callout{border-left-color:var(--leaf);background:var(--wash);color:var(--ink);font-style:normal}
+.cm-editor.live .md-callout-t{padding:.05em .35em;border-radius:4px;background:var(--hl);font-size:.82em;font-weight:600;letter-spacing:.02em}
+.cm-editor.live .md-dot{display:inline-block;color:var(--leaf);font-weight:700}
+.cm-editor.live .md-lm{color:var(--leaf)}
+.cm-editor.live .md-indent{letter-spacing:.5em}
+.cm-editor.live .md-box{display:inline-block;box-sizing:border-box;width:.86em;height:.86em;margin-right:.1em;border:1.5px solid var(--leaf);border-radius:3px;vertical-align:-.06em;cursor:pointer}
+.cm-editor.live .md-box.on{background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2 4.2 7.4 8.2 2.8' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") center/90% no-repeat}
+.cm-editor.live .md-done{color:var(--faint)}
+.cm-editor.live .md-rule{display:inline-block;width:100%;height:1px;background:var(--line-strong);vertical-align:middle}
+.cm-editor.live .md-pre{padding:0 14px !important;background:var(--c-bg);color:var(--c-fg);caret-color:var(--c-fg);font:400 13px/1.6 var(--mono)}
+.cm-editor.live .md-pre-a{padding-top:9px !important;border-radius:8px 8px 0 0}
+.cm-editor.live .md-pre-b{padding-bottom:9px !important;border-radius:0 0 8px 8px}
+.cm-editor.live .md-pre-a.md-pre-b{border-radius:8px}
+.cm-editor.live .md-fence,.cm-editor.live .md-pre .md-sign{color:var(--c-com)}
+.cm-editor.live .md-pre .md-code{padding:0;border-radius:0;background:none;font:inherit}
+.cm-editor.live .md-table,.cm-editor.live .md-fold,.cm-editor.live .md-raw{font:400 13px/1.7 var(--mono)}
+.cm-editor.live .md-fold,.cm-editor.live .md-raw{color:var(--dim)}
 /* the menu that opens on "/" */
 .slash{position:fixed;z-index:60;min-width:calc(var(--u)*15);max-height:calc(var(--u)*18.25);overflow:auto;padding:calc(var(--u)*0.3125);border:1px solid var(--edge);border-radius:calc(var(--u)*0.75);background:var(--paper);box-shadow:0 calc(var(--u)*0.75) calc(var(--u)*2) calc(var(--u)*-0.75) color-mix(in srgb,var(--ink) 45%,transparent)}
 .slash button{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*1.25);width:100%;padding:calc(var(--u)*0.3438) calc(var(--u)*0.625) calc(var(--u)*0.375);border:0;border-radius:calc(var(--u)*0.4375);background:none;color:var(--ink);font:400 calc(var(--u)*0.9968)/1.3 var(--ui);text-align:left;cursor:pointer}
@@ -282,6 +337,8 @@ html.desk-focus .desk textarea.c-text{min-height:60vh;font-size:calc(var(--u)*1.
   .desk{grid-template-columns:248px minmax(0,1fr);column-gap:64px;font-size:14px}
   .set-side{height:100vh;padding:20px 18px 20px 22px;border-right:1px solid var(--hair);background:var(--panel)}
   .set-main{max-width:760px;padding-top:34px}
+  html.desk-focus .set-main{max-width:none}          /* focus: the post in the middle of the page */
+  html.desk-focus main{padding-left:48px}
 }
 .set-brand a{font:600 15px/1.2 var(--font);letter-spacing:0}
 .set-title{margin:3px 0 22px;font-size:12.5px}
