@@ -118,8 +118,8 @@
     "readPaper": ""
   },
   "look": {
-    "paper": "#f5f9f2",
-    "font": "lora",
+    "paper": "#eef5e9",
+    "font": "times",
     "flipped": false,
     "nav": true,
     "side": "none",

@@ -1,16 +1,16 @@
 /* ================= components: the parts that many pages share ================= */
 
 /* ---- the top of a page: a small path, the title, a line under it, then the date and such ---- */
-#z-list > h1,.z-art h1,.reader h1,.view h1{margin:0 0 6px;font-size:var(--fs-xl);font-weight:400;line-height:1.2;letter-spacing:-.01em}
+#z-list > h1,.z-art h1,.reader h1,.view h1{margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--rule);font-size:var(--fs-xl);font-weight:400;line-height:1.2}
 .z-lede,.s-lede,.a-role,.cv-id,.h-what{max-width:none;margin:0 0 var(--sp-5);font-size:var(--fs-base);line-height:1.55;color:var(--dim)}
 .z-art .s-lede{margin-bottom:var(--sp-2)}
 .z-crumb,.sb-crumb{display:flex;flex-wrap:wrap;gap:0 6px;margin:0 0 6px;font-size:var(--fs-xs);line-height:1.4;color:var(--dim)}
-.z-crumb a,.sb-crumb a{color:var(--dim);text-decoration:none}
-.z-crumb a:hover,.sb-crumb a:hover{color:var(--ink);text-decoration:underline}
+.z-crumb a,.sb-crumb a{color:var(--link);text-decoration:underline;text-underline-offset:.18em}
+.z-crumb a:hover,.sb-crumb a:hover{color:var(--link-hover)}
 .z-crumb .s-home{display:none}
 .z-meta,.reader .meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-4);margin:0 0 var(--sp-5);font-size:13px;color:var(--dim)}
-.z-meta a{color:var(--ink);text-decoration:none}
-.z-meta a:hover{text-decoration:underline}
+.z-meta a{color:var(--link)}
+.z-meta a:hover{color:var(--link-hover)}
 .s-size{display:inline-flex;gap:var(--sp-2);margin-left:auto}
 .s-size button{padding:0 2px;border:0;background:none;color:var(--dim);font-size:var(--fs-xs);cursor:pointer}
 .s-size button:hover{color:var(--ink)}
@@ -52,8 +52,9 @@
 .s-log time{font-size:var(--fs-xs);color:var(--dim);font-variant-numeric:tabular-nums}
 .s-when .s-k{display:block;margin-top:2px;font-size:var(--fs-xs);color:var(--dim)}
 .s-t{display:block;font-weight:400}
-.s-log .s-t{font-size:var(--fs-md);line-height:1.35;color:var(--ink)}
-.s-log .s-t > span{background:linear-gradient(transparent 50%,var(--hl) 50% 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.s-log .s-t{font-size:var(--fs-md);line-height:1.35;color:var(--link)}
+.s-log .s-t > span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 0/0% 100%;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.s-log a:hover .s-t{color:var(--link-hover)}
 .s-log a:hover .s-t > span,.s-log a:focus-visible .s-t > span{background-size:100% 100%}
 .s-l{display:block;margin-top:2px;font-size:var(--fs-sm);line-height:1.5;color:var(--dim)}
 .s-log .s-t:has(> .s-dot){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline}
@@ -67,7 +68,9 @@
 /* ---- research: a plate for each project, two in a row ---- */
 .s-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-6) var(--sp-5)}
 .s-card{display:block;text-decoration:none}
-.s-card .s-t{margin-top:var(--sp-3);font-size:var(--fs-md);line-height:1.35}
+.s-card .s-t{margin-top:var(--sp-3);font-size:var(--fs-md);line-height:1.35;color:var(--link)}
+.s-card .s-t > span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.s-card .s-l,.s-card .s-m{color:var(--dim)}
 .s-card:hover .s-t > span{background:var(--hl-band)}
 .s-card .s-l{font-size:var(--fs-sm)}
 .s-m{display:block;margin-top:var(--sp-1);font-size:var(--fs-xs);color:var(--dim)}
@@ -75,7 +78,7 @@
 @media (max-width:560px){ .s-grid{grid-template-columns:minmax(0,1fr)} }
 
 /* ---- drawings: in a plate, or on top of a project ---- */
-.s-fig,.z-fig{display:block;border-radius:var(--r);background:var(--panel);overflow:hidden}
+.s-fig,.z-fig{display:block;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--panel);overflow:hidden}
 .s-fig{aspect-ratio:16/10.4}
 .s-fig svg{display:block;width:100%;height:100%}
 .z-fig{margin:0 0 var(--sp-5);padding:var(--sp-4) var(--sp-5)}
@@ -97,8 +100,8 @@
 .z-facts dt{font-size:var(--fs-sm);color:var(--dim)}
 .z-facts dd{margin:0;font-size:var(--fs-base);line-height:1.5}
 .z-next,.pager{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-top:var(--sp-7)}
-.z-next a,.pager a{display:block;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:var(--r);font-size:var(--fs-base);line-height:1.35;text-decoration:none}
-.z-next a:hover,.pager a:hover{border-color:var(--line-strong);background:var(--wash)}
+.z-next a,.pager a{display:block;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line-strong);border-radius:var(--r);font-size:var(--fs-base);line-height:1.35}
+.z-next a:hover,.pager a:hover{border-color:var(--link);background:var(--wash)}
 .z-next em{display:block;margin-bottom:2px;font-size:var(--fs-xs);font-style:normal;color:var(--dim)}
 .pager a:last-child{text-align:right}
 .pager a:only-child{text-align:left}
@@ -133,6 +136,6 @@
 @media (max-width:560px){ .s-form{grid-template-columns:minmax(0,1fr)} }
 
 /* the home page: one line about the site, then the list right under it */
-#z-home > .h-what{margin-bottom:var(--sp-2)}
+#z-home > .h-what{margin-bottom:var(--sp-2);padding-bottom:10px;border-bottom:2px solid var(--rule)}          /* the rule under the top of the page, as under a title */
 .h-feed{padding-top:0}
 .h-more{margin:var(--sp-4) 0 0;font-size:var(--fs-sm)}

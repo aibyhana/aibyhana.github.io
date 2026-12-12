@@ -45,11 +45,12 @@ export function navHtml(SITE, section, sub) {
     (shown(SITE, "hello") && W.contact ? one("contact", PATH.contact, W.contact, true) : "");
   return '<a class="s-name" href="/">' + esc(W.brand || SITE.name) + "</a><nav>" + work + (work && her ? '<i class="s-gap"></i>' : "") + her + "</nav>" + (sub || "");
 }
-export function footHtml(SITE, year) {
+export function footHtml(SITE, year, day) {
   const W = SITE.words;
   return '<div class="perch" id="sill" aria-hidden="true"></div>' +
     '<button class="bot" id="bot" type="button" title="This one lets you switch it off" aria-label="A small robot. Click it to switch it off or on."><span class="bot-says" id="bot-says" aria-hidden="true"></span><span id="bot-body"></span></button>' +
     '<p id="colophon">' + esc(String(W.copyright || "").replace("{year}", year).replace("{name}", SITE.name)) + "</p>" +
+    (day && W.lastUpdated ? '<p id="z-updated">' + esc(String(W.lastUpdated).replace("{date}", niceDate(day))) + "</p>" : "") +
     '<div class="inks" id="inks" role="group" aria-label="Ink colour"></div>' +
     '<div id="z-foot">' + (SITE.look.inkPicker === false ? "" : (SITE.inks.length > 1 ? "<label>" + esc(W.colour || "Colour") + ' <select id="z-ink">' + SITE.inks.map((k, i) => '<option value="' + i + '">' + esc(k.name) + "</option>").join("") + "</select></label>" : "") + '<button type="button" data-zdo="flip">' + esc(W.flip || "Flip") + "</button>") + "</div>";
 }

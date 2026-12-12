@@ -8,7 +8,8 @@ const V = "leaf-2";
 const ICON = '<link rel="icon" href="/favicon.ico?v=' + V + '" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=' + V + '"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=' + V + '">';
 
 // where the font of the site comes from, together with the one for code
-export const fontHref = f => "https://fonts.googleapis.com/css2?family=" + f.css + "&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap";
+// A font that every computer has (Times, Helvetica) needs no file: then only the one for code is fetched.
+export const fontHref = f => "https://fonts.googleapis.com/css2?" + (f.css ? "family=" + f.css + "&" : "") + "family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap";
 
 // Google and Bing answer with AI from what their normal search has read, so robots.txt cannot keep them out.
 // These tags ask instead. For Google the price is that it shows no preview text under the link. Set in Settings, under Pages.
@@ -23,7 +24,7 @@ export function headHtml(SITE, page, FONTS) {
   return '<meta name="description" content="' + attr(about) + '">' + (page.desk ? '<meta name="robots" content="noindex">' : "") + aiTags(SITE) + ICON +
     '<link rel="alternate" type="application/rss+xml" title="' + attr(SITE.name) + '" href="/feed.xml">' +
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
-    (f.css ? '<link rel="stylesheet" id="site-font" href="' + attr(fontHref(f)) + '">' : "");          // the site's own styles come from src/styles, through the layout
+    '<link rel="stylesheet" id="site-font" href="' + attr(fontHref(f)) + '">';          // the site's own styles come from src/styles, through the layout
 }
 // the title in the browser tab
 export const tabTitle = (SITE, page) => page.home || !page.title ? (SITE.title || SITE.name) : page.title + " | " + (SITE.words.brand || SITE.name);
@@ -32,7 +33,7 @@ export const rootClass = (SITE, page) => [page.reading ? "reading" : "", page.ho
 // the colours and the font, set on the page itself so it never shows in the wrong ones first
 export function rootStyle(SITE, FONTS) {
   const f = FONTS[SITE.look.font] || FONTS.karla, k = SITE.inks[0];
-  const v = ["--a:" + k.ink, "--b:" + (k.paper || SITE.look.paper), "--pop:" + (SITE.look.pop || "#ffe45c"), "--font:" + f.stack, "--fs:" + f.size];
+  const v = ["--a:" + k.ink, "--b:" + (k.paper || SITE.look.paper), "--pop:" + (SITE.look.pop || "#ffe45c"), "--font:" + f.stack, "--fs:" + f.size, "--fk:" + (f.scale || 1)];          // --fk: how much larger a font is set, so its small letters are as tall as the others' 
   SITE.inks.filter(x => !x.dark).slice(1, 7).forEach((x, i) => v.push("--c" + (i + 1) + ":" + x.ink));          // her own named colours are the palette
   return v.join(";");
 }

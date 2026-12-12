@@ -11,7 +11,7 @@ export const WORDS = {
   contactMail: "Your mail app has opened with the message. Send it from there.", contactFail: "That did not go through. Please try again in a while.", contactNeed: "Please fill in your name, your email and a message.",
   contactDemo: "This is the preview. Nothing was sent.", contactSubject: "A message from {name}",
   about: "About", aboutTitle: "About me", contactTitle: "Contact me", bookmarks: "Bookmarks", bookmarksTitle: "Bookmarks", allKinds: "All", videoKind: "Video", play: "Play here",
-  brain: "Second brain", garden: "Garden", flip: "Flip", write: "Settings", skip: "Skip to the page", copyright: "© {year} {name}.", portrait: "A pixel portrait of {name}", photo: "A photo of {name}"
+  brain: "Second brain", garden: "Garden", flip: "Flip", write: "Settings", skip: "Skip to the page", copyright: "© {year} {name}.", lastUpdated: "Last updated {date}.", portrait: "A pixel portrait of {name}", photo: "A photo of {name}"
 };
 export const CLOCK = { place: "", zone: "UTC", line: "It's {time} in {place}.", asleep: "", run: "", weekend: "", work: "", evening: "", morning: "" };
 export const LOOK = { paper: "#fdfcf8", font: "karla", flipped: false, nav: true, side: "none", feed: "tiles", pop: "#ffe45c", robot: false, plants: false, inkPicker: true };
@@ -25,5 +25,6 @@ export const FONTS = {
   lora: { name: "Lora, like a paper", css: "Lora:ital,wght@0,400;0,600;0,700;1,400;1,600", stack: '"Lora",Georgia,"Times New Roman",serif', size: ".97" },
   dmsans: { name: "DM Sans with Crimson headings", css: "DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Crimson+Text:ital,wght@0,600;0,700;1,600", stack: '"DM Sans","Helvetica Neue",Helvetica,Arial,sans-serif', size: ".94" },
   cardo: { name: "Cardo", css: "Cardo:ital,wght@0,400;0,700;1,400", stack: '"Cardo",Georgia,"Times New Roman",serif', size: "1" },
-  plain: { name: "Helvetica or Arial", css: "", stack: '"Helvetica Neue",Helvetica,Arial,sans-serif', size: ".89" }
+  plain: { name: "Helvetica or Arial", css: "", stack: '"Helvetica Neue",Helvetica,Arial,sans-serif', size: ".89" },
+  times: { name: "Times, like a web page from the 90s", css: "", stack: '"Times New Roman",Times,"Liberation Serif",serif', size: "1", scale: "1.08" }
 };
