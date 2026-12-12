@@ -1864,3 +1864,29 @@ html.neg{--leaf:#93c983}
 .sb-plant pre{margin:0;padding:0;background:none;border:0;font:400 12.5px/1.15 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none;white-space:pre}
 .sb-leaves{color:var(--leaf)}
 .sb-pot{color:var(--dim)}
+
+/* code in the garden's colours: a pale green block, deep greens for the words of the language,
+   olive for text in quotes, bark brown for numbers, teal for types, grey green for comments */
+.s-code{--d-bg:#e8f0e2;--d-bar:#dce7d4;--d-fg:#1f2e23;--d-line:#c3d4ba;--d-com:#7b907d;--d-cyan:#2d7469;--d-green:#2f7d3b;--d-orange:#9a5f22;--d-pink:#1f5e34;--d-purple:#7a5a1e;--d-yellow:#5f7a12}
+html.neg .s-code{--d-bg:#17211a;--d-bar:#121a14;--d-fg:#dbe8d6;--d-line:#2c3d30;--d-com:#71877a;--d-cyan:#7fc9b8;--d-green:#9bd88a;--d-orange:#e0b37a;--d-pink:#8fd19e;--d-purple:#d6c07a;--d-yellow:#c4d98a}
+.s-code figcaption{color:var(--d-com)}
+.s-code .k{font-weight:600}
+.s-copy:hover{background:var(--d-line)}
+
+/* a much smaller plant */
+.sb-plant pre{font-size:8px;line-height:1.1}
+@media (min-width:1100px){ html:has(.sb-nav) .sb-plant{padding-top:20px} }
+
+/* every page in the same frame: a project or a post starts at the same edge as a note, with the same small path over its title */
+html:has(.sb-nav) .z-art,html:has(.sb-nav) .reader{margin-left:0;margin-right:0;max-width:none}
+html:has(.sb-nav) #z-list > .z-crumb.back-to{position:static;display:block;margin:0 0 6px;padding:0;border:0;background:none;font-size:12.5px;line-height:1.4;color:var(--dim)}
+html:has(.sb-nav) #z-list > .z-crumb.back-to a{color:var(--dim);text-decoration:none}
+html:has(.sb-nav) #z-list > .z-crumb.back-to a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair)}
+html:has(.sb-nav) #z-list > .z-crumb.back-to .s-home{display:none}
+html:has(.sb-nav) #z-list > .z-crumb.back-to a::before{content:none}
+html:has(.sb-nav) #z-list > .z-crumb.back-to{box-shadow:none;border-bottom:0}
+html:has(.sb-nav) #z-list > .z-crumb.back-to::after,html:has(.sb-nav) #z-list > .z-crumb.back-to::before{content:none;display:none}
+
+/* code in a dark green block: deep forest behind, pale green text, the language's words in mint,
+   functions in a soft lime, text in quotes in wheat, numbers and True/False in bark, types in sea green */
+.s-code,html.neg .s-code{--d-bg:#1b2a20;--d-bar:#15221a;--d-fg:#dfeadb;--d-line:#2f4636;--d-com:#7f978a;--d-cyan:#86cdbd;--d-green:#c3e08a;--d-orange:#e2b47c;--d-pink:#8fdca0;--d-purple:#e2b47c;--d-yellow:#d9d58f}
