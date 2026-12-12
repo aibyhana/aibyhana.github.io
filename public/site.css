@@ -1682,3 +1682,119 @@ html:not(.in-desk) main,html.reading:not(.in-desk) main{max-width:860px}
 .sb .s-dot.reading{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
 .s-log a:hover,.s-log a:hover .s-t,.s-log a:hover .s-t > span{text-decoration:none}
 .s-toc li button{width:fit-content}
+
+/* ================= small and close: the size of a notebook =================
+   Text is 14px. Titles are 22px. Everything stands closer together.
+   On the home page and in the second brain the column of notes is a panel on the left edge of the screen,
+   from top to bottom, like the side of a documentation site: the name, the links of the site, a search box,
+   the ways in, and the topics with their notes. The text has the rest of the screen to itself. */
+html:not(.in-desk){--u:calc(1rem/1.05/var(--fs,1))}
+
+/* sizes */
+#z-top .s-name{font-size:14.5px}
+#z-top nav,#z-top nav a,#z-top nav a.s2{font-size:13px}
+#z-top{padding:18px 0 10px;gap:4px 18px}
+#z-list{padding-top:24px}
+#z-list > h1,.z-art h1,.reader h1,#view-programs h1,#view-cv h1{margin:0 0 4px !important;font-size:22px !important;line-height:1.25 !important}
+.z-lede,.a-role,.h-what,#z-home > .h-what{font-size:13.5px;line-height:1.5}
+.z-meta{font-size:12.5px}
+.s-size button{font-size:12px}
+.s-body p,.s-body li,.reader .body p,.reader .body li,.reader .body blockquote{font-size:calc(14px*var(--rs,1));line-height:1.65}
+.s-body p,.reader .body p,.s-body ul,.s-body ol,.reader .body ul,.reader .body ol{margin-bottom:.8em}
+.s-body h2,.reader .body h2{margin:1.7em 0 .35em;font-size:calc(15px*var(--rs,1)) !important}
+.s-body h3,.reader .body h3{margin:1.5em 0 .3em;font-size:calc(14px*var(--rs,1)) !important}
+.s-body > :first-child{margin-top:18px}
+.s-code{margin-bottom:1.1em}
+.s-code figcaption{padding-top:5px;padding-bottom:5px;font-size:11.5px}
+.s-code pre{padding:10px 14px 12px;font-size:12px;line-height:1.6}
+.s-table{margin-bottom:1.1em}
+.s-table table{font-size:12.5px}
+.s-table th,.s-table td{padding:5px 10px 6px}
+.s-table figcaption,.s-figure figcaption{font-size:12px}
+.s-call{margin-bottom:1.1em}
+.s-head{margin-bottom:4px}
+.s-head h2{font-size:13.5px}
+.s-head a{font-size:12.5px}
+.s-sec,.sb > .s-sec{padding-top:22px}
+.s-log a{grid-template-columns:78px minmax(0,1fr);gap:0 12px;padding:8px 0 9px}
+.s-log time{font-size:11.5px}
+.s-log .s-t{font-size:14.5px}
+.s-log .s-l{margin-top:1px;font-size:13px;line-height:1.45}
+.sb .s-dot{width:7px;height:7px;margin-right:7px}
+.h-what,#z-home > .h-what{padding-top:24px}
+#z-home > .h-what + .s-sec{padding-top:8px}
+.sb-side,.sb-side .s-toc li button{font-size:12.5px}
+.sb-topics a{font-size:14px}
+footer{font-size:12.5px}
+.s-card .s-t{font-size:14.5px}
+.s-card .s-l{font-size:13px}
+.s-card .s-m{font-size:12px}
+@media (max-width:760px){ .s-body p,.s-body li,.reader .body p,.reader .body li{font-size:calc(15px*var(--rs,1))} }
+
+/* the column for pages without the panel */
+html:not(.in-desk) main,html.reading:not(.in-desk) main{max-width:740px}
+
+/* a note's place, over its title */
+.sb-crumb{margin:0 0 6px;font-size:12px;color:var(--dim)}
+.sb-crumb a{color:inherit;text-decoration:none}
+.sb-crumb a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+.sb-crumb span{margin:0 2px}
+
+/* the search box, everywhere it stands */
+.sb-find{position:relative;align-items:center}
+.sb-find input{height:30px;padding:0 10px 0 28px;border:1px solid var(--hair);border-radius:7px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='4.6' fill='none' stroke='%238a877f' stroke-width='1.6'/%3E%3Cpath d='M10.4 10.4L14 14' stroke='%238a877f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 9px 50%/13px;font-size:13px}
+.sb-find input:focus{border-color:var(--ink)}
+.sb-menu{font-size:13px}
+
+/* the panel's insides */
+.sb-nav{font-size:13px;line-height:1.3}
+.sb-links,.sb-found{margin-top:14px}
+.sb-links > ul{padding-bottom:0;border-bottom:0}
+.sb-links > ul > li:nth-child(3){display:none}
+.sb-links > ul::after{content:"Topics";display:block;margin:18px 0 4px;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+#z .sb-links a{padding:4px 0}
+.sb-links details{margin-top:2px}
+.sb-links summary{padding:4px 0;font-size:13px;font-weight:400;letter-spacing:0;color:var(--ink)}
+.sb-links summary span,.sb-links a span{font-size:11px}
+.sb-links details ul{margin:2px 0 6px 3px}
+#z .sb-links details ul a{padding:3px 0 3px 12px;font-size:12.5px}
+#z .sb-links details ul a.on{padding-left:13px}
+.sb-found li a{padding:3px 0}
+.sb-found p{font-size:12px}
+
+@media (min-width:1100px){
+  /* the panel */
+  html:has(.sb-nav) #z{display:block}
+  html:has(.sb-nav) #z-top{position:fixed;z-index:6;top:0;bottom:0;left:0;width:248px;margin:0;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:0;padding:20px 18px 24px 22px;border:0;border-right:1px solid var(--hair);background:color-mix(in srgb,var(--ink) 2.5%,var(--paper));overflow-y:auto;scrollbar-width:none}
+  html:has(.sb-nav) #z-top::-webkit-scrollbar{display:none}
+  html:has(.sb-nav) #z-top .s-name,html:has(.sb-nav) #z-top nav{display:flex;grid-row:auto;grid-column:auto;padding:0;border:0;align-self:auto}
+  html:has(.sb-nav) #z-top .s-name{font-size:14.5px}
+  html:has(.sb-nav) #z-top nav{justify-content:flex-start;flex-direction:row;flex-wrap:wrap;gap:2px 12px;margin:6px 0 0}
+  html:has(.sb-nav) #z-top nav a{font-size:12.5px}
+  html:has(.sb-nav) .sb-nav{position:static;max-height:none;overflow:visible;margin:18px 0 0;padding:0;border:0}
+  .sb-find::after{content:"/";position:absolute;right:8px;top:50%;translate:0 -50%;padding:0 5px 1px;border:1px solid var(--hair);border-radius:4px;font:11px/1.4 var(--s-mono,monospace);color:var(--dim);pointer-events:none}
+  .sb-find:focus-within::after{display:none}
+  /* the text, in the rest of the screen */
+  html:has(.sb-nav):not(.in-desk) main{max-width:none;margin:0 0 0 248px;padding:0 40px 32px}
+  html:has(.sb-nav) #z-list,html:has(.sb-nav) #z-home{max-width:680px;margin:0 auto;padding-left:0}
+  html:has(.sb-nav) footer{max-width:680px;margin:0 auto}
+  html:has(.sb-nav) #z-list{padding-top:34px}
+  html:has(.sb-nav) #z-home > .h-what{padding-top:34px}
+}
+/* a note's contents on the right, when there is room for it */
+@media (min-width:1360px){
+  html:has(.sb-art):not(.in-desk) main{max-width:none}
+  .sb-art > .sb-side{position:static;width:auto;margin-top:40px}
+  .sb-side > div{position:static;max-height:none}
+  .sb-side .s-toc{display:none}
+}
+@media (min-width:1400px){
+  .sb-art > .sb-side{position:absolute;top:30px;bottom:0;left:calc(100% + 40px);width:170px;margin:0}
+  .sb-side > div{position:sticky;top:34px;max-height:calc(100vh - 68px)}
+  .sb-side .s-toc{display:block}
+  .sb-side .s-toc summary{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+}
+#z-list .z-art > .sb-crumb{margin:0 0 6px;font-size:12px;line-height:1.4;color:var(--dim)}
+#z .sb-crumb a,#z .sb-crumb a:visited{color:var(--dim);text-decoration:none}
+#z .sb-crumb a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair)}
+.s-code .l{min-height:1.6em}
