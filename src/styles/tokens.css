@@ -46,6 +46,9 @@
   --pic-sky:color-mix(in srgb,#5f9a4c 12%,var(--paper));
   --pic-top:#c3dfb3;
   --pic-bottom:#a2c993;
+  /* the leaf that folds the column */
+  --leaf-fill:#a9cf98;
+  --leaf-rib:#5f9a4c;
 }
 :root.neg{
   color-scheme:dark;
@@ -60,5 +63,7 @@
   --pic-sky:color-mix(in srgb,#5f9a4c 10%,var(--paper));
   --pic-top:#4f7a4a;
   --pic-bottom:#5e8c56;
+  --leaf-fill:#5e8c56;
+  --leaf-rib:#9fd08c;
 }
 @media (max-width:760px){ :root{--fs-base:16px;--fs-xl:24px} }
