@@ -1,7 +1,8 @@
 // What stands in the head of every page, and what the script in the browser is told.
 import { attr } from "./html.js";
 
-const ICON = "<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1c1a' d='M5 0h1v1h-1zM5 1h1v1h-1zM2 2h7v1h-7zM2 3h2v1h-2zM5 3h1v1h-1zM7 3h2v1h-2zM2 4h7v1h-7zM4 5h3v1h-3zM1 6h1v1h-1zM3 6h5v1h-5zM9 6h1v1h-1zM1 7h1v1h-1zM3 7h5v1h-5zM9 7h1v1h-1zM3 8h5v1h-5zM3 9h1v1h-1zM7 9h1v1h-1zM2 10h2v1h-2zM7 10h2v1h-2z'/%3E%3C/svg%3E\">";
+// the icon in the browser tab: HI in pixels, pale green on a dark green square
+const ICON = "<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%231d3024'/%3E%3Cpath fill='%23bfe9a8' d='M4 5h1v7h-1zM7 5h1v7h-1zM5 8h2v1h-2zM10 5h3v1h-3zM10 11h3v1h-3zM11 6h1v5h-1z'/%3E%3C/svg%3E\">";
 
 // where the font of the site comes from, together with the one for code
 export const fontHref = f => "https://fonts.googleapis.com/css2?family=" + f.css + "&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap";
