@@ -138,6 +138,11 @@
   ],
   "home": [
     {
+      "key": "brain",
+      "col": "right",
+      "show": true
+    },
+    {
       "key": "research",
       "col": "left",
       "show": true
@@ -146,11 +151,6 @@
       "key": "blog",
       "col": "right",
       "show": false
-    },
-    {
-      "key": "brain",
-      "col": "right",
-      "show": true
     },
     {
       "key": "garden",
