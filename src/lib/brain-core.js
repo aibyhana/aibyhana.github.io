@@ -175,19 +175,6 @@ export function makeBrain(files, about) {
   };
 }
 
-// what the map of notes needs: a dot for each note, a line for each link. With `around`, only that note and its neighbours.
-export function graphOf(brain, around) {
-  let notes = brain.notes;
-  if (around) { const near = new Set([around, ...around.out, ...around.back.map(b => b.note)]); notes = notes.filter(n => near.has(n)); }
-  const inside = new Set(notes);
-  const degree = n => new Set([...n.out, ...n.back.map(b => b.note)]).size;
-  return {
-    me: around ? around.id : "",
-    nodes: notes.map(n => ({ id: n.id, t: n.title, u: n.href, n: degree(n) })),
-    links: notes.flatMap(n => n.out.filter(to => inside.has(to)).map(to => ({ s: n.id, t: to.id }))),
-  };
-}
-
 // Markdown as HTML, with the list of its headings. The site's own formatter does the work, so a note looks like a post.
 // Before it runs, the links between notes are turned into ordinary links. A note that is not written yet is marked,
 // and the largest heading a note uses becomes the largest one on the page.
