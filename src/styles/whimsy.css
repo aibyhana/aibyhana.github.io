@@ -1,10 +1,11 @@
 /* ================= whimsy: the stars, the little icons, the pixel fonts and the small 90s things =================
    The site stays as it is: flat, black and white, square, plain HTML. This file only adds, on top:
-   - the main text in Nunito (chosen in Settings), titles and headings in Comic Sans, and Courgette, a neat half joined-up hand, for the name, and pixel fonts: VT323 for dates, counts and the small labels,
+   - the main text in Nunito (chosen in Settings), Courgette, a neat half joined-up hand, for the name, the titles and the headings, and pixel fonts: VT323 for dates, counts and the small labels,
      Silkscreen for the tiniest things (NEW!, the 88 by 31 buttons, the under-construction sign)
    - a blinking NEW! on anything from the last two weeks
    - in a text: a pixel star before each heading, star bullets, a row of sparkles for a rule
    - in the footer of a note: the note ring
+   - no separating lines anywhere: lists, topics, the footer and the rest stand in boxes with a soft border
    - in the column: each topic opens and closes with a small + and −, and starts closed
    Every icon is a mask, so it takes the colour around it: black on the page, white on the column, and the other way in dark.
    Anyone whose system asks for less motion gets the same page standing still.
@@ -19,9 +20,6 @@
 @font-face{font-family:"Nunito";src:url("/fonts/nunito-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Nunito";src:url("/fonts/nunito-700-normal.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Nunito";src:url("/fonts/nunito-700-italic.woff2") format("woff2");font-weight:600 700;font-style:italic;font-display:swap}
-/* the headings: Comic Sans, or Comic Neue where Comic Sans is not on the computer (phones, Linux) */
-@font-face{font-family:"Comic Neue";src:url("/fonts/comic-neue-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Comic Neue";src:url("/fonts/comic-neue-700-normal.woff2") format("woff2");font-weight:600 700;font-display:swap}
 
 /* the little pixel icons, each a mask */
 :root{
@@ -44,12 +42,13 @@
   --i-cd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM3 2h3v1h-3zM8 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM3 4h3v1h-3zM8 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h5v1h-5z'/%3E%3C/svg%3E");
   --i-sparkles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 7' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z'/%3E%3C/svg%3E");
 }
-:root{--hand:"Courgette","Comic Sans MS",cursive;--term:"VT323",var(--mono);--tiny:"Silkscreen",var(--mono);--comic:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive}
+:root{--hand:"Courgette","Comic Sans MS",cursive;--term:"VT323",var(--mono);--tiny:"Silkscreen",var(--mono)}
 
-/* ---------- the name in Courgette, the titles and headings in Comic Sans ---------- */
+/* ---------- the name, the titles and the headings, all in Courgette ---------- */
 .s-name,.s-name:visited,.s-name:hover{font:400 23px/1.2 var(--hand);letter-spacing:0}
-#z-list > h1,.z-art h1,.reader h1,.view h1{position:relative;font-family:var(--comic);font-weight:400;letter-spacing:0}
-.s-body :is(h2,h3,h4),.reader .body :is(h2,h3,h4){font-family:var(--comic);font-weight:700}
+#z-list > h1,.z-art h1,.reader h1,.view h1{position:relative;font-family:var(--hand);font-weight:400;letter-spacing:0}
+/* Courgette comes in one weight, so the headings stand out by size, not by bold */
+.s-body :is(h2,h3,h4),.reader .body :is(h2,h3,h4){font-family:var(--hand);font-weight:400}
 .s-body :is(h2,h3),.reader .body :is(h2,h3){color:var(--sub,var(--ink))}
 /* the line about the site on the home page, between two sparkles */
 .h-what::before,.h-what::after{content:"";display:inline-block;width:10px;height:10px;background:currentColor;-webkit-mask:var(--i-sparkle) center/contain no-repeat;mask:var(--i-sparkle) center/contain no-repeat}
@@ -91,6 +90,32 @@
 
 
 @keyframes w-twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- no separating lines: what they used to divide stands in boxes with a soft border instead ---------- */
+/* a list of notes or posts: each one a box */
+.s-log li,.z-drafts li{border:1.5px solid var(--box);border-radius:8px;margin-bottom:var(--sp-2)}
+.s-log li + li,.z-drafts li + li{border-top:1.5px solid var(--box)}
+.s-log a{padding:var(--sp-3) var(--sp-4)}
+.z-drafts li{padding:var(--sp-3) var(--sp-4)}
+/* the topics, the bookmarks: each one a box */
+.sb-by,.b-list{border-top:0}
+.sb-by div,.b-card{border:1.5px solid var(--box);border-radius:8px;margin-bottom:var(--sp-2);padding:var(--sp-3) var(--sp-4)}
+/* facts about a post, the list on the about page, a part of the CV, the footnotes: one box each, nothing between the rows */
+.z-facts,.n-list{border:1.5px solid var(--box);border-radius:8px;padding:var(--sp-1) var(--sp-4)}
+.z-facts div,.n-list div{border-bottom:0}
+.cv-sec{border:1.5px solid var(--box);border-radius:8px;padding:var(--sp-3) var(--sp-4) var(--sp-2);margin-top:var(--sp-5)}
+.cv-sec h2{border-bottom:0;padding-bottom:0}
+.s-notes{border-top:0;border:1.5px solid var(--box);border-radius:8px;padding:var(--sp-3) var(--sp-4)}
+/* small lines above a legend, the edit link, and the lists beside a note: gone */
+.sb-key,.gd-key,.sb-art .sb-end{border-top:0}
+.sb-side section li{border-top:0}
+/* in the column: no line beside a topic's notes */
+.sb-links details ul{border-left:0}
+.sb-links details ul a.on{border-left:0;margin-left:0}
+/* the footer: a box too, with the little bot still sitting on its top edge */
+footer{border-top:0;border:1.5px solid var(--box);border-radius:8px;padding:var(--sp-3) var(--sp-4)}
+/* a part that opens on a click gets the same soft corners */
+.s-fold{border-radius:8px}
 
 /* ---------- NEW!, blinking ---------- */
 .w-new{display:inline-block;margin-left:8px;padding:1px 4px 0;background:var(--ink);color:var(--paper);font:400 9px/1.3 var(--tiny);letter-spacing:.04em;vertical-align:3px;text-decoration:none;animation:w-blink 1s steps(1) infinite}
