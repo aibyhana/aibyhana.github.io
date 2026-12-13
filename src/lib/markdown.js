@@ -152,7 +152,7 @@ export function md(text, ctx) {
       let cap = "";
       if (i < lines.length && /^:\s+\S/.test(lines[i])) cap = lines[i++].replace(/^:\s+/, "");
       const td = (tag, c, k) => "<" + tag + (side[k] ? ' class="' + side[k] + '"' : "") + ">" + inline(c == null ? "" : c, ctx) + "</" + tag + ">";
-      out += '<figure class="s-table' + (head.length > 2 && rows.every(r => String(r[0] || "").length <= 26) ? " s-keys" : "") + '"><div class="s-scroll"><table><thead><tr>' + head.map((c, k) => td("th", c, k)).join("") + "</tr></thead><tbody>" + rows.map(r => "<tr>" + head.map((c, k) => td("td", r[k], k)).join("") + "</tr>").join("") + "</tbody></table></div>" + (cap ? "<figcaption>" + inline(cap, ctx) + "</figcaption>" : "") + "</figure>";
+      out += '<figure class="s-table' + (head.length > 2 && rows.every(r => String(r[0] || "").length <= 26) ? " s-keys" : "") + '"><div class="s-scroll"><table border="1" cellpadding="4"><thead><tr>' + head.map((c, k) => td("th", c, k)).join("") + "</tr></thead><tbody>" + rows.map(r => "<tr>" + head.map((c, k) => td("td", r[k], k)).join("") + "</tr>").join("") + "</tbody></table></div>" + (cap ? "<figcaption>" + inline(cap, ctx) + "</figcaption>" : "") + "</figure>";
       continue;
     }
     const first = ITEM.exec(l);
