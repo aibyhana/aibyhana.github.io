@@ -2,7 +2,6 @@
    The site stays as it is: flat, black and white, square, plain HTML. This file only adds, on top:
    - the main text in Nunito (chosen in Settings), titles and headings in Comic Sans, and Courgette, a neat half joined-up hand, for the name, and pixel fonts: VT323 for dates, counts and the small labels,
      Silkscreen for the tiniest things (NEW!, the 88 by 31 buttons, the under-construction sign)
-   - a sparkle after the name
    - a blinking NEW! on anything from the last two weeks
    - in a text: a pixel star before each heading, star bullets, a row of sparkles for a rule
    - in the footer of a note: the note ring
@@ -49,7 +48,6 @@
 
 /* ---------- the name in Courgette, the titles and headings in Comic Sans ---------- */
 .s-name,.s-name:visited,.s-name:hover{font:400 23px/1.2 var(--hand);letter-spacing:0}
-.s-name::after{content:"";display:inline-block;width:11px;height:11px;margin-left:7px;vertical-align:1px;background:currentColor;-webkit-mask:var(--i-sparkle) center/contain no-repeat;mask:var(--i-sparkle) center/contain no-repeat;animation:w-twinkle 2.2s steps(1) infinite}
 #z-list > h1,.z-art h1,.reader h1,.view h1{position:relative;font-family:var(--comic);font-weight:400;letter-spacing:0}
 .s-body :is(h2,h3,h4),.reader .body :is(h2,h3,h4){font-family:var(--comic);font-weight:700}
 .s-body :is(h2,h3),.reader .body :is(h2,h3){color:var(--sub,var(--ink))}
@@ -114,5 +112,5 @@
 .w-ring span{margin:0 8px}
 /* ---------- less motion: everything stands still ---------- */
 @media (prefers-reduced-motion:reduce){
-  .s-name::after,.w-new{animation:none}
+  .w-new{animation:none}
 }
