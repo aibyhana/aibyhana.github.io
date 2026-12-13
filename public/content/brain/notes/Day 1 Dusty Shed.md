@@ -74,3 +74,69 @@ top_3 = ordered_ids[:3]
 result = math.prod(top_3)
 print(result) 
 ```
+
+## Short Explanation
+
+
+```python
+from collections import Counter 
+import math
+
+# opening input.txt in read mode 
+with open("input.txt", "r") as file:
+    # removing spaces and typing each number as int for each line
+    # if line.strip() so it skips empty lines 
+    ids = [int(line.strip()) for line in file if line.strip()]
+
+# counts how many each unique id appear in ids and their occurrences for example {244:2, 553:6, 32:1} 
+counts = Counter(ids) 
+
+ordered_ids = [] 
+
+# what counts.most_common() gives you: [(553, 6), (244, 2), (32, 1)] 
+for id_num, count in counts.most_common(): 
+    # we just want the id_num 
+    ordered_ids.append(id_num)
+
+# just grabbing the first 3 results
+top_3 = ordered_ids[:3]
+result = math.prod(top_3) 
+print(result) 
+```
+
+# Part 2
+
+That worked perfectly! The Elves quickly locate all the contraptions, apparatuses, and gizmos they need.
+
+While they're loaded onto the train, you go to help the Elves looking for the remaining three types of things they need: thingamabobs, thingamajigs, and screws. One of the Elves vaguely recalls her grandfather complaining about how he had to walk all the way across the shed every time he needed a thingamajig, thingamabob, or a screw, since there were always so few containers of each.
+
+This time, you'll need to identify the three least common IDs in the list. In the example list above, the three least common IDs are 45, 78, and 55; these multiply together to produce 193050.
+
+Analyze your list of IDs again. What do you get if you multiply together the three IDs which appear least often?
+
+# My Solution
+
+
+My puzzle answer was the correct one: 312967830.
+
+```python solution.py
+import math
+from collections import Counter
+
+# opening the file 
+with open("input.txt", "r") as file:
+    ids = [int(line.strip()) for line in file if line.strip()]
+
+counts = Counter(ids)  # e.g. {533: 2, 242: 10, 101: 4}
+ordered_ids = []
+
+for id_num, count in counts.most_common():
+    # we just want the ids ordered from most common to least common
+    ordered_ids.append(id_num)
+
+# grabs the last 3 items (the 3 least common IDs)
+bottom_3 = ordered_ids[-3:]
+
+result = math.prod(bottom_3)
+print(result)  
+```
