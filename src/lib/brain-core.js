@@ -152,22 +152,53 @@ export function makeBrain(files, about) {
     }
   }
 
-  const topics = new Map();
+  // The topics come from the tags. A tag with a slash in it, like "Code puzzles/neetcode-250", puts the topic (neetcode-250)
+  // inside a main category (Code puzzles), as nested tags do in Obsidian. A note tagged with a category's name alone
+  // stands in the category itself. A category has its own page, and lists every note of its topics.
+  const topics = new Map(), cats = new Map();
+  const parts = t => String(t).split("/").map(s => s.trim()).filter(Boolean);
+  const catOf = name => { const id = slug(name); let c = cats.get(id); if (!c) cats.set(id, c = { id, name, href: HOME + "topics/" + id + "/", kind: "category", topics: [], own: [], notes: [] }); return c; };
+  // first find every category, so a tag that is only a category's name can join it
+  for (const n of notes) for (const t of n.tags) { const p = parts(t); if (p.length > 1) catOf(p[0]); }
+  const add = (list, n) => { if (!list.includes(n)) list.push(n); };
   for (const n of notes) for (const t of n.tags) {
-    const id = slug(t), topic = topics.get(id) || { id, name: t, href: HOME + "topics/" + id + "/", notes: [] };
-    topic.notes.push(n);
-    (n.topics || (n.topics = [])).push({ name: t, href: topic.href });
-    topics.set(id, topic);
+    const p = parts(t);
+    if (!p.length) continue;
+    let entry;
+    if (p.length > 1) {
+      const c = catOf(p[0]), name = p.slice(1).join(" / "), id = c.id + "/" + slug(name);
+      let topic = topics.get(id);
+      if (!topic) { topics.set(id, topic = { id, name, href: HOME + "topics/" + id + "/", notes: [], cat: c }); c.topics.push(topic); }
+      add(topic.notes, n); add(c.notes, n);
+      entry = { name, href: topic.href, cat: { name: c.name, href: c.href } };
+    } else if (cats.has(slug(p[0]))) {
+      const c = cats.get(slug(p[0]));
+      add(c.own, n); add(c.notes, n);
+      entry = { name: c.name, href: c.href };
+    } else {
+      const id = slug(p[0]);
+      let topic = topics.get(id);
+      if (!topic) topics.set(id, topic = { id, name: p[0], href: HOME + "topics/" + id + "/", notes: [] });
+      add(topic.notes, n);
+      entry = { name: p[0], href: topic.href };
+    }
+    (n.topics || (n.topics = [])).push(entry);
   }
   const byName = [...notes].sort((a, b) => a.title.localeCompare(b.title));
+  const byCount = (a, b) => b.notes.length - a.notes.length || a.name.localeCompare(b.name);
   for (const t of topics.values()) t.notes.sort((a, b) => a.title.localeCompare(b.title));
+  for (const c of cats.values()) { c.notes.sort((a, b) => a.title.localeCompare(b.title)); c.own.sort((a, b) => a.title.localeCompare(b.title)); c.topics.sort(byCount); }
   const ab = front(about || "");
 
   return {
     notes, byId, byName,
     byDate: [...notes].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title))),
-    topics: [...topics.values()].sort((a, b) => b.notes.length - a.notes.length || a.name.localeCompare(b.name)),
-    topicById: topics,
+    topics: [...topics.values()].sort(byCount),
+    categories: [...cats.values()].sort(byCount),
+    // what stands at the top level: the categories, and the topics that are in none
+    top: [...cats.values(), ...[...topics.values()].filter(t => !t.cat)].sort(byCount),
+    // every page of a topic or a category, by its address under topics/
+    topicById: new Map([...topics, ...cats]),
     loose: byName.filter(n => n.tags.length === 0),
     wanted: [...wanted.values()].sort((a, b) => b.from.length - a.from.length || a.name.localeCompare(b.name)),
     links: notes.reduce((sum, n) => sum + n.out.length, 0),

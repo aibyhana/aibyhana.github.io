@@ -1042,7 +1042,7 @@ export function install(B) {
             : '<textarea class="c-title" id="n-title" rows="1" placeholder="Title" aria-label="Title. It is the name of the file, and other notes link to it by this name."></textarea>' +
               '<div class="c-row"><label>Date <input id="n-date" type="date" aria-label="Date. The day you last worked on it."></label><button class="linkish n-today" type="button" id="n-today">Today</button>' +
               '<label>Stage <select id="n-status" aria-label="How far along it is"></select></label></div>' +
-              '<div class="c-row n-topics"><label>Topics <input id="n-tags" type="text" placeholder="with commas between them" autocomplete="off"></label></div><p class="n-chips" id="n-chips" hidden></p>') +
+              '<div class="c-row n-topics"><label>Topics <input id="n-tags" type="text" placeholder="with commas between them, a slash for a main category: Code puzzles/neetcode-250" autocomplete="off"></label></div><p class="n-chips" id="n-chips" hidden></p>') +
           '<div id="n-tools"></div>' +
           '<p class="c-hint">Type <kbd>/</kbd> on a new line to put something in. <kbd>[[</kbd>a name<kbd>]]</kbd> links to another note, written or not.</p>' +
           '<textarea class="c-text" id="n-text" aria-label="' + (about ? "The About page" : "The note") + '" placeholder="What did you learn?"></textarea>' +

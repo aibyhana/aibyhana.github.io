@@ -33,7 +33,12 @@ const commas = list => list.map(n => '<a href="' + attr(n.href) + '">' + esc(n.t
 // A topic is folded until you are in it: on its page, or on one of its notes.
 function sub(B, at) {
   const link = (key, href, label, count) => '<li><a href="' + href + '"' + (at.page === key ? ' class="on" aria-current="page"' : "") + ">" + esc(label) + (count != null ? "<span>" + count + "</span>" : "") + "</a></li>";
-  const groups = B.topics.map(t => ({ id: t.id, name: t.name, notes: t.notes })).concat(B.loose.length ? [{ id: "", name: "No topic yet", notes: B.loose }] : []);
+  // a topic folds open to its notes; a category folds open to its topics (and any notes tagged with the category alone)
+  const list = ns => "<ul>" + ns.map(n => '<li><a href="' + attr(n.href) + '"' + (n.id === at.note ? ' class="on" aria-current="page"' : "") + ">" + esc(n.title) + "</a></li>").join("") + "</ul>";
+  const fold = (name, count, inner, cls) => "<details" + (cls ? ' class="' + cls + '"' : "") + "><summary>" + esc(name) + "<span>" + count + "</span></summary>" + inner + "</details>";
+  const groups = B.top.map(e => e.kind === "category"
+    ? fold(e.name, e.notes.length, '<div class="sb-in">' + e.topics.map(t => fold(t.name, t.notes.length, list(t.notes))).join("") + (e.own.length ? list(e.own) : "") + "</div>", "sb-cat")
+    : fold(e.name, e.notes.length, list(e.notes))).concat(B.loose.length ? [fold("No topic yet", B.loose.length, list(B.loose))] : []);
   return '<div class="sb-nav" data-brain-nav>' +
     '<form class="sb-find" role="search" action="' + HOME + 'search/"><label class="s-sr" for="sb-q">Search the notes</label>' +
     '<input id="sb-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search notes" data-src="' + HOME + 'search.json" data-all="' + HOME + 'search/">' +
@@ -42,8 +47,7 @@ function sub(B, at) {
     '<div class="sb-links" id="sb-links"><ul>' +
     link("home", HOME, "Overview") + link("notes", HOME + "notes/", "All notes", B.notes.length) + link("topics", HOME + "topics/", "Topics", B.topics.length) +
     link("graph", HOME + "graph/", "Graph") + link("about", HOME + "about/", "About") + "</ul>" +
-    groups.map(g => "<details><summary>" + esc(g.name) + "<span>" + g.notes.length + "</span></summary><ul>" +
-      g.notes.map(n => '<li><a href="' + attr(n.href) + '"' + (n.id === at.note ? ' class="on" aria-current="page"' : "") + ">" + esc(n.title) + "</a></li>").join("") + "</ul></details>").join("") +
+    groups.join("") +
     "</div></div>";
 }
 // the same column for pages outside the second brain that list its notes, like the home page
@@ -61,8 +65,8 @@ export function brainHome(SITE, B) {
     (OPT.map && B.notes.length > 1 ? graph(B, "wide", "A map of how the notes link to each other") : "") +
     '<section class="s-sec">' + head("Changed last", B.notes.length ? "All " + B.notes.length + " notes" : "", HOME + "notes/") +
     (B.notes.length ? rows(B.byDate.slice(0, OPT.latest)) : "<p>No notes yet.</p>") + "</section>" +
-    (B.topics.length ? '<section class="s-sec">' + head("Topics", "See all", HOME + "topics/") + '<p class="sb-topics">' +
-      B.topics.map(t => '<a href="' + attr(t.href) + '">' + esc(t.name) + "<span>" + t.notes.length + "</span></a>").join("") + "</p></section>" : ""),
+    (B.top.length ? '<section class="s-sec">' + head("Topics", "See all", HOME + "topics/") + '<p class="sb-topics">' +
+      B.top.map(t => '<a href="' + attr(t.href) + '">' + esc(t.name) + "<span>" + t.notes.length + "</span></a>").join("") + "</p></section>" : ""),
     { description: intro });
 }
 
@@ -96,10 +100,11 @@ export function brainNote(SITE, B, n) {
     (linked ? graph(B, "local", "A map of the notes around " + n.title, n) : "");
   return page(B, { page: "note", note: n.id }, n.href, n.title,
     '<article class="z-art sb-art"><p class="sb-crumb"><a href="' + HOME + '">' + esc(nameOf(SITE)) + "</a>" +
-    (n.topics && n.topics[0] ? '<span> / </span><a href="' + attr(n.topics[0].href) + '">' + esc(n.topics[0].name) + "</a>" : "") + "</p>" +
+    (n.topics && n.topics[0] ? (n.topics[0].cat ? '<span> / </span><a href="' + attr(n.topics[0].cat.href) + '">' + esc(n.topics[0].cat.name) + "</a>" : "") +
+      '<span> / </span><a href="' + attr(n.topics[0].href) + '">' + esc(n.topics[0].name) + "</a>" : "") + "</p>" +
     '<h1 tabindex="-1">' + esc(n.title) + '</h1><p class="z-meta"><span><time datetime="' + attr(n.date) + '">' + niceDate(n.date) + "</time></span>" +
     (n.status in MARK ? "<span>" + stage(n) + esc(OPT.stages[n.status]) + "</span>" : "") +
-    n.tags.map(t => '<span><a href="' + HOME + "topics/" + attr(slug(t)) + '/">#' + esc(t) + "</a></span>").join("") + "</p>" +
+    (n.topics || []).map(t => '<span><a href="' + attr(t.href) + '">#' + esc(t.name) + "</a></span>").join("") + "</p>" +
     '<div class="s-body">' + html + "</div>" +
     (edit ? '<p class="sb-end"><a href="' + attr(edit) + '">Edit this note on GitHub</a></p>' : "") +
     (side ? '<aside class="s-side sb-side" aria-label="About this note"><div>' + side + "</div></aside>" : "") + "</article>",
@@ -110,18 +115,32 @@ export function brainNote(SITE, B, n) {
 export function brainTopics(SITE, B) {
   options(SITE);
   const row = (name, href, list) => "<div><dt>" + (href ? '<a href="' + attr(href) + '">' + esc(name) + "</a>" : esc(name)) + "<span>" + list.length + "</span></dt><dd>" + commas(list) + "</dd></div>";
+  // a category's row lists its topics, each with how many notes it has
+  const catRow = c => "<div><dt>" + '<a href="' + attr(c.href) + '">' + esc(c.name) + "</a><span>" + c.notes.length + "</span></dt><dd>" +
+    c.topics.map(t => '<a href="' + attr(t.href) + '">' + esc(t.name) + "</a> (" + t.notes.length + ")").join('<span class="sb-dot"> · </span>') + "</dd></div>";
+  const nc = B.categories.length;
   return page(B, { page: "topics" }, HOME + "topics/", "Topics",
-    '<h1 tabindex="-1">Topics</h1>' + lede(B.topics.length + " topics. A note can stand under more than one.") +
-    '<dl class="sb-by">' + B.topics.map(t => row(t.name, t.href, t.notes)).join("") + (B.loose.length ? row("No topic yet", "", B.loose) : "") + "</dl>");
+    '<h1 tabindex="-1">Topics</h1>' + lede(B.topics.length + (B.topics.length === 1 ? " topic" : " topics") + (nc ? " and " + nc + (nc === 1 ? " main category" : " main categories") : "") + ". A note can stand under more than one.") +
+    '<dl class="sb-by">' + B.top.map(e => e.kind === "category" ? catRow(e) : row(e.name, e.href, e.notes)).join("") + (B.loose.length ? row("No topic yet", "", B.loose) : "") + "</dl>");
 }
 
 // the notes of one topic
 export function brainTopic(SITE, B, t) {
   options(SITE);
   const list = [...t.notes].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  const notes = n => n + (n === 1 ? " note" : " notes");
+  // a main category: its topics first, then every note under it
+  if (t.kind === "category") {
+    const k = t.topics.length;
+    return page(B, { page: "topics", topic: t.id }, t.href, t.name,
+      '<p class="z-crumb sb-up"><a href="' + HOME + 'topics/">Topics</a></p><h1 tabindex="-1">' + esc(t.name) + "</h1>" +
+      lede(notes(list.length) + " in " + k + (k === 1 ? " topic" : " topics") + ", the one changed last on top.") +
+      (k ? '<p class="sb-topics">' + t.topics.map(x => '<a href="' + attr(x.href) + '">' + esc(x.name) + "<span>" + x.notes.length + "</span></a>").join("") + "</p>" : "") + rows(list));
+  }
   return page(B, { page: "topics", topic: t.id }, t.href, t.name,
-    '<p class="z-crumb sb-up"><a href="' + HOME + 'topics/">Topics</a></p><h1 tabindex="-1">' + esc(t.name) + "</h1>" +
-    lede(list.length + (list.length === 1 ? " note" : " notes") + ", the one changed last on top.") + rows(list));
+    '<p class="z-crumb sb-up"><a href="' + HOME + 'topics/">Topics</a>' + (t.cat ? '<span> / </span><a href="' + attr(t.cat.href) + '">' + esc(t.cat.name) + "</a>" : "") + "</p>" +
+    '<h1 tabindex="-1">' + esc(t.name) + "</h1>" +
+    lede(notes(list.length) + ", the one changed last on top.") + rows(list));
 }
 
 // the whole map
