@@ -138,6 +138,6 @@
 @media (max-width:560px){ .s-form{grid-template-columns:minmax(0,1fr)} }
 
 /* the home page: one line about the site, then the list right under it */
-#z-home > .h-what{margin-bottom:var(--sp-2);padding-bottom:10px;border-bottom:2px solid var(--rule)}          /* the rule under the top of the page, as under a title */
+#z-home > .h-what{margin-bottom:var(--sp-3)}          /* the line about the site, then the list right under it */
 .h-feed{padding-top:0}
 .h-more{margin:var(--sp-4) 0 0;font-size:var(--fs-sm)}
