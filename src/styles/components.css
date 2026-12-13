@@ -1,7 +1,7 @@
 /* ================= components: the parts that many pages share ================= */
 
 /* ---- the top of a page: a small path, the title, a line under it, then the date and such ---- */
-#z-list > h1,.z-art h1,.reader h1,.view h1{margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--rule);font-size:var(--fs-xl);font-weight:400;line-height:1.2}
+#z-list > h1,.z-art h1,.reader h1,.view h1{margin:0 0 12px;font-size:var(--fs-xl);font-weight:400;line-height:1.2}
 .z-lede,.s-lede,.a-role,.cv-id,.h-what{max-width:none;margin:0 0 var(--sp-5);font-size:var(--fs-base);line-height:1.55;color:var(--dim)}
 .z-art .s-lede{margin-bottom:var(--sp-2)}
 .z-crumb,.sb-crumb{display:flex;flex-wrap:wrap;gap:0 6px;margin:0 0 6px;font-size:var(--fs-xs);line-height:1.4;color:var(--dim)}
