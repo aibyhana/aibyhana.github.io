@@ -2,6 +2,9 @@
    Every page has the same frame. On a wide screen the column on the left stands from top to bottom on the left edge,
    and the text starts a fixed step from it. On a narrower screen the column becomes a bar on top. */
 main{position:relative;max-width:calc(var(--text-w) + 2 * var(--sp-5));margin:0 auto;padding:0 var(--sp-5) var(--sp-7)}
+/* the page is at least as tall as the window, and what is on it grows to fill it, so the footer always sits at the bottom */
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#z{flex:1 0 auto}
 #z-list,#z-home,.view{padding-top:var(--sp-6)}
 #z-list,#z-home,.view,footer{max-width:var(--text-w)}
 
