@@ -36,17 +36,21 @@ footer{position:relative;margin-top:var(--sp-7);padding-top:var(--sp-3);border-t
 .bot-says.on{opacity:1}
 @media (prefers-reduced-motion:reduce){ .perch.glad svg{animation:none} .bot{transition:none} }
 
-/* ---- folding the column away: the note page in pixels, at the top right of the column, or at the left edge once it is folded ---- */
+/* ---- folding the column away: a panel in pixels, at the top right of the column, or at the left edge once it is folded ---- */
 .z-fold{display:none}
 @media (min-width:1100px){
   .z-fold{position:fixed;z-index:8;top:19px;left:calc(var(--panel-w) - 38px);display:block;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
-  .z-fold svg{display:block;width:20px;height:20px;transform-origin:10% 90%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-  .z-fold .pg{fill:var(--icon-paper)}
-  .z-fold .ln{fill:var(--icon-ink)}
-  .z-fold:hover svg,.z-fold:focus-visible svg{transform:rotate(-12deg)}
+  /* the panel: an outline with the column's pane on the left, filled while the column is out and empty once it is folded */
+  .z-fold{color:var(--side-link)}
+  .z-fold:hover,.z-fold:focus-visible{color:var(--side-link-hover)}
+  .z-fold svg{display:block;width:20px;height:16px;margin-top:2px}
+  .z-fold .pane{opacity:.35;transition:opacity .2s}
+  .z-fold:hover .pane,.z-fold:focus-visible .pane{opacity:.65}
   .z-fold:focus-visible{outline-offset:4px;border-radius:4px}
-  html.side-off .z-fold svg{transform:scaleX(-1)}
-  html.side-off .z-fold:hover svg,html.side-off .z-fold:focus-visible svg{transform:scaleX(-1) rotate(-12deg)}
+  html.side-off .z-fold{color:var(--link)}
+  html.side-off .z-fold:hover,html.side-off .z-fold:focus-visible{color:var(--link-hover)}
+  html.side-off .z-fold .pane{opacity:0}
+  html.side-off .z-fold:hover .pane,html.side-off .z-fold:focus-visible .pane{opacity:.35}
   html.side-off #z-top{transform:translateX(-100%);visibility:hidden}
   html.side-off main{margin-left:0;padding-left:max(var(--sp-8),calc((100vw - var(--text-w)) / 2))}
   html.side-off .z-fold{left:20px}
@@ -54,4 +58,4 @@ footer{position:relative;margin-top:var(--sp-7);padding-top:var(--sp-3);border-t
   html.side-ready main{transition:margin-left .28s cubic-bezier(.2,.7,.2,1),padding-left .28s cubic-bezier(.2,.7,.2,1)}
   html.side-ready .z-fold{transition:left .28s cubic-bezier(.2,.7,.2,1)}
 }
-@media (prefers-reduced-motion:reduce){ html.side-ready #z-top,html.side-ready main,html.side-ready .z-fold,.z-fold svg{transition:none} }
+@media (prefers-reduced-motion:reduce){ html.side-ready #z-top,html.side-ready main,html.side-ready .z-fold,.z-fold .pane{transition:none} }

@@ -27,9 +27,9 @@ const ring = at >= 0 && all.length > 1 ? { prev: all[(at - 1 + all.length) % all
 const top = page.desk ? "" : navHtml(SITE, page.section, sub) + pic;
 const built = new Date();          // the day the site was built: the footer says it was last updated then
 const foot = page.desk ? "" : footHtml(SITE, built.getFullYear(), built.toISOString().slice(0, 10), { ring });
-// the button that folds the column away and brings it back: the site's mark, a note page in pixels (as the tab icon)
+// the button that folds the column away and brings it back: a panel in pixels, its left pane filled while the column is out
 const fold = page.desk ? "" : '<button class="z-fold" id="z-fold" type="button" aria-controls="z-top" aria-expanded="true" aria-label="Hide the column" title="Hide the column ( [ )">' +
-  '<svg viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges"><path class="pg" d="M1 1h6v1h-6zM1 2h7v1h-7zM1 3h1v1h-1zM6 3h3v1h-3zM1 4h8v1h-8zM1 5h1v1h-1zM8 5h1v1h-1zM1 6h8v1h-8zM1 7h1v1h-1zM7 7h2v1h-2zM1 8h8v1h-8z"/><path class="ln" d="M0 0h7v1h-7zM0 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM2 3h4v1h-4zM9 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM2 5h6v1h-6zM9 5h1v1h-1zM0 6h1v1h-1zM9 6h1v1h-1zM0 7h1v1h-1zM2 7h5v1h-5zM9 7h1v1h-1zM0 8h1v1h-1zM9 8h1v1h-1zM0 9h10v1h-10z"/></svg></button>';
+  '<svg viewBox="0 0 10 8" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path class="pane" d="M1 1h2v6h-2z"/><path d="M0 0h10v1h-10zM0 7h10v1h-10zM0 1h1v6h-1zM9 1h1v6h-1zM3 1h1v6h-1z"/></svg></button>';
 // a folded column stays folded on the next page, before anything is drawn
 const foldEarly = "try{if(localStorage.getItem('side')==='off')document.documentElement.classList.add('side-off')}catch(e){}";
 ---
