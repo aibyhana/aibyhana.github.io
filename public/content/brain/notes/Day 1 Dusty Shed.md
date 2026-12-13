@@ -116,7 +116,6 @@ Analyze your list of IDs again. What do you get if you multiply together the thr
 
 # My Solution
 
-
 My puzzle answer was the correct one: 312967830.
 
 ```python solution.py
