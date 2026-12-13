@@ -2,8 +2,9 @@
    The ink (--a), the paper (--b) and the highlighter (--pop) are set in Settings, Appearance, and written onto the page.
    Every grey and line is mixed from the ink and the paper, so changing those two changes the whole site.
    The look is a web page from the 90s: flat colours, square corners, a rule under each title and over the footer.
-   It is all black and white: black words on white, black underlined links that turn grey once visited, a grey
-   highlighter, a black frame on the left with white words, and code in white on black. Nothing fades or glows. */
+   It is powder blue: navy words on white, blue underlined links that turn blue-violet once visited, a pale blue
+   highlighter, a pale blue column on the left with navy words, deeper blue headings, and code in Dracula.
+   In dark it turns deep navy. Nothing fades or glows. */
 :root{
   color-scheme:light;
   --ink:var(--a,#000000);
@@ -17,25 +18,26 @@
   --line:color-mix(in srgb,var(--ink) 14%,var(--paper));
   --line-strong:color-mix(in srgb,var(--ink) 32%,var(--paper));
   --wash:color-mix(in srgb,var(--ink) 4%,var(--paper));
-  --panel:#f0f0f0;              /* a pale grey box: table heads, figures, the look beside the text in Settings */
-  --leaf:#000000;               /* the accent: black */
-  --hl:var(--pop,#d4d4d4);      /* the highlighter: grey, one flat block behind the words */
+  --panel:#eef5fc;              /* a pale blue box: table heads, figures, the look beside the text in Settings */
+  --leaf:#2a5ca8;               /* the accent: blue */
+  --hl:var(--pop,#c3dbf5);      /* the highlighter: pale blue, one flat block behind the words */
   --hl-band:var(--hl);
-  --hl-ink:#000000;             /* words on the highlighter */
-  --link:#000000;               /* links: black and underlined, grey once visited */
-  --link-hover:#555555;
-  --link-seen:#555555;
-  --link-now:#000000;
-  --rule:#000000;               /* the 2px rules under a title and over the footer */
-  --head:#000000;               /* page titles */
-  /* the frame on the left: black, with white words and links */
-  --side:#000000;
-  --side-edge:#000000;
-  --side-ink:#ffffff;
-  --side-dim:#a6a6a6;
-  --side-link:#ffffff;
-  --side-link-hover:#d4d4d4;
-  --side-line:#555555;
+  --hl-ink:#1f2a44;             /* words on the highlighter */
+  --link:#2a5ca8;               /* links: blue and underlined, blue-violet once visited */
+  --link-hover:#173f7a;
+  --link-seen:#5a5f9e;
+  --link-now:#1f2a44;
+  --rule:#2a5ca8;               /* the 2px rules under a title and over the footer */
+  --head:#1f2a44;               /* page titles */
+  --sub:#1f4f96;                /* headings inside a text */
+  /* the column on the left: pale blue, with navy words and blue links */
+  --side:#e2eefa;
+  --side-edge:#c6dcf2;
+  --side-ink:#1f2a44;
+  --side-dim:#5a6e8c;
+  --side-link:#2a5ca8;
+  --side-link-hover:#173f7a;
+  --side-line:#c6dcf2;
   --bad:#9b3d2f;
 
   /* type: six sizes, used everywhere */
@@ -61,39 +63,43 @@
   --c-bg:#282a36; --c-bar:#21222c; --c-fg:#f8f8f2; --c-line:#44475a; --c-com:#6272a4; --c-edge:#282a36;
   --c-key:#ff79c6; --c-fn:#50fa7b; --c-str:#f1fa8c; --c-num:#bd93f9; --c-type:#8be9fd;
 
-  /* the picture in the column: grey on the black frame */
-  --pic-sky:#000000;
-  --pic-top:#6e6e6e;
-  --pic-bottom:#6e6e6e;
-  /* the note page that folds the column: a white page drawn in black, on the black frame or on the page */
+  /* the picture in the column: blues on the pale blue column */
+  --pic-sky:#e2eefa;
+  --pic-top:#9cc2ea;
+  --pic-bottom:#2a5ca8;
+  /* the note page that folds the column: a white page drawn in navy */
   --icon-paper:#ffffff;
-  --icon-ink:#000000;
+  --icon-ink:#1f2a44;
 }
 :root.neg{
   color-scheme:dark;
-  /* dark: white on black, white links, a dark grey highlighter, a black frame with a white edge */
-  --ink:var(--b,#ffffff);
-  --paper:var(--a,#000000);
-  --leaf:#ffffff;
-  --hl:#555555;
+  /* dark: light words on deep navy, light blue links, a dark blue highlighter, a darker navy column */
+  --ink:var(--b,#e6eefb);
+  --paper:var(--a,#1f2a44);
+  --leaf:#9cc2ea;
+  --hl:#2f4f80;
   --hl-ink:#ffffff;
-  --link:#ffffff;
-  --link-hover:#bdbdbd;
-  --link-seen:#bdbdbd;
+  --link:#a9cbff;
+  --link-hover:#d6e6ff;
+  --link-seen:#c3b8f0;
   --link-now:#ffffff;
-  --rule:#ffffff;
+  --rule:#9cc2ea;
   --head:#ffffff;
-  --panel:#1a1a1a;
-  --side:#000000;
-  --side-edge:#ffffff;
-  --side-dim:#9a9a9a;
-  --side-line:#555555;
-  --c-edge:#44475a;          /* on the black page, a thin line round a code block */
+  --sub:#a9cbff;
+  --panel:#26355a;
+  --side:#16213a;
+  --side-edge:#2f4066;
+  --side-ink:#e6eefb;
+  --side-dim:#9fb0d0;
+  --side-link:#a9cbff;
+  --side-link-hover:#ffffff;
+  --side-line:#2f4066;
+  --c-edge:#3a4a6e;          /* on the navy page, a thin line round a code block */
   --bad:#e39a8a;
-  --pic-sky:#000000;
-  --pic-top:#5a5a5a;
-  --pic-bottom:#5a5a5a;
+  --pic-sky:#16213a;
+  --pic-top:#4a6fae;
+  --pic-bottom:#2a4a80;
   --icon-paper:#ffffff;
-  --icon-ink:#000000;
+  --icon-ink:#1f2a44;
 }
 @media (max-width:760px){ :root{--fs-base:calc(16px * var(--fk,1));--fs-xl:calc(24px * var(--fk,1))} }
