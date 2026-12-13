@@ -1,7 +1,8 @@
 /* The styles of the site, in the order they build on each other.
    tokens: colours, sizes and spaces. base: the page and links. layout: the frame. sidebar: the column on the left.
    prose: the text of notes, posts and projects. components: what many pages share. pages: what one part of the site has alone.
-   whimsy: last, the stars, the little pixel icons, the handwritten headings and the small 90s things on top of it all. */
+   whimsy: the stars, the little pixel icons, the handwritten headings and the small 90s things.
+   polish: last, one ladder of shades, one look for small buttons, sentence-case labels, so every page speaks the same way. */
 @import "./tokens.css";
 @import "./base.css";
 @import "./layout.css";
@@ -15,3 +16,4 @@
 @import "./pages/contact.css";
 @import "./pages/garden.css";
 @import "./whimsy.css";
+@import "./polish.css";

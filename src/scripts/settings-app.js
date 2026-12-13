@@ -567,7 +567,7 @@ export function install(B) {
           H("The contact form"), T("contactName", "Over the box for the name"), T("contactEmail", "Over the box for the email"), T("contactText", "Over the box for the message"), T("contactSend", "The button"),
           T("contactSending", "While it sends"), T("contactSent", "After it was sent"), T("contactMail", "After the visitor's mail app opened"), T("contactFail", "When it could not be sent"),
           T("contactNeed", "When a box is empty or the email is not one"), T("contactDemo", "In a preview, where nothing is sent"), T("contactSubject", "Subject of the email. {name} is the visitor's name."),
-          H("Footer and the rest"), T("copyright", "Footer line. {year} and {name} are filled in."), T("flip", "The flip button"), T("write", "The link to this page. Only you see it."),
+          H("Footer and the rest"), T("copyright", "Footer line. {year} and {name} are filled in."), T("flipDark", "The key in the footer that turns the page dark"), T("flipLight", "The same key on the dark page, that turns it light again"), T("write", "The link to this page. Only you see it."),
           T("skip", "Skip link for keyboard users"), T("photo", "What a screen reader says for your photo. {name} is filled in.")] }),
         T("clock", "The clock under Now", { type: "object", fields: [
           T("place", "Place"), T("zone", "Time zone, like Europe/Paris"), T("line", "The line. {time} and {place} are filled in."),

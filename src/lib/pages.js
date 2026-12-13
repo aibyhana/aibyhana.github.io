@@ -52,10 +52,12 @@ export function footHtml(SITE, year, day, extra) {
   const fun = ring ? '<div class="w-foot">' + ring + "</div>" : "";
   return '<div class="perch" id="sill" aria-hidden="true"></div>' + fun +
     '<button class="bot" id="bot" type="button" title="This one lets you switch it off" aria-label="A small robot. Click it to switch it off or on."><span class="bot-says" id="bot-says" aria-hidden="true"></span><span id="bot-body"></span></button>' +
-    '<p id="colophon">' + esc(String(W.copyright || "").replace("{year}", year).replace("{name}", SITE.name)) + "</p>" +
-    (day && W.lastUpdated ? '<p id="z-updated">' + esc(String(W.lastUpdated).replace("{date}", niceDate(day))) + "</p>" : "") +
+    '<div class="f-row"><div class="f-made"><p id="colophon">' + esc(String(W.copyright || "").replace("{year}", year).replace("{name}", SITE.name)) + "</p>" +
+    (day && W.lastUpdated ? '<p id="z-updated">' + esc(String(W.lastUpdated).replace("{date}", niceDate(day))) + "</p>" : "") + "</div>" +
     '<div class="inks" id="inks" role="group" aria-label="Ink colour"></div>' +
-    '<div id="z-foot">' + (SITE.look.inkPicker === false ? "" : (SITE.inks.length > 1 ? "<label>" + esc(W.colour || "Colour") + ' <select id="z-ink">' + SITE.inks.map((k, i) => '<option value="' + i + '">' + esc(k.name) + "</option>").join("") + "</select></label>" : "") + '<button type="button" data-zdo="flip">' + esc(W.flip || "Flip") + "</button>") + "</div>";
+    // the key that turns the page dark says what it will do: "Dark mode" on the light page, "Light mode" on the dark one
+    '<div id="z-foot">' + (SITE.look.inkPicker === false ? "" : (SITE.inks.length > 1 ? "<label>" + esc(W.colour || "Colour") + ' <select id="z-ink">' + SITE.inks.map((k, i) => '<option value="' + i + '">' + esc(k.name) + "</option>").join("") + "</select></label>" : "") +
+      '<button type="button" data-zdo="flip" data-dark="' + attr(W.flipDark || "Dark mode") + '" data-light="' + attr(W.flipLight || "Light mode") + '">' + esc(W.flipDark || "Dark mode") + "</button>") + "</div></div>";
 }
 /* ---------- the pages ---------- */
 // The home page: one line on who she is, her latest projects, then her latest posts beside the notes she last worked on.
@@ -65,7 +67,7 @@ export function homePage(SITE, brain) {
   // The home page is one list: what she wrote down, newest first. Notes and posts together, each with its first line.
   // Research and the rest are one click away in the links on top.
   const items = [];
-  if (shown(SITE, "brain") && brain) brain.byDate.forEach(n => items.push({ href: n.href, date: n.date, title: n.title, line: n.summary }));
+  if (shown(SITE, "brain") && brain) brain.byDate.forEach(n => items.push({ href: n.href, date: n.date, title: n.title, line: n.summary, topic: n.topics && n.topics[0] ? n.topics[0].name : "" }));
   if (shown(SITE, "blog")) of(SITE, "blog").forEach(p => items.push({ href: p.href, date: p.date, title: p.title, line: p.line }));
   items.sort((x, y) => String(y.date || "").localeCompare(String(x.date || "")));
   const MAX = 30;
@@ -181,8 +183,7 @@ export function cvPage(SITE) {
 
 // a page that is not there
 export function missingPage(SITE) {
-  const W = SITE.words;
-  return { path: "/404.html", title: "Not found", section: "", html: '<section id="z-list"><h1 tabindex="-1">This page is not here.</h1><p class="z-lede"><a href="/">' + esc(W.brand || SITE.name) + "</a></p></section>" };
+  return { path: "/404.html", title: "Not found", section: "", html: '<section id="z-list"><h1 tabindex="-1">This page is not here.</h1><p class="z-lede">The link may be old, or the page may have moved. Try the search box, or start again from <a href="/">the home page</a>.</p></section>' };
 }
 
 // Two kinds of page: most stand inside the frame with the links (#z). A post and the CV stand beside it (view: true),
