@@ -42,7 +42,7 @@ function sub(B, at) {
     '<div class="sb-links" id="sb-links"><ul>' +
     link("home", HOME, "Overview") + link("notes", HOME + "notes/", "All notes", B.notes.length) + link("topics", HOME + "topics/", "Topics", B.topics.length) +
     link("graph", HOME + "graph/", "Graph") + link("about", HOME + "about/", "About") + "</ul>" +
-    groups.map(g => "<details" + ((at.topic && at.topic === g.id) || g.notes.some(n => n.id === at.note) ? " open" : "") + "><summary>" + esc(g.name) + "<span>" + g.notes.length + "</span></summary><ul>" +
+    groups.map(g => "<details><summary>" + esc(g.name) + "<span>" + g.notes.length + "</span></summary><ul>" +
       g.notes.map(n => '<li><a href="' + attr(n.href) + '"' + (n.id === at.note ? ' class="on" aria-current="page"' : "") + ">" + esc(n.title) + "</a></li>").join("") + "</ul></details>").join("") +
     "</div></div>";
 }

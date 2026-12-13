@@ -49,15 +49,7 @@ export function footHtml(SITE, year, day, extra) {
   const W = SITE.words, x = extra || {};
   // the note ring: like a webring, it goes round the notes, newest to oldest and back to the start
   const ring = x.ring ? '<p class="w-ring"><a href="' + attr(x.ring.prev.href) + '" rel="prev">&laquo; ' + esc(x.ring.prev.title) + '</a> <span>&#10022; Hana\'s note ring &#10022;</span> <a href="' + attr(x.ring.next.href) + '" rel="next">' + esc(x.ring.next.title) + " &raquo;</a></p>" : "";
-  // how many notes there are, on the digits of an old hit counter
-  const count = x.count ? '<p class="w-count">Notes written so far <span class="w-digits" aria-hidden="true">' + String(x.count).padStart(5, "0").split("").map(d => "<b>" + d + "</b>").join("") + '</span><span class="s-sr">' + x.count + "</span></p>" : "";
-  // 88 by 31 buttons, the badges at the foot of every homepage, here in black and white
-  const badge = (href, cls, text) => (href ? '<a class="w-b ' + cls + '" href="' + attr(href) + '">' : '<span class="w-b ' + cls + '">') + text + (href ? "</a>" : "</span>");
-  const badges = '<p class="w-badges">' + [badge("/", "w-b1", esc(W.brand || SITE.name)), badge("", "w-b2", "made by hand"), badge("", "w-b3", "Dracula code"),
-    badge("/feed.xml", "w-b4", "RSS feed"), badge("", "w-b5", "any browser")].join(" ") + "</p>";
-  const fun = '<div class="w-foot">' + ring + count + badges +
-    (shown(SITE, "hello") && W.contact ? '<p class="w-guest">Sign my guestbook! <a href="/contact/">' + esc(W.contact) + "</a> &middot; Best viewed with any browser.</p>" : "") +
-    '<p class="w-wip">This site is always under construction</p></div>';
+  const fun = ring ? '<div class="w-foot">' + ring + "</div>" : "";
   return '<div class="perch" id="sill" aria-hidden="true"></div>' + fun +
     '<button class="bot" id="bot" type="button" title="This one lets you switch it off" aria-label="A small robot. Click it to switch it off or on."><span class="bot-says" id="bot-says" aria-hidden="true"></span><span id="bot-body"></span></button>' +
     '<p id="colophon">' + esc(String(W.copyright || "").replace("{year}", year).replace("{name}", SITE.name)) + "</p>" +
