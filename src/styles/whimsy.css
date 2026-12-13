@@ -4,7 +4,8 @@
      dates, counts and the small labels are in the font from Settings too
    - in a text: a pixel star before each heading, star bullets, a row of sparkles for a rule
    - in the footer of a note: the note ring
-   - no separating lines anywhere: the line about the site, each note in a list, the topics, the footer and the rest are plain blocks of the column's pale blue
+   - no separating lines anywhere: each note in a list, the topics and the rest are plain blocks of the column's pale blue;
+     the line about the site is a header band and the footer a footer band, both a shade darker
    - in the column: each topic opens and closes with a small + and −, and starts closed; no other icons there
    Every icon is a mask, so it takes the colour around it: black on the page, white on the column, and the other way in dark.
    Anyone whose system asks for less motion gets the same page standing still.
@@ -59,7 +60,12 @@
 
 /* ---------- no separating lines: what they used to divide stands in plain blocks of the column's pale blue instead, with no border ---------- */
 /* the line about the site on the home page: a block of the same pale blue */
-#z-home > .h-what{display:block;margin-bottom:var(--sp-2);padding:var(--sp-3) var(--sp-4);background:var(--side)}
+/* the line about the site is a header: a band in the footer's shade across the top of the page, reaching its edges,
+   its words lined up with the posts under it */
+#z-home{max-width:none;padding-top:0}
+#z-home > :not(.h-what){max-width:var(--text-w)}
+#z-home > .h-what{display:block;margin:0 calc(-1 * var(--main-r)) var(--sp-5) calc(-1 * var(--main-l));
+  padding:var(--sp-5) var(--main-r) var(--sp-5) var(--main-l);background:var(--foot);color:var(--foot-dim)}
 /* a list of notes or posts: each one a block */
 .s-log li,.z-drafts li{border:0;background:var(--side);margin-bottom:var(--sp-2)}
 .s-log li + li,.z-drafts li + li{border-top:0}
