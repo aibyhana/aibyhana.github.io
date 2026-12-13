@@ -57,9 +57,9 @@
   --panel-w:248px;
   --text-w:720px;
 
-  /* code: white on navy, as in an editor of the time */
-  --c-bg:#000080; --c-bar:#000060; --c-fg:#ffffff; --c-line:#3a3aa8; --c-com:#a8a8d8;
-  --c-key:#ffff00; --c-fn:#00ffff; --c-str:#00ff00; --c-num:#ff99ff; --c-type:#80ffff;
+  /* code: black and white. Keywords are bold, comments grey, strings and numbers a lighter grey. */
+  --c-bg:#000000; --c-bar:#1c1c1c; --c-fg:#ffffff; --c-line:#4a4a4a; --c-com:#8f8f8f; --c-edge:#000000;
+  --c-key:#ffffff; --c-fn:#ffffff; --c-str:#c8c8c8; --c-num:#c8c8c8; --c-type:#ffffff;
 
   /* the picture in the column: a flat darker teal sky, and the glow and the ground in one flat lighter teal */
   --pic-sky:#006a6a;
@@ -88,6 +88,7 @@
   --side-edge:#008080;
   --side-dim:#8cc6c6;
   --side-line:#2a7a7a;
+  --c-edge:#5a5a5a;          /* a black code block on the black page: a grey line round it */
   --bad:#e39a8a;
   --pic-sky:#003030;
   --pic-top:#2f8f8f;
