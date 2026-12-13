@@ -58,27 +58,6 @@ Analyze [your list of IDs](https://adventofcode.com/2026/day/1/input). What do y
 My puzzle answer was the correct answer: 687028804.
 
 ```python solution.py
-from collections import Counter
-import math
-
-with open("input.txt", "r") as file: 
-    ids = [int(line.strip()) for line in file if line.strip()]
-
-counts = Counter(ids) 
-ordered_ids = [] 
-
-for id_num, count in counts.most_common(): 
-    ordered_ids.append(id_num)
-
-top_3 = ordered_ids[:3] 
-result = math.prod(top_3)
-print(result) 
-```
-
-## Short Explanation
-
-
-```python
 from collections import Counter 
 import math
 
