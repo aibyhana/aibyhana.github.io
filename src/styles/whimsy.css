@@ -3,7 +3,6 @@
    - pixel fonts: Pixelify Sans for the name and the page titles, VT323 for dates, counts and the small labels,
      Silkscreen for the tiniest things (NEW!, the 88 by 31 buttons, the under-construction sign)
    - stars in the black column, some of them twinkling, and a sparkle after the name
-   - little pixel icons scattered in the empty space beside the text on a wide screen, in grey, a few twinkling
    - a ticker of news under the name, a blinking NEW! on anything from the last two weeks
    - in a text: a pixel star before each heading, a star on the end of the title's rule, star bullets, a row of sparkles for a rule
    - in the footer: the note ring, a counter of notes on hit-counter digits, 88 by 31 buttons and the under-construction sign
@@ -78,27 +77,6 @@
 @keyframes w-tick{to{transform:translateX(-100%)}}
 @media (max-width:1099px){ .w-tick{flex:0 0 100%;margin:6px 0 2px} }
 
-/* ---------- little icons scattered beside the text, on a screen wide enough to have room for them ---------- */
-@media (min-width:1320px){
-  html:not(.in-desk) body::after{content:"";position:fixed;top:0;right:0;bottom:0;width:calc(100vw - var(--panel-w) - var(--sp-8) - var(--text-w) - 60px);max-width:420px;z-index:0;pointer-events:none;background:var(--faint);
-    -webkit-mask:var(--i-star) 70% 6%/16px no-repeat,var(--i-moon) 22% 15%/14px no-repeat,var(--i-cloud) 82% 24%/22px no-repeat,var(--i-planet) 30% 35%/22px no-repeat,
-      var(--i-floppy) 74% 45%/15px no-repeat,var(--i-heart) 18% 55%/14px no-repeat,var(--i-note) 66% 64%/13px no-repeat,var(--i-mail) 28% 74%/17px no-repeat,
-      var(--i-cursor) 80% 83%/12px no-repeat,var(--i-smiley) 36% 93%/15px no-repeat;
-    mask:var(--i-star) 70% 6%/16px no-repeat,var(--i-moon) 22% 15%/14px no-repeat,var(--i-cloud) 82% 24%/22px no-repeat,var(--i-planet) 30% 35%/22px no-repeat,
-      var(--i-floppy) 74% 45%/15px no-repeat,var(--i-heart) 18% 55%/14px no-repeat,var(--i-note) 66% 64%/13px no-repeat,var(--i-mail) 28% 74%/17px no-repeat,
-      var(--i-cursor) 80% 83%/12px no-repeat,var(--i-smiley) 36% 93%/15px no-repeat}
-  html:not(.in-desk) body::before{content:"";position:fixed;top:0;right:0;bottom:0;width:calc(100vw - var(--panel-w) - var(--sp-8) - var(--text-w) - 60px);max-width:420px;z-index:0;pointer-events:none;background:var(--ink);
-    -webkit-mask:var(--i-sparkle) 48% 10%/9px no-repeat,var(--i-sparkle) 58% 30%/7px no-repeat,var(--i-sparkle) 12% 42%/9px no-repeat,var(--i-sparkle) 52% 52%/7px no-repeat,
-      var(--i-sparkle) 88% 66%/9px no-repeat,var(--i-sparkle) 46% 80%/7px no-repeat,var(--i-sparkle) 70% 97%/9px no-repeat;
-    mask:var(--i-sparkle) 48% 10%/9px no-repeat,var(--i-sparkle) 58% 30%/7px no-repeat,var(--i-sparkle) 12% 42%/9px no-repeat,var(--i-sparkle) 52% 52%/7px no-repeat,
-      var(--i-sparkle) 88% 66%/9px no-repeat,var(--i-sparkle) 46% 80%/7px no-repeat,var(--i-sparkle) 70% 97%/9px no-repeat;
-    animation:w-twinkle 3s steps(1) infinite}
-  html.side-off body::after,html.side-off body::before{width:calc((100vw - var(--text-w)) / 2 - 40px)}
-  /* a note has its own column of contents beside the text: the icons keep to the space past it */
-  html:has(.z-art > .s-side) body::after,html:has(.z-art > .s-side) body::before{width:calc(100vw - var(--panel-w) - var(--sp-8) - var(--text-w) - 286px)}
-  html.side-off:has(.z-art > .s-side) body::after,html.side-off:has(.z-art > .s-side) body::before{width:calc((100vw - var(--text-w)) / 2 - 286px)}
-}
-@media (min-width:1320px) and (max-width:1499px){ html:has(.z-art > .s-side) body::after,html:has(.z-art > .s-side) body::before{display:none} }
 @keyframes w-twinkle{0%,100%{opacity:1}50%{opacity:.25}}
 
 /* ---------- NEW!, blinking ---------- */
@@ -141,7 +119,7 @@ a.w-b:hover{background:var(--paper);color:var(--ink)}
 
 /* ---------- less motion: everything stands still ---------- */
 @media (prefers-reduced-motion:reduce){
-  .s-name::after,#z-top::before,body::before,.w-new{animation:none}
+  .s-name::after,#z-top::before,.w-new{animation:none}
   .w-tick span{animation:none;padding-left:0}
   .w-tick{white-space:normal}
 }
