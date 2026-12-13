@@ -54,7 +54,9 @@
 .s-t{display:block;font-weight:400}
 .s-log .s-t{font-size:var(--fs-md);line-height:1.35;color:var(--link)}
 .s-log .s-t > span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 0/0% 100%;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.s-log a:visited .s-t,.s-card:visited .s-t{color:var(--link-seen)}
 .s-log a:hover .s-t{color:var(--link-hover)}
+.s-log a:hover .s-t > span,.s-log a:focus-visible .s-t > span,.s-card:hover .s-t > span{color:var(--hl-ink)}
 .s-log a:hover .s-t > span,.s-log a:focus-visible .s-t > span{background-size:100% 100%}
 .s-l{display:block;margin-top:2px;font-size:var(--fs-sm);line-height:1.5;color:var(--dim)}
 .s-log .s-t:has(> .s-dot){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline}

@@ -1,12 +1,13 @@
 /* ================= tokens: every colour, size and space on the site comes from here =================
    The ink (--a), the paper (--b) and the highlighter (--pop) are set in Settings, Appearance, and written onto the page.
    Every grey and line is mixed from the ink and the paper, so changing those two changes the whole site.
-   The look is a web page from the 90s: flat colours, square corners, underlined green links, and a rule
-   under each title and over the footer. Nothing fades, glows or casts a shadow. */
+   The look is a web page from the 90s: flat colours, square corners, a rule under each title and over the footer.
+   It is all black and white: black words on white, black underlined links that turn grey once visited, a grey
+   highlighter, a black frame on the left with white words, and code in white on black. Nothing fades or glows. */
 :root{
   color-scheme:light;
-  --ink:var(--a,#1c2a20);
-  --paper:var(--b,#f5f9f2);
+  --ink:var(--a,#000000);
+  --paper:var(--b,#ffffff);
   --serif:var(--font,"Lora",Georgia,"Times New Roman",serif);
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
@@ -16,13 +17,25 @@
   --line:color-mix(in srgb,var(--ink) 14%,var(--paper));
   --line-strong:color-mix(in srgb,var(--ink) 32%,var(--paper));
   --wash:color-mix(in srgb,var(--ink) 4%,var(--paper));
-  --panel:color-mix(in srgb,#5f9a4c 7%,var(--paper));
-  --leaf:#4f8a3e;
-  --hl:color-mix(in srgb,var(--pop,#bfe9a8) 78%,var(--paper));
-  --hl-band:var(--hl);          /* the highlighter: one flat block of colour behind the words */
-  --link:#2f6e1f;               /* links: green and underlined, as links were */
-  --link-hover:#1d4a12;
-  --rule:#7fa777;               /* the 2px rules under a title and over the footer */
+  --panel:#f0f0f0;              /* a pale grey box: table heads, figures, the look beside the text in Settings */
+  --leaf:#000000;               /* the accent: black */
+  --hl:var(--pop,#d4d4d4);      /* the highlighter: grey, one flat block behind the words */
+  --hl-band:var(--hl);
+  --hl-ink:#000000;             /* words on the highlighter */
+  --link:#000000;               /* links: black and underlined, grey once visited */
+  --link-hover:#555555;
+  --link-seen:#555555;
+  --link-now:#000000;
+  --rule:#000000;               /* the 2px rules under a title and over the footer */
+  --head:#000000;               /* page titles */
+  /* the frame on the left: black, with white words and links */
+  --side:#000000;
+  --side-edge:#000000;
+  --side-ink:#ffffff;
+  --side-dim:#a6a6a6;
+  --side-link:#ffffff;
+  --side-link-hover:#d4d4d4;
+  --side-line:#555555;
   --bad:#9b3d2f;
 
   /* type: six sizes, used everywhere */
@@ -44,35 +57,43 @@
   --panel-w:248px;
   --text-w:720px;
 
-  /* code: a dark green block */
-  --c-bg:#1b2a20; --c-bar:#15221a; --c-fg:#dfeadb; --c-line:#2f4636; --c-com:#7f978a;
-  --c-key:#8fdca0; --c-fn:#c3e08a; --c-str:#d9d58f; --c-num:#e2b47c; --c-type:#86cdbd;
+  /* code: Dracula. Pink keywords, green names, yellow strings, purple numbers, cyan types, blue-grey comments. */
+  --c-bg:#282a36; --c-bar:#21222c; --c-fg:#f8f8f2; --c-line:#44475a; --c-com:#6272a4; --c-edge:#282a36;
+  --c-key:#ff79c6; --c-fn:#50fa7b; --c-str:#f1fa8c; --c-num:#bd93f9; --c-type:#8be9fd;
 
-  /* the picture in the column: a flat sky, and the glow and the ground in one flat green */
-  --pic-sky:color-mix(in srgb,#5f9a4c 12%,var(--paper));
-  --pic-top:#a9cf98;
-  --pic-bottom:#a9cf98;
-  /* the leaf that folds the column */
-  --leaf-fill:#a9cf98;
-  --leaf-rib:#5f9a4c;
+  /* the picture in the column: grey on the black frame */
+  --pic-sky:#000000;
+  --pic-top:#6e6e6e;
+  --pic-bottom:#6e6e6e;
+  /* the note page that folds the column: a white page drawn in black, on the black frame or on the page */
+  --icon-paper:#ffffff;
+  --icon-ink:#000000;
 }
 :root.neg{
   color-scheme:dark;
-  --ink:var(--b,#f5f9f2);
-  --paper:var(--a,#1c2a20);
-  --leaf:#93c983;
-  --hl:color-mix(in srgb,var(--pop,#bfe9a8) 40%,var(--paper));
-  --link:#a8dc92;
-  --link-hover:#d2f0c4;
-  --rule:#4f7a4a;
-  --panel:color-mix(in srgb,#5f9a4c 9%,var(--paper));
+  /* dark: white on black, white links, a dark grey highlighter, a black frame with a white edge */
+  --ink:var(--b,#ffffff);
+  --paper:var(--a,#000000);
+  --leaf:#ffffff;
+  --hl:#555555;
+  --hl-ink:#ffffff;
+  --link:#ffffff;
+  --link-hover:#bdbdbd;
+  --link-seen:#bdbdbd;
+  --link-now:#ffffff;
+  --rule:#ffffff;
+  --head:#ffffff;
+  --panel:#1a1a1a;
+  --side:#000000;
+  --side-edge:#ffffff;
+  --side-dim:#9a9a9a;
+  --side-line:#555555;
+  --c-edge:#44475a;          /* on the black page, a thin line round a code block */
   --bad:#e39a8a;
-  /* code: darker than the dark page, so a block stands out from it */
-  --c-bg:#0f1812; --c-bar:#0a110c; --c-line:#243529;
-  --pic-sky:color-mix(in srgb,#5f9a4c 10%,var(--paper));
-  --pic-top:#557f4f;
-  --pic-bottom:#557f4f;
-  --leaf-fill:#5e8c56;
-  --leaf-rib:#9fd08c;
+  --pic-sky:#000000;
+  --pic-top:#5a5a5a;
+  --pic-bottom:#5a5a5a;
+  --icon-paper:#ffffff;
+  --icon-ink:#000000;
 }
 @media (max-width:760px){ :root{--fs-base:calc(16px * var(--fk,1));--fs-xl:calc(24px * var(--fk,1))} }

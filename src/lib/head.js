@@ -1,10 +1,10 @@
 // What stands in the head of every page, and what the script in the browser is told.
 import { attr } from "./html.js";
 
-// the icon in the browser tab: the small leaf in pixels from the top of the column. It is public/favicon.svg,
+// the icon in the browser tab: the note page in pixels from the top of the column. It is public/favicon.svg,
 // with favicon.ico and apple-touch-icon.png beside it for browsers and phones that take no SVG.
 // A browser keeps an icon it has seen for a long time. A new V makes it fetch the icon again: change V when the icon changes.
-const V = "leaf-2";
+const V = "page-1";
 const ICON = '<link rel="icon" href="/favicon.ico?v=' + V + '" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=' + V + '"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=' + V + '">';
 
 // where the font of the site comes from, together with the one for code
