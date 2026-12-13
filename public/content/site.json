@@ -118,13 +118,13 @@
     "readPaper": ""
   },
   "look": {
-    "paper": "#fcfdff",
-    "font": "nunito",
+    "paper": "#fdfdfb",
+    "font": "literata",
     "flipped": false,
     "nav": true,
     "side": "none",
     "feed": "tiles",
-    "pop": "#c3dbf5",
+    "pop": "#fff0a0",
     "robot": false,
     "plants": false,
     "inkPicker": true,
@@ -132,8 +132,8 @@
   },
   "inks": [
     {
-      "name": "Powder blue",
-      "ink": "#1f2a44"
+      "name": "Slip box",
+      "ink": "#1e2331"
     }
   ],
   "home": [

@@ -7,9 +7,9 @@ import { attr } from "./html.js";
 const V = "page-1";
 const ICON = '<link rel="icon" href="/favicon.ico?v=' + V + '" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=' + V + '"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=' + V + '">';
 
-// where the font of the site comes from, together with the one for code
-// A font that every computer has (Times, Helvetica) needs no file: then only the one for code is fetched.
-export const fontHref = f => "https://fonts.googleapis.com/css2?" + (f.css ? "family=" + f.css + "&" : "") + "family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap";
+// where the font of the site comes from. The font for code (IBM Plex Mono), Literata and Nunito are kept on the site itself
+// (public/fonts, with their licences), so they need nothing from elsewhere; the other choices in Settings come from Google Fonts.
+export const fontHref = f => (f.css ? "https://fonts.googleapis.com/css2?family=" + f.css + "&display=swap" : "");
 
 // Google and Bing answer with AI from what their normal search has read, so robots.txt cannot keep them out.
 // These tags ask instead. For Google the price is that it shows no preview text under the link. Set in Settings, under Pages.
@@ -23,8 +23,8 @@ export function headHtml(SITE, page, FONTS) {
   const f = FONTS[SITE.look.font] || FONTS.karla, about = page.description || (SITE.name + ". " + (SITE.what || ""));
   return '<meta name="description" content="' + attr(about) + '">' + (page.desk ? '<meta name="robots" content="noindex">' : "") + aiTags(SITE) + ICON +
     '<link rel="alternate" type="application/rss+xml" title="' + attr(SITE.name) + '" href="/feed.xml">' +
-    '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
-    '<link rel="stylesheet" id="site-font" href="' + attr(fontHref(f)) + '">';          // the site's own styles come from src/styles, through the layout
+    (f.css ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+      '<link rel="stylesheet" id="site-font" href="' + attr(fontHref(f)) + '">' : "");          // the site's own styles come from src/styles, through the layout
 }
 // the title in the browser tab
 export const tabTitle = (SITE, page) => page.home || !page.title ? (SITE.title || SITE.name) : page.title + " | " + (SITE.words.brand || SITE.name);

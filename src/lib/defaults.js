@@ -28,5 +28,7 @@ export const FONTS = {
   plain: { name: "Helvetica or Arial", css: "", stack: '"Helvetica Neue",Helvetica,Arial,sans-serif', size: ".89" },
   times: { name: "Times, like a web page from the 90s", css: "", stack: '"Times New Roman",Times,"Liberation Serif",serif', size: "1", scale: "1.08" },
   // Nunito is kept on the site itself (public/fonts, with its licence), so nothing is fetched from elsewhere for it
-  nunito: { name: "Nunito, soft and rounded", css: "", stack: '"Nunito","Trebuchet MS",Verdana,sans-serif', size: "1", scale: "1.03" }
+  nunito: { name: "Nunito, soft and rounded", css: "", stack: '"Nunito","Trebuchet MS",Verdana,sans-serif', size: "1", scale: "1.03" },
+  // Literata, made for reading long texts on screens; kept on the site itself too
+  literata: { name: "Literata, a serif made for reading on screens", css: "", stack: '"Literata","Iowan Old Style",Georgia,serif', size: "1", scale: "1.02" }
 };

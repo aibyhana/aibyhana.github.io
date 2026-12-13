@@ -149,7 +149,7 @@ export function brainGraph(SITE, B) {
   options(SITE);
   const alone = B.byName.filter(n => n.out.length + n.back.length === 0);
   return page(B, { page: "graph" }, HOME + "graph/", "Graph",
-    '<h1 tabindex="-1">Graph</h1>' + lede("Each dot is a note. A line means one of the two links to the other, and a bigger dot has more links. Point at a dot to see its neighbours, click it to open the note.") +
+    '<h1 tabindex="-1">Graph</h1>' + lede("Each star is a note, and a dotted line between two stars means one of them links to the other. A bigger star has more links. Point at a star to see its neighbours, and click it to open the note.") +
     graph(B, "full", "A map of how the notes link to each other") +
     (alone.length ? '<p class="sb-note-line">Not linked to anything yet: ' + commas(alone) + ".</p>" : ""));
 }

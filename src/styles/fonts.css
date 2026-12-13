@@ -1,0 +1,12 @@
+/* ================= fonts: every font the site uses is kept on the site itself (public/fonts), each with its licence =================
+   Literata, the words: one variable file that holds every weight and an optical size, so titles are drawn finer than the text.
+   IBM Plex Mono, the code. Nunito, one of the choices in Settings. All three are under the SIL Open Font License. */
+@font-face{font-family:"Literata";src:url("/fonts/literata-normal.woff2") format("woff2-variations"),url("/fonts/literata-normal.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Literata";src:url("/fonts/literata-italic.woff2") format("woff2-variations"),url("/fonts/literata-italic.woff2") format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/fonts/plex-mono-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/fonts/plex-mono-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/fonts/plex-mono-600-normal.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-700-normal.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-700-italic.woff2") format("woff2");font-weight:600 700;font-style:italic;font-display:swap}

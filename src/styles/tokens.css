@@ -1,115 +1,146 @@
 /* ================= tokens: every colour, size and space on the site comes from here =================
    The ink (--a), the paper (--b) and the highlighter (--pop) are set in Settings, Appearance, and written onto the page.
-   Every grey and line is mixed from the ink and the paper, so changing those two changes the whole site.
-   The look is a web page from the 90s: flat colours, square corners, a rule under each title and over the footer.
-   It is powder blue: navy words on white, blue underlined links that turn blue-violet once visited, a pale blue
-   highlighter, a pale blue column on the left with navy words, deeper blue headings, and code in GitHub's light colours.
-   In dark it turns deep navy, with code in Dracula. Nothing fades or glows. */
+   The look is a slip box: the notes are white index cards on a grey-green steel desk.
+     the desk (--desk)     the page around everything, and the column on the left
+     a card (--paper)      a note, a list entry, a part of a page you read
+     the red line (--red)  the line printed under the head of an index card
+     blue lines (--ruled)  the lines a card is ruled with, under the words of a summary or a table's rows
+     manila (--manila)     the dividers in the drawer, with a tab for each topic
+     yellow (--hl)         the highlighter: where you are, and what a search found
+   The words are in Literata, made for reading on screens; code is in IBM Plex Mono.
+   In dark it is the same desk at night. */
 :root{
   color-scheme:light;
-  --ink:var(--a,#000000);
-  --paper:var(--b,#ffffff);
-  --serif:var(--font,"Lora",Georgia,"Times New Roman",serif);
+  --ink:var(--a,#1e2331);
+  --paper:var(--b,#fdfdfb);
+  --serif:var(--font,"Literata",Georgia,serif);
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
-  /* greys and lines */
-  --dim:color-mix(in srgb,var(--ink) 64%,var(--paper));
-  --faint:color-mix(in srgb,var(--ink) 40%,var(--paper));
-  --line:color-mix(in srgb,var(--ink) 14%,var(--paper));
-  --line-strong:color-mix(in srgb,var(--ink) 32%,var(--paper));
-  --wash:color-mix(in srgb,var(--ink) 4%,var(--paper));
-  --panel:#eef5fc;              /* a pale blue box: table heads, figures, the look beside the text in Settings */
-  --leaf:#2a5ca8;               /* the accent: blue */
-  --hl:var(--pop,#c3dbf5);      /* the highlighter: pale blue, one flat block behind the words */
-  --hl-band:var(--hl);
-  --hl-ink:#1f2a44;             /* words on the highlighter */
-  --link:#2a5ca8;               /* links: blue and underlined, blue-violet once visited */
-  --link-hover:#173f7a;
-  --link-seen:#5a5f9e;
-  --link-now:#1f2a44;
-  --rule:#2a5ca8;               /* the 2px rules under a title and over the footer */
-  --head:#1f2a44;               /* page titles */
-  --sub:#1f4f96;                /* headings inside a text */
-  /* the column on the left: pale blue, with navy words and blue links */
-  --side:#e2eefa;
-  --side-edge:#c6dcf2;
-  --side-ink:#1f2a44;
-  --side-dim:#5a6e8c;
-  --side-link:#2a5ca8;
-  --side-link-hover:#173f7a;
-  --side-line:#c6dcf2;
-  --bad:#9b3d2f;
+  /* the slip box */
+  --desk:#e3e7e1;
+  --desk-ink:#3f4653;          /* words written straight on the desk */
+  --edge:#cfd5cc;              /* the edge of a card, where it meets the desk */
+  --red:#c8393a;
+  --ruled:#c9d7e8;
+  --manila:#ead9a6;
+  --manila-edge:#d9c58a;
+  --manila-ink:#4a3b10;
+  --sticky:#fbf3c9;            /* a boxed note in a text: a yellow sticky note */
+  --sticky-ink:#5a4a08;
+  --warn:#fbe3e0;              /* a warning: a pink slip */
+  --warn-ink:#8a1f1c;
 
-  /* type: six sizes, used everywhere */
-  /* --fk is set by the font: Times is set a little larger, so its small letters are as tall as the others' */
-  --fs-xs:calc(12px * var(--fk,1));        /* small labels, dates, captions, the footer */
-  --fs-sm:calc(13.5px * var(--fk,1));      /* the column on the left, lines under titles, meta */
-  --fs-base:calc(15px * var(--fk,1));      /* text */
-  --fs-md:calc(16px * var(--fk,1));        /* titles in lists */
-  --fs-lg:calc(18px * var(--fk,1));        /* headings in a text */
-  --fs-xl:calc(28px * var(--fk,1));        /* page titles */
-  --lh:1.7;
-  --lh-tight:1.3;
+  /* greys and lines, mixed from the ink and the paper */
+  --dim:#5a6170;               /* pencil: dates, summaries, small print */
+  --faint:#8b919b;
+  --line:#e1e4dd;
+  --line-strong:#bcc3b9;
+  --wash:#f2f4ef;
+  --panel:#f1f3ee;             /* inside a card: code, a quote, a figure */
+  --leaf:var(--red);           /* the thin bar on top that shows how far you have read */
+  --hl:var(--pop,#fff0a0);     /* the highlighter: yellow */
+  --hl-band:var(--hl);
+  --hl-ink:#1e2331;
+  --link:#2346a6;              /* links: ink blue, underlined; violet once visited */
+  --link-hover:#132b70;
+  --link-seen:#5b3fa0;
+  --link-now:#1e2331;
+  --rule:var(--red);
+  --head:#1e2331;
+  --sub:#1e2331;
+  /* the column on the left stands on the desk */
+  --side:var(--desk);
+  --side-edge:#bcc3b9;
+  --side-ink:#1e2331;
+  --side-dim:#5a6170;
+  --side-link:#2346a6;
+  --side-link-hover:#132b70;
+  --side-line:#cfd5cc;
+  --bad:#a82b26;
+
+  /* type: Literata is set a size larger than a sans would be, and leads generously */
+  --fs-xs:calc(12.5px * var(--fk,1));      /* small print: dates, captions, the footer */
+  --fs-sm:calc(14px * var(--fk,1));        /* the column on the left, summaries, meta */
+  --fs-base:calc(16.5px * var(--fk,1));    /* text */
+  --fs-md:calc(17.5px * var(--fk,1));      /* titles of cards in a list */
+  --fs-lg:calc(21px * var(--fk,1));        /* headings in a text */
+  --fs-xl:calc(36px * var(--fk,1));        /* page titles */
+  --lh:1.65;
+  --lh-tight:1.25;
 
   /* space: eight steps */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
 
   /* shape and widths */
-  --r:0;                        /* square corners everywhere */
-  --panel-w:248px;
-  --text-w:720px;
+  --r:3px;                     /* an index card's corners are only just rounded */
+  --panel-w:262px;
+  --text-w:760px;              /* the width of a card; the words inside it run about 70 letters to a line */
+  --card-pad:clamp(20px, 5vw, 52px);
 
-  /* code, light: GitHub's light colours on a pale blue block. Red keywords, purple names, navy strings,
-     blue numbers, brown types, grey comments. In dark it is Dracula (below). */
-  --c-bg:#eef5fc; --c-bar:#e2eefa; --c-fg:#1f2a44; --c-line:#c6dcf2; --c-com:#57606a; --c-edge:#eef5fc;
+  /* code: GitHub's light colours, on the card's grey */
+  --c-bg:#f1f3ee; --c-bar:#e7eae4; --c-fg:#1e2331; --c-line:#cfd5cc; --c-com:#5a6170; --c-edge:#f1f3ee;
   --c-key:#cf222e; --c-fn:#8250df; --c-str:#0a3069; --c-num:#0550ae; --c-type:#953800;
 
-  /* the footer: a band a shade darker than the column */
-  --foot:#d4e5f7;
-  --foot-dim:#4a5d7a;
+  /* the footer stands on the desk */
+  --foot:var(--desk);
+  --foot-dim:#4f5664;
 
-  /* the picture in the column: blues on the pale blue column */
-  --pic-sky:#e2eefa;
-  --pic-top:#9cc2ea;
-  --pic-bottom:#2a5ca8;
-  /* the note page that folds the column: a white page drawn in navy */
-  --icon-paper:#ffffff;
-  --icon-ink:#1f2a44;
+  /* the picture in the column, if it is switched back on */
+  --pic-sky:#e3e7e1;
+  --pic-top:#9fb3a4;
+  --pic-bottom:#3f5a4c;
+  /* the page that folds the column away */
+  --icon-paper:#fdfdfb;
+  --icon-ink:#1e2331;
 }
 :root.neg{
   color-scheme:dark;
-  /* dark: light words on deep navy, light blue links, a dark blue highlighter, a darker navy column */
-  --ink:var(--b,#e6eefb);
-  --paper:var(--a,#1f2a44);
-  --leaf:#9cc2ea;
-  --hl:#2f4f80;
-  --hl-ink:#ffffff;
-  --link:#a9cbff;
-  --link-hover:#d6e6ff;
-  --link-seen:#c3b8f0;
+  /* the same desk at night: grey-black steel, cards of a deep blue-grey, the red and blue lines a little brighter */
+  --ink:#e7e9ed;
+  --paper:#1c2028;
+  --desk:#121418;
+  --desk-ink:#b9bec8;
+  --edge:#0b0c0f;
+  --red:#e4625c;
+  --ruled:#2c3a50;
+  --manila:#4a4128;
+  --manila-edge:#5c5233;
+  --manila-ink:#f3e5b9;
+  --sticky:#383320;
+  --sticky-ink:#f1e2a6;
+  --warn:#3d2423;
+  --warn-ink:#f4b3ad;
+  --dim:#a0a6b1;
+  --faint:#737a86;
+  --line:#2a2f38;
+  --line-strong:#3c434e;
+  --wash:#23272f;
+  --panel:#23272f;
+  --hl:#5b5222;
+  --hl-ink:#fff7d1;
+  --link:#93b1ff;
+  --link-hover:#c6d5ff;
+  --link-seen:#c4aaff;
   --link-now:#ffffff;
-  --rule:#9cc2ea;
-  --head:#ffffff;
-  --sub:#a9cbff;
-  --panel:#26355a;
-  --side:#16213a;
-  --side-edge:#2f4066;
-  --side-ink:#e6eefb;
-  --side-dim:#9fb0d0;
-  --side-link:#a9cbff;
-  --side-link-hover:#ffffff;
-  --side-line:#2f4066;
-  /* code, dark: Dracula. Pink keywords, green names, yellow strings, purple numbers, cyan types, blue-grey comments. */
-  --c-bg:#282a36; --c-bar:#21222c; --c-fg:#f8f8f2; --c-line:#44475a; --c-com:#6272a4;
+  --head:#f2f3f6;
+  --sub:#f2f3f6;
+  --side:var(--desk);
+  --side-edge:#3c434e;
+  --side-ink:#e7e9ed;
+  --side-dim:#a0a6b1;
+  --side-link:#93b1ff;
+  --side-link-hover:#c6d5ff;
+  --side-line:#2a2f38;
+  --bad:#f08a80;
+  /* code: Dracula, on a block a little darker than the card */
+  --c-bg:#16191f; --c-bar:#111318; --c-fg:#f8f8f2; --c-line:#3a3f4b; --c-com:#7a86b8; --c-edge:#16191f;
   --c-key:#ff79c6; --c-fn:#50fa7b; --c-str:#f1fa8c; --c-num:#bd93f9; --c-type:#8be9fd;
-  --c-edge:#282a36;          /* no line round a code block, like every other block */
-  --foot:#111a2f;
-  --foot-dim:#9fb0d0;
-  --bad:#e39a8a;
-  --pic-sky:#16213a;
-  --pic-top:#4a6fae;
-  --pic-bottom:#2a4a80;
-  --icon-paper:#ffffff;
-  --icon-ink:#1f2a44;
+  --foot:var(--desk);
+  --foot-dim:#a0a6b1;
+  --pic-sky:#121418;
+  --pic-top:#4f6a5a;
+  --pic-bottom:#2b3d33;
+  --icon-paper:#e7e9ed;
+  --icon-ink:#121418;
 }
-@media (max-width:760px){ :root{--fs-base:calc(16px * var(--fk,1));--fs-xl:calc(24px * var(--fk,1))} }
+@media (max-width:760px){ :root{--fs-base:calc(17px * var(--fk,1));--fs-xl:calc(29px * var(--fk,1))} }
