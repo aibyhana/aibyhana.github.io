@@ -1,7 +1,8 @@
 /* ================= layout: the column on the left, the text beside it, the footer =================
    Every page has the same frame. On a wide screen the column on the left stands from top to bottom on the left edge,
    and the text starts a fixed step from it. On a narrower screen the column becomes a bar on top. */
-main{position:relative;max-width:calc(var(--text-w) + 2 * var(--sp-5));margin:0 auto;padding:0 var(--sp-5) var(--sp-7)}
+/* --main-l and --main-r are the page's side padding, so the footer can reach out to the edges */
+main{--main-l:var(--sp-5);--main-r:var(--sp-5);position:relative;max-width:calc(var(--text-w) + 2 * var(--sp-5));margin:0 auto;padding:0 var(--main-r) var(--sp-7) var(--main-l)}
 /* the page is at least as tall as the window, and what is on it grows to fill it, so the footer always sits at the bottom */
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 #z{flex:1 0 auto}
@@ -12,7 +13,7 @@ main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 #z-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-5);margin:0 calc(-1 * var(--sp-5));padding:var(--sp-4) var(--sp-5) var(--sp-3);background:var(--side);color:var(--side-ink)}
 
 @media (min-width:1100px){
-  main{max-width:none;margin:0 0 0 var(--panel-w);padding:0 var(--sp-7) var(--sp-7) var(--sp-8)}
+  main{--main-l:var(--sp-8);--main-r:var(--sp-7);max-width:none;margin:0 0 0 var(--panel-w);padding:0 var(--main-r) var(--sp-7) var(--main-l)}
   #z-top{position:fixed;z-index:6;top:0;bottom:0;left:0;width:var(--panel-w);display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:0;margin:0;padding:20px 18px 20px 22px;border:0;background:var(--side);overflow-y:auto;scrollbar-width:none}
   #z-top::-webkit-scrollbar{display:none}
   #z-list,#z-home,.view{padding-top:34px}
@@ -56,7 +57,7 @@ footer{position:relative;margin-top:var(--sp-7);padding-top:var(--sp-3);border-t
   html.side-off .z-fold .pane{opacity:0}
   html.side-off .z-fold:hover .pane,html.side-off .z-fold:focus-visible .pane{opacity:.35}
   html.side-off #z-top{transform:translateX(-100%);visibility:hidden}
-  html.side-off main{margin-left:0;padding-left:max(var(--sp-8),calc((100vw - var(--text-w)) / 2))}
+  html.side-off main{--main-l:max(var(--sp-8),calc((100vw - var(--text-w)) / 2));margin-left:0;padding-left:var(--main-l)}
   html.side-off .z-fold{left:20px}
   html.side-ready #z-top{transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility .28s}
   html.side-ready main{transition:margin-left .28s cubic-bezier(.2,.7,.2,1),padding-left .28s cubic-bezier(.2,.7,.2,1)}

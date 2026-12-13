@@ -5,7 +5,7 @@
    - a blinking NEW! on anything from the last two weeks
    - in a text: a pixel star before each heading, star bullets, a row of sparkles for a rule
    - in the footer of a note: the note ring
-   - no separating lines anywhere: lists, topics, the footer and the rest stand in boxes with a square double border
+   - no separating lines anywhere: lists, topics and the rest stand in boxes with a square double border; the footer is a plain band in the column's colour
    - in the column: each topic opens and closes with a small + and −, and starts closed
    Every icon is a mask, so it takes the colour around it: black on the page, white on the column, and the other way in dark.
    Anyone whose system asks for less motion gets the same page standing still.
@@ -112,8 +112,10 @@
 /* in the column: no line beside a topic's notes */
 .sb-links details ul{border-left:0}
 .sb-links details ul a.on{border-left:0;margin-left:0}
-/* the footer: a box too, with the little bot still sitting on its top edge */
-footer{border-top:0;border:4px double var(--box);padding:var(--sp-3) var(--sp-4)}
+/* the footer: no border, a plain band in the column's colour across the bottom of the page, reaching its edges,
+   its words lined up with the text above; the little bot still sits on its top edge */
+footer{max-width:none;border:0;margin:var(--sp-7) calc(-1 * var(--main-r)) calc(-1 * var(--sp-7)) calc(-1 * var(--main-l));
+  padding:var(--sp-4) var(--main-r) var(--sp-5) var(--main-l);background:var(--side);color:var(--side-dim)}
 /* a part that opens on a click gets the same double border */
 .s-fold{border:4px double var(--box);border-radius:0}
 
