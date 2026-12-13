@@ -30,6 +30,7 @@
   --rule:#2a5ca8;               /* the 2px rules under a title and over the footer */
   --head:#1f2a44;               /* page titles */
   --sub:#1f4f96;                /* headings inside a text */
+  --box:#c6dcf2;                /* the border of a box: lists of notes, the footer, the topics; there are no separating lines */
   /* the column on the left: pale blue, with navy words and blue links */
   --side:#e2eefa;
   --side-edge:#c6dcf2;
@@ -86,6 +87,7 @@
   --rule:#9cc2ea;
   --head:#ffffff;
   --sub:#a9cbff;
+  --box:#2f4066;
   --panel:#26355a;
   --side:#16213a;
   --side-edge:#2f4066;
