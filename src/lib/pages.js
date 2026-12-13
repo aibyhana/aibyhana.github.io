@@ -45,7 +45,9 @@ export function navHtml(SITE, section, sub, latest) {
     (shown(SITE, "hello") && W.contact ? one("contact", PATH.contact, W.contact, true) : "");
   // a ticker under the name, one line of news that scrolls by, as a marquee did (it stands still for anyone who asks for less motion)
   const say = ["welcome to my homepage", latest ? "new note: " + latest.title : "", "thanks for stopping by", "sign my guestbook"].filter(Boolean);
-  const tick = '<p class="w-tick" aria-hidden="true"><span>' + say.map(t => "&#10022; " + esc(t) + " ").join("") + "&#10022;</span></p>";
+  // the line is written twice, so it can loop round without a gap and is never empty
+  const line = say.map(t => "&#10022; " + esc(t) + " ").join("");
+  const tick = '<p class="w-tick" aria-hidden="true"><span>' + line + line + "</span></p>";
   return '<a class="s-name" href="/">' + esc(W.brand || SITE.name) + "</a><nav>" + work + (work && her ? '<i class="s-gap"></i>' : "") + her + "</nav>" + tick + (sub || "");
 }
 export function footHtml(SITE, year, day, extra) {
