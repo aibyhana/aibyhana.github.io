@@ -2,7 +2,7 @@
 title: "Day 1: Dusty Shed"
 date: 2026-12-13
 tags: [Advent of Code]
-status: growing
+status: settled
 ---
 
 I have decided to opt for a [coding challenge](https://adventofcode.com/2026/) this year, after my coding skills got rusty from using so much AI coding agents for programming. So far, it's been extremely enjoyable. Here is my solution for day 1!
