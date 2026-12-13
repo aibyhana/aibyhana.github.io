@@ -379,31 +379,3 @@ html.desk-focus .desk textarea.c-text{min-height:60vh;font-size:calc(var(--u)*1.
 .primary,.desk .c-foot .linkish,.desk .c-actions .linkish,.desk .set-act .linkish{padding:6px 14px 7px;border-radius:0;font-size:13.5px}
 .c-foot{padding:10px 0 12px}
 .desk input[type=checkbox]{width:15px;height:15px}
-
-/* "How it will look": the site is plain HTML, so the look beside the text is drawn the way a browser draws a plain page.
-   Everything inside it goes back to the browser's own styles, then gets the few working rules of src/styles/plain.css.
-   :not(#_) matches every element; it only makes these rules stronger than the site's designed text styles that Settings also loads. */
-.desk .c-preview{background:#ffffff;color:#000000}
-.desk .c-preview .reader:not(#_),.desk .c-preview .reader:not(#_) *{all:revert}
-.desk .c-preview .reader:not(#_){display:block;font:16px "Times New Roman",Times,serif}
-.desk .c-preview .reader:not(#_) table{border:1px outset #808080}
-.desk .c-preview .reader:not(#_) th,.desk .c-preview .reader:not(#_) td{border:1px inset #808080;padding:4px}
-.desk .c-preview .reader:not(#_) img,.desk .c-preview .reader:not(#_) video,.desk .c-preview .reader:not(#_) svg{max-width:100%;height:auto}
-.desk .c-preview .reader:not(#_) .s-code pre{padding:8px 12px;background:#282a36;color:#f8f8f2;overflow-x:auto}
-.desk .c-preview .reader:not(#_) .s-code .l{display:block;min-height:1.2em}
-.desk .c-preview .reader:not(#_) .s-code .c{color:#6272a4}
-.desk .c-preview .reader:not(#_) .s-code .k{color:#ff79c6}
-.desk .c-preview .reader:not(#_) .s-code .f{color:#50fa7b}
-.desk .c-preview .reader:not(#_) .s-code .s{color:#f1fa8c}
-.desk .c-preview .reader:not(#_) .s-code .n,.desk .c-preview .reader:not(#_) .s-code .a,.desk .c-preview .reader:not(#_) .s-code .v{color:#bd93f9}
-.desk .c-preview .reader:not(#_) .s-code .b,.desk .c-preview .reader:not(#_) .s-code .t{color:#8be9fd}
-.desk .c-preview .reader:not(#_) .fig svg{display:block;max-height:360px}
-.desk .c-preview .reader:not(#_) .fig .ln{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.desk .c-preview .reader:not(#_) .fig .fa{stroke-opacity:.38}
-.desk .c-preview .reader:not(#_) .fig .da{stroke-dasharray:3 3.4}
-.desk .c-preview .reader:not(#_) .fig .b{stroke-width:2.5}
-.desk .c-preview .reader:not(#_) .fig .fi{fill:currentColor}
-.desk .c-preview .reader:not(#_) .fig .fp{fill:Canvas;stroke:currentColor;stroke-width:1.4}
-.desk .c-preview .reader:not(#_) .fig .cell{fill:none;stroke:currentColor;stroke-opacity:.32;stroke-width:.8}
-.desk .c-preview .reader:not(#_) .fig text{font-size:9.5px;font-style:italic;fill:currentColor}
-.desk .c-preview .reader:not(#_) .fig text.tb{font-style:normal;font-weight:700;font-size:11px}

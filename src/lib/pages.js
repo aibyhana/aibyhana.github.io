@@ -2,8 +2,10 @@
 // Nothing here touches files or the browser, so the same code builds the site and draws previews.
 import { esc, attr, niceDate, stop, safeUrl, hostOf, playerOf } from "./html.js";
 import { FIG } from "./figures.js";
+import { PX, px } from "./pixel.js";
 import { md, setup } from "./markdown.js";
 import { link, imgSrc } from "./model.js";
+import { tagPills } from "./brain-core.js";
 
 const MAILTO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const nice = t => String(t || "").replace(/'/g, "’");
@@ -12,41 +14,45 @@ const rich = s => esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, words, href) 
 const linkHtml = l => '<a href="' + attr(link(l.href)) + '">' + esc(l.label) + "</a>";
 const shown = (SITE, k) => SITE.home.some(h => h.key === k && h.show !== false);
 const of = (SITE, k) => SITE.postings.filter(p => p.kind === k);
-const PATH = { research: "/research/", blog: "/blog/", brain: "/brain/", bookmarks: "/bookmarks/", about: "/about/", cv: "/cv/", contact: "/contact/" };
+const PATH = { research: "/research/", blog: "/blog/", brain: "/brain/", garden: "/garden/", bookmarks: "/bookmarks/", about: "/about/", cv: "/cv/", contact: "/contact/" };
 
 // the formatter needs to know where pictures and links lead, and the word on the copy button
 export function prepare(SITE) { setup({ img: imgSrc, link: link, copy: SITE.words.copy || "Copy" }); }
 
 /* ---------- pieces that several pages share ---------- */
+const sTitle = t => '<b class="s-t"><span>' + esc(t) + "</span></b>";
 // the picture on a project: its drawing, or a small pixel mark when it has none
-// research: each project with a line about it
-const sCards = list => '<ul class="s-index">' + list.map(p => '<li><a href="' + attr(p.href) + '"><b>' + esc(p.title) + "</b></a>" + (p.meta ? " (" + esc(p.meta) + ")" : "") + (p.line ? "<br>" + esc(p.line) : "") + "</li>").join("") + "</ul>";
+const plateArt = p => { const it = p.item || {}; return FIG[it.fig] ? FIG[it.fig]() : (PX.research ? px("research", 5) : ""); };
+// research: a plate for each project
+const sCards = list => { const n = list.length; return '<ol class="s-index s-grid m' + n % 3 + (n % 2 ? " odd" : "") + '">' + list.map(p => '<li><a class="s-card" href="' + attr(p.href) + '"><span class="s-fig fig">' + plateArt(p) + "</span>" + sTitle(p.title) + (p.line ? '<span class="s-l">' + esc(p.line) + "</span>" : "") + (p.meta ? '<span class="s-m">' + esc(p.meta) + "</span>" : "") + "</a></li>").join("") + "</ol>"; };
 // a post in a list: the date, with the topic under it
-const sLog = list => '<ul class="s-index">' + list.map(p => '<li data-kind="' + attr(p.topic || "") + '"><a href="' + attr(p.href) + '"><b>' + esc(p.title) + "</b></a>" +
-  ([p.date ? niceDate(p.date) : "", p.topic || ""].filter(Boolean).length ? " (" + [p.date ? niceDate(p.date) : "", esc(p.topic || "")].filter(Boolean).join(", ") + ")" : "") + (p.line ? "<br>" + esc(p.line) : "") + "</li>").join("") + "</ul>";
-// the line on top of a text: back to its list
-const backStrip = (SITE, to, text) => '<p><a href="' + attr(to) + '">Back to ' + esc(text) + "</a></p>";
+const sLog = list => '<ol class="s-index s-log">' + list.map(p => '<li data-kind="' + attr(p.topic || "") + '"><a href="' + attr(p.href) + '"><span class="s-when"><time>' + (p.date ? niceDate(p.date) : "") + "</time>" + (p.topic ? '<span class="s-k">' + esc(p.topic) + "</span>" : "") + "</span><span>" + sTitle(p.title) + (p.line ? '<span class="s-l">' + esc(p.line) + "</span>" : "") + "</span></a></li>").join("") + "</ol>";
+// the line that stays on top of a text: back to its list on the left, home on the right
+const backStrip = (SITE, to, text) => '<p class="z-crumb back-to"><a href="' + attr(to) + '">' + esc(text) + '</a><a class="s-home" href="/">' + esc(SITE.words.brand || SITE.name) + "</a></p>";
 const lede = (SITE, key) => SITE.sections[key] ? '<p class="z-lede">' + esc(nice(SITE.sections[key])) + "</p>" : "";
 // a row of buttons that filters the list right after it
 const chips = (SITE, kinds) => '<p class="b-kinds">' + [""].concat(kinds).map((k, i) => '<button type="button" data-zdo="kind" data-kind="' + attr(k) + '" aria-pressed="' + (i ? "false" : "true") + '"' + (i ? "" : ' class="on"') + ">" + esc(k || SITE.words.allKinds || "All") + "</button>").join("") + "</p>";
 
 /* ---------- the name, the links, the footer ---------- */
 // sub is what a part of the site adds under the links while you are in it. The second brain puts its search box and its topics there.
-// On top of every page: the name, a row of links with the open page in bold, and a search box for the notes.
-export function navHtml(SITE, section) {
+export function navHtml(SITE, section, sub) {
   const W = SITE.words;
-  const pages = SITE.home.filter(h => h.show !== false && ["research", "blog", "brain", "bookmarks", "about", "cv"].indexOf(h.key) >= 0 && (h.key !== "bookmarks" || SITE.bookmarks.length > 0));
-  const one = (key, label) => (key === section ? "<b>" + esc(label) + "</b>" : '<a href="' + PATH[key] + '">' + esc(label) + "</a>");
-  const links = pages.map(h => one(h.key, W[h.key])).concat(shown(SITE, "hello") && W.contact ? [one("contact", W.contact)] : []);
-  return '<p><a href="/"><b>' + esc(W.brand || SITE.name) + "</b></a></p>" +
-    (links.length ? "<p>" + links.join(" | ") + "</p>" : "") +
-    '<form action="/brain/search/" role="search"><label>Search the notes: <input type="search" name="q"></label> <button>Search</button></form>';
+  const pages = SITE.home.filter(h => h.show !== false && ["research", "blog", "brain", "garden", "bookmarks", "about", "cv"].indexOf(h.key) >= 0 && (h.key !== "bookmarks" || SITE.bookmarks.length > 0));
+  const one = (key, href, label, small) => "<a" + (small || key === section ? ' class="' + [small ? "s2" : "", key === section ? "on" : ""].filter(Boolean).join(" ") + '"' : "") + ' href="' + href + '" data-z="' + key + '"' + (key === section ? ' aria-current="page"' : "") + ">" + esc(label || "") + "</a>";
+  // her work first, then the pages about her. The small line between the two only stands when there is something on both sides.
+  const work = pages.filter(h => ["about", "cv"].indexOf(h.key) < 0).map(h => one(h.key, PATH[h.key], W[h.key])).join("");
+  const her = pages.filter(h => ["about", "cv"].indexOf(h.key) >= 0).map(h => one(h.key, PATH[h.key], W[h.key], true)).join("") +
+    (shown(SITE, "hello") && W.contact ? one("contact", PATH.contact, W.contact, true) : "");
+  return '<a class="s-name" href="/">' + esc(W.brand || SITE.name) + "</a><nav>" + work + (work && her ? '<i class="s-gap"></i>' : "") + her + "</nav>" + (sub || "");
 }
-// At the foot of every page: who it belongs to, and when it was last updated.
 export function footHtml(SITE, year, day) {
   const W = SITE.words;
-  return "<p>" + esc(String(W.copyright || "").replace("{year}", year).replace("{name}", SITE.name)) +
-    (day && W.lastUpdated ? " " + esc(String(W.lastUpdated).replace("{date}", niceDate(day))) : "") + "</p>";
+  return '<div class="perch" id="sill" aria-hidden="true"></div>' +
+    '<button class="bot" id="bot" type="button" title="This one lets you switch it off" aria-label="A small robot. Click it to switch it off or on."><span class="bot-says" id="bot-says" aria-hidden="true"></span><span id="bot-body"></span></button>' +
+    '<p id="colophon">' + esc(String(W.copyright || "").replace("{year}", year).replace("{name}", SITE.name)) + "</p>" +
+    (day && W.lastUpdated ? '<p id="z-updated">' + esc(String(W.lastUpdated).replace("{date}", niceDate(day))) + "</p>" : "") +
+    '<div class="inks" id="inks" role="group" aria-label="Ink colour"></div>' +
+    '<div id="z-foot">' + (SITE.look.inkPicker === false ? "" : (SITE.inks.length > 1 ? "<label>" + esc(W.colour || "Colour") + ' <select id="z-ink">' + SITE.inks.map((k, i) => '<option value="' + i + '">' + esc(k.name) + "</option>").join("") + "</select></label>" : "") + '<button type="button" data-zdo="flip">' + esc(W.flip || "Flip") + "</button>") + "</div>";
 }
 /* ---------- the pages ---------- */
 // The home page: one line on who she is, her latest projects, then her latest posts beside the notes she last worked on.
@@ -90,7 +96,7 @@ export function postingPage(SITE, it) {
   const same = of(SITE, kind), i = same.indexOf(it), a = same[i - 1], b = same[i + 1];
   const body = (FIG[p.fig] ? '<figure class="z-fig fig">' + FIG[p.fig]() + (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") + "</figure>" : "") + '<div class="s-body">' + md((p.text || []).join("\n\n")) + "</div>" +
     ((p.facts || []).length ? '<dl class="z-facts">' + p.facts.map(f => "<div><dt>" + esc(f[0]) + "</dt><dd>" + rich(f[1]) + "</dd></div>").join("") + "</dl>" : "");
-  const meta = [it.meta, it.date ? niceDate(it.date) : ""].filter(x => x && String(x).trim()).map(x => "<span>" + esc(String(x).trim()) + "</span>").join(" · ");
+  const meta = [it.meta, it.date ? niceDate(it.date) : ""].filter(x => x && String(x).trim()).map(x => "<span>" + esc(String(x).trim()) + "</span>").join("");
   return { path: it.href, title: it.title, section: kind, reading: true, description: it.line,
     html: '<section id="z-list">' + backStrip(SITE, PATH[kind], W[kind]) + '<article class="z-art"><h1 tabindex="-1">' + esc(it.title) + "</h1>" + (it.line ? '<p class="s-lede">' + esc(it.line) + "</p>" : "") + '<p class="z-meta">' + meta + "</p>" + body + "</article>" +
       (a || b ? '<nav class="z-next">' + (a ? '<a href="' + attr(a.href) + '"><em>' + esc(W.prevPost) + "</em>" + esc(a.title) + "</a>" : "<span></span>") + (b ? '<a href="' + attr(b.href) + '"><em>' + esc(W.nextPost) + "</em>" + esc(b.title) + "</a>" : "") + "</nav>" : "") + "</section>" };
@@ -109,7 +115,7 @@ export function aboutPage(SITE) {
   const W = SITE.words, top = '<h1 tabindex="-1">' + esc(W.aboutTitle || W.about || "") + "</h1>" + lede(SITE, "about");
   const src = SITE.photo && (SITE.look || {}).side !== "none" ? imgSrc(safeUrl(SITE.photo)) : "", nick = SITE.blueLine && SITE.blueLine.plain ? String(SITE.blueLine.plain) : "";
   const bio = SITE.intro.map(t => String(t || "").replace(/\s*\{blue\}/, "")).filter(Boolean);
-  const links = SITE.links.map(linkHtml).concat(shown(SITE, "cv") ? ['<a href="/cv/">' + esc(W.cv) + "</a>"] : [], shown(SITE, "hello") && W.contact ? ['<a href="/contact/">' + esc(W.contact) + "</a>"] : []).join(" | ");
+  const links = SITE.links.map(linkHtml).join("") + (shown(SITE, "cv") ? '<a href="/cv/">' + esc(W.cv) + "</a>" : "") + (shown(SITE, "hello") && W.contact ? '<a href="/contact/">' + esc(W.contact) + "</a>" : "");
   const nowOn = shown(SITE, "now") && (SITE.now.length > 0 || !!W.rightNow);
   const now = nowOn ? '<section class="a-now" id="now"><h2 class="a-h" tabindex="-1">' + esc(W.now || "Now") + '</h2><dl class="n-list">' + SITE.now.map(n => "<div><dt>" + esc(n[0]) + "</dt><dd>" + rich(nice(n[1])) + "</dd></div>").join("") +
     (W.rightNow ? "<div><dt>" + esc(W.rightNow) + "</dt><dd data-clock>" + esc(SITE.clock.place) + "</dd></div>" : "") + "</dl>" +
@@ -129,23 +135,23 @@ export function bookmarksPage(SITE) {
   list.forEach(v => { const k = kindOf(v); if (k && kinds.indexOf(k) < 0) kinds.push(k); });
   return { path: "/bookmarks/", title: W.bookmarksTitle || W.bookmarks, section: "bookmarks",
     html: '<section id="z-list"><h1 tabindex="-1">' + esc(W.bookmarksTitle || W.bookmarks || "") + "</h1>" + lede(SITE, "bookmarks") + (kinds.length > 1 ? chips(SITE, kinds) : "") +
-      '<ul class="s-index b-list">' + list.map(v => {
+      '<ol class="s-index b-list">' + list.map(v => {
         const play = playerOf(v.href), where = hostOf(v.href), meta = [kindOf(v), v.by, v.length].filter(Boolean).join(", ");
-        return '<li class="b-card" data-kind="' + attr(kindOf(v)) + '"><a href="' + attr(bLink(v)) + '" target="_blank" rel="noopener"><b>' + esc(v.title || "") + "</b></a>" +
-          (meta || where ? " (" + esc([meta, where].filter(Boolean).join(", ")) + ")" : "") + (v.why ? "<br>" + rich(nice(v.why)) : "") +
-          (play ? ' <button type="button" data-zdo="play" data-src="' + attr(play) + '" data-title="' + attr(v.title || "") + '">' + esc(W.play || "Play here") + "</button>" : "") + "</li>";
-      }).join("") + "</ul></section>" };
+        return '<li class="b-card" data-kind="' + attr(kindOf(v)) + '"><div class="b-main"><a class="b-t" href="' + attr(bLink(v)) + '" target="_blank" rel="noopener">' + sTitle(v.title || "") + "</a>" + (meta ? '<p class="b-by">' + esc(meta) + "</p>" : "") + (v.why ? '<p class="b-why">' + rich(nice(v.why)) + "</p>" : "") + "</div>" +
+          (play ? '<button type="button" class="b-go" data-zdo="play" data-src="' + attr(play) + '" data-title="' + attr(v.title || "") + '"><i></i><span>' + esc(W.play || "Play here") + "</span></button>"
+            : where ? '<a class="b-go" href="' + attr(bLink(v)) + '" target="_blank" rel="noopener"><span>' + esc(where) + "</span></a>" : "") + "</li>";
+      }).join("") + "</ol></section>" };
 }
 
 // contact: her line, her links, and a small form when she has said where it sends
 export function contactPage(SITE, preview) {
   const W = SITE.words, to = String(SITE.contactTo || "").trim(), form = MAILTO.test(to) || /^https:\/\/\S+$/i.test(to) || !!preview;
-  const box = (k, more) => "<p><label>" + esc(W["contact" + k] || "") + "<br>" + more + "</label></p>";
+  const box = (k, more) => "<label" + (k === "Text" ? ' class="s-wide"' : "") + "><span>" + esc(W["contact" + k] || "") + "</span>" + more + "</label>";
   return { path: "/contact/", title: W.contactTitle || W.contact, section: "contact",
     html: '<section id="z-list"><h1 tabindex="-1">' + esc(W.contactTitle || W.contact || "") + "</h1>" + lede(SITE, "contact") +
-      '<section class="s-hi"><div class="s-hi-top' + (form ? "" : " solo") + '"><div>' + (SITE.hello ? "<p>" + esc(nice(SITE.hello)) + "</p>" : "") + (SITE.links.length ? '<p class="s-links">' + SITE.links.map(linkHtml).join(" | ") + "</p>" : "") + "</div>" +
-      (form ? '<form class="s-form" novalidate>' + box("Name", '<input name="name" autocomplete="name">') + box("Email", '<input name="email" type="email" autocomplete="email">') + box("Text", '<textarea name="message" rows="6" cols="50"></textarea>') +
-        '<input class="s-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden><p class="s-send"><button type="submit">' + esc(W.contactSend || "Send") + '</button> <span class="s-form-msg" role="status"></span></p></form>' : "") + "</div></section></section>" };
+      '<section class="s-hi"><div class="s-hi-top' + (form ? "" : " solo") + '"><div>' + (SITE.hello ? "<p>" + esc(nice(SITE.hello)) + "</p>" : "") + (SITE.links.length ? '<p class="s-links">' + SITE.links.map(linkHtml).join("") + "</p>" : "") + "</div>" +
+      (form ? '<form class="s-form" novalidate>' + box("Name", '<input name="name" autocomplete="name">') + box("Email", '<input name="email" type="email" autocomplete="email">') + box("Text", '<textarea name="message" rows="3"></textarea>') +
+        '<input class="s-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="s-send"><button type="submit">' + esc(W.contactSend || "Send") + '</button><span class="s-form-msg" role="status"></span></p></form>' : "") + "</div></section></section>" };
 }
 
 // the CV. The programs stand in it, after Research. A part with nothing in it is left out.

@@ -360,7 +360,7 @@ export function install(B) {
   }
   /* ---------- forms for everything that is not the diary ---------- */
   const SIMPLE = { text: 1, area: 1, paras: 1, blocks: 1, lines: 1, select: 1, project: 1, color: 1, date: 1 };
-  const PARTS = { research: "Research", blog: "Blog", brain: "Second brain", bookmarks: "Bookmarks", about: "About me", now: "Now", cv: "CV", programs: "Programs", hello: "Contact" };
+  const PARTS = { research: "Research", blog: "Blog", brain: "Second brain", garden: "Garden", bookmarks: "Bookmarks", about: "About me", now: "Now", cv: "CV", programs: "Programs", hello: "Contact" };
   function area(value) { const t = el("textarea"); t.rows = 1; t.value = value || ""; t.addEventListener("input", () => grow(t)); return t; }
   function mini(labels, handler) {
     const box = el("span", "mini");
@@ -529,7 +529,8 @@ export function install(B) {
         T("contactTo", "Where the contact form sends. Either your email address, or the address a form service gives you. It starts with https. Leave it empty and the form does not show. An email address here is public.", { opt: true }),
         T("links", "Links next to the contact form", { type: "list", name: "link", title: l => l.label, of: [T("label", "Name"), T("href", "Address")] }),
         H("Small things"),
-        T("blueLine", "", { type: "object", fields: [T("plain", "The line under your photo"), T("name", "The colour that line is about"), T("same", "The line, when a visitor picks that colour"), T("other", "The line, with any other colour. {ink} becomes its name.")] })] } },
+        T("blueLine", "", { type: "object", fields: [T("plain", "The line under your photo"), T("name", "The colour that line is about"), T("same", "The line, when a visitor picks that colour"), T("other", "The line, with any other colour. {ink} becomes its name.")] }),
+        T("robot", "", { type: "object", fields: [T("off", "What the robot says when it is switched off"), T("on", "And when it is switched on")] })] } },
     pages: { label: "Pages", file: "content/site.json", note: "",
       fill: d => { if (!(d.home && d.home.length)) d.home = B.defaults.home; },
       schema: { type: "object", fields: [
@@ -605,7 +606,7 @@ export function install(B) {
       ["about", "Profile", "", "Who you are, and how people reach you. The description is the text of the About me page."],
       ["portrait", "Photo", "", "The photo on the About me page."],
       ["pages", "Pages", "", "Which pages the site has, and the line under each page title."],
-      // no Appearance: the site is plain HTML, drawn in the browser's own fonts and colours
+      ["look", "Appearance", "", "Colours, paper and type."],
       ["words", "Labels", "", "Every label on the site. Change any of them."]]],
     ["Account", [
       ["account", "Sign in", "", "Saving goes to GitHub, with a token that stays in this browser."]]]
@@ -1162,6 +1163,7 @@ export function install(B) {
           T("name", "Its name, in the links beside the pages and as the title of its overview"),
           T("intro", "The line under the title of the overview", { type: "area" }),
           T("latest", "How many notes the overview lists under Changed last"),
+          T("map", "Show the map of notes on the overview", { type: "check" }),
           T("edit", "Under a note, show the link that opens its file on GitHub", { type: "check", on: true }),
           H("The stages of a note"), N("A note says how far along it is. These are the names of the three stages, on the site and here."),
           T("stages", "", { type: "object", fields: [T("seed", "The first stage. Its mark is a ring."), T("growing", "The second. Its mark is half a dot."), T("settled", "The third. Its mark is a full dot.")] })] }, data);
