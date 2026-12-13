@@ -1,6 +1,6 @@
 /* ================= whimsy: the stars, the little icons, the pixel fonts and the small 90s things =================
    The site stays as it is: flat, black and white, square, plain HTML. This file only adds, on top:
-   - the main text in Nunito (chosen in Settings), titles and headings in Comic Sans, and pixel fonts: Pixelify Sans for the name, VT323 for dates, counts and the small labels,
+   - the main text in Nunito (chosen in Settings), titles and headings in Comic Sans, and Courgette, a neat half joined-up hand, for the name, and pixel fonts: VT323 for dates, counts and the small labels,
      Silkscreen for the tiniest things (NEW!, the 88 by 31 buttons, the under-construction sign)
    - a sparkle after the name
    - a blinking NEW! on anything from the last two weeks
@@ -11,8 +11,7 @@
    Anyone whose system asks for less motion gets the same page standing still.
    The fonts are under the SIL Open Font License (public/fonts/*-OFL.txt). */
 
-@font-face{font-family:"Pixelify Sans";src:url("/fonts/pixelify-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Pixelify Sans";src:url("/fonts/pixelify-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Courgette";src:url("/fonts/courgette-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"VT323";src:url("/fonts/vt323-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Silkscreen";src:url("/fonts/silkscreen-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Silkscreen";src:url("/fonts/silkscreen-700.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -46,10 +45,10 @@
   --i-cd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM3 2h3v1h-3zM8 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM3 4h3v1h-3zM8 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h5v1h-5z'/%3E%3C/svg%3E");
   --i-sparkles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 7' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z'/%3E%3C/svg%3E");
 }
-:root{--pixel:"Pixelify Sans",var(--serif);--term:"VT323",var(--mono);--tiny:"Silkscreen",var(--mono);--comic:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive}
+:root{--hand:"Courgette","Comic Sans MS",cursive;--term:"VT323",var(--mono);--tiny:"Silkscreen",var(--mono);--comic:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive}
 
-/* ---------- the name in pixels, the titles and headings in Comic Sans ---------- */
-.s-name,.s-name:visited,.s-name:hover{font:700 21px/1.15 var(--pixel);letter-spacing:.01em}
+/* ---------- the name in Courgette, the titles and headings in Comic Sans ---------- */
+.s-name,.s-name:visited,.s-name:hover{font:400 23px/1.2 var(--hand);letter-spacing:0}
 .s-name::after{content:"";display:inline-block;width:11px;height:11px;margin-left:7px;vertical-align:1px;background:currentColor;-webkit-mask:var(--i-sparkle) center/contain no-repeat;mask:var(--i-sparkle) center/contain no-repeat;animation:w-twinkle 2.2s steps(1) infinite}
 #z-list > h1,.z-art h1,.reader h1,.view h1{position:relative;font-family:var(--comic);font-weight:400;letter-spacing:0}
 .s-body :is(h2,h3,h4),.reader .body :is(h2,h3,h4){font-family:var(--comic);font-weight:700}
