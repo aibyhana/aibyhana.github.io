@@ -30,7 +30,11 @@ export function applyInk(save) {
   root.style.setProperty("--pop", SITE.look.pop || "#ffe45c");
   root.classList.toggle("neg", inkNeg);
   if (pick) pick.value = String(inkAt);
-  $$('[data-zdo="flip"]').forEach(b => b.setAttribute("aria-pressed", inkNeg ? "true" : "false"));
+  $$('[data-zdo="flip"]').forEach(b => {
+    // a key with its two names says what it will do next; aria-pressed says the page is dark now
+    if (b.dataset.dark && b.dataset.light) { b.textContent = inkNeg ? b.dataset.light : b.dataset.dark; b.removeAttribute("aria-pressed"); }
+    else b.setAttribute("aria-pressed", inkNeg ? "true" : "false");
+  });
   blueLine();
   try { inkPhoto(); } catch (e) { /* the photo keeps its last print */ }
   if (save) { try { localStorage.setItem("ink", JSON.stringify({ name: k.name, neg: inkNeg, first: SITE.inks[0].name })); } catch (e) { /* storage is optional */ } }

@@ -20,14 +20,15 @@ const nameOf = SITE => SITE.words.brain || "Second brain";
 const data = o => JSON.stringify(o).replace(/</g, "\\u003c");
 
 /* ---------- pieces ---------- */
-// a list of notes, set like the list of posts: the date with the topics under it, the title, a line about it
-const rows = list => '<ol class="s-index s-log sb-rows">' + list.map(n =>
+// a list of notes, set like the list of posts: the date, the title, a line about it, and the note's topic under that.
+// On a topic's own page the topic is left out, since every note there has it.
+const rows = (list, here) => '<ol class="s-index s-log sb-rows">' + list.map(n =>
   '<li><a href="' + attr(n.href) + '"><span class="s-when"><time datetime="' + attr(n.date) + '">' + niceDate(n.date) + "</time>" +
-  '</span><span><b class="s-t">' + stage(n) + "<span>" + esc(n.title) + "</span></b>" + (n.summary ? '<span class="s-l">' + esc(n.summary) + "</span>" : "") + "</span></a>" + tagPills(n) + "</li>").join("") + "</ol>";
+  (n.topics && n.topics[0] && !(here && n.topics[0].href === here.href) ? '<span class="s-k">' + esc(n.topics[0].name) + "</span>" : "") + '</span><span><b class="s-t">' + stage(n) + "<span>" + esc(n.title) + "</span></b>" + (n.summary ? '<span class="s-l">' + esc(n.summary) + "</span>" : "") + "</span></a>" + tagPills(n) + "</li>").join("") + "</ol>";
 // the map of notes. The drawing is made in the browser from the list given here.
 const graph = (B, size, label, around) => '<figure class="sb-graph ' + size + '" data-graph aria-label="' + attr(label) + '"><script type="application/json">' + data(graphOf(B, around)) + "</script></figure>";
 const head = (title, more, href) => '<div class="s-head"><h2>' + esc(title) + "</h2>" + (more ? '<a href="' + attr(href) + '">' + esc(more) + "</a>" : "") + "</div>";
-const commas = list => list.map(n => '<a href="' + attr(n.href) + '">' + esc(n.title) + "</a>").join('<span class="sb-dot"> · </span>');
+const commas = list => list.map(n => '<a href="' + attr(n.href) + '">' + esc(n.title) + "</a>").join('<span class="sb-dot">, </span>');
 
 // What stands in the column of links while you are in the second brain: a search box, its pages, and every topic with its notes.
 // A topic is folded until you are in it: on its page, or on one of its notes.
@@ -117,7 +118,7 @@ export function brainTopics(SITE, B) {
   const row = (name, href, list) => "<div><dt>" + (href ? '<a href="' + attr(href) + '">' + esc(name) + "</a>" : esc(name)) + "<span>" + list.length + "</span></dt><dd>" + commas(list) + "</dd></div>";
   // a category's row lists its topics, each with how many notes it has
   const catRow = c => "<div><dt>" + '<a href="' + attr(c.href) + '">' + esc(c.name) + "</a><span>" + c.notes.length + "</span></dt><dd>" +
-    c.topics.map(t => '<a href="' + attr(t.href) + '">' + esc(t.name) + "</a> (" + t.notes.length + ")").join('<span class="sb-dot"> · </span>') + "</dd></div>";
+    c.topics.map(t => '<a href="' + attr(t.href) + '">' + esc(t.name) + '</a><span class="sb-n">' + t.notes.length + "</span>").join('<span class="sb-dot">, </span>') + "</dd></div>";
   const nc = B.categories.length;
   return page(B, { page: "topics" }, HOME + "topics/", "Topics",
     '<h1 tabindex="-1">Topics</h1>' + lede(B.topics.length + (B.topics.length === 1 ? " topic" : " topics") + (nc ? " and " + nc + (nc === 1 ? " main category" : " main categories") : "") + ". A note can stand under more than one.") +
@@ -140,7 +141,7 @@ export function brainTopic(SITE, B, t) {
   return page(B, { page: "topics", topic: t.id }, t.href, t.name,
     '<p class="z-crumb sb-up"><a href="' + HOME + 'topics/">Topics</a>' + (t.cat ? '<span> / </span><a href="' + attr(t.cat.href) + '">' + esc(t.cat.name) + "</a>" : "") + "</p>" +
     '<h1 tabindex="-1">' + esc(t.name) + "</h1>" +
-    lede(notes(list.length) + ", the one changed last on top.") + rows(list));
+    lede(notes(list.length) + ", the one changed last on top.") + rows(list, t));
 }
 
 // the whole map

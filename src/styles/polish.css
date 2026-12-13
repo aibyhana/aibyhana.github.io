@@ -1,0 +1,179 @@
+/* ================= polish: the last layer, so every page speaks the same way =================
+   One ladder of shades, from light to dark, and each step means one thing:
+     --paper  the page
+     --panel  what you read inside a text: code, tables, figures, quotes
+     --side   what you pick from: the column, the notes in a list, the topics, a boxed note, a part that opens
+     --foot   the bands: the header on the home page and the footer
+   The highlighter (--hl) marks where you are.
+   Every button that does something on the page (open a topic, the "/" key, A− and A+, Copy, dark mode) is drawn the same:
+   a small key with a slightly thicker bottom edge.
+   Labels are in sentence case. Lines are gone: parts are told apart by their shade and the space around them. */
+
+:root{
+  --key-bg:var(--paper);
+  --key-edge:var(--side-edge);
+  --warn:#fbf0d4;
+  --warn-ink:#7a4f00;
+  --field-edge:#7893bb;          /* the edge of a box to fill in: 3 to 1 against the page, so it can be found */
+}
+:root.neg{
+  --key-bg:var(--panel);
+  --warn:#3a3322;
+  --warn-ink:#f0cd7c;
+  --field-edge:#5f78ab;
+}
+
+/* ---------- the key: one look for every small button ---------- */
+.s-size button,.s-copy,#z-foot button[data-zdo="flip"]{
+  display:inline-flex;align-items:center;justify-content:center;min-height:22px;padding:1px 8px 2px;
+  border:1px solid var(--key-edge);border-bottom-width:2px;border-radius:5px;background:var(--key-bg);
+  color:var(--ink);font:400 12px/1.3 var(--serif);text-decoration:none;cursor:pointer;
+  transition:border-color .15s,translate .08s}
+.s-size button:hover,.s-copy:hover,#z-foot button[data-zdo="flip"]:hover{border-color:var(--side-link);color:var(--ink);background:var(--key-bg)}
+.s-size button:active,.s-copy:active,#z-foot button[data-zdo="flip"]:active{translate:0 1px;border-bottom-width:1px;margin-bottom:1px}
+.s-size{gap:6px}
+.s-size button{min-width:30px;padding:1px 6px 2px}
+/* in a code block, the key sits on the bar with the file's name */
+.s-code figcaption{padding:5px 8px 5px var(--sp-4)}
+.s-copy{min-height:20px;font-size:11.5px;color:var(--c-fg);background:var(--c-bg);border-color:var(--c-line)}
+.s-copy:hover{background:var(--c-bg);color:var(--c-fg);border-color:var(--c-com)}
+@media (prefers-reduced-motion:reduce){ .s-size button,.s-copy,#z-foot button[data-zdo="flip"]{transition:none} }
+
+/* ---------- the column ---------- */
+/* where you are: the highlighter across the whole row, with its count still at the right */
+.sb-links a.on,.sb-links > ul > li > a.on{width:auto;justify-content:space-between;gap:var(--sp-2);margin:0 -10px;padding-left:10px;padding-right:10px;background:var(--hl);color:var(--hl-ink)}
+.sb-links details ul a.on{margin:0 -10px 0 0;padding-left:var(--sp-3);padding-right:10px;background:var(--hl);color:var(--hl-ink)}
+.sb-links a.on span{color:var(--hl-ink);opacity:.7}
+/* the pages on top: the open one on the highlighter, with a little room round its words */
+#z-top nav a.on{margin:0 -4px;padding:0 4px}
+/* the small heading over the topics, in sentence case */
+.sb-links > ul::after{margin:var(--sp-5) 0 var(--sp-1);font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--side-dim)}
+/* a note inside an open topic: a touch more room between them */
+.sb-links details ul a{padding-top:4px;padding-bottom:4px;line-height:1.3}
+.sb-links a:focus-visible,.sb-links summary:focus-visible{outline:2px solid var(--side-link);outline-offset:1px}
+
+/* ---------- headings that name a part of a page are handwritten too, like the titles (Courgette has one weight, so size does the work) ---------- */
+.s-head h2,.a-h,.cv-sec h2{font:400 19px/1.25 var(--hand);color:var(--sub)}
+.sb-side h2,.s-toc summary{font:400 16px/1.25 var(--hand);color:var(--sub)}
+.sb-links > ul::after{font:400 15px/1.2 var(--hand);color:var(--side-dim)}
+
+/* ---------- the top of a page ---------- */
+.s-sec{padding-top:var(--sp-5)}
+.z-crumb,.sb-crumb{margin-bottom:var(--sp-2)}
+#z-list > h1,.z-art h1,.reader h1,.view h1{margin-bottom:var(--sp-2)}
+.z-meta,.reader .meta{align-items:center;gap:var(--sp-1) var(--sp-4);margin-bottom:var(--sp-6)}
+.z-meta > span{display:inline-flex;align-items:center}
+
+/* ---------- lists of notes ---------- */
+/* each note says its topic in a small line under its first words, so you can tell what kind of note it is before you open it.
+   The date's box steps aside (display: contents), so the topic can sit in the text's column while the date keeps its own. */
+.s-log a:has(.s-k){grid-template-rows:auto auto}
+.s-log a:has(.s-k) .s-when{display:contents}
+.s-log a:has(.s-k) time{grid-column:1;grid-row:1}
+.s-log a:has(.s-k) .s-when + span{grid-column:2;grid-row:1}
+.s-log .s-when .s-k{grid-column:2;grid-row:2;margin-top:5px;font-size:12px;line-height:1.3;color:var(--dim)}
+@media (max-width:760px){
+  .s-log a:has(.s-k) time,.s-log a:has(.s-k) .s-when + span,.s-log .s-when .s-k{grid-column:1;grid-row:auto}
+  .s-log a:has(.s-k) .s-when + span{order:1}
+  .s-log .s-when .s-k{order:2}
+}
+/* a row of topics, as small blocks you can pick */
+.sb-topics{gap:var(--sp-2)}
+.sb-topics a{display:inline-flex;align-items:baseline;gap:6px;padding:5px 12px 6px;background:var(--side);color:var(--link);text-decoration:none}
+.sb-topics a:hover{background:var(--hl);color:var(--hl-ink);text-decoration:none}
+.sb-topics a span,.sb-by dt span{margin-left:0;font:400 12px/1 var(--serif);color:var(--dim)}
+#z-list > .sb-topics{margin:0 0 var(--sp-5)}
+/* every note from A to Z: each letter written by hand, like the tabs of an address book */
+.sb-index h2{margin:0 0 2px;font:400 26px/1.2 var(--hand);color:var(--sub)}
+.sb-index section{margin-bottom:var(--sp-6)}
+.sb-key{margin-top:0;font-size:13px}
+/* the topics page: the main category on the left, its topics on the right */
+.sb-by div{align-items:baseline}
+.sb-by dt{display:flex;align-items:baseline;gap:8px}
+.sb-by dd a + .sb-n{margin-left:5px;font-size:12px;color:var(--dim)}
+
+/* ---------- inside a text ---------- */
+/* a boxed note: a block of the column's blue, its title in the heading blue. A warning is butter yellow instead. */
+.s-call{padding:var(--sp-3) var(--sp-4) var(--sp-3);border-left:0;background:var(--side)}
+.s-body .s-call .s-call-t,.reader .body .s-call .s-call-t{display:block;margin:0 0 4px;padding:0;background:none;color:var(--sub);font-size:var(--fs-sm);font-weight:700}
+.s-call.warning,.s-call.caution{background:var(--warn)}
+.s-body .s-call.warning .s-call-t,.s-body .s-call.caution .s-call-t,.reader .body .s-call.warning .s-call-t,.reader .body .s-call.caution .s-call-t{color:var(--warn-ink)}
+/* a quote: no line beside it, a block of the paler blue, and a large handwritten opening mark */
+.s-body blockquote,.reader .body blockquote{position:relative;margin:0 0 1.3em;padding:var(--sp-3) var(--sp-4) var(--sp-3) 46px;border-left:0;background:var(--panel);color:var(--ink)}
+.s-body blockquote::before,.reader .body blockquote::before{content:"\201C";position:absolute;left:14px;top:6px;font:400 42px/1 var(--hand);color:var(--sub);opacity:.8}
+/* a table: no lines. The head is a row of the column's blue, each row under it a block of the paler blue, with a sliver of page between */
+.s-table table{border-collapse:separate;border-spacing:0 2px;font-size:13.5px}
+.s-table th,.s-table td{border:0;padding:7px var(--sp-3) 8px}
+.s-table th{background:var(--side);font-weight:700}
+.s-table td{background:var(--panel)}
+.s-table td code,.s-table th code{background:none;padding:0}
+.s-table figcaption,.s-figure figcaption{margin-top:var(--sp-1)}
+/* drawings and figures stand on a solid block, with no frame */
+.s-fig,.z-fig{border:0}
+/* inline code: a little block of the column's blue */
+.s-body code,.reader .body code,.s-notes code{background:var(--panel);padding:.1em .34em}
+.s-body .s-call code,.reader .body .s-call code{background:var(--paper)}
+/* a part that opens: its + and − drawn as a key too */
+.s-fold summary{display:flex;align-items:center;gap:10px;padding:10px 0}
+.s-fold summary::before{display:inline-flex;align-items:center;justify-content:center;flex:none;width:17px;height:17px;border:1px solid var(--key-edge);border-bottom-width:2px;border-radius:4px;background:var(--key-bg);color:var(--side-link);font:700 13px/1 var(--serif)}
+.s-fold summary:hover::before{border-color:var(--side-link)}
+
+/* ---------- the end of a note ---------- */
+.sb-art .sb-end{margin-top:var(--sp-6);font-size:13px}
+/* the notes that link here and the notes this one links to: small headings in sentence case, and each note a block */
+.sb-side h2,.s-toc summary{margin-bottom:var(--sp-2);letter-spacing:0;text-transform:none}
+.sb-side section li{margin-bottom:var(--sp-1);padding:var(--sp-2) var(--sp-3);background:var(--side)}
+.sb-side section li a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.sb-side section li a:hover{color:var(--link-hover)}
+.sb-side section li span{line-height:1.45}
+.s-toc button{padding:4px 0;line-height:1.35}
+.s-toc button.on{padding-left:4px;margin-left:-4px;padding-right:4px}
+
+/* ---------- forms: the fields drawn like the search box, the main button with the same corners ---------- */
+.s-form input,.s-form textarea,.sb-search input{border:1.5px solid var(--field-edge);border-radius:8px;background:var(--paper)}
+.s-form input:hover,.s-form textarea:hover,.sb-search input:hover{border-color:var(--side-link)}
+.s-form input:focus,.s-form textarea:focus,.sb-search input:focus{outline:none;border-color:var(--side-link);box-shadow:0 0 0 3px var(--hl)}
+.s-form label{font-size:var(--fs-sm);color:var(--ink)}
+.z-btn,.s-form button{padding:8px 18px 9px;border-radius:8px}
+
+/* ---------- the footer ---------- */
+/* the note ring on one line: back on the left, its name in the middle, on on the right */
+footer > .w-foot,footer > .f-row{max-width:var(--text-w)}
+.w-foot{margin:2px 0 var(--sp-4)}
+.w-ring{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;gap:var(--sp-3);margin:0}
+.w-ring > span{margin:0;color:var(--foot-dim);white-space:nowrap}
+.w-ring a[rel="next"]{text-align:right}
+@media (max-width:560px){
+  .w-ring{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:var(--sp-1)}
+  .w-ring > span{grid-column:1 / -1;grid-row:1;justify-self:center}
+}
+/* who made it and when on the left, the dark mode key on the right */
+.f-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3) var(--sp-5)}
+.f-made p{margin:0}
+#z-updated{margin-top:2px}
+.f-row #z-foot{margin:0}
+.inks:empty{display:none}
+
+/* ---------- on paper: only the text, in the light colours, with web addresses written out ---------- */
+@media print{
+  :root,:root.neg{--ink:#1f2a44;--paper:#ffffff;--panel:#f2f6fb;--side:#e8f0f9;--dim:#4a5568;--link:#1f2a44;--head:#1f2a44;--sub:#1f4f96;
+    --c-bg:#f2f6fb;--c-bar:#e8f0f9;--c-fg:#1f2a44;--c-com:#57606a;--c-key:#cf222e;--c-fn:#8250df;--c-str:#0a3069;--c-num:#0550ae;--c-type:#953800;color-scheme:light}
+  #z-top,.z-fold,footer,.s-size,.s-copy,.sb-side,.sb-end,#s-read,.skip{display:none !important}
+  main{margin:0 !important;padding:0 !important;max-width:none !important;min-height:0 !important}
+  #z-list,#z-home,.view{padding-top:0 !important;max-width:none !important}
+  body{font-size:10.5pt}
+  .s-body a[href^="http"]::after,.reader .body a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:var(--dim);word-break:break-all}
+  .s-code,.s-call,.s-table,.s-fold,figure,blockquote{break-inside:avoid}
+  .s-body h2,.s-body h3,.reader .body h2,.reader .body h3{break-after:avoid}
+  .s-fold:not([open]) > :not(summary){display:block}
+}
+
+/* ---------- the map of notes: a constellation. Each note a small four-pointed star, each link a faint line between two stars. ---------- */
+.sb-g circle.hit{fill:transparent;stroke:none}
+.sb-g .st{fill:var(--ink)}
+.sb-g .me .st{fill:var(--leaf)}
+.sb-g .me circle.hit{fill:transparent;stroke:none}
+.sb-g a:focus-visible circle.hit{stroke:var(--ink);stroke-width:1.5}
+.sb-g a:hover .st{fill:var(--link)}
+.sb-g line{stroke-opacity:.45;stroke-dasharray:2 3}
+.sb-g.hot line.on{stroke-dasharray:none}

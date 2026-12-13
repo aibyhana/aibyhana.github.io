@@ -74,7 +74,7 @@ function draw(box) {
   const data = JSON.parse(holder.textContent), W = Math.round(box.clientWidth), H = Math.round(box.clientHeight);
   if (!W || !H || !data.nodes.length) return;
   const old = box.querySelector("svg"); if (old) old.remove();
-  const nodes = data.nodes.map(d => ({ ...d, r: 3.2 + Math.sqrt(d.n) * 1.5, label: short(d.t) })), at = new Map(nodes.map((d, i) => [d.id, i]));
+  const nodes = data.nodes.map(d => ({ ...d, r: 5.5 + Math.sqrt(d.n) * 2.2, label: short(d.t) })), at = new Map(nodes.map((d, i) => [d.id, i]));
   const edges = data.links.map(l => [at.get(l.s), at.get(l.t)]).filter(e => e[0] != null && e[1] != null);
   place(nodes, edges);
   fit(nodes, W, H, Math.max(36, Math.min(84, W * 0.11)), 30);
@@ -89,7 +89,10 @@ function draw(box) {
   const lines = edges.map(([a, b]) => el("line", { x1: nodes[a].x, y1: nodes[a].y, x2: nodes[b].x, y2: nodes[b].y }, svg));
   const dots = nodes.map(d => {
     const a = el("a", { href: d.u, class: "n" + (d.id === data.me ? " me" : "") + (d.named ? " named" : "") }, svg);
-    el("circle", { cx: d.x, cy: d.y, r: d.r }, a);
+    // each note is a small four-pointed star, so the map reads as a constellation; a wider ring round it, unseen, is easier to point at
+    const R = d.r, q = R * 0.3, pts = [[0, -R], [q, -q], [R, 0], [q, q], [0, R], [-q, q], [-R, 0], [-q, -q]];
+    el("circle", { cx: d.x, cy: d.y, r: R + 4, class: "hit" }, a);
+    el("polygon", { points: pts.map(p => (d.x + p[0]).toFixed(1) + "," + (d.y + p[1]).toFixed(1)).join(" "), class: "st" }, a);
     el("text", { x: d.lx, y: d.ly, "text-anchor": d.anchor }, a).textContent = d.label;
     el("title", {}, a).textContent = d.t;
     return a;
