@@ -1,6 +1,7 @@
-/* ================= whimsy: the stars, the little icons, the pixel fonts and the small 90s things =================
+/* ================= whimsy: the stars, the little icons, the handwritten headings and the small 90s things =================
    The site stays as it is: flat, black and white, square, plain HTML. This file only adds, on top:
-   - the main text in Nunito (chosen in Settings), Courgette, a neat half joined-up hand, for the name, the titles and the headings, and a pixel font, VT323, for dates, counts and the small labels
+   - the main text in Nunito (chosen in Settings), and Courgette, a neat half joined-up hand, for the name, the titles and the headings;
+     dates, counts and the small labels are in the font from Settings too
    - in a text: a pixel star before each heading, star bullets, a row of sparkles for a rule
    - in the footer of a note: the note ring
    - no separating lines anywhere: the line about the site, each note in a list, the topics, the footer and the rest are plain blocks of the column's pale blue
@@ -10,7 +11,6 @@
    The fonts are under the SIL Open Font License (public/fonts/*-OFL.txt). */
 
 @font-face{font-family:"Courgette";src:url("/fonts/courgette-400.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"VT323";src:url("/fonts/vt323-400.woff2") format("woff2");font-weight:400;font-display:swap}
 /* the main text: Nunito, picked in Settings, Appearance */
 @font-face{font-family:"Nunito";src:url("/fonts/nunito-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Nunito";src:url("/fonts/nunito-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -23,7 +23,7 @@
   --i-sparkle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z'/%3E%3C/svg%3E");
   --i-sparkles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 7' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z'/%3E%3C/svg%3E");
 }
-:root{--hand:"Courgette","Comic Sans MS",cursive;--term:"VT323",var(--mono)}
+:root{--hand:"Courgette","Comic Sans MS",cursive}
 
 /* ---------- the name, the titles and the headings, all in Courgette ---------- */
 .s-name,.s-name:visited,.s-name:hover{font:400 23px/1.2 var(--hand);letter-spacing:0}
@@ -36,15 +36,12 @@
 .h-what::before{margin-right:8px}
 .h-what::after{margin-left:8px}
 
-/* ---------- small labels in a terminal font ---------- */
-.s-log time{font:17px/1 var(--term);letter-spacing:.02em}
-.sb-links a span,.sb-links summary span{font:15px/1 var(--term)}
-.sb-links > ul::after{font:15px/1 var(--term);letter-spacing:.12em;font-weight:400}
-.z-meta,.z-crumb{font-family:var(--term);font-size:17px;letter-spacing:.02em}
+/* ---------- the counts beside the ways in and the topics, in the Settings font ---------- */
+.sb-links a span,.sb-links summary span{font:12px/1 var(--serif)}
 
 /* each topic opens and closes with a small key marked + or −; they all start closed */
 .sb-links summary::before{content:"+";flex:none;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;align-self:center;box-sizing:border-box;
-  border:1px solid var(--side-edge);border-bottom-width:2px;border-radius:4px;background:var(--paper);color:var(--side-link);font:16px/1 var(--term);rotate:0deg;translate:0 0}
+  border:1px solid var(--side-edge);border-bottom-width:2px;border-radius:4px;background:var(--paper);color:var(--side-link);font:700 13px/1 var(--serif);rotate:0deg;translate:0 0}
 .sb-links details[open] > summary::before{content:"\2212";rotate:0deg;translate:0 0}
 .sb-links summary:hover::before{border-color:var(--side-link)}
 .sb-links a.on{gap:0}
@@ -53,7 +50,7 @@
 .sb-find input:hover{border-color:var(--side-dim)}
 .sb-find input:focus{outline:3px solid var(--hl);outline-offset:0;border-color:var(--side-link)}
 @media (min-width:1100px){
-  .sb-find::after{right:8px;padding:0 6px;border:1px solid var(--side-edge);border-bottom-width:2px;border-radius:5px;background:var(--side);font:14px/1.2 var(--term);color:var(--side-dim)}
+  .sb-find::after{right:8px;padding:0 6px;border:1px solid var(--side-edge);border-bottom-width:2px;border-radius:5px;background:var(--side);font:12px/1.2 var(--serif);color:var(--side-dim)}
 }
 
 
@@ -102,5 +99,5 @@ footer{max-width:none;border:0;margin:var(--sp-7) calc(-1 * var(--main-r)) calc(
 /* ---------- in the footer ---------- */
 .w-foot{margin:6px 0 14px;color:var(--ink)}
 .w-foot p{margin:0 0 8px}
-.w-ring{font:18px/1.3 var(--term)}
+.w-ring{font:var(--fs-sm)/1.4 var(--serif)}
 .w-ring span{margin:0 8px}
