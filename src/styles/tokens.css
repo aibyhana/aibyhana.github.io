@@ -57,17 +57,17 @@
   --panel-w:248px;
   --text-w:720px;
 
-  /* code: black and white. Keywords are bold, comments grey, strings and numbers a lighter grey. */
-  --c-bg:#000000; --c-bar:#1c1c1c; --c-fg:#ffffff; --c-line:#4a4a4a; --c-com:#8f8f8f; --c-edge:#000000;
-  --c-key:#ffffff; --c-fn:#ffffff; --c-str:#c8c8c8; --c-num:#c8c8c8; --c-type:#ffffff;
+  /* code: Dracula. Pink keywords, green names, yellow strings, purple numbers, cyan types, blue-grey comments. */
+  --c-bg:#282a36; --c-bar:#21222c; --c-fg:#f8f8f2; --c-line:#44475a; --c-com:#6272a4; --c-edge:#282a36;
+  --c-key:#ff79c6; --c-fn:#50fa7b; --c-str:#f1fa8c; --c-num:#bd93f9; --c-type:#8be9fd;
 
   /* the picture in the column: grey on the black frame */
   --pic-sky:#000000;
   --pic-top:#6e6e6e;
   --pic-bottom:#6e6e6e;
-  /* the leaf that folds the column: white on the black frame */
-  --leaf-fill:#ffffff;
-  --leaf-rib:#000000;
+  /* the note page that folds the column: a white page drawn in black, on the black frame or on the page */
+  --icon-paper:#ffffff;
+  --icon-ink:#000000;
 }
 :root.neg{
   color-scheme:dark;
@@ -88,12 +88,12 @@
   --side-edge:#ffffff;
   --side-dim:#9a9a9a;
   --side-line:#555555;
-  --c-edge:#5a5a5a;          /* a black code block on the black page: a grey line round it */
+  --c-edge:#44475a;          /* on the black page, a thin line round a code block */
   --bad:#e39a8a;
   --pic-sky:#000000;
   --pic-top:#5a5a5a;
   --pic-bottom:#5a5a5a;
-  --leaf-fill:#ffffff;
-  --leaf-rib:#000000;
+  --icon-paper:#ffffff;
+  --icon-ink:#000000;
 }
 @media (max-width:760px){ :root{--fs-base:calc(16px * var(--fk,1));--fs-xl:calc(24px * var(--fk,1))} }
