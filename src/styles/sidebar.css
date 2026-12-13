@@ -52,6 +52,9 @@
 .sb-links summary span{margin-left:auto}
 .sb-links details ul{margin:2px 0 var(--sp-2) 3px;border-left:1px solid var(--side-line)}
 .sb-links details ul a{padding:3px 0 3px var(--sp-3);font-size:13px}
+/* a main category opens to its topics, set in a little under its name */
+.sb-links .sb-in{margin:0 0 var(--sp-1) 22px}
+.sb-links .sb-in > details > summary{font-size:13.5px}
 .sb-links details ul a.on{margin-left:-1px;padding-left:13px;border-left:1px solid var(--side-line);color:var(--hl-ink);background:linear-gradient(var(--hl),var(--hl)) no-repeat 13px 0/calc(100% - 13px) 100%}
 
 /* a narrow screen: the topics fold away behind the Topics button */

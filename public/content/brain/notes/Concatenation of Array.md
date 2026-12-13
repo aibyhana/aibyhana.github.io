@@ -1,6 +1,6 @@
 ---
 date: 2026-12-12
-tags: [neetcode-250]
+tags: [Code puzzles/neetcode-250]
 status: settled
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Day 1: Dusty Shed"
 date: 2026-12-13
-tags: [Advent of Code]
+tags: [Code puzzles/Advent of Code]
 status: settled
 ---
 
