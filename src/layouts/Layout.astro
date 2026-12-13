@@ -20,11 +20,11 @@ const brain = page.desk || page.sub ? null : loadBrain();
 const sub = page.sub || (brain && brain.notes.length ? brainNav(brain, {}, SITE) : "");
 // the picture at the foot of the column: a night garden in pixels. Its colours come from the tokens, so it is light on the light page and dark on the dark one.
 const pic = '<figure class="z-pic" aria-hidden="true"><span></span></figure>';
-// the notes, newest first: the newest goes in the ticker, the count on the counter, and a note's neighbours in the note ring
+// the notes, newest first: the count goes on the counter, and a note's neighbours in the note ring
 const all = page.desk ? [] : (loadBrain().byDate || []);
 const at = all.findIndex(n => n.href === page.path);
 const ring = at >= 0 && all.length > 1 ? { prev: all[(at - 1 + all.length) % all.length], next: all[(at + 1) % all.length] } : null;
-const top = page.desk ? "" : navHtml(SITE, page.section, sub, all[0]) + pic;
+const top = page.desk ? "" : navHtml(SITE, page.section, sub) + pic;
 const built = new Date();          // the day the site was built: the footer says it was last updated then
 const foot = page.desk ? "" : footHtml(SITE, built.getFullYear(), built.toISOString().slice(0, 10), { count: all.length, ring });
 // the button that folds the column away and brings it back: the site's mark, a note page in pixels (as the tab icon)

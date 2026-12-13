@@ -3,7 +3,7 @@
    - the main text in Nunito (chosen in Settings), titles and headings in Comic Sans, and pixel fonts: Pixelify Sans for the name, VT323 for dates, counts and the small labels,
      Silkscreen for the tiniest things (NEW!, the 88 by 31 buttons, the under-construction sign)
    - a sparkle after the name
-   - a ticker of news under the name, a blinking NEW! on anything from the last two weeks
+   - a blinking NEW! on anything from the last two weeks
    - in a text: a pixel star before each heading, star bullets, a row of sparkles for a rule
    - in the footer: the note ring, a counter of notes on hit-counter digits, 88 by 31 buttons and the under-construction sign
    - a trail of little stars behind the pointer
@@ -86,11 +86,7 @@
   .sb-find::after{right:8px;padding:0 6px;border:1px solid var(--side-edge);border-bottom-width:2px;border-radius:5px;background:var(--side);font:14px/1.2 var(--term);color:var(--side-dim)}
 }
 
-/* the ticker under the name: no lines, and it loops round, so it is never empty */
-.w-tick{margin:8px 0 0;overflow:hidden;white-space:nowrap;text-overflow:clip;font:16px/1.3 var(--term);color:var(--side-dim)}
-.w-tick span{display:inline-block;animation:w-tick 34s linear infinite}
-@keyframes w-tick{to{transform:translateX(-50%)}}
-@media (max-width:1099px){ .w-tick{flex:0 0 100%;margin:6px 0 2px} }
+
 
 @keyframes w-twinkle{0%,100%{opacity:1}50%{opacity:.25}}
 
@@ -135,5 +131,4 @@ a.w-b:hover{background:var(--paper);color:var(--ink)}
 /* ---------- less motion: everything stands still ---------- */
 @media (prefers-reduced-motion:reduce){
   .s-name::after,.w-new{animation:none}
-  .w-tick span{animation:none}
 }

@@ -35,7 +35,7 @@ const chips = (SITE, kinds) => '<p class="b-kinds">' + [""].concat(kinds).map((k
 
 /* ---------- the name, the links, the footer ---------- */
 // sub is what a part of the site adds under the links while you are in it. The second brain puts its search box and its topics there.
-export function navHtml(SITE, section, sub, latest) {
+export function navHtml(SITE, section, sub) {
   const W = SITE.words;
   const pages = SITE.home.filter(h => h.show !== false && ["research", "blog", "brain", "garden", "bookmarks", "about", "cv"].indexOf(h.key) >= 0 && (h.key !== "bookmarks" || SITE.bookmarks.length > 0));
   const one = (key, href, label, small) => "<a" + (small || key === section ? ' class="' + [small ? "s2" : "", key === section ? "on" : ""].filter(Boolean).join(" ") + '"' : "") + ' href="' + href + '" data-z="' + key + '"' + (key === section ? ' aria-current="page"' : "") + ">" + esc(label || "") + "</a>";
@@ -43,12 +43,7 @@ export function navHtml(SITE, section, sub, latest) {
   const work = pages.filter(h => ["about", "cv"].indexOf(h.key) < 0).map(h => one(h.key, PATH[h.key], W[h.key])).join("");
   const her = pages.filter(h => ["about", "cv"].indexOf(h.key) >= 0).map(h => one(h.key, PATH[h.key], W[h.key], true)).join("") +
     (shown(SITE, "hello") && W.contact ? one("contact", PATH.contact, W.contact, true) : "");
-  // a ticker under the name, one line of news that scrolls by, as a marquee did (it stands still for anyone who asks for less motion)
-  const say = ["welcome to my homepage", latest ? "new note: " + latest.title : "", "thanks for stopping by", "sign my guestbook"].filter(Boolean);
-  // the line is written twice, so it can loop round without a gap and is never empty
-  const line = say.map(t => "&#10022; " + esc(t) + " ").join("");
-  const tick = '<p class="w-tick" aria-hidden="true"><span>' + line + line + "</span></p>";
-  return '<a class="s-name" href="/">' + esc(W.brand || SITE.name) + "</a><nav>" + work + (work && her ? '<i class="s-gap"></i>' : "") + her + "</nav>" + tick + (sub || "");
+  return '<a class="s-name" href="/">' + esc(W.brand || SITE.name) + "</a><nav>" + work + (work && her ? '<i class="s-gap"></i>' : "") + her + "</nav>" + (sub || "");
 }
 export function footHtml(SITE, year, day, extra) {
   const W = SITE.words, x = extra || {};
