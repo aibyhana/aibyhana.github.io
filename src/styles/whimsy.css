@@ -5,7 +5,7 @@
    - a blinking NEW! on anything from the last two weeks
    - in a text: a pixel star before each heading, star bullets, a row of sparkles for a rule
    - in the footer of a note: the note ring
-   - no separating lines anywhere: lists, topics, the footer and the rest stand in boxes with a soft border
+   - no separating lines anywhere: the line about the site, each note in a list, the topics, the footer and the rest are plain blocks of the column's pale blue
    - in the column: each topic opens and closes with a small + and −, and starts closed
    Every icon is a mask, so it takes the colour around it: black on the page, white on the column, and the other way in dark.
    Anyone whose system asks for less motion gets the same page standing still.
@@ -91,35 +91,41 @@
 
 @keyframes w-twinkle{0%,100%{opacity:1}50%{opacity:.25}}
 
-/* ---------- no separating lines: what they used to divide stands in boxes with a soft border instead ---------- */
-/* a list of notes or posts: each one a box */
-.s-log li,.z-drafts li{border:1.5px solid var(--box);border-radius:8px;margin-bottom:var(--sp-2)}
-.s-log li + li,.z-drafts li + li{border-top:1.5px solid var(--box)}
+/* ---------- no separating lines: what they used to divide stands in plain blocks of the column's pale blue instead, with no border ---------- */
+/* the line about the site on the home page: a block of the same pale blue */
+#z-home > .h-what{display:block;margin-bottom:var(--sp-2);padding:var(--sp-3) var(--sp-4);background:var(--side)}
+/* a list of notes or posts: each one a block */
+.s-log li,.z-drafts li{border:0;background:var(--side);margin-bottom:var(--sp-2)}
+.s-log li + li,.z-drafts li + li{border-top:0}
 .s-log a{padding:var(--sp-3) var(--sp-4)}
 .z-drafts li{padding:var(--sp-3) var(--sp-4)}
-/* the topics, the bookmarks: each one a box */
+/* the topics, the bookmarks: each one a block */
 .sb-by,.b-list{border-top:0}
-.sb-by div,.b-card{border:1.5px solid var(--box);border-radius:8px;margin-bottom:var(--sp-2);padding:var(--sp-3) var(--sp-4)}
-/* facts about a post, the list on the about page, a part of the CV, the footnotes: one box each, nothing between the rows */
-.z-facts,.n-list{border:1.5px solid var(--box);border-radius:8px;padding:var(--sp-1) var(--sp-4)}
+.sb-by div,.b-card{border:0;background:var(--side);margin-bottom:var(--sp-2);padding:var(--sp-3) var(--sp-4)}
+/* facts about a post, the list on the about page, a part of the CV, the footnotes: one block each, nothing between the rows */
+.z-facts,.n-list{border:0;background:var(--side);padding:var(--sp-1) var(--sp-4)}
 .z-facts div,.n-list div{border-bottom:0}
-.cv-sec{border:1.5px solid var(--box);border-radius:8px;padding:var(--sp-3) var(--sp-4) var(--sp-2);margin-top:var(--sp-5)}
+.cv-sec{border:0;background:var(--side);padding:var(--sp-3) var(--sp-4) var(--sp-2);margin-top:var(--sp-5)}
 .cv-sec h2{border-bottom:0;padding-bottom:0}
-.s-notes{border-top:0;border:1.5px solid var(--box);border-radius:8px;padding:var(--sp-3) var(--sp-4)}
+.s-notes{border:0;background:var(--side);padding:var(--sp-3) var(--sp-4)}
 /* small lines above a legend, the edit link, and the lists beside a note: gone */
 .sb-key,.gd-key,.sb-art .sb-end{border-top:0}
 .sb-side section li{border-top:0}
 /* in the column: no line beside a topic's notes */
 .sb-links details ul{border-left:0}
 .sb-links details ul a.on{border-left:0;margin-left:0}
-/* the footer: a box too, with the little bot still sitting on its top edge */
-footer{border-top:0;border:1.5px solid var(--box);border-radius:8px;padding:var(--sp-3) var(--sp-4)}
-/* a part that opens on a click gets the same soft corners */
-.s-fold{border-radius:8px}
+/* the footer: no border, a plain band a shade darker than the column across the bottom of the page, reaching its edges,
+   its words lined up with the text above; the little bot still sits on its top edge */
+footer{max-width:none;border:0;margin:var(--sp-7) calc(-1 * var(--main-r)) calc(-1 * var(--sp-7)) calc(-1 * var(--main-l));
+  padding:var(--sp-4) var(--main-r) var(--sp-5) var(--main-l);background:var(--foot);color:var(--foot-dim)}
+/* a part that opens on a click is a block of the same pale blue */
+.s-fold{border:0;background:var(--side);border-radius:0}
 
 /* ---------- NEW!, blinking ---------- */
 .w-new{display:inline-block;margin-left:8px;padding:1px 4px 0;background:var(--ink);color:var(--paper);font:400 9px/1.3 var(--tiny);letter-spacing:.04em;vertical-align:3px;text-decoration:none;animation:w-blink 1s steps(1) infinite}
 @keyframes w-blink{50%{visibility:hidden}}
+/* inside a list, NEW! sits in the title, so it must not take the title's underline and hover colour */
+.s-log .s-t > span.w-new,.s-card .s-t > span.w-new{background:var(--ink) !important;color:var(--paper) !important;text-decoration:none !important}
 
 /* ---------- in a text ---------- */
 /* a pixel star before each heading */

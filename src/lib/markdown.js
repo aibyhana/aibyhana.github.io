@@ -1,5 +1,5 @@
 // The formatter for posts and write-ups: Markdown with a few extras (notes, tables with captions, footnotes,
-// small formulas, code coloured the Dracula way, parts that open on a click).
+// small formulas, code coloured by kind, parts that open on a click).
 // Text is escaped before anything else, so it cannot inject markup. It runs when the site is built,
 // and in the browser for the preview in Settings.
 import { esc, attr, plain, safeUrl } from "./html.js";
@@ -18,7 +18,7 @@ const CONSTANTS = "True False None true false null undefined NaN Infinity";
 const BUILTINS = "abs all any bool bytes dict enumerate filter float format frozenset getattr hasattr int isinstance iter len list map max min next object open print range repr reversed round set setattr sorted str sum super tuple type zip console document window Math JSON Object Array String Number Promise";
 const LANG = { py: "python", python: "python", js: "js", javascript: "js", ts: "js", typescript: "js", json: "js", sh: "bash", bash: "bash", shell: "bash", zsh: "bash", yaml: "hash", yml: "hash", toml: "hash", r: "hash" };
 // the typeface for code is fetched the first time a text holds code, and only if the site uses web fonts at all
-// code is coloured the Dracula way: c comment, s quoted text, k keyword, n number or constant, f function, b built-in, t class, a flag, v variable.
+// code is coloured by kind (light colours in light mode, Dracula in dark): c comment, s quoted text, k keyword, n number or constant, f function, b built-in, t class, a flag, v variable.
 // A mark never runs over the end of a line, so every line can stand on its own.
 function tint(code, lang) {
   const L = LANG[String(lang || "").toLowerCase()];

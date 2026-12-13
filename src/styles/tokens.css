@@ -3,8 +3,8 @@
    Every grey and line is mixed from the ink and the paper, so changing those two changes the whole site.
    The look is a web page from the 90s: flat colours, square corners, a rule under each title and over the footer.
    It is powder blue: navy words on white, blue underlined links that turn blue-violet once visited, a pale blue
-   highlighter, a pale blue column on the left with navy words, deeper blue headings, and code in Dracula.
-   In dark it turns deep navy. Nothing fades or glows. */
+   highlighter, a pale blue column on the left with navy words, deeper blue headings, and code in GitHub's light colours.
+   In dark it turns deep navy, with code in Dracula. Nothing fades or glows. */
 :root{
   color-scheme:light;
   --ink:var(--a,#000000);
@@ -30,7 +30,6 @@
   --rule:#2a5ca8;               /* the 2px rules under a title and over the footer */
   --head:#1f2a44;               /* page titles */
   --sub:#1f4f96;                /* headings inside a text */
-  --box:#c6dcf2;                /* the border of a box: lists of notes, the footer, the topics; there are no separating lines */
   /* the column on the left: pale blue, with navy words and blue links */
   --side:#e2eefa;
   --side-edge:#c6dcf2;
@@ -60,9 +59,14 @@
   --panel-w:248px;
   --text-w:720px;
 
-  /* code: Dracula. Pink keywords, green names, yellow strings, purple numbers, cyan types, blue-grey comments. */
-  --c-bg:#282a36; --c-bar:#21222c; --c-fg:#f8f8f2; --c-line:#44475a; --c-com:#6272a4; --c-edge:#282a36;
-  --c-key:#ff79c6; --c-fn:#50fa7b; --c-str:#f1fa8c; --c-num:#bd93f9; --c-type:#8be9fd;
+  /* code, light: GitHub's light colours on a pale blue block. Red keywords, purple names, navy strings,
+     blue numbers, brown types, grey comments. In dark it is Dracula (below). */
+  --c-bg:#eef5fc; --c-bar:#e2eefa; --c-fg:#1f2a44; --c-line:#c6dcf2; --c-com:#57606a; --c-edge:#eef5fc;
+  --c-key:#cf222e; --c-fn:#8250df; --c-str:#0a3069; --c-num:#0550ae; --c-type:#953800;
+
+  /* the footer: a band a shade darker than the column */
+  --foot:#d4e5f7;
+  --foot-dim:#4a5d7a;
 
   /* the picture in the column: blues on the pale blue column */
   --pic-sky:#e2eefa;
@@ -87,7 +91,6 @@
   --rule:#9cc2ea;
   --head:#ffffff;
   --sub:#a9cbff;
-  --box:#2f4066;
   --panel:#26355a;
   --side:#16213a;
   --side-edge:#2f4066;
@@ -96,7 +99,12 @@
   --side-link:#a9cbff;
   --side-link-hover:#ffffff;
   --side-line:#2f4066;
-  --c-edge:#3a4a6e;          /* on the navy page, a thin line round a code block */
+  /* code, dark: Dracula. Pink keywords, green names, yellow strings, purple numbers, cyan types, blue-grey comments. */
+  --c-bg:#282a36; --c-bar:#21222c; --c-fg:#f8f8f2; --c-line:#44475a; --c-com:#6272a4;
+  --c-key:#ff79c6; --c-fn:#50fa7b; --c-str:#f1fa8c; --c-num:#bd93f9; --c-type:#8be9fd;
+  --c-edge:#282a36;          /* no line round a code block, like every other block */
+  --foot:#111a2f;
+  --foot-dim:#9fb0d0;
   --bad:#e39a8a;
   --pic-sky:#16213a;
   --pic-top:#4a6fae;
