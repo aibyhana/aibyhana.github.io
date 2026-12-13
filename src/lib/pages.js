@@ -26,7 +26,7 @@ const plateArt = p => { const it = p.item || {}; return FIG[it.fig] ? FIG[it.fig
 // research: a plate for each project
 const sCards = list => { const n = list.length; return '<ol class="s-index s-grid m' + n % 3 + (n % 2 ? " odd" : "") + '">' + list.map(p => '<li><a class="s-card" href="' + attr(p.href) + '"><span class="s-fig fig">' + plateArt(p) + "</span>" + sTitle(p.title) + (p.line ? '<span class="s-l">' + esc(p.line) + "</span>" : "") + (p.meta ? '<span class="s-m">' + esc(p.meta) + "</span>" : "") + "</a></li>").join("") + "</ol>"; };
 // a post in a list: the date, with the topic under it
-const sLog = list => '<ol class="s-index s-log">' + list.map(p => '<li data-kind="' + attr(p.topic || "") + '"><a href="' + attr(p.href) + '"><span class="s-when"><time>' + (p.date ? niceDate(p.date) : "") + "</time>" + (p.topic ? '<span class="s-k">' + esc(p.topic) + "</span>" : "") + "</span><span>" + (p.fresh ? sTitle(p.title).replace(/<\/span><\/b>$/, '</span> <span class="w-new">NEW!</span></b>') : sTitle(p.title)) + (p.line ? '<span class="s-l">' + esc(p.line) + "</span>" : "") + "</span></a></li>").join("") + "</ol>";
+const sLog = list => '<ol class="s-index s-log">' + list.map(p => '<li data-kind="' + attr(p.topic || "") + '"><a href="' + attr(p.href) + '"><span class="s-when"><time>' + (p.date ? niceDate(p.date) : "") + "</time>" + (p.topic ? '<span class="s-k">' + esc(p.topic) + "</span>" : "") + "</span><span>" + sTitle(p.title) + (p.line ? '<span class="s-l">' + esc(p.line) + "</span>" : "") + "</span></a></li>").join("") + "</ol>";
 // the line that stays on top of a text: back to its list on the left, home on the right
 const backStrip = (SITE, to, text) => '<p class="z-crumb back-to"><a href="' + attr(to) + '">' + esc(text) + '</a><a class="s-home" href="/">' + esc(SITE.words.brand || SITE.name) + "</a></p>";
 const lede = (SITE, key) => SITE.sections[key] ? '<p class="z-lede">' + esc(nice(SITE.sections[key])) + "</p>" : "";
@@ -68,9 +68,6 @@ export function homePage(SITE, brain) {
   if (shown(SITE, "brain") && brain) brain.byDate.forEach(n => items.push({ href: n.href, date: n.date, title: n.title, line: n.summary }));
   if (shown(SITE, "blog")) of(SITE, "blog").forEach(p => items.push({ href: p.href, date: p.date, title: p.title, line: p.line }));
   items.sort((x, y) => String(y.date || "").localeCompare(String(x.date || "")));
-  // anything from the last two weeks gets a blinking NEW!
-  const since = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
-  items.forEach(it => { it.fresh = !!it.date && it.date >= since; });
   const MAX = 30;
   let html = '<h1 class="s-sr">' + esc(SITE.name) + "</h1>" + (SITE.what ? '<p class="h-what">' + esc(nice(SITE.what)) + "</p>" : "");
   html += items.length ? '<section class="s-sec h-feed">' + sLog(items.slice(0, MAX)) +
