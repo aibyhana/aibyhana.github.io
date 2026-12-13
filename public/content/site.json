@@ -105,7 +105,7 @@
     "allKinds": "All",
     "videoKind": "Video",
     "play": "Play here",
-    "brain": "Second brain",
+    "brain": "Second Brain",
     "garden": "Garden",
     "flip": "Switch",
     "write": "Settings",
@@ -205,5 +205,16 @@
     "Dolor",
     "Amet"
   ],
-  "contactTo": "hana.ibrahim.hilmy@gmail.com"
+  "contactTo": "hana.ibrahim.hilmy@gmail.com",
+  "brain": {
+    "intro": "Things I have learned, written down so I can find them again. The notes link to each other, and I change them as I understand more.",
+    "map": false,
+    "latest": 8,
+    "edit": true,
+    "stages": {
+      "seed": "A first thought",
+      "growing": "Still growing",
+      "settled": "Settled"
+    }
+  }
 }
