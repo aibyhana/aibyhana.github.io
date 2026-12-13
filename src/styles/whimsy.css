@@ -114,10 +114,10 @@
 /* in the column: no line beside a topic's notes */
 .sb-links details ul{border-left:0}
 .sb-links details ul a.on{border-left:0;margin-left:0}
-/* the footer: no border, a plain band in the column's colour across the bottom of the page, reaching its edges,
+/* the footer: no border, a plain band a shade darker than the column across the bottom of the page, reaching its edges,
    its words lined up with the text above; the little bot still sits on its top edge */
 footer{max-width:none;border:0;margin:var(--sp-7) calc(-1 * var(--main-r)) calc(-1 * var(--sp-7)) calc(-1 * var(--main-l));
-  padding:var(--sp-4) var(--main-r) var(--sp-5) var(--main-l);background:var(--side);color:var(--side-dim)}
+  padding:var(--sp-4) var(--main-r) var(--sp-5) var(--main-l);background:var(--foot);color:var(--foot-dim)}
 /* a part that opens on a click is a block of the same pale blue */
 .s-fold{border:0;background:var(--side);border-radius:0}
 

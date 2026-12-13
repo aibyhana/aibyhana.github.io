@@ -25,7 +25,7 @@
 /* code inside a sentence */
 .s-body code,.reader .body code,.s-notes code{padding:.08em .32em;border-radius:0;background:var(--wash);font:400 .86em/1.4 var(--mono)}
 
-/* a block of code: a dark box in the Dracula colours, with its name and a Copy button on top */
+/* a block of code: light colours in light mode, Dracula in dark, with its name and a Copy button on top */
 .s-code{margin:0 0 1.3em;border:1px solid var(--c-edge);border-radius:var(--r);overflow:hidden;background:var(--c-bg);color:var(--c-fg)}
 .s-code figcaption{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);padding:5px 6px 5px var(--sp-4);background:var(--c-bar);color:var(--c-com);font:400 var(--fs-xs)/1.3 var(--mono)}
 .s-copy{flex:none;padding:3px var(--sp-2);border:1px solid var(--c-line);border-radius:0;background:none;color:var(--c-fg);font:400 11.5px/1.3 var(--mono);cursor:pointer}
