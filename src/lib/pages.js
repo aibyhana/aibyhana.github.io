@@ -26,7 +26,7 @@ const plateArt = p => { const it = p.item || {}; return FIG[it.fig] ? FIG[it.fig
 // research: a plate for each project
 const sCards = list => { const n = list.length; return '<ol class="s-index s-grid m' + n % 3 + (n % 2 ? " odd" : "") + '">' + list.map(p => '<li><a class="s-card" href="' + attr(p.href) + '"><span class="s-fig fig">' + plateArt(p) + "</span>" + sTitle(p.title) + (p.line ? '<span class="s-l">' + esc(p.line) + "</span>" : "") + (p.meta ? '<span class="s-m">' + esc(p.meta) + "</span>" : "") + "</a></li>").join("") + "</ol>"; };
 // a post in a list: the date, with the topic under it
-const sLog = list => '<ol class="s-index s-log">' + list.map(p => '<li data-kind="' + attr(p.topic || "") + '"><a href="' + attr(p.href) + '"><span class="s-when"><time>' + (p.date ? niceDate(p.date) : "") + "</time>" + (p.topic ? '<span class="s-k">' + esc(p.topic) + "</span>" : "") + "</span><span>" + sTitle(p.title) + (p.line ? '<span class="s-l">' + esc(p.line) + "</span>" : "") + "</span></a></li>").join("") + "</ol>";
+const sLog = list => '<ol class="s-index s-log">' + list.map(p => '<li data-kind="' + attr(p.topic || "") + '"><a href="' + attr(p.href) + '"><span class="s-when"><time>' + (p.date ? niceDate(p.date) : "") + "</time>" + (p.topic ? '<span class="s-k">' + esc(p.topic) + "</span>" : "") + "</span><span>" + (p.fresh ? sTitle(p.title).replace(/<\/span><\/b>$/, '</span> <span class="w-new">NEW!</span></b>') : sTitle(p.title)) + (p.line ? '<span class="s-l">' + esc(p.line) + "</span>" : "") + "</span></a></li>").join("") + "</ol>";
 // the line that stays on top of a text: back to its list on the left, home on the right
 const backStrip = (SITE, to, text) => '<p class="z-crumb back-to"><a href="' + attr(to) + '">' + esc(text) + '</a><a class="s-home" href="/">' + esc(SITE.words.brand || SITE.name) + "</a></p>";
 const lede = (SITE, key) => SITE.sections[key] ? '<p class="z-lede">' + esc(nice(SITE.sections[key])) + "</p>" : "";
@@ -45,9 +45,20 @@ export function navHtml(SITE, section, sub) {
     (shown(SITE, "hello") && W.contact ? one("contact", PATH.contact, W.contact, true) : "");
   return '<a class="s-name" href="/">' + esc(W.brand || SITE.name) + "</a><nav>" + work + (work && her ? '<i class="s-gap"></i>' : "") + her + "</nav>" + (sub || "");
 }
-export function footHtml(SITE, year, day) {
-  const W = SITE.words;
-  return '<div class="perch" id="sill" aria-hidden="true"></div>' +
+export function footHtml(SITE, year, day, extra) {
+  const W = SITE.words, x = extra || {};
+  // the note ring: like a webring, it goes round the notes, newest to oldest and back to the start
+  const ring = x.ring ? '<p class="w-ring"><a href="' + attr(x.ring.prev.href) + '" rel="prev">&laquo; ' + esc(x.ring.prev.title) + '</a> <span>&#10022; Hana\'s note ring &#10022;</span> <a href="' + attr(x.ring.next.href) + '" rel="next">' + esc(x.ring.next.title) + " &raquo;</a></p>" : "";
+  // how many notes there are, on the digits of an old hit counter
+  const count = x.count ? '<p class="w-count">Notes written so far <span class="w-digits" aria-hidden="true">' + String(x.count).padStart(5, "0").split("").map(d => "<b>" + d + "</b>").join("") + '</span><span class="s-sr">' + x.count + "</span></p>" : "";
+  // 88 by 31 buttons, the badges at the foot of every homepage, here in black and white
+  const badge = (href, cls, text) => (href ? '<a class="w-b ' + cls + '" href="' + attr(href) + '">' : '<span class="w-b ' + cls + '">') + text + (href ? "</a>" : "</span>");
+  const badges = '<p class="w-badges">' + [badge("/", "w-b1", esc(W.brand || SITE.name)), badge("", "w-b2", "made by hand"), badge("", "w-b3", "Dracula code"),
+    badge("/feed.xml", "w-b4", "RSS feed"), badge("", "w-b5", "any browser")].join(" ") + "</p>";
+  const fun = '<div class="w-foot">' + ring + count + badges +
+    (shown(SITE, "hello") && W.contact ? '<p class="w-guest">Sign my guestbook! <a href="/contact/">' + esc(W.contact) + "</a> &middot; Best viewed with any browser.</p>" : "") +
+    '<p class="w-wip">This site is always under construction</p></div>';
+  return '<div class="perch" id="sill" aria-hidden="true"></div>' + fun +
     '<button class="bot" id="bot" type="button" title="This one lets you switch it off" aria-label="A small robot. Click it to switch it off or on."><span class="bot-says" id="bot-says" aria-hidden="true"></span><span id="bot-body"></span></button>' +
     '<p id="colophon">' + esc(String(W.copyright || "").replace("{year}", year).replace("{name}", SITE.name)) + "</p>" +
     (day && W.lastUpdated ? '<p id="z-updated">' + esc(String(W.lastUpdated).replace("{date}", niceDate(day))) + "</p>" : "") +
@@ -65,6 +76,9 @@ export function homePage(SITE, brain) {
   if (shown(SITE, "brain") && brain) brain.byDate.forEach(n => items.push({ href: n.href, date: n.date, title: n.title, line: n.summary }));
   if (shown(SITE, "blog")) of(SITE, "blog").forEach(p => items.push({ href: p.href, date: p.date, title: p.title, line: p.line }));
   items.sort((x, y) => String(y.date || "").localeCompare(String(x.date || "")));
+  // anything from the last two weeks gets a blinking NEW!
+  const since = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+  items.forEach(it => { it.fresh = !!it.date && it.date >= since; });
   const MAX = 30;
   let html = '<h1 class="s-sr">' + esc(SITE.name) + "</h1>" + (SITE.what ? '<p class="h-what">' + esc(nice(SITE.what)) + "</p>" : "");
   html += items.length ? '<section class="s-sec h-feed">' + sLog(items.slice(0, MAX)) +

@@ -118,13 +118,13 @@
     "readPaper": ""
   },
   "look": {
-    "paper": "#ffffff",
-    "font": "times",
+    "paper": "#fcfdff",
+    "font": "nunito",
     "flipped": false,
     "nav": true,
     "side": "none",
     "feed": "tiles",
-    "pop": "#d4d4d4",
+    "pop": "#c3dbf5",
     "robot": false,
     "plants": false,
     "inkPicker": true,
@@ -132,8 +132,8 @@
   },
   "inks": [
     {
-      "name": "Black",
-      "ink": "#000000"
+      "name": "Powder blue",
+      "ink": "#1f2a44"
     }
   ],
   "home": [

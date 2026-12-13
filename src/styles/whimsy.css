@@ -1,0 +1,134 @@
+/* ================= whimsy: the stars, the little icons, the pixel fonts and the small 90s things =================
+   The site stays as it is: flat, black and white, square, plain HTML. This file only adds, on top:
+   - the main text in Nunito (chosen in Settings), titles and headings in Comic Sans, and pixel fonts: Pixelify Sans for the name, VT323 for dates, counts and the small labels,
+     Silkscreen for the tiniest things (NEW!, the 88 by 31 buttons, the under-construction sign)
+   - a sparkle after the name
+   - a blinking NEW! on anything from the last two weeks
+   - in a text: a pixel star before each heading, star bullets, a row of sparkles for a rule
+   - in the footer: the note ring, a counter of notes on hit-counter digits, 88 by 31 buttons and the under-construction sign
+   - a trail of little stars behind the pointer
+   Every icon is a mask, so it takes the colour around it: black on the page, white on the column, and the other way in dark.
+   Anyone whose system asks for less motion gets the same page standing still.
+   The fonts are under the SIL Open Font License (public/fonts/*-OFL.txt). */
+
+@font-face{font-family:"Pixelify Sans";src:url("/fonts/pixelify-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url("/fonts/pixelify-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"VT323";src:url("/fonts/vt323-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Silkscreen";src:url("/fonts/silkscreen-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Silkscreen";src:url("/fonts/silkscreen-700.woff2") format("woff2");font-weight:700;font-display:swap}
+/* the main text: Nunito, picked in Settings, Appearance */
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-700-normal.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-700-italic.woff2") format("woff2");font-weight:600 700;font-style:italic;font-display:swap}
+/* the headings: Comic Sans, or Comic Neue where Comic Sans is not on the computer (phones, Linux) */
+@font-face{font-family:"Comic Neue";src:url("/fonts/comic-neue-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Comic Neue";src:url("/fonts/comic-neue-700-normal.woff2") format("woff2");font-weight:600 700;font-display:swap}
+
+/* the little pixel icons, each a mask */
+:root{
+  --i-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v1h-1zM4 1h1v1h-1zM3 2h3v1h-3zM0 3h9v1h-9zM1 4h7v1h-7zM2 5h5v1h-5zM2 6h2v1h-2zM5 6h2v1h-2zM1 7h2v1h-2zM6 7h2v1h-2zM1 8h1v1h-1zM7 8h1v1h-1z'/%3E%3C/svg%3E");
+  --i-sparkle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z'/%3E%3C/svg%3E");
+  --i-moon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h4v1h-4zM1 1h3v1h-3zM0 2h3v1h-3zM0 3h3v1h-3zM0 4h3v1h-3zM0 5h3v1h-3zM0 6h3v1h-3zM1 7h3v1h-3zM2 8h4v1h-4z'/%3E%3C/svg%3E");
+  --i-heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 8' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v1h-9zM0 3h9v1h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z'/%3E%3C/svg%3E");
+  --i-smiley:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM3 5h3v1h-3zM8 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM2 7h5v1h-5z'/%3E%3C/svg%3E");
+  --i-planet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 6' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h3v1h-3zM3 1h5v1h-5zM0 2h2v1h-2zM3 2h5v1h-5zM9 2h2v1h-2zM1 3h9v1h-9zM3 4h5v1h-5zM4 5h3v1h-3z'/%3E%3C/svg%3E");
+  --i-bolt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 9' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h4v1h-4zM2 1h4v1h-4zM1 2h4v1h-4zM0 3h7v1h-7zM2 4h3v1h-3zM1 5h3v1h-3zM1 6h2v1h-2zM0 7h2v1h-2zM0 8h1v1h-1z'/%3E%3C/svg%3E");
+  --i-note:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h5v1h-5zM2 1h5v1h-5zM2 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM0 5h3v1h-3zM4 5h3v1h-3zM0 6h3v1h-3zM4 6h3v1h-3z'/%3E%3C/svg%3E");
+  --i-mail:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h9v1h-9zM0 1h2v1h-2zM7 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM0 6h9v1h-9z'/%3E%3C/svg%3E");
+  --i-floppy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h9v1h-9zM0 1h1v1h-1zM2 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM2 3h5v1h-5zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM2 5h5v1h-5zM8 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM2 7h5v1h-5zM8 7h1v1h-1zM0 8h9v1h-9z'/%3E%3C/svg%3E");
+  --i-cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 9' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h3v1h-3zM0 3h4v1h-4zM0 4h5v1h-5zM0 5h6v1h-6zM0 6h3v1h-3zM0 7h1v1h-1zM2 7h2v1h-2zM3 8h2v1h-2z'/%3E%3C/svg%3E");
+  --i-house:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 8' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v1h-1zM3 1h3v1h-3zM2 2h5v1h-5zM1 3h7v1h-7zM0 4h9v1h-9zM1 5h2v1h-2zM6 5h2v1h-2zM1 6h2v1h-2zM4 6h1v1h-1zM6 6h2v1h-2zM1 7h2v1h-2zM4 7h1v1h-1zM6 7h2v1h-2z'/%3E%3C/svg%3E");
+  --i-pencil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M6 0h2v1h-2zM5 1h4v1h-4zM4 2h4v1h-4zM3 3h4v1h-4zM2 4h4v1h-4zM1 5h4v1h-4zM1 6h3v1h-3zM0 7h2v1h-2zM0 8h1v1h-1z'/%3E%3C/svg%3E");
+  --i-cloud:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 6' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h3v1h-3zM2 1h7v1h-7zM1 2h9v1h-9zM0 3h11v1h-11zM0 4h11v1h-11zM1 5h9v1h-9z'/%3E%3C/svg%3E");
+  --i-eye:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM3 2h3v1h-3zM8 2h1v1h-1zM0 3h1v1h-1zM3 3h3v1h-3zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h5v1h-5z'/%3E%3C/svg%3E");
+  --i-search:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h-3zM1 1h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM2 6h3v1h-3zM6 6h1v1h-1zM7 7h1v1h-1zM8 8h1v1h-1z'/%3E%3C/svg%3E");
+  --i-cd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM3 2h3v1h-3zM8 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM3 4h3v1h-3zM8 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h5v1h-5z'/%3E%3C/svg%3E");
+  --i-sparkles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 7' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z'/%3E%3C/svg%3E");
+}
+:root{--pixel:"Pixelify Sans",var(--serif);--term:"VT323",var(--mono);--tiny:"Silkscreen",var(--mono);--comic:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive}
+
+/* ---------- the name in pixels, the titles and headings in Comic Sans ---------- */
+.s-name,.s-name:visited,.s-name:hover{font:700 21px/1.15 var(--pixel);letter-spacing:.01em}
+.s-name::after{content:"";display:inline-block;width:11px;height:11px;margin-left:7px;vertical-align:1px;background:currentColor;-webkit-mask:var(--i-sparkle) center/contain no-repeat;mask:var(--i-sparkle) center/contain no-repeat;animation:w-twinkle 2.2s steps(1) infinite}
+#z-list > h1,.z-art h1,.reader h1,.view h1{position:relative;font-family:var(--comic);font-weight:400;letter-spacing:0}
+.s-body :is(h2,h3,h4),.reader .body :is(h2,h3,h4){font-family:var(--comic);font-weight:700}
+.s-body :is(h2,h3),.reader .body :is(h2,h3){color:var(--sub,var(--ink))}
+/* the line about the site on the home page, between two sparkles */
+.h-what::before,.h-what::after{content:"";display:inline-block;width:10px;height:10px;background:currentColor;-webkit-mask:var(--i-sparkle) center/contain no-repeat;mask:var(--i-sparkle) center/contain no-repeat}
+.h-what::before{margin-right:8px}
+.h-what::after{margin-left:8px}
+
+/* ---------- small labels in a terminal font ---------- */
+.s-log time{font:17px/1 var(--term);letter-spacing:.02em}
+.sb-links a span,.sb-links summary span{font:15px/1 var(--term)}
+.sb-links > ul::after{font:15px/1 var(--term);letter-spacing:.12em;font-weight:400}
+.z-meta,.z-crumb{font-family:var(--term);font-size:17px;letter-spacing:.02em}
+
+/* little icons before the ways in */
+.sb-links > ul > li > a::before{content:"";flex:none;width:11px;height:11px;margin-right:9px;align-self:center;background:currentColor;-webkit-mask:var(--w-i) center/contain no-repeat;mask:var(--w-i) center/contain no-repeat}
+.sb-links > ul > li > a{justify-content:flex-start}
+.sb-links > ul > li > a span{margin-left:auto}
+.sb-links > ul > li:nth-child(1) > a{--w-i:var(--i-house)}
+.sb-links > ul > li:nth-child(2) > a{--w-i:var(--i-pencil)}
+.sb-links > ul > li:nth-child(3) > a{--w-i:var(--i-cd)}
+.sb-links > ul > li:nth-child(4) > a{--w-i:var(--i-planet)}
+.sb-links > ul > li:nth-child(5) > a{--w-i:var(--i-smiley)}
+.sb-links > ul > li:nth-child(6) > a{--w-i:var(--i-eye)}
+.sb-links a.on{gap:0}
+/* the search box: a white field with soft rounded corners, a pixel magnifier, and the "/" key drawn as a small key */
+.sb-find::before{content:"";position:absolute;left:11px;top:50%;width:13px;height:13px;translate:0 -50%;background:var(--side-dim);-webkit-mask:var(--i-search) center/contain no-repeat;mask:var(--i-search) center/contain no-repeat;pointer-events:none;z-index:1}
+.sb-find:focus-within::before{background:var(--side-link)}
+.sb-find input{height:36px;padding:0 var(--sp-3) 0 33px;border:1.5px solid var(--side-edge);border-radius:8px;background:var(--paper);background-image:none;font-size:var(--fs-sm);color:var(--ink)}
+.sb-find input:hover{border-color:var(--side-dim)}
+.sb-find input:focus{outline:3px solid var(--hl);outline-offset:0;border-color:var(--side-link)}
+@media (min-width:1100px){
+  .sb-find::after{right:8px;padding:0 6px;border:1px solid var(--side-edge);border-bottom-width:2px;border-radius:5px;background:var(--side);font:14px/1.2 var(--term);color:var(--side-dim)}
+}
+
+
+
+@keyframes w-twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- NEW!, blinking ---------- */
+.w-new{display:inline-block;margin-left:8px;padding:1px 4px 0;background:var(--ink);color:var(--paper);font:400 9px/1.3 var(--tiny);letter-spacing:.04em;vertical-align:3px;text-decoration:none;animation:w-blink 1s steps(1) infinite}
+@keyframes w-blink{50%{visibility:hidden}}
+
+/* ---------- in a text ---------- */
+/* a pixel star before each heading */
+.s-body h2::before,.reader .body h2::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.45em;vertical-align:.02em;background:currentColor;-webkit-mask:var(--i-star) center/contain no-repeat;mask:var(--i-star) center/contain no-repeat}
+/* star bullets */
+.s-body ul > li::marker,.reader .body ul > li::marker{content:"\2726  ";color:var(--ink);font-size:.85em}
+.s-body ul ul > li::marker,.reader .body ul ul > li::marker{content:"\2727  "}
+/* a rule as a row of sparkles */
+.s-body hr,.reader .body hr{height:14px;border:0;background:var(--ink);-webkit-mask:var(--i-sparkles) 50% 50%/28px 14px repeat-x;mask:var(--i-sparkles) 50% 50%/28px 14px repeat-x;width:196px;margin-left:auto;margin-right:auto}
+
+/* ---------- in the footer ---------- */
+.w-foot{margin:6px 0 14px;color:var(--ink)}
+.w-foot p{margin:0 0 8px}
+.w-ring{font:18px/1.3 var(--term)}
+.w-ring span{margin:0 8px}
+.w-count{font:18px/1.3 var(--term)}
+.w-digits{display:inline-flex;gap:2px;margin-left:6px;vertical-align:-1px}
+.w-digits b{display:inline-block;min-width:13px;padding:0 3px;background:var(--ink);color:var(--paper);font:400 17px/1.2 var(--term);text-align:center}
+.w-badges{display:flex;flex-wrap:wrap;gap:6px}
+.w-b{width:88px;height:31px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;text-align:center;
+  font:400 8px/1.15 var(--tiny);text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:var(--paper)}
+.w-b1,.w-b1:visited{background:var(--ink);color:var(--paper)}
+.w-b2{background-image:repeating-conic-gradient(var(--line-strong) 0 25%,transparent 0 50%);background-size:2px 2px;font-weight:700}
+.w-b3,.w-b3:visited{border:3px double var(--ink)}
+.w-b4,.w-b4:visited{background:var(--ink);color:var(--paper);border-style:dashed}
+.w-b5{outline:1px solid var(--ink);outline-offset:-4px}
+a.w-b:hover{background:var(--paper);color:var(--ink)}
+.w-b1:hover,.w-b4:hover{text-decoration:underline}
+.w-guest{font-size:var(--fs-xs)}
+.w-wip{display:inline-block;padding:3px 10px;border:4px solid transparent;border-image:repeating-linear-gradient(45deg,var(--ink) 0 5px,var(--paper) 5px 10px) 4;font:400 9px/1.4 var(--tiny);text-transform:uppercase;letter-spacing:.04em}
+
+/* ---------- the trail behind the pointer (made in src/scripts/site.js) ---------- */
+.w-spark{position:fixed;z-index:50;pointer-events:none;color:#fff;mix-blend-mode:difference;font-size:13px;line-height:1;animation:w-fall .8s ease-out forwards}
+@keyframes w-fall{to{transform:translate(var(--dx,0),22px) rotate(90deg) scale(.3);opacity:0}}
+
+/* ---------- less motion: everything stands still ---------- */
+@media (prefers-reduced-motion:reduce){
+  .s-name::after,.w-new{animation:none}
+}

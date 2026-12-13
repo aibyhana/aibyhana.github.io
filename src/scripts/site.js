@@ -207,8 +207,28 @@ function page() {
   // the garden and its robot
   if (document.querySelector("[data-garden]")) import("./garden.js").then(m => m.start());
 }
+/* ---------- a trail of little stars behind the pointer, as on 90s homepages ----------
+   In the colour that stands out from whatever is under it (black on the page, white on the column).
+   Only with a mouse, only on the site's pages, and never for anyone who asks for less motion. */
+function sparkles() {
+  if (REDUCED || document.documentElement.classList.contains("in-desk") || !document.getElementById("z-top")) return;
+  if (!(window.matchMedia && window.matchMedia("(pointer: fine)").matches)) return;
+  const shapes = ["\u2726", "\u2605", "\u2727", "\u22C6"];
+  let last = 0;
+  document.addEventListener("mousemove", e => {
+    const now = Date.now(); if (now - last < 55) return; last = now;
+    const s = document.createElement("span");
+    s.className = "w-spark"; s.setAttribute("aria-hidden", "true");
+    s.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+    s.style.left = (e.clientX + 8) + "px"; s.style.top = (e.clientY + 6) + "px";
+    s.style.setProperty("--dx", (Math.random() * 24 - 12).toFixed(0) + "px");
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 800);
+  }, { passive: true });
+}
 if (SITE) {
   useSite(SITE); readInk();
+  sparkles();
   document.addEventListener("click", onClick);
   document.addEventListener("submit", onSubmit);
   document.addEventListener("change", e => { if (e.target.id === "z-ink") pickInk(e.target.value); });
