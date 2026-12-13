@@ -124,7 +124,7 @@
     "nav": true,
     "side": "none",
     "feed": "tiles",
-    "pop": "#ffff00",
+    "pop": "#d4d4d4",
     "robot": false,
     "plants": false,
     "inkPicker": true,

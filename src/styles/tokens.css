@@ -2,8 +2,8 @@
    The ink (--a), the paper (--b) and the highlighter (--pop) are set in Settings, Appearance, and written onto the page.
    Every grey and line is mixed from the ink and the paper, so changing those two changes the whole site.
    The look is a web page from the 90s: flat colours, square corners, a rule under each title and over the footer.
-   The colours are the ones of that time: black on white, blue links that turn purple once visited, a yellow
-   highlighter, a teal frame on the left as on a Windows 95 desktop, and code in white on navy. Nothing fades or glows. */
+   It is all black and white: black words on white, black underlined links that turn grey once visited, a grey
+   highlighter, a black frame on the left with white words, and code in white on black. Nothing fades or glows. */
 :root{
   color-scheme:light;
   --ink:var(--a,#000000);
@@ -17,25 +17,25 @@
   --line:color-mix(in srgb,var(--ink) 14%,var(--paper));
   --line-strong:color-mix(in srgb,var(--ink) 32%,var(--paper));
   --wash:color-mix(in srgb,var(--ink) 4%,var(--paper));
-  --panel:#e0f0f0;              /* a pale teal box: table heads, figures, the look beside the text in Settings */
-  --leaf:#008080;               /* the accent: teal */
-  --hl:var(--pop,#ffff00);      /* the highlighter: yellow, one flat block behind the words */
+  --panel:#f0f0f0;              /* a pale grey box: table heads, figures, the look beside the text in Settings */
+  --leaf:#000000;               /* the accent: black */
+  --hl:var(--pop,#d4d4d4);      /* the highlighter: grey, one flat block behind the words */
   --hl-band:var(--hl);
   --hl-ink:#000000;             /* words on the highlighter */
-  --link:#0000ee;               /* links: blue and underlined, purple once visited, red while clicked */
-  --link-hover:#0000aa;
-  --link-seen:#551a8b;
-  --link-now:#ff0000;
-  --rule:#008080;               /* the 2px rules under a title and over the footer */
-  --head:#008080;               /* page titles */
-  /* the frame on the left: teal, with white words and pale yellow links */
-  --side:#008080;
-  --side-edge:#004040;
+  --link:#000000;               /* links: black and underlined, grey once visited */
+  --link-hover:#555555;
+  --link-seen:#555555;
+  --link-now:#000000;
+  --rule:#000000;               /* the 2px rules under a title and over the footer */
+  --head:#000000;               /* page titles */
+  /* the frame on the left: black, with white words and links */
+  --side:#000000;
+  --side-edge:#000000;
   --side-ink:#ffffff;
-  --side-dim:#b3e0e0;
-  --side-link:#ffff99;
-  --side-link-hover:#ffffff;
-  --side-line:#4da6a6;
+  --side-dim:#a6a6a6;
+  --side-link:#ffffff;
+  --side-link-hover:#d4d4d4;
+  --side-line:#555555;
   --bad:#9b3d2f;
 
   /* type: six sizes, used everywhere */
@@ -61,39 +61,39 @@
   --c-bg:#000000; --c-bar:#1c1c1c; --c-fg:#ffffff; --c-line:#4a4a4a; --c-com:#8f8f8f; --c-edge:#000000;
   --c-key:#ffffff; --c-fn:#ffffff; --c-str:#c8c8c8; --c-num:#c8c8c8; --c-type:#ffffff;
 
-  /* the picture in the column: a flat darker teal sky, and the glow and the ground in one flat lighter teal */
-  --pic-sky:#006a6a;
-  --pic-top:#5fb3b3;
-  --pic-bottom:#5fb3b3;
-  /* the leaf that folds the column */
-  --leaf-fill:#a9cf98;
-  --leaf-rib:#5f9a4c;
+  /* the picture in the column: grey on the black frame */
+  --pic-sky:#000000;
+  --pic-top:#6e6e6e;
+  --pic-bottom:#6e6e6e;
+  /* the leaf that folds the column: white on the black frame */
+  --leaf-fill:#ffffff;
+  --leaf-rib:#000000;
 }
 :root.neg{
   color-scheme:dark;
-  /* dark: white on black, cyan links, an olive highlighter, a darker teal frame */
+  /* dark: white on black, white links, a dark grey highlighter, a black frame with a white edge */
   --ink:var(--b,#ffffff);
   --paper:var(--a,#000000);
-  --leaf:#00cccc;
-  --hl:#808000;
+  --leaf:#ffffff;
+  --hl:#555555;
   --hl-ink:#ffffff;
-  --link:#00ffff;
-  --link-hover:#99ffff;
-  --link-seen:#ff99ff;
-  --link-now:#ff6666;
-  --rule:#008080;
-  --head:#00cccc;
-  --panel:#002e2e;
-  --side:#004040;
-  --side-edge:#008080;
-  --side-dim:#8cc6c6;
-  --side-line:#2a7a7a;
+  --link:#ffffff;
+  --link-hover:#bdbdbd;
+  --link-seen:#bdbdbd;
+  --link-now:#ffffff;
+  --rule:#ffffff;
+  --head:#ffffff;
+  --panel:#1a1a1a;
+  --side:#000000;
+  --side-edge:#ffffff;
+  --side-dim:#9a9a9a;
+  --side-line:#555555;
   --c-edge:#5a5a5a;          /* a black code block on the black page: a grey line round it */
   --bad:#e39a8a;
-  --pic-sky:#003030;
-  --pic-top:#2f8f8f;
-  --pic-bottom:#2f8f8f;
-  --leaf-fill:#5e8c56;
-  --leaf-rib:#9fd08c;
+  --pic-sky:#000000;
+  --pic-top:#5a5a5a;
+  --pic-bottom:#5a5a5a;
+  --leaf-fill:#ffffff;
+  --leaf-rib:#000000;
 }
 @media (max-width:760px){ :root{--fs-base:calc(16px * var(--fk,1));--fs-xl:calc(24px * var(--fk,1))} }

@@ -359,7 +359,7 @@ html.desk-focus .desk textarea.c-text{min-height:60vh;font-size:calc(var(--u)*1.
 .desk-tabs button{padding:3px 2px 4px;border-radius:0;font-size:13.5px;color:var(--side-link)}
 .desk-tabs button:hover{background:none;color:var(--side-link-hover);text-decoration:underline}
 .desk-tabs button[aria-selected="true"]{color:var(--hl-ink);background:var(--s-mark);text-decoration:none}
-/* the column of Settings is the same teal frame as on the site */
+/* the column of Settings is the same black frame as on the site */
 .set-side{background:var(--side);color:var(--side-ink)}
 .set-brand a,.set-brand a:visited,.set-brand a:hover{color:var(--side-ink)}
 .set-title,.set-group,.set-foot{color:var(--side-dim)}
