@@ -1,6 +1,6 @@
 /* ================= whimsy: the stars, the little icons, the pixel fonts and the small 90s things =================
    The site stays as it is: flat, black and white, square, plain HTML. This file only adds, on top:
-   - pixel fonts: Pixelify Sans for the name and the page titles, VT323 for dates, counts and the small labels,
+   - the main text in Nunito (chosen in Settings), titles and headings in Comic Sans, and pixel fonts: Pixelify Sans for the name, VT323 for dates, counts and the small labels,
      Silkscreen for the tiniest things (NEW!, the 88 by 31 buttons, the under-construction sign)
    - stars in the black column, some of them twinkling, and a sparkle after the name
    - a ticker of news under the name, a blinking NEW! on anything from the last two weeks
@@ -16,6 +16,14 @@
 @font-face{font-family:"VT323";src:url("/fonts/vt323-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Silkscreen";src:url("/fonts/silkscreen-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Silkscreen";src:url("/fonts/silkscreen-700.woff2") format("woff2");font-weight:700;font-display:swap}
+/* the main text: Nunito, picked in Settings, Appearance */
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-700-normal.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("/fonts/nunito-700-italic.woff2") format("woff2");font-weight:600 700;font-style:italic;font-display:swap}
+/* the headings: Comic Sans, or Comic Neue where Comic Sans is not on the computer (phones, Linux) */
+@font-face{font-family:"Comic Neue";src:url("/fonts/comic-neue-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Comic Neue";src:url("/fonts/comic-neue-700-normal.woff2") format("woff2");font-weight:600 700;font-display:swap}
 
 /* the little pixel icons, each a mask */
 :root{
@@ -37,12 +45,13 @@
   --i-cd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM3 2h3v1h-3zM8 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM3 4h3v1h-3zM8 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h5v1h-5z'/%3E%3C/svg%3E");
   --i-sparkles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 7' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z'/%3E%3C/svg%3E");
 }
-:root{--pixel:"Pixelify Sans",var(--serif);--term:"VT323",var(--mono);--tiny:"Silkscreen",var(--mono)}
+:root{--pixel:"Pixelify Sans",var(--serif);--term:"VT323",var(--mono);--tiny:"Silkscreen",var(--mono);--comic:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive}
 
-/* ---------- the name, and the page titles, in pixels ---------- */
+/* ---------- the name in pixels, the titles and headings in Comic Sans ---------- */
 .s-name,.s-name:visited,.s-name:hover{font:700 21px/1.15 var(--pixel);letter-spacing:.01em}
 .s-name::after{content:"";display:inline-block;width:11px;height:11px;margin-left:7px;vertical-align:1px;background:currentColor;-webkit-mask:var(--i-sparkle) center/contain no-repeat;mask:var(--i-sparkle) center/contain no-repeat;animation:w-twinkle 2.2s steps(1) infinite}
-#z-list > h1,.z-art h1,.reader h1,.view h1{position:relative;font-family:var(--pixel);font-weight:400;letter-spacing:.005em}
+#z-list > h1,.z-art h1,.reader h1,.view h1{position:relative;font-family:var(--comic);font-weight:400;letter-spacing:0}
+.s-body :is(h2,h3,h4),.reader .body :is(h2,h3,h4){font-family:var(--comic);font-weight:700}
 /* a star sitting on the right end of the title's rule */
 #z-list > h1::after,.z-art h1::after,.reader h1::after,.view h1::after{content:"";position:absolute;right:0;bottom:-7px;width:13px;height:13px;background:var(--rule);-webkit-mask:var(--i-star) center/contain no-repeat;mask:var(--i-star) center/contain no-repeat}
 /* the line about the site on the home page, between two sparkles */

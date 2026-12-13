@@ -26,5 +26,7 @@ export const FONTS = {
   dmsans: { name: "DM Sans with Crimson headings", css: "DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Crimson+Text:ital,wght@0,600;0,700;1,600", stack: '"DM Sans","Helvetica Neue",Helvetica,Arial,sans-serif', size: ".94" },
   cardo: { name: "Cardo", css: "Cardo:ital,wght@0,400;0,700;1,400", stack: '"Cardo",Georgia,"Times New Roman",serif', size: "1" },
   plain: { name: "Helvetica or Arial", css: "", stack: '"Helvetica Neue",Helvetica,Arial,sans-serif', size: ".89" },
-  times: { name: "Times, like a web page from the 90s", css: "", stack: '"Times New Roman",Times,"Liberation Serif",serif', size: "1", scale: "1.08" }
+  times: { name: "Times, like a web page from the 90s", css: "", stack: '"Times New Roman",Times,"Liberation Serif",serif', size: "1", scale: "1.08" },
+  // Nunito is kept on the site itself (public/fonts, with its licence), so nothing is fetched from elsewhere for it
+  nunito: { name: "Nunito, soft and rounded", css: "", stack: '"Nunito","Trebuchet MS",Verdana,sans-serif', size: "1", scale: "1.03" }
 };

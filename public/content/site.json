@@ -119,7 +119,7 @@
   },
   "look": {
     "paper": "#ffffff",
-    "font": "times",
+    "font": "nunito",
     "flipped": false,
     "nav": true,
     "side": "none",
