@@ -1,6 +1,7 @@
-// What the pages do in the browser: the photo printed as dots, the clock, how long a text takes to read,
-// the Copy button on code, footnotes, the filters, the video player and the contact form.
-// The pages are plain HTML, built ahead of time. Without this script they still read fine.
+// What the pages do in the browser: the colour picker and the dark page, the photo printed as dots, the clock,
+// the list of contents and the reading line of a long text, the text size, the filters, the video player,
+// the contact form and the robot of the footer. The pages themselves are built ahead of time. Without this script they still read fine.
+import { px } from "../lib/pixel.js";
 import { useSite, readInk, applyInk, pickInk, flipInk, photoIs, dotPhoto, photoSoon } from "./ink.js";
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -9,6 +10,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const attr = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 const MAILTO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const rnd = (a, b) => a + Math.random() * (b - a);
 
 // what the page was built with: the colours, the clock, a few labels
 const told = () => { const holder = document.getElementById("site-data"); return holder ? JSON.parse(holder.textContent) : null; };
@@ -29,14 +31,51 @@ function tick() {
   } catch (e) { put(c.place); }
 }
 
-/* ---------- a long text says how long it takes to read ---------- */
+/* ---------- reading: a quiet list of contents in the margin, a line on top that shows how far you are ---------- */
+let sSpy = null, sWide = null;
 function longText(scope) {
+  if (sSpy) { window.removeEventListener("scroll", sSpy); window.removeEventListener("resize", sSpy); sSpy = null; }
+  if (sWide) { sWide[0].removeEventListener("change", sWide[1]); sWide = null; }
+  let bar = document.getElementById("s-read");
   const art = scope && scope.querySelector(".z-art, .reader");
-  if (!art) return;
-  const body = art.querySelector(".s-body, .body"), meta = art.querySelector(".z-meta, .meta"), W = SITE.words;
-  const count = body ? (body.textContent.match(/\S+/g) || []).length : 0;
-  if (meta && count > 600 && !meta.querySelector(".s-min")) { const sp = document.createElement("span"); sp.className = "s-min"; sp.textContent = " · " + String(W.minutes || "{n} min read").replace("{n}", Math.max(1, Math.round(count / 230))); meta.appendChild(sp); }
+  if (!art) { if (bar) bar.style.width = "0"; return; }
+  const body = art.querySelector(".s-body, .body"), W = SITE.words;
+  const heads = body ? Array.from(body.querySelectorAll("h2[id], h3[id]")).filter(h => !h.closest("details, blockquote, aside")) : [];
+  const count = body ? (body.textContent.match(/\S+/g) || []).length : 0, meta = art.querySelector(".z-meta, .meta");
+  if (meta && count > 600 && !meta.querySelector(".s-min")) { const sp = document.createElement("span"); sp.className = "s-min"; sp.textContent = String(W.minutes || "{n} min read").replace("{n}", Math.max(1, Math.round(count / 230))); meta.appendChild(sp); }
+  if (meta && !meta.querySelector(".s-size")) { const z = document.createElement("span"); z.className = "s-size"; z.innerHTML = '<button type="button" data-zdo="size" data-d="-1" aria-label="' + attr(W.smaller || "Smaller text") + '">A−</button><button type="button" data-zdo="size" data-d="1" aria-label="' + attr(W.larger || "Larger text") + '">A+</button>'; meta.appendChild(z); }
+  let side = art.querySelector(".s-side");
+  if (heads.length >= 3 && !side) {          // a short text needs no contents
+    side = document.createElement("aside"); side.className = "s-side";
+    side.innerHTML = '<details class="s-toc"><summary>' + esc(W.contents || "Contents") + "</summary><ol>" + heads.map(h => "<li" + (h.tagName === "H3" ? ' class="s-sub"' : "") + '><button type="button" data-zdo="jump" data-id="' + attr(h.id) + '">' + esc(h.textContent) + "</button></li>").join("") + "</ol></details>";
+    art.insertBefore(side, Array.from(art.children).find(c => c.classList.contains("z-fig")) || body); art.classList.add("s-long");
+    // on a wide screen the list stands open in the margin. On a narrow one it is folded above the text.
+    const mq = window.matchMedia("(min-width:1300px)"), det = side.firstChild, sync = () => { det.open = mq.matches; };
+    sync(); mq.addEventListener("change", sync); sWide = [mq, sync];
+  }
+  if (!bar) { bar = document.createElement("div"); bar.id = "s-read"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar); }
+  let cur = null, wait = false;
+  const mark = () => {
+    wait = false;
+    if (!art.isConnected || art.offsetParent === null) { bar.style.width = "0"; return; }          // the reader has left this text
+    const r = art.getBoundingClientRect(), far = r.height - window.innerHeight * 0.7;
+    bar.style.width = (far > 300 ? Math.min(1, Math.max(0, -r.top / far)) * 100 : 0) + "%";
+    if (!side) return;
+    let on = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top <= window.innerHeight * 0.3) on = h; else break; }
+    const b = on ? side.querySelector('button[data-id="' + on.id + '"]') : null;
+    if (b === cur) return;
+    if (cur) cur.classList.remove("on");
+    cur = b; if (cur) cur.classList.add("on");
+  };
+  sSpy = () => { if (!wait) { wait = true; requestAnimationFrame(mark); } };
+  window.addEventListener("scroll", sSpy, { passive: true }); window.addEventListener("resize", sSpy, { passive: true }); mark();
 }
+
+/* ---------- the size of the text in a post: two buttons, and the choice is kept in this browser ---------- */
+let sRs = 1;
+try { sRs = Math.min(1.4, Math.max(0.84, parseFloat(localStorage.getItem("hana-text-size")) || 1)); } catch (e) { /* no storage here: the size starts as it is */ }
+document.documentElement.style.setProperty("--rs", sRs);
 
 /* ---------- clicks ---------- */
 function onClick(e) {
@@ -44,6 +83,11 @@ function onClick(e) {
   if (!t) return;
   const what = t.dataset.zdo;
   if (what === "flip") flipInk();
+  else if (what === "size") {
+    sRs = Math.min(1.4, Math.max(0.84, Math.round((sRs + 0.08 * Number(t.dataset.d)) * 100) / 100));
+    document.documentElement.style.setProperty("--rs", sRs);
+    try { localStorage.setItem("hana-text-size", sRs); } catch (err) { /* it still holds until the page is closed */ }
+  }
   else if (what === "jump") {          // a line of the contents, or the number of a footnote
     const root = t.closest(".z-art, .reader, .c-preview") || document, to = root.querySelector('[id="' + t.dataset.id + '"]');
     if (to) { to.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); try { to.focus({ preventScroll: true }); } catch (err) { /* older browsers */ } }
@@ -65,6 +109,14 @@ function onClick(e) {
     f.src = t.dataset.src; f.title = t.dataset.title || ""; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
     const box = document.createElement("div"); box.className = "v-frame"; box.appendChild(f);
     t.closest(".b-card").appendChild(box); t.remove();
+  }
+  else if (what === "pop") {          // the line under the photo throws a handful of squares
+    const r = t.getBoundingClientRect();
+    for (let i = 0; i < 16; i++) {
+      const d = document.createElement("i"); d.className = "z-bit"; d.style.left = r.left + r.width / 2 + "px"; d.style.top = r.top + r.height / 2 + "px";
+      d.style.setProperty("--dx", (Math.random() * 220 - 110).toFixed(0) + "px"); d.style.setProperty("--dy", (Math.random() * -170 - 20).toFixed(0) + "px");
+      d.style.background = "var(--c" + (1 + i % 6) + ")"; d.addEventListener("animationend", () => d.remove()); document.body.appendChild(d);
+    }
   }
 }
 
@@ -98,6 +150,44 @@ async function onSubmit(e) {
   say(W.contactMail);
 }
 
+/* ---------- the footer line: a robot that potters about and lets you switch it off ---------- */
+function robot() {
+  const bot = $("#bot"), says = $("#bot-says"), body = $("#bot-body"), sill = $("#sill");
+  if (!bot || !body || !sill) return;
+  const foot = bot.parentNode;
+  sill.hidden = !SITE.look.plants; bot.hidden = SITE.look.robot === false;
+  if (!sill.hidden) sill.innerHTML = px("cactus", 3) + px("sprout", 3) + px("blades", 3);
+  let x = 40, off = false, busy = null, hush = null;
+  body.innerHTML = px("bot", 3);
+  function say(text, ms) { says.textContent = text; says.classList.add("on"); clearTimeout(hush); hush = setTimeout(() => says.classList.remove("on"), ms || 2200); }
+  const limit = () => sill.hidden ? Math.max(40, foot.getBoundingClientRect().width - 60) : Math.max(40, sill.getBoundingClientRect().left - foot.getBoundingClientRect().left - 44);
+  function walkTo(tx, then) {
+    tx = Math.max(0, Math.min(tx, limit()));
+    const ms = Math.abs(tx - x) / 30 * 1000;
+    bot.classList.toggle("left", tx < x); bot.classList.add("walk");
+    bot.style.transitionDuration = ms + "ms"; bot.style.left = tx + "px"; x = tx;
+    busy = setTimeout(() => { bot.classList.remove("walk"); if (then) then(); }, ms + 40);
+  }
+  function next() {
+    clearTimeout(busy);
+    if (off || REDUCED || !bot.isConnected) return;
+    if (bot.hidden) { busy = setTimeout(next, 4000); return; }
+    if (!sill.hidden && Math.random() < 0.35) walkTo(limit(), () => { say("♥"); sill.classList.add("glad"); setTimeout(() => sill.classList.remove("glad"), 600); busy = setTimeout(next, 3000); });
+    else walkTo(rnd(0, limit()), () => { busy = setTimeout(next, rnd(1200, 4000)); });
+  }
+  bot.addEventListener("click", () => {
+    off = !off; clearTimeout(busy);
+    const here = bot.getBoundingClientRect().left - foot.getBoundingClientRect().left;      // stop right where it stands
+    bot.classList.remove("walk"); bot.style.transitionDuration = "0ms"; bot.style.left = here + "px"; x = here;
+    body.innerHTML = px(off ? "botOff" : "bot", 3);
+    say(off ? SITE.robot.off : SITE.robot.on, 2600);
+    if (!off) busy = setTimeout(next, 1800);
+  });
+  // when the window gets narrower, the robot comes back inside it
+  window.addEventListener("resize", () => { if (bot.isConnected && x > limit()) { bot.style.transitionDuration = "0ms"; x = limit(); bot.style.left = x + "px"; } });
+  busy = setTimeout(next, 2600);
+}
+
 /* ---------- start ---------- */
 // what belongs to the page that is showing
 function page() {
@@ -112,8 +202,10 @@ function page() {
   // the Settings page: its editor is a large script, so it is only fetched there
   const desk = document.getElementById("write-root");
   if (desk && !desk.dataset.ready) import("./settings-host.js").then(m => m.start(SITE, preview));
-  // the second brain: its search is fetched only on its pages
-  if (document.querySelector("[data-brain]")) import("./brain.js").then(m => m.start());
+  // the second brain: its map, its search and its list of topics are fetched only on its pages
+  if (document.querySelector("[data-brain], [data-brain-nav]")) import("./brain.js").then(m => m.start());
+  // the garden and its robot
+  if (document.querySelector("[data-garden]")) import("./garden.js").then(m => m.start());
 }
 if (SITE) {
   useSite(SITE); readInk();
@@ -122,7 +214,7 @@ if (SITE) {
   document.addEventListener("change", e => { if (e.target.id === "z-ink") pickInk(e.target.value); });
   window.addEventListener("resize", photoSoon);
   setInterval(tick, 30000);
-  page();
+  page(); robot();
   // a preview that swaps pages without loading calls this. What it was built with may have changed by then.
-  window.hanaPage = () => { SITE = told() || SITE; useSite(SITE); readInk(); page(); };
+  window.hanaPage = () => { SITE = told() || SITE; useSite(SITE); readInk(); page(); robot(); };
 }

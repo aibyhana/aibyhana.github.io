@@ -4,11 +4,13 @@ import Layout from "../layouts/Layout.astro";
 import { loadSite } from "../lib/load.js";
 import { prepare, homePage } from "../lib/pages.js";
 import { loadBrain } from "../lib/brain.js";
+import { brainNav } from "../lib/brain-pages.js";
 
 const SITE = loadSite();
 prepare(SITE);
 const brain = loadBrain();
 const page = homePage(SITE, brain);
 // the home page lists her notes, so it gets the column of the second brain too: search, topics and notes
+if (brain.notes.length) page.sub = brainNav(brain, { page: "" }, SITE);
 ---
 <Layout page={page} />

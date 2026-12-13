@@ -153,6 +153,11 @@
       "show": false
     },
     {
+      "key": "garden",
+      "col": "right",
+      "show": false
+    },
+    {
       "key": "bookmarks",
       "col": "right",
       "show": false
