@@ -1,7 +1,7 @@
 ---
 date: 2026-12-14
 tags: [Code puzzles/neetcode-250]
-status: seed
+status: settled
 ---
 
 ## The problem
@@ -19,7 +19,7 @@ Return the answer with the smaller index first.
 | `nums = [5,5]`, `target = 10` | `[0,1]` |
 : The three examples. In the first, `nums[0] + nums[1] == 7`, so we return `[0, 1]`.
 
-## Solution
+## My Solution
 
 ```python solution.py
 class Solution:
@@ -45,7 +45,7 @@ class Solution:
         return []
 ```
 
-## Second solution
+## My second solution
 
 ```python solution.py
 class Solution:
@@ -58,7 +58,7 @@ class Solution:
         return []
 ```
 
-## Optimized solution (with better naming)
+## The optimized solution (with better naming)
 
 ```python solution.py
 class Solution:
@@ -75,7 +75,7 @@ class Solution:
         return []
 ```
 
-## Time & space complexity
+## Time & space complexity for the optimized solution
 
 - Time complexity: $O(n)$
 - Space complexity: $O(n)$
