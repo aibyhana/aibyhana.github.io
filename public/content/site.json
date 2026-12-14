@@ -118,13 +118,13 @@
     "readPaper": ""
   },
   "look": {
-    "paper": "#fdfdfb",
+    "paper": "#ffffff",
     "font": "literata",
     "flipped": false,
     "nav": true,
     "side": "none",
     "feed": "tiles",
-    "pop": "#fff0a0",
+    "pop": "#fff1a8",
     "robot": false,
     "plants": false,
     "inkPicker": true,
@@ -132,8 +132,8 @@
   },
   "inks": [
     {
-      "name": "Slip box",
-      "ink": "#1e2331"
+      "name": "Ink",
+      "ink": "#1b2330"
     }
   ],
   "home": [

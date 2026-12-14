@@ -5,7 +5,7 @@ import { FIG } from "./figures.js";
 import { PX, px } from "./pixel.js";
 import { md, setup } from "./markdown.js";
 import { link, imgSrc } from "./model.js";
-import { tagPills } from "./brain-core.js";
+import { tagPills, HOME } from "./brain-core.js";
 
 const MAILTO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const nice = t => String(t || "").replace(/'/g, "’");
@@ -47,8 +47,8 @@ export function navHtml(SITE, section, sub) {
 }
 export function footHtml(SITE, year, day, extra) {
   const W = SITE.words, x = extra || {};
-  // the note ring: like a webring, it goes round the notes, newest to oldest and back to the start; under a note it names the card before and after
-  const ring = x.ring ? '<nav class="w-ring" aria-label="' + attr(W.ringLabel || "The cards on either side of this one") + '"><a href="' + attr(x.ring.prev.href) + '" rel="prev"><small>' + esc(W.ringPrev || "The card before") + "</small>" + esc(x.ring.prev.title) + '</a><a href="' + attr(x.ring.next.href) + '" rel="next"><small>' + esc(W.ringNext || "The card after") + "</small>" + esc(x.ring.next.title) + "</a></nav>" : "";
+  // the note ring: like a webring, it goes round the notes, newest to oldest and back to the start; under a note it names the one before and after
+  const ring = x.ring ? '<nav class="w-ring" aria-label="' + attr(W.ringLabel || "The notes before and after this one") + '"><a href="' + attr(x.ring.prev.href) + '" rel="prev"><small>' + esc(W.ringPrev || "Previous") + "</small>" + esc(x.ring.prev.title) + '</a><a href="' + attr(x.ring.next.href) + '" rel="next"><small>' + esc(W.ringNext || "Next") + "</small>" + esc(x.ring.next.title) + "</a></nav>" : "";
   const fun = ring ? '<div class="w-foot">' + ring + "</div>" : "";
   return '<div class="perch" id="sill" aria-hidden="true"></div>' + fun +
     '<button class="bot" id="bot" type="button" title="This one lets you switch it off" aria-label="A small robot. Click it to switch it off or on."><span class="bot-says" id="bot-says" aria-hidden="true"></span><span id="bot-body"></span></button>' +
@@ -60,37 +60,27 @@ export function footHtml(SITE, year, day, extra) {
       '<button type="button" data-zdo="flip" data-dark="' + attr(W.flipDark || "Dark mode") + '" data-light="' + attr(W.flipLight || "Light mode") + '">' + esc(W.flipDark || "Dark mode") + "</button>") + "</div></div>";
 }
 /* ---------- the pages ---------- */
-// The home page is the open drawer of the slip box. Her line about the site stands on top, large.
-// Then a manila divider for each topic, as the column on the left lists them, and behind each divider that topic's notes as cards, newest first.
-// A note under two topics stands behind the first. Notes under no topic, and posts if the blog is shown, have dividers of their own at the end.
-// brain is the second brain, as brain.js reads it. Without it, in a preview, that part is left out.
+// The home page: her line about the site, how many notes there are and when they last changed,
+// the newest notes, and the topics with how many notes each holds. Posts come after, if the blog is shown.
+// brain is the second brain, as brain.js reads it. Without it, in a preview, those parts are left out.
 export function homePage(SITE, brain) {
-  const W = SITE.words, PER = 6;
-  const newestFirst = list => [...list].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-  const card = n => ({ href: n.href, date: n.date, title: n.title, line: n.summary || n.line });
-  const drawers = [];
-  if (shown(SITE, "brain") && brain) {
-    const seen = new Set();
-    brain.top.forEach(e => {
-      const list = newestFirst(e.notes).filter(n => !seen.has(n.id));
-      list.forEach(n => seen.add(n.id));
-      if (list.length) drawers.push({ name: e.name, href: e.href, list: list.map(card) });
-    });
-    const rest = brain.byDate.filter(n => !seen.has(n.id));
-    if (rest.length) drawers.push({ name: W.noTopic || "No topic yet", href: "", list: rest.map(card) });
+  const W = SITE.words, LATEST = 5;
+  const many = (k, one, more) => k + " " + (k === 1 ? one : more);
+  let html = '<h1 class="h-what" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
+  if (shown(SITE, "brain") && brain && brain.byDate.length) {
+    const home = HOME;
+    html += '<p class="h-count">' + esc(many(brain.byDate.length, "note", "notes") + " in " + many(brain.top.length, "topic", "topics") + ", last updated " + niceDate(brain.byDate[0].date) + ".") + "</p>";
+    const latest = brain.byDate.slice(0, LATEST).map(n => ({ href: n.href, date: n.date, title: n.title, line: n.summary, topic: n.topics && n.topics[0] ? n.topics[0].name : "" }));
+    html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.latestNotes || "Latest notes") + '</h2><a href="' + attr(home + "notes/") + '">' + esc(W.allNotes || "All notes") + "</a></div>" + sLog(latest) + "</section>";
+    if (brain.top.length) html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.topicsHead || "Topics") + '</h2><a href="' + attr(home + "topics/") + '">' + esc(W.allTopics || "All topics") + "</a></div>" +
+      '<ul class="h-topics">' + brain.top.map(e => '<li><a href="' + attr(e.href) + '">' + esc(e.name) + '</a><span class="h-n">' + esc(many(e.notes.length, "note", "notes")) + "</span>" +
+        (e.topics && e.topics.length ? '<span class="h-sub">' + e.topics.map(t => esc(t.name)).join(", ") + "</span>" : "") + "</li>").join("") + "</ul></section>";
   }
   if (shown(SITE, "blog")) {
     const posts = of(SITE, "blog");
-    if (posts.length) drawers.push({ name: W.blog || "Blog", href: PATH.blog, list: newestFirst(posts).map(card) });
+    if (posts.length) html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.blog || "Blog") + '</h2><a href="' + attr(PATH.blog) + '">' + esc(W.allPosts || "All posts") + "</a></div>" + sLog(posts.slice(0, LATEST)) + "</section>";
   }
-  const notes = drawers.reduce((k, d) => k + d.list.length, 0), newest = brain && brain.byDate[0] ? brain.byDate[0].date : "";
-  const count = notes ? notes + (notes === 1 ? " note" : " notes") + " in " + drawers.length + (drawers.length === 1 ? " topic" : " topics") + (newest ? ". The newest is from " + niceDate(newest) + "." : ".") : "";
-  const tab = d => d.href ? '<a href="' + attr(d.href) + '">' + esc(d.name) + "</a>" : esc(d.name);
-  let html = '<h1 class="h-what" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>" + (count ? '<p class="h-count">' + esc(count) + "</p>" : "");
-  html += drawers.length ? '<div class="h-drawer">' + drawers.map(d => '<section class="h-dv"><h2 class="h-tab">' + tab(d) + "<span>" + d.list.length + "</span></h2>" +
-      sLog(d.list.slice(0, PER)) +
-      (d.list.length > PER && d.href ? '<p class="h-more"><a href="' + attr(d.href) + '">' + (d.list.length - PER) + " more in " + esc(d.name) + "</a></p>" : "") + "</section>").join("") + "</div>"
-    : "<p>" + esc(W.nothingYet || "Nothing here yet.") + "</p>";
+  if (!html.includes("s-log")) html += "<p>" + esc(W.nothingYet || "Nothing here yet.") + "</p>";
   return { path: "/", title: SITE.title || SITE.name, section: "", home: true, html: '<section id="z-home">' + html + "</section>" };
 }
 

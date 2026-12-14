@@ -1,146 +1,133 @@
 /* ================= tokens: every colour, size and space on the site comes from here =================
-   The ink (--a), the paper (--b) and the highlighter (--pop) are set in Settings, Appearance, and written onto the page.
-   The look is a slip box: the notes are white index cards on a grey-green steel desk.
-     the desk (--desk)     the page around everything, and the column on the left
-     a card (--paper)      a note, a list entry, a part of a page you read
-     the red line (--red)  the line printed under the head of an index card
-     blue lines (--ruled)  the lines a card is ruled with, under the words of a summary or a table's rows
-     manila (--manila)     the dividers in the drawer, with a tab for each topic
-     yellow (--hl)         the highlighter: where you are, and what a search found
-   The words are in Literata, made for reading on screens; code is in IBM Plex Mono.
-   In dark it is the same desk at night. */
+   The look is plain and professional: white paper, slate ink, one deep blue for everything you can click,
+   and thin grey rules to separate things instead of boxes and colours.
+   Words you read are in Literata, a serif made for reading on screens. Headings, the column on the left and
+   every small label are in IBM Plex Sans. Code is in IBM Plex Mono, from the same family.
+   The ink (--a), the paper (--b) and the highlighter (--pop) can be changed in Settings, Appearance. */
 :root{
   color-scheme:light;
-  --ink:var(--a,#1e2331);
-  --paper:var(--b,#fdfdfb);
+  --ink:var(--a,#1b2330);
+  --paper:var(--b,#ffffff);
   --serif:var(--font,"Literata",Georgia,serif);
+  --sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
-  /* the slip box */
-  --desk:#e3e7e1;
-  --desk-ink:#3f4653;          /* words written straight on the desk */
-  --edge:#cfd5cc;              /* the edge of a card, where it meets the desk */
-  --red:#c8393a;
-  --ruled:#c9d7e8;
-  --manila:#ead9a6;
-  --manila-edge:#d9c58a;
-  --manila-ink:#4a3b10;
-  --sticky:#fbf3c9;            /* a boxed note in a text: a yellow sticky note */
-  --sticky-ink:#5a4a08;
-  --warn:#fbe3e0;              /* a warning: a pink slip */
-  --warn-ink:#8a1f1c;
+  /* the ground */
+  --surface:#f6f7f9;           /* the column on the left, code, the head of a table */
+  --surface-2:#eceff3;         /* a row you point at in the column */
+  --line:#e3e6eb;              /* a thin rule */
+  --line-strong:#cdd2da;       /* the edge of a field or a button */
+  --accent:#1f4b99;            /* deep blue: links, the page you are on */
+  --accent-tint:#e8eef8;       /* behind the page you are on, in the column */
 
-  /* greys and lines, mixed from the ink and the paper */
-  --dim:#5a6170;               /* pencil: dates, summaries, small print */
-  --faint:#8b919b;
-  --line:#e1e4dd;
-  --line-strong:#bcc3b9;
-  --wash:#f2f4ef;
-  --panel:#f1f3ee;             /* inside a card: code, a quote, a figure */
-  --leaf:var(--red);           /* the thin bar on top that shows how far you have read */
-  --hl:var(--pop,#fff0a0);     /* the highlighter: yellow */
-  --hl-band:var(--hl);
-  --hl-ink:#1e2331;
-  --link:#2346a6;              /* links: ink blue, underlined; violet once visited */
-  --link-hover:#132b70;
-  --link-seen:#5b3fa0;
-  --link-now:#1e2331;
-  --rule:var(--red);
-  --head:#1e2331;
-  --sub:#1e2331;
-  /* the column on the left stands on the desk */
-  --side:var(--desk);
-  --side-edge:#bcc3b9;
-  --side-ink:#1e2331;
-  --side-dim:#5a6170;
-  --side-link:#2346a6;
-  --side-link-hover:#132b70;
-  --side-line:#cfd5cc;
-  --bad:#a82b26;
+  /* greys mixed from the ink */
+  --dim:#566070;               /* dates, summaries, small print */
+  --faint:#687180;
+  --line-soft:#eef0f3;
+  --wash:#f6f7f9;
+  --panel:#f6f7f9;
+  --leaf:var(--accent);        /* the thin bar on top that shows how far you have read */
+  --hl:var(--pop,#fff1a8);     /* what a search found */
+  --hl-band:var(--accent-tint);
+  --hl-ink:#1b2330;
+  --link:var(--accent);
+  --link-hover:#14336b;
+  --link-seen:var(--accent);
+  --link-now:#1b2330;
+  --rule:var(--line);
+  --head:#141b26;
+  --sub:#141b26;
+  /* the column on the left */
+  --side:var(--surface);
+  --side-edge:var(--line);
+  --side-ink:#2a3342;
+  --side-dim:#566070;
+  --side-link:var(--accent);
+  --side-link-hover:#14336b;
+  --side-line:var(--line);
+  --bad:#b42318;
 
-  /* type: Literata is set a size larger than a sans would be, and leads generously */
-  --fs-xs:calc(12.5px * var(--fk,1));      /* small print: dates, captions, the footer */
-  --fs-sm:calc(14px * var(--fk,1));        /* the column on the left, summaries, meta */
-  --fs-base:calc(16.5px * var(--fk,1));    /* text */
-  --fs-md:calc(17.5px * var(--fk,1));      /* titles of cards in a list */
-  --fs-lg:calc(21px * var(--fk,1));        /* headings in a text */
-  --fs-xl:calc(36px * var(--fk,1));        /* page titles */
-  --lh:1.65;
+  /* boxed notes in a text, as on GitHub: a coloured line on the left and a faint wash of the same colour */
+  --note:#1f4b99;      --note-bg:#f1f5fc;
+  --tip:#1a7f37;       --tip-bg:#eff8f1;
+  --important:#6f42c1; --important-bg:#f5f1fc;
+  --warning:#8a5a00;   --warning-bg:#fdf6e3;
+  --caution:#b42318;   --caution-bg:#fdf0ef;
+
+  /* type */
+  --fs-xs:calc(12.5px * var(--fk,1));      /* dates, captions, the footer */
+  --fs-sm:calc(14px * var(--fk,1));        /* the column on the left, summaries, labels */
+  --fs-base:calc(17px * var(--fk,1));      /* text */
+  --fs-md:calc(16.5px * var(--fk,1));      /* titles in a list */
+  --fs-lg:calc(22px * var(--fk,1));        /* headings in a text */
+  --fs-xl:calc(34px * var(--fk,1));        /* page titles */
+  --lh:1.72;
   --lh-tight:1.25;
 
   /* space: eight steps */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
 
   /* shape and widths */
-  --r:3px;                     /* an index card's corners are only just rounded */
-  --panel-w:262px;
-  --text-w:760px;              /* the width of a card; the words inside it run about 70 letters to a line */
-  --card-pad:clamp(20px, 5vw, 52px);
+  --r:6px;
+  --r-lg:8px;
+  --panel-w:268px;
+  --text-w:720px;
 
-  /* code: GitHub's light colours, on the card's grey */
-  --c-bg:#f1f3ee; --c-bar:#e7eae4; --c-fg:#1e2331; --c-line:#cfd5cc; --c-com:#5a6170; --c-edge:#f1f3ee;
+  /* code: GitHub's light colours */
+  --c-bg:#f6f8fa; --c-bar:#f6f8fa; --c-fg:#1b2330; --c-line:#e3e6eb; --c-com:#59636e; --c-edge:#e3e6eb;
   --c-key:#cf222e; --c-fn:#8250df; --c-str:#0a3069; --c-num:#0550ae; --c-type:#953800;
 
-  /* the footer stands on the desk */
-  --foot:var(--desk);
-  --foot-dim:#4f5664;
+  /* the footer */
+  --foot:var(--paper);
+  --foot-dim:#566070;
 
   /* the picture in the column, if it is switched back on */
-  --pic-sky:#e3e7e1;
-  --pic-top:#9fb3a4;
-  --pic-bottom:#3f5a4c;
-  /* the page that folds the column away */
-  --icon-paper:#fdfdfb;
-  --icon-ink:#1e2331;
+  --pic-sky:#f6f7f9;
+  --pic-top:#a9b6c9;
+  --pic-bottom:#3d4d66;
+  /* the button that folds the column away */
+  --icon-paper:#ffffff;
+  --icon-ink:#566070;
 }
 :root.neg{
   color-scheme:dark;
-  /* the same desk at night: grey-black steel, cards of a deep blue-grey, the red and blue lines a little brighter */
-  --ink:#e7e9ed;
-  --paper:#1c2028;
-  --desk:#121418;
-  --desk-ink:#b9bec8;
-  --edge:#0b0c0f;
-  --red:#e4625c;
-  --ruled:#2c3a50;
-  --manila:#4a4128;
-  --manila-edge:#5c5233;
-  --manila-ink:#f3e5b9;
-  --sticky:#383320;
-  --sticky-ink:#f1e2a6;
-  --warn:#3d2423;
-  --warn-ink:#f4b3ad;
-  --dim:#a0a6b1;
-  --faint:#737a86;
-  --line:#2a2f38;
-  --line-strong:#3c434e;
-  --wash:#23272f;
-  --panel:#23272f;
-  --hl:#5b5222;
-  --hl-ink:#fff7d1;
-  --link:#93b1ff;
-  --link-hover:#c6d5ff;
-  --link-seen:#c4aaff;
+  --ink:#e4e8ee;
+  --paper:#12161c;
+  --surface:#171c23;
+  --surface-2:#1f252e;
+  --line:#262d37;
+  --line-strong:#38404c;
+  --accent:#8db4ff;
+  --accent-tint:#1c2a42;
+  --dim:#a2abb8;
+  --faint:#7c8593;
+  --line-soft:#1d232b;
+  --wash:#171c23;
+  --panel:#171c23;
+  --hl:#5a4f1c;
+  --hl-ink:#fff6d0;
+  --link-hover:#c3d6ff;
   --link-now:#ffffff;
-  --head:#f2f3f6;
-  --sub:#f2f3f6;
-  --side:var(--desk);
-  --side-edge:#3c434e;
-  --side-ink:#e7e9ed;
-  --side-dim:#a0a6b1;
-  --side-link:#93b1ff;
-  --side-link-hover:#c6d5ff;
-  --side-line:#2a2f38;
-  --bad:#f08a80;
-  /* code: Dracula, on a block a little darker than the card */
-  --c-bg:#16191f; --c-bar:#111318; --c-fg:#f8f8f2; --c-line:#3a3f4b; --c-com:#7a86b8; --c-edge:#16191f;
-  --c-key:#ff79c6; --c-fn:#50fa7b; --c-str:#f1fa8c; --c-num:#bd93f9; --c-type:#8be9fd;
-  --foot:var(--desk);
-  --foot-dim:#a0a6b1;
-  --pic-sky:#121418;
-  --pic-top:#4f6a5a;
-  --pic-bottom:#2b3d33;
-  --icon-paper:#e7e9ed;
-  --icon-ink:#121418;
+  --head:#f1f3f7;
+  --sub:#f1f3f7;
+  --side-ink:#d6dbe3;
+  --side-dim:#a2abb8;
+  --side-link-hover:#c3d6ff;
+  --bad:#f39189;
+  --note:#8db4ff;      --note-bg:#152238;
+  --tip:#6fd08c;       --tip-bg:#13261a;
+  --important:#c3a6ff; --important-bg:#221a36;
+  --warning:#e9b949;   --warning-bg:#2b230f;
+  --caution:#f39189;   --caution-bg:#331a19;
+  /* code: GitHub's dark colours */
+  --c-bg:#171c23; --c-bar:#171c23; --c-fg:#e4e8ee; --c-line:#262d37; --c-com:#8b949e; --c-edge:#262d37;
+  --c-key:#ff7b72; --c-fn:#d2a8ff; --c-str:#a5d6ff; --c-num:#79c0ff; --c-type:#ffa657;
+  --foot:var(--paper);
+  --foot-dim:#a2abb8;
+  --pic-sky:#171c23;
+  --pic-top:#4a5a73;
+  --pic-bottom:#263247;
+  --icon-paper:#12161c;
+  --icon-ink:#a2abb8;
 }
-@media (max-width:760px){ :root{--fs-base:calc(17px * var(--fk,1));--fs-xl:calc(29px * var(--fk,1))} }
+@media (max-width:760px){ :root{--fs-base:calc(17px * var(--fk,1));--fs-xl:calc(28px * var(--fk,1))} }
