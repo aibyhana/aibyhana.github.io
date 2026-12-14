@@ -213,7 +213,8 @@ export function liveText(t) {
     syntaxHighlighting(LOOK), live,
     keymap.of([{ key: "Enter", run: enter, shift: enter }].concat(historyKeymap, defaultKeymap)),
     EditorView.editorAttributes.of({ class: ["live"].concat(kinds).join(" ") }),
-    EditorView.contentAttributes.of({ spellcheck: "true", autocorrect: "on", autocapitalize: "sentences", "aria-label": t.getAttribute("aria-label") || "Text" }),
+    // no autocorrect: the browser and the phone's keyboard leave the words as they are typed, with no red underlines and no capital letters put in
+    EditorView.contentAttributes.of({ spellcheck: "false", autocorrect: "off", autocapitalize: "off", autocomplete: "off", "aria-label": t.getAttribute("aria-label") || "Text" }),
     EditorView.updateListener.of(u => { if (u.docChanged && !u.transactions.some(tr => tr.annotation(byCode))) fire(); })
   ];
   const view = new EditorView({ state: EditorState.create({ doc: start, extensions }) });

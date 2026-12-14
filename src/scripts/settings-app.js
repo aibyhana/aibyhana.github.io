@@ -168,6 +168,8 @@ export function install(B) {
     ["Fold", "::: details ¦A title\nText that stays folded.\n:::", ":::"], ["Formula", "$$¦$$", "$$"], ["Line", "---\n", "---"], ["Picture", null, "from your computer"]
   ];
   const PAIRS = { "*": "*", "`": "`", "[": "]" };
+  // no autocorrect in a box to write in: no red underlines, no words changed, no capital letters put in
+  function noFix(t) { t.spellcheck = false; ["autocorrect", "autocapitalize", "autocomplete"].forEach(k => t.setAttribute(k, "off")); return t; }
   function smart(t, opts) {
     opts = opts || {};
     liveText(t);          // the text shows as it will read while it is written (live-editor.js)
@@ -361,7 +363,7 @@ export function install(B) {
   /* ---------- forms for everything that is not the diary ---------- */
   const SIMPLE = { text: 1, area: 1, paras: 1, blocks: 1, lines: 1, select: 1, project: 1, color: 1, date: 1 };
   const PARTS = { research: "Research", blog: "Blog", brain: "Second brain", garden: "Garden", bookmarks: "Bookmarks", about: "About me", now: "Now", cv: "CV", programs: "Programs", hello: "Contact" };
-  function area(value) { const t = el("textarea"); t.rows = 1; t.value = value || ""; t.addEventListener("input", () => grow(t)); return t; }
+  function area(value) { const t = el("textarea"); t.rows = 1; t.value = value || ""; noFix(t); t.addEventListener("input", () => grow(t)); return t; }
   function mini(labels, handler) {
     const box = el("span", "mini");
     labels.forEach(l => { const b = el("button", "linkish", l); b.type = "button"; b.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); handler(l, b); }); box.appendChild(b); });
@@ -374,14 +376,14 @@ export function install(B) {
   function build(sc, val) {
     const type = sc.type || "text";
     if (type === "text") {
-      const i = el("input"); i.type = "text"; i.value = val == null ? "" : String(val);
+      const i = noFix(el("input")); i.type = "text"; i.value = val == null ? "" : String(val);
       return { node: i, get: () => { const v = i.value.trim(); return typeof val === "number" && /^-?\d+$/.test(v) ? Number(v) : v; } };
     }
     if (type === "date") { const i = el("input"); i.type = "date"; i.value = val || ""; return { node: i, get: () => i.value }; }
     if (type === "area") { const t = area(val); return { node: t, get: () => t.value.trim() }; }
     if (type === "paras") { const t = area((val || []).join("\n\n")); return { node: t, get: () => t.value.split(/\n\s*\n/).map(oneLine).filter(Boolean) }; }
     if (type === "blocks") {
-      const t = area((val || []).join("\n\n")), box = el("div", "blocks"); t.classList.add("long"); t.spellcheck = true; box.appendChild(t); smart(t);
+      const t = area((val || []).join("\n\n")), box = el("div", "blocks"); t.classList.add("long"); t.spellcheck = false; box.appendChild(t); smart(t);
       const lookBtn = el("button", "linkish blocks-look", "Show how it will look"), lookAt = el("div", "reader blocks-view"), paint = () => { lookAt.innerHTML = '<div class="body">' + B.md(t.value) + "</div>"; };
       lookBtn.type = "button"; lookAt.hidden = true;
       lookBtn.addEventListener("click", e => { e.preventDefault(); lookAt.hidden = !lookAt.hidden; lookBtn.textContent = lookAt.hidden ? "Show how it will look" : "Hide it"; if (!lookAt.hidden) paint(); });
@@ -407,7 +409,7 @@ export function install(B) {
       const box = el("div", "pairs"), rows = el("div", "pairs-rows");
       const add = (a, b) => {
         const row = el("div", "pair"), ia = el("input"), ib = area(b);
-        ia.type = "text"; ia.value = a || ""; ia.placeholder = sc.a || ""; ib.placeholder = sc.b || "";
+        noFix(ia); ia.type = "text"; ia.value = a || ""; ia.placeholder = sc.a || ""; ib.placeholder = sc.b || "";
         row.append(ia, ib, mini(["Up", "Down", "Remove"], (l, btn) => { if (l === "Remove") twice(btn, "Sure?", () => row.remove()); else move(row, l); }));
         row._get = () => [ia.value.trim(), ib.value.trim()];
         rows.appendChild(row); return row;
@@ -1039,13 +1041,13 @@ export function install(B) {
         form.className = "n-write"; edit.dataset.kind = "note"; linked.innerHTML = "";
         form.innerHTML = '<div class="composer"><div class="sheet">' +
           (about ? '<p class="c-about">The About page of the second brain. Links to notes work in it.</p>'
-            : '<textarea class="c-title" id="n-title" rows="1" placeholder="Title" aria-label="Title. It is the name of the file, and other notes link to it by this name."></textarea>' +
+            : '<textarea class="c-title" id="n-title" rows="1" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Title" aria-label="Title. It is the name of the file, and other notes link to it by this name."></textarea>' +
               '<div class="c-row"><label>Date <input id="n-date" type="date" aria-label="Date. The day you last worked on it."></label><button class="linkish n-today" type="button" id="n-today">Today</button>' +
               '<label>Stage <select id="n-status" aria-label="How far along it is"></select></label></div>' +
               '<div class="c-row n-topics"><label>Topics <input id="n-tags" type="text" placeholder="with commas between them, a slash for a main category: Code puzzles/neetcode-250" autocomplete="off"></label></div><p class="n-chips" id="n-chips" hidden></p>') +
           '<div id="n-tools"></div>' +
           '<p class="c-hint">Type <kbd>/</kbd> on a new line to put something in. <kbd>[[</kbd>a name<kbd>]]</kbd> links to another note, written or not.</p>' +
-          '<textarea class="c-text" id="n-text" aria-label="' + (about ? "The About page" : "The note") + '" placeholder="What did you learn?"></textarea>' +
+          '<textarea class="c-text" id="n-text" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="' + (about ? "The About page" : "The note") + '" placeholder="What did you learn?"></textarea>' +
           '<p class="n-count" id="n-count"></p>' +
           (about ? "" : '<label><span class="lab">One line that shows in lists. Optional. Without it, the first words of the note are used.</span><input id="n-summary" type="text" autocomplete="off"></label>' +
             '<label class="check"><input type="checkbox" id="n-draft"><span>Keep it off the site for now</span></label>') +
@@ -1230,11 +1232,11 @@ export function install(B) {
         WAYS("c-focus") +
         '<span class="c-io"><button class="linkish" type="button" id="c-import">Bring in a note</button><input type="file" id="c-note" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden><button class="linkish" type="button" id="c-export">Save as a note</button></span></div>' +
         '<div class="composer" data-view="both"><div class="sheet">' +
-        '<textarea class="c-title" id="c-title" rows="1" placeholder="Title" aria-label="Title"></textarea>' +
+        '<textarea class="c-title" id="c-title" rows="1" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Title" aria-label="Title"></textarea>' +
         '<div class="c-row"><label>Date <input id="c-date" type="date" aria-label="Date"></label><label>Topic <select id="c-topic" aria-label="Topic"></select></label><span id="c-count"></span><span id="c-kept"></span></div>' +
         '<div id="c-tools"></div><input type="file" id="c-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>' +
         '<p class="c-hint">Type <kbd>/</kbd> on a new line to put something in. A picture can be pasted or dropped into the text.</p>' +
-        '<textarea class="c-text" id="c-text" aria-label="The post" placeholder="' + PROMPTS[Math.floor(Date.now() / 864e5) % PROMPTS.length] + '"></textarea>' +
+        '<textarea class="c-text" id="c-text" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="The post" placeholder="' + PROMPTS[Math.floor(Date.now() / 864e5) % PROMPTS.length] + '"></textarea>' +
         '<label><span class="lab">One line under the title in the list of posts. Optional. A draft with this line shows on the Blog page under Half written.</span><input id="c-teaser" type="text" autocomplete="off"></label>' +
         '</div><div class="c-preview"><p class="c-label">How it will look</p><article class="reader"><h1 id="p-title"></h1><p class="meta" id="p-date"></p><div class="body" id="p-body"></div></article></div></div>' +
         '<div class="c-foot"><div class="c-actions"><button class="primary" type="button" id="c-publish">Publish</button><button class="linkish" type="button" id="c-draft">Save as draft</button><button class="linkish" type="button" id="c-new">Start over</button><button class="linkish" type="button" id="c-delete" hidden>Delete</button></div><p class="c-msg" id="c-msg" role="status"></p></div>' +
