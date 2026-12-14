@@ -17,7 +17,7 @@ a:hover{color:var(--link-hover)}
 
 /* ---------- the column on the left: drawn like the column in Settings ----------
    The name in the serif, upright. The links in the serif too, in blue, with no line under them until you point at one;
-   the page you are on is marked with the yellow highlighter. Each group has a small heading in spaced capitals,
+   the page you are on has a soft blue row behind it, and the part of the site you are in a blue line under it. Each group has a small heading in spaced capitals,
    and a thin rule stands between the ways in and the topics. A 2px rule on the right edge, as in Settings. */
 #z-top{background:var(--surface);color:var(--side-ink);font-family:var(--serif)}
 @media (min-width:1100px){
@@ -29,7 +29,7 @@ a:hover{color:var(--link-hover)}
 @media (min-width:1100px){ #z-top nav{font-size:13px} #z-top nav .s-gap{display:none} }
 #z-top nav a{margin:0 -2px;padding:1px 2px 2px;background:none;color:var(--side-link);text-decoration:none}
 #z-top nav a:hover{color:var(--side-link-hover);text-decoration:underline;text-underline-offset:.2em}
-#z-top nav a.on{color:var(--hl-ink);background:var(--hl);text-decoration:none}
+#z-top nav a.on{color:var(--ink);background:none;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.35em}
 .sb-nav{margin-top:18px}
 /* search: a white field with the "/" key that opens it */
 .sb-find input{height:34px;padding:0 var(--sp-3);border:1px solid var(--line-strong);border-radius:var(--r);background:var(--paper);background-image:none;font:400 13.5px var(--serif);color:var(--ink)}
@@ -49,9 +49,10 @@ a:hover{color:var(--link-hover)}
   color:var(--side-link);font:400 13.5px/1.3 var(--serif)}
 .sb-links a:hover{background:none;color:var(--side-link-hover);text-decoration:underline;text-underline-offset:.2em}
 .sb-links a span,.sb-links summary span{font:400 12px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--side-dim)}
-.sb-links a.on,.sb-links > ul > li > a.on,.sb-links details ul a.on{width:fit-content;justify-content:flex-start;gap:8px;margin:0 0 0 -3px;padding:3px 3px 4px;
-  border:0;background:var(--hl);color:var(--hl-ink);font-weight:400;text-decoration:none}
-.sb-links a.on span{color:var(--hl-ink);opacity:.7}
+.sb-links a.on,.sb-links > ul > li > a.on{width:auto;justify-content:space-between;gap:8px;margin:0 -8px;padding:3px 8px 4px;
+  border:0;border-radius:var(--r);background:var(--accent-tint);color:var(--accent);font-weight:600;text-decoration:none}
+.sb-links details ul a.on{margin:0 -8px 0 -6px;padding:3px 8px 4px 6px;border:0;border-radius:var(--r);background:var(--accent-tint);color:var(--accent);font-weight:600;text-decoration:none}
+.sb-links a.on span{color:var(--accent);opacity:1}
 /* a topic: its name in ink, opened with a small chevron that turns down */
 .sb-links summary{gap:6px;margin:0;padding:4px 0;border-radius:0;color:var(--side-ink);font:400 13.5px/1.3 var(--serif)}
 .sb-links summary:hover{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
