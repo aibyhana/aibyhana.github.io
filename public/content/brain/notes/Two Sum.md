@@ -24,14 +24,37 @@ Return the answer with the smaller index first.
 ```python solution.py
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        tmp = {}
-        for i, v in enumerate(nums):
-            tmp[v]=i
+        # target = 7
 
-        for i, v in enumerate(nums):
-            y = target - v
-            if y in tmp and tmp[y] != i:
-                return[i, tmp[y]]
+        nums_h = {}
+        # nums = [3,4,5,6]
+        for i, n in enumerate(nums):
+            # nums_h = {3:0, 4:1, 5:2, 6:3}
+            nums_h[n] = i
+
+        for i, n in enumerate(nums):
+
+            # 7-3 = 4
+            diff = target - n
+
+            # if 4 in hashmap
+            # and if index of current not the same as index of hashmap
+            if diff in nums_h and i != nums_h[diff]:
+                # return current index and the index of the diff
+                return [i, nums_h[diff]]
+        return []
+```
+
+## Second solution
+
+```python solution.py
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+
+        for x in range(len(nums)):
+            for y in range(x + 1, len(nums)):
+                if nums[x] + nums[y] == target:
+                    return [x,y]
         return []
 ```
 
