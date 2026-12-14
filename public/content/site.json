@@ -210,7 +210,7 @@
     "intro": "Things I have learned, written down so I can find them again. The notes link to each other, and I change them as I understand more.",
     "map": false,
     "latest": 8,
-    "edit": true,
+    "edit": false,
     "stages": {
       "seed": "A first thought",
       "growing": "Still growing",
