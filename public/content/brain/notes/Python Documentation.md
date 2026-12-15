@@ -1,8 +1,13 @@
 ---
 date: 2026-12-15
-tags: [Programming]
+tags: [Programming Syntax]
 status: seed
 ---
+
+## Python Resources
+https://codingbat.com/python
+https://programming-26.mooc.fi/part-1
+
 
 ## Learned Today
 
