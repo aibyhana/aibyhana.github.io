@@ -175,7 +175,7 @@
     {
       "key": "about",
       "col": "left",
-      "show": false
+      "show": true
     },
     {
       "key": "now",
