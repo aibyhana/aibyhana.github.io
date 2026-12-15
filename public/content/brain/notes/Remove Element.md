@@ -5,6 +5,7 @@ status: seed
 ---
 
 # My Solution
+
 ```python
 class Solution:
     def removeElement(self, nums: List[int], val: int) -> int:
@@ -18,4 +19,5 @@ class Solution:
             k += 1
         
         nums.sort(key=lambda num: num == '_')
-        return k```
+        return k
+```
