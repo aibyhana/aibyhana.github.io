@@ -35,7 +35,7 @@
     "on": "ipsum"
   },
   "clock": {
-    "place": "Lorem",
+    "place": "Erlangen",
     "zone": "UTC",
     "line": "It's {time} in {place}.",
     "asleep": "",
@@ -110,12 +110,15 @@
     "play": "Play here",
     "brain": "Second Brain",
     "garden": "Garden",
-    "flip": "Switch",
+    "flipDark": "Dark mode",
+    "flipLight": "Light mode",
     "write": "Settings",
     "skip": "Skip to the page",
     "copyright": "© {year} {name}.",
+    "lastUpdated": "Last updated {date}.",
     "portrait": "A pixel portrait of {name}",
     "photo": "A photo of {name}",
+    "flip": "Switch",
     "kindBook": "",
     "kindPaper": "",
     "readPaper": ""
