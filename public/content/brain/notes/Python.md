@@ -9,7 +9,7 @@ https://codingbat.com/python
 https://programming-26.mooc.fi/part-1
 
 
-## Learned Today
+# Loops
 
 ```python loops.py
 nums = [3, 2, 4]
