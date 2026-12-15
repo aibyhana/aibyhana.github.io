@@ -133,7 +133,8 @@
   "inks": [
     {
       "name": "Ink",
-      "ink": "#1b2330"
+      "ink": "#1b2330",
+      "stars": true
     }
   ],
   "home": [
