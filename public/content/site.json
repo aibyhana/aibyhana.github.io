@@ -124,7 +124,7 @@
     "readPaper": ""
   },
   "look": {
-    "paper": "#d4ffdc",
+    "paper": "#ffffff",
     "font": "literata",
     "flipped": true,
     "nav": true,
