@@ -122,13 +122,13 @@
     "font": "literata",
     "flipped": false,
     "nav": true,
-    "side": "none",
+    "side": "photo",
     "feed": "tiles",
     "pop": "#fff1a8",
     "robot": false,
     "plants": false,
     "inkPicker": true,
-    "photoAs": "dots"
+    "photoAs": "plain"
   },
   "inks": [
     {
