@@ -191,7 +191,7 @@
     {
       "key": "hello",
       "col": "right",
-      "show": true
+      "show": false
     }
   ],
   "keepOut": {
