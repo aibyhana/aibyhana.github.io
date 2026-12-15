@@ -180,7 +180,7 @@
     {
       "key": "now",
       "col": "right",
-      "show": false
+      "show": true
     },
     {
       "key": "cv",
