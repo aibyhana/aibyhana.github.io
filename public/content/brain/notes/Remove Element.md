@@ -1,7 +1,7 @@
 ---
 date: 2026-12-16
 tags: [Code puzzles/neetcode-250]
-status: settled
+status: growing
 ---
 
 # My Solution
