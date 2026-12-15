@@ -1,6 +1,6 @@
 ---
 date: 2026-12-15
-status: seed
+status: settled
 tags: [Code puzzles/neetcode-250]
 ---
 
