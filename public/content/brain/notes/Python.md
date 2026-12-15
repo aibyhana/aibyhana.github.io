@@ -37,6 +37,7 @@ for num in nums:
 
 - takes a list, a string or anything you can loop over
 - gives `(index, value)` pairs, so you don't need `nums[i]`.
+If you need to change a value, use this one. 
 
 All three are $O(n)$ time.
 
