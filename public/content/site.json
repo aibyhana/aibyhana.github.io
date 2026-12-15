@@ -120,7 +120,7 @@
   "look": {
     "paper": "#ffffff",
     "font": "literata",
-    "flipped": false,
+    "flipped": true,
     "nav": true,
     "side": "none",
     "feed": "tiles",
