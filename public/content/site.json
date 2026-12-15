@@ -141,12 +141,6 @@
       "name": "Ink",
       "ink": "#1b2330",
       "stars": true
-    },
-    {
-      "name": "",
-      "ink": "#004d65",
-      "dark": true,
-      "stars": true
     }
   ],
   "home": [
