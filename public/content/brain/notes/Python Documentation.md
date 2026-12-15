@@ -4,7 +4,7 @@ tags: [Programming Syntax]
 status: seed
 ---
 
-## Python Resources
+## Learning Python Resources
 https://codingbat.com/python
 https://programming-26.mooc.fi/part-1
 
