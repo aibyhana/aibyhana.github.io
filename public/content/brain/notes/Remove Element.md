@@ -24,7 +24,7 @@ class Solution:
 
 # The lambda function
 
-==lambda num: num == '_' ==is just a short way of writing a  one-line function without giving it a name. It is identical to writing:
+==lambda num: num == '_'==  is just a short way of writing a  one-line function without giving it a name. It is identical to writing:
 
 
 ```python
