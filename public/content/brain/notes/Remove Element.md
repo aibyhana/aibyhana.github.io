@@ -1,7 +1,7 @@
 ---
 date: 2026-12-16
 tags: [Code puzzles/neetcode-250]
-status: seed
+status: settled
 ---
 
 # My Solution
@@ -34,4 +34,4 @@ def check_underscore(num):
 
 For any item in the list, this function simply asks: "Is this item '_'?" and returns either True or False.
 
-Since .sort() sorts in ascending order (smallest to largest), 0 (False) comes before 1 (True). That means everything that is not '_' gets moved to the front, and every '_' gets pushed to the back.
+Since .sort() sorts in ascending order (smallest to largest), 0 (False) comes before 1 (True). That means everything that is not _ gets moved to the front, and every _ gets pushed to the back.
