@@ -165,7 +165,7 @@
     {
       "key": "bookmarks",
       "col": "right",
-      "show": false
+      "show": true
     },
     {
       "key": "about",
