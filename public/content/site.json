@@ -5,12 +5,11 @@
   "what": "Learning something new everyday",
   "name": "Hana's Notes",
   "intro": [
-    "AI is a huge revolution. Every developer uses it and every developer knows how efficient and effective AI coding agents are.",
-    "I have personally used AI for coding so much that I have forgotten how to code myself (a phenomenon known as AI coding atrophy). As my problem solving skills and programming skills deteriorated, I found myself giving increasingly  less precise instructions to AI agents and losing ownership of AI outputs. I found myself becoming less creative, with less of a vision and agreeing more to the AI's vision, like a literal NPC.",
-    "As I used AI for drafting emails, messaging my friends and coworkers and regularly brainstorming with AI, I became like any other person who also regularly uses AI. I wrote with the same tone, outputted the same code as anyone else and lost my creativity as well as my problem solving abilities. I lost my edge.",
-    "Now, I have thought of adapting to AI in a new way. I think of myself as a creative person with unlimited potential with my own thoughts, directions of thinking and uniqueness. Therefore, I started this blog with the hope of getting my edge back.",
-    "Nobody can deny that the AI revolution is here, however, now, I think of myself as the architect and AI as the tool I use. I am relearning how to get better at problem solving and creativity (the fundamentals) so that it allows me to use AI in a more positive light. I am also learning more about AI and building AI tools that benefit me.",
-    "In addition, I am interested in AI trust, safety and control, both as a frontier research direction and as a tool that is going to be soon needed in enterprise environments. I hope to contribute to that space."
+    "I’m an AI Engineer based in Munich/Erlangen with an M.Sc. in Data Science (ML/AI).",
+    "## Currently Currently, I build domain-adapted LLM, RAG, and guardrail systems on AWS for industrial clients. Previously, I worked on explainable AI and large-scale AWS data pipelines at BMW Group, failure-mode diagnostics for clinical computer vision at University Hospital Erlangen, and applied ML at Fraunhofer and Siemens Healthineers. Outside of industry, I review for NeurIPS (Ethics), red-team LLM safety judges, and volunteer for community events like Zurich AI Safety Day.",
+    "## Why this site exists AI coding agents are an extraordinary multiplier, but outsourcing too much thinking quietly erodes technical taste and ownership. I keep this digital garden to think in public, stay sharp on first-principles systems and ML engineering without autopilot, and document where real-world AI safety controls hold up or break.",
+    "## Interests My interests sit at the intersection of production LLM systems and technical AI safety, adversarial evaluation, and control bridging how frontier models behave in research with how they actually fail in real-world deployments.",
+    "## Outside Work Away from a terminal, you’ll usually find me reading, painting, gardening, making ceramic mugs, or tinkering with custom keyboards."
   ],
   "blueLine": {
     "name": "Blue",
