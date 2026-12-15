@@ -55,3 +55,15 @@ print(sorted_text)
 ```
 
 source: https://replit.com/discover/how-to-sort-a-string-in-python
+
+# Groups 
+
+```python
+    if key not in groups:                  
+    # if we haven't seen this label yet
+        groups[key] = []                   
+        # make an empty list for it
+
+    groups[key].append(word)               
+    # add the word to that list
+```
