@@ -1,6 +1,7 @@
 ---
 date: 2026-12-16
-status: seed
+status: growing
+tags: [Code puzzles/neetcode-250]
 ---
 
 # My solution
