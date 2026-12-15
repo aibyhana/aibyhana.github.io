@@ -39,3 +39,19 @@ for num in nums:
 - gives `(index, value)` pairs, so you don't need `nums[i]`.
 
 All three are $O(n)$ time.
+
+# Sorting a string 
+
+```Reversing.py
+text = "python"
+reverse_sorted = ''.join(sorted(text, reverse=True))
+print(reverse_sorted)
+# ytponh
+
+text = "python"
+sorted_text = ''.join(sorted(text))
+print(sorted_text)
+# hnopty
+```
+
+source: https://replit.com/discover/how-to-sort-a-string-in-python
