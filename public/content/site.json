@@ -118,13 +118,13 @@
     "readPaper": ""
   },
   "look": {
-    "paper": "#ffffff",
+    "paper": "#006d8f",
     "font": "literata",
     "flipped": false,
     "nav": true,
     "side": "photo",
     "feed": "tiles",
-    "pop": "#fff1a8",
+    "pop": "#53d5fd",
     "robot": false,
     "plants": false,
     "inkPicker": true,
