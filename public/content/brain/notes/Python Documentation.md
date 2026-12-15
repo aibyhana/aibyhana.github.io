@@ -1,0 +1,36 @@
+---
+date: 2026-12-15
+tags: [Programming Syntax]
+status: seed
+---
+
+## Learned Today
+
+```python loops.py
+nums = [3, 2, 4]
+
+# looping over index only
+for i in range(len(nums)):
+    print(i) # 0,1,2
+
+# looping over index, value
+for i, v in enumerate(nums):
+    print(i, v) # (0, 3), (1, 2), (2, 4)
+    # index, value
+
+# looping over values
+for num in nums:
+    print(num) # 3, 2, 4
+```
+
+### `range(start, stop, step)`
+
+- takes numbers only. `range(nums)` fails because `nums` is a list
+- to get a value, you index the list yourself: `nums[i]`
+
+### `enumerate(iterable, start=0)`
+
+- takes a list, a string or anything you can loop over
+- gives `(index, value)` pairs, so you don't need `nums[i]`.
+
+All three are $O(n)$ time.
