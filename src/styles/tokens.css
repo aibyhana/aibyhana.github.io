@@ -1,133 +1,134 @@
 /* ================= tokens: every colour, size and space on the site comes from here =================
-   The look is plain and professional: white paper, slate ink, one deep blue for everything you can click,
-   and thin grey rules to separate things instead of boxes and colours.
-   Words you read are in Literata, a serif made for reading on screens. Headings, the column on the left and
-   every small label are in IBM Plex Sans. Code is in IBM Plex Mono, from the same family.
-   The ink (--a), the paper (--b) and the highlighter (--pop) can be changed in Settings, Appearance. */
+   The look is a homepage made by hand around 1999: a starry night sky to stand on, a frame on the left in deep purple,
+   and the page itself on a white panel with a double lavender edge. Everything is flat: no raised edges, no gradients.
+   Links are the web's own blue, purple once visited, red when you point at them.
+   Text is Verdana; headings are Comic Sans (Comic Neue where a computer has no Comic Sans); code is IBM Plex Mono.
+   The ink (--a), the paper (--b) and the highlighter (--pop) can be changed in Settings, Appearance.
+   "Dark mode" turns the lights off: the panel goes black, the text white, the links light blue. */
 :root{
   color-scheme:light;
-  --ink:var(--a,#1b2330);
+  --ink:var(--a,#000000);
   --paper:var(--b,#ffffff);
-  --serif:var(--font,"Literata",Georgia,serif);
-  --sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:var(--font,Verdana,Geneva,Tahoma,"DejaVu Sans",sans-serif);
+  --sans:var(--serif);
+  --comic:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive;
+  --mono:"IBM Plex Mono","Courier New",ui-monospace,monospace;
 
-  /* the ground */
-  --surface:#f6f7f9;           /* the column on the left, code, the head of a table */
-  --surface-2:#eceff3;         /* a row you point at in the column */
-  --line:#e3e6eb;              /* a thin rule */
-  --line-strong:#cdd2da;       /* the edge of a field or a button */
-  --accent:#1f4b99;            /* deep blue: links, the page you are on */
-  --accent-tint:#e8eef8;       /* behind the page you are on, in the column */
+  /* the night sky, and the frame on the left */
+  --sky:#000033;
+  --frame:#2a0a52;
+  --frame-ink:#ffffff;
+  --frame-dim:#e2d4ff;
+  --frame-link:#ffff66;
+  --frame-link-hover:#66ffff;
+  --frame-head:#7cff7c;
+  /* the double edge round the panel and the frame, and the flat buttons */
+  --edge:#b9a6e8;
+  --btn:#efe9ff;
+  --btn-ink:#1a0a33;
+  --btn-edge:#1a0a33;
+  --btn-now:#ffff66;
 
-  /* greys mixed from the ink */
-  --dim:#566070;               /* dates, summaries, small print */
-  --faint:#687180;
-  --line-soft:#eef0f3;
-  --wash:#f6f7f9;
-  --panel:#f6f7f9;
-  --leaf:var(--accent);        /* the thin bar on top that shows how far you have read */
-  --hl:var(--pop,#fff1a8);     /* what a search found */
-  --hl-band:var(--accent-tint);
-  --hl-ink:#1b2330;
-  --link:var(--accent);
-  --link-hover:#14336b;
-  --link-seen:var(--accent);
-  --link-now:#1b2330;
+  /* the page's own colours */
+  --surface:#eeeeee;
+  --surface-2:#dddddd;
+  --line:#c0c0c0;
+  --line-strong:#808080;
+  --accent:#0000ee;
+  --accent-tint:#ffff99;
+  --dim:#444444;
+  --faint:#555555;
+  --line-soft:#e4e4e4;
+  --wash:#f4f4f4;
+  --panel:#eeeeee;
+  --leaf:#ff00cc;
+  --hl:var(--pop,#ffff00);
+  --hl-band:#ffff99;
+  --hl-ink:#000000;
+  --link:#0000ee;
+  --link-hover:#ff0000;
+  --link-seen:#551a8b;
+  --link-now:#000000;
   --rule:var(--line);
-  --head:#141b26;
-  --sub:#141b26;
-  /* the column on the left */
-  --side:var(--surface);
-  --side-edge:var(--line);
-  --side-ink:#2a3342;
-  --side-dim:#566070;
-  --side-link:var(--accent);
-  --side-link-hover:#14336b;
-  --side-line:var(--line);
-  --bad:#b42318;
+  --head:#000080;
+  --sub:#800080;
+  --side:var(--frame);
+  --side-edge:var(--edge);
+  --side-ink:var(--frame-ink);
+  --side-dim:var(--frame-dim);
+  --side-link:var(--frame-link);
+  --side-link-hover:var(--frame-link-hover);
+  --side-line:#5c3a8c;
+  --bad:#cc0000;
 
-  /* boxed notes in a text, as on GitHub: a coloured line on the left and a faint wash of the same colour */
-  --note:#1f4b99;      --note-bg:#f1f5fc;
-  --tip:#1a7f37;       --tip-bg:#eff8f1;
-  --important:#6f42c1; --important-bg:#f5f1fc;
-  --warning:#8a5a00;   --warning-bg:#fdf6e3;
-  --caution:#b42318;   --caution-bg:#fdf0ef;
+  /* boxed notes: each its own bright colour, with a dashed edge */
+  --note:#000080;      --note-bg:#e6f0ff;  --note-edge:#3366ff;
+  --tip:#006600;       --tip-bg:#e8ffe8;   --tip-edge:#00aa00;
+  --important:#660099; --important-bg:#f6e8ff; --important-edge:#9933cc;
+  --warning:#804000;   --warning-bg:#fff6cc; --warning-edge:#ff9900;
+  --caution:#990000;   --caution-bg:#ffe8e8; --caution-edge:#ff0000;
 
   /* type */
-  --fs-xs:calc(12.5px * var(--fk,1));      /* dates, captions, the footer */
-  --fs-sm:calc(14px * var(--fk,1));        /* the column on the left, summaries, labels */
-  --fs-base:calc(17px * var(--fk,1));      /* text */
-  --fs-md:calc(16.5px * var(--fk,1));      /* titles in a list */
-  --fs-lg:calc(22px * var(--fk,1));        /* headings in a text */
-  --fs-xl:calc(34px * var(--fk,1));        /* page titles */
-  --lh:1.72;
+  --fs-xs:calc(11.5px * var(--fk,1));
+  --fs-sm:calc(13px * var(--fk,1));
+  --fs-base:calc(15px * var(--fk,1));
+  --fs-md:calc(15.5px * var(--fk,1));
+  --fs-lg:calc(22px * var(--fk,1));
+  --fs-xl:calc(30px * var(--fk,1));
+  --lh:1.7;
   --lh-tight:1.25;
 
-  /* space: eight steps */
+  /* space */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
 
-  /* shape and widths */
-  --r:6px;
-  --r-lg:8px;
-  --panel-w:268px;
-  --text-w:720px;
+  /* shape and widths: square corners, as in a table */
+  --r:0;
+  --r-lg:0;
+  --panel-w:240px;
+  --text-w:760px;
 
-  /* code: GitHub's light colours */
-  --c-bg:#f6f8fa; --c-bar:#f6f8fa; --c-fg:#1b2330; --c-line:#e3e6eb; --c-com:#59636e; --c-edge:#e3e6eb;
+  /* code: on a light grey slab, GitHub's light colours */
+  --c-bg:#f7f5fc; --c-bar:#efe9ff; --c-fg:#000000; --c-line:#808080; --c-com:#555555; --c-edge:#808080;
   --c-key:#cf222e; --c-fn:#8250df; --c-str:#0a3069; --c-num:#0550ae; --c-type:#953800;
 
-  /* the footer */
-  --foot:var(--paper);
-  --foot-dim:#566070;
+  --foot:transparent;
+  --foot-dim:#e2d4ff;
 
-  /* the picture in the column, if it is switched back on */
-  --pic-sky:#f6f7f9;
-  --pic-top:#a9b6c9;
-  --pic-bottom:#3d4d66;
-  /* the button that folds the column away */
-  --icon-paper:#ffffff;
-  --icon-ink:#566070;
+  --pic-sky:#000033; --pic-top:#4a5a73; --pic-bottom:#263247;
+  --icon-paper:#c0c0c0;
+  --icon-ink:#000000;
 }
 :root.neg{
   color-scheme:dark;
-  --ink:#e4e8ee;
-  --paper:#12161c;
-  --surface:#171c23;
-  --surface-2:#1f252e;
-  --line:#262d37;
-  --line-strong:#38404c;
-  --accent:#8db4ff;
-  --accent-tint:#1c2a42;
-  --dim:#a2abb8;
-  --faint:#7c8593;
-  --line-soft:#1d232b;
-  --wash:#171c23;
-  --panel:#171c23;
-  --hl:#5a4f1c;
-  --hl-ink:#fff6d0;
-  --link-hover:#c3d6ff;
+  --ink:#f2f2f2;
+  --paper:#000000;
+  --surface:#161616;
+  --surface-2:#262626;
+  --line:#555555;
+  --line-strong:#888888;
+  --accent:#66ccff;
+  --accent-tint:#333300;
+  --dim:#cfcfcf;
+  --faint:#b5b5b5;
+  --line-soft:#222222;
+  --wash:#111111;
+  --panel:#161616;
+  --hl:#808000;
+  --hl-band:#333300;
+  --hl-ink:#ffffff;
+  --link:#66ccff;
+  --link-hover:#ff7777;
+  --link-seen:#d6a8ff;
   --link-now:#ffffff;
-  --head:#f1f3f7;
-  --sub:#f1f3f7;
-  --side-ink:#d6dbe3;
-  --side-dim:#a2abb8;
-  --side-link-hover:#c3d6ff;
-  --bad:#f39189;
-  --note:#8db4ff;      --note-bg:#152238;
-  --tip:#6fd08c;       --tip-bg:#13261a;
-  --important:#c3a6ff; --important-bg:#221a36;
-  --warning:#e9b949;   --warning-bg:#2b230f;
-  --caution:#f39189;   --caution-bg:#331a19;
-  /* code: GitHub's dark colours */
-  --c-bg:#171c23; --c-bar:#171c23; --c-fg:#e4e8ee; --c-line:#262d37; --c-com:#8b949e; --c-edge:#262d37;
-  --c-key:#ff7b72; --c-fn:#d2a8ff; --c-str:#a5d6ff; --c-num:#79c0ff; --c-type:#ffa657;
-  --foot:var(--paper);
-  --foot-dim:#a2abb8;
-  --pic-sky:#171c23;
-  --pic-top:#4a5a73;
-  --pic-bottom:#263247;
-  --icon-paper:#12161c;
-  --icon-ink:#a2abb8;
+  --head:#ffff66;
+  --sub:#c9b3ff;
+  --bad:#ff8080;
+  --note:#9cc4ff;      --note-bg:#0b1630;  --note-edge:#3366ff;
+  --tip:#8cf08c;       --tip-bg:#0b2010;   --tip-edge:#00aa00;
+  --important:#e0b3ff; --important-bg:#1e0b2e; --important-edge:#9933cc;
+  --warning:#ffd466;   --warning-bg:#2a1f00; --warning-edge:#ff9900;
+  --caution:#ff9a9a;   --caution-bg:#2e0b0b; --caution-edge:#ff3333;
+  --c-bg:#111111; --c-bar:#2a2a2a; --c-fg:#f2f2f2; --c-line:#555555; --c-com:#9aa4ae; --c-edge:#555555;
+  --c-key:#ff79c6; --c-fn:#50fa7b; --c-str:#f1fa8c; --c-num:#bd93f9; --c-type:#8be9fd;
 }
-@media (max-width:760px){ :root{--fs-base:calc(17px * var(--fk,1));--fs-xl:calc(28px * var(--fk,1))} }
+@media (max-width:760px){ :root{--fs-base:calc(15.5px * var(--fk,1));--fs-xl:calc(25px * var(--fk,1))} }

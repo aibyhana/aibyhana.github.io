@@ -48,7 +48,7 @@ export function navHtml(SITE, section, sub) {
 export function footHtml(SITE, year, day, extra) {
   const W = SITE.words, x = extra || {};
   // the note ring: like a webring, it goes round the notes, newest to oldest and back to the start; under a note it names the one before and after
-  const ring = x.ring ? '<nav class="w-ring" aria-label="' + attr(W.ringLabel || "The notes before and after this one") + '"><a href="' + attr(x.ring.prev.href) + '" rel="prev"><small>' + esc(W.ringPrev || "Previous") + "</small>" + esc(x.ring.prev.title) + '</a><a href="' + attr(x.ring.next.href) + '" rel="next"><small>' + esc(W.ringNext || "Next") + "</small>" + esc(x.ring.next.title) + "</a></nav>" : "";
+  const ring = x.ring ? '<nav class="w-ring" aria-label="' + attr(W.ringLabel || "The notes before and after this one") + '"><a href="' + attr(x.ring.prev.href) + '" rel="prev"><small>' + esc(W.ringPrev || "« Previous") + "</small>" + esc(x.ring.prev.title) + '</a><a href="' + attr(x.ring.next.href) + '" rel="next"><small>' + esc(W.ringNext || "Next »") + "</small>" + esc(x.ring.next.title) + "</a></nav>" : "";
   const fun = ring ? '<div class="w-foot">' + ring + "</div>" : "";
   return '<div class="perch" id="sill" aria-hidden="true"></div>' + fun +
     '<button class="bot" id="bot" type="button" title="This one lets you switch it off" aria-label="A small robot. Click it to switch it off or on."><span class="bot-says" id="bot-says" aria-hidden="true"></span><span id="bot-body"></span></button>' +
@@ -71,10 +71,10 @@ export function homePage(SITE, brain) {
     const home = HOME;
     html += '<p class="h-count">' + esc(many(brain.byDate.length, "note", "notes") + " in " + many(brain.top.length, "topic", "topics") + ", last updated " + niceDate(brain.byDate[0].date) + ".") + "</p>";
     const latest = brain.byDate.slice(0, LATEST).map(n => ({ href: n.href, date: n.date, title: n.title, line: n.summary, topic: n.topics && n.topics[0] ? n.topics[0].name : "" }));
-    html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.latestNotes || "Latest notes") + '</h2><a href="' + attr(home + "notes/") + '">' + esc(W.allNotes || "All notes") + "</a></div>" + sLog(latest) + "</section>";
+    html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.latestNotes || "What's new") + '</h2><a href="' + attr(home + "notes/") + '">' + esc(W.allNotes || "All notes") + "</a></div>" + sLog(latest) + "</section>";
     if (brain.top.length) html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.topicsHead || "Topics") + '</h2><a href="' + attr(home + "topics/") + '">' + esc(W.allTopics || "All topics") + "</a></div>" +
-      '<ul class="h-topics">' + brain.top.map(e => '<li><a href="' + attr(e.href) + '">' + esc(e.name) + '</a><span class="h-n">' + esc(many(e.notes.length, "note", "notes")) + "</span>" +
-        (e.topics && e.topics.length ? '<span class="h-sub">' + e.topics.map(t => esc(t.name)).join(", ") + "</span>" : "") + "</li>").join("") + "</ul></section>";
+      // each topic is a little folder, with how many notes are in it
+      '<ul class="g-folders">' + brain.top.map(e => '<li><a href="' + attr(e.href) + '"><i class="g-folder" aria-hidden="true"></i><span>' + esc(e.name) + '</span><small>' + esc(many(e.notes.length, "note", "notes")) + "</small></a></li>").join("") + "</ul></section>";
   }
   if (shown(SITE, "blog")) {
     const posts = of(SITE, "blog");

@@ -38,18 +38,22 @@ function withoutCode(text) {
   }).join("\n");
 }
 // a note as plain words, for search and for the line under a title
+// marks of emphasis (** __ * ~~ and ==highlight==) are taken out of the words, but never out of `code`,
+// so that nums[i] + nums[j] == target keeps its ==. A ==highlight== needs words right inside both pairs of =.
+const unmark = (s, sp) => s.replace(/\*\*|__|\*|~~/g, sp).replace(/==(?=[^\s=])(.+?)(?<=[^\s=])==/g, "$1");
+const unwrapCode = (s, f) => s.split(/(`[^`]*`)/g).map((part, i) => (i % 2 ? part.slice(1, -1) : f(part))).join("");
 export function plain(text) {
   // code blocks go; a word in `code` keeps its word. Table rules, captions, ::: boxes and $ around maths go too.
   let fence = false;
   const kept = String(text).replace(/\r\n?/g, "\n").split("\n").map(line => {
     if (/^\s*(```|~~~)/.test(line)) { fence = !fence; return ""; }
-    return fence ? "" : line.replace(/`([^`]*)`/g, "$1");
+    return fence ? "" : unwrapCode(line, part => unmark(part, " "));
   }).join("\n");
   return kept.replace(LINK(), (m, pic, to, part, words) => (pic ? "" : words || to))
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/^\s{0,3}>\s*\[!\w+\].*$/gm, "").replace(/^\s*\|?[\s:|-]*-{3,}[\s:|-]*$/gm, "").replace(/^\s*:::.*$/gm, "")
     .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.|:)\s+/gm, "").replace(/\$\$?([^$]+)\$\$?/g, "$1")
-    .replace(/\*\*|__|\*|~~|==|\|/g, " ").replace(/\s+/g, " ").trim();
+    .replace(/\|/g, " ").replace(/\s+/g, " ").trim();
 }
 // the line under a title in a list: the first paragraph of prose in a note, as plain words.
 // Headings, tables, code, pictures, quotes and boxed notes are passed over. Code and maths keep their words.
@@ -61,8 +65,9 @@ export function firstWords(text) {
     const t = b.trim();
     if (!t || /^(#{1,6}\s|\||:::|\$\$|>|!\[|-{3,}|\*{3,}|_{3,}|:\s|\[\^|<)/.test(t)) continue;
     const s = t.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(LINK(), (m, pic, to, part, words) => (pic ? "" : words || to))
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/`([^`]*)`/g, "$1").replace(/\$([^$\n]+)\$/g, (m, x) => tex(x))
-      .replace(/^\s*([-*+]|\d+\.)\s+/gm, "").replace(/\*\*|__|\*|~~|==/g, "").replace(/\s+/g, " ").trim();
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/^\s*([-*+]|\d+\.)\s+/gm, "")
+      .split("\n").map(line => unwrapCode(line, part => unmark(part.replace(/\$([^$\n]+)\$/g, (m, x) => tex(x)), ""))).join("\n")
+      .replace(/\s+/g, " ").trim();
     if (s) return s;
   }
   return "";

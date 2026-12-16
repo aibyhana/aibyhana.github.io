@@ -109,8 +109,8 @@
     "play": "Play here",
     "brain": "Second Brain",
     "garden": "Garden",
-    "flipDark": "Dark mode",
-    "flipLight": "Light mode",
+    "flipDark": "Turn the lights off",
+    "flipLight": "Turn the lights on",
     "write": "Settings",
     "skip": "Skip to the page",
     "copyright": "© {year} {name}.",
@@ -124,7 +124,7 @@
   },
   "look": {
     "paper": "#ffffff",
-    "font": "literata",
+    "font": "verdana",
     "flipped": true,
     "nav": true,
     "side": "photo",
@@ -138,7 +138,7 @@
   "inks": [
     {
       "name": "Ink",
-      "ink": "#1b2330",
+      "ink": "#000000",
       "stars": true
     }
   ],

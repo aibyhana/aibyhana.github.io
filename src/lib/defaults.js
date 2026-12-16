@@ -30,5 +30,7 @@ export const FONTS = {
   // Nunito is kept on the site itself (public/fonts, with its licence), so nothing is fetched from elsewhere for it
   nunito: { name: "Nunito, soft and rounded", css: "", stack: '"Nunito","Trebuchet MS",Verdana,sans-serif', size: "1", scale: "1.03" },
   // Literata, made for reading long texts on screens; kept on the site itself too
+  // Verdana, the font of the web in the 90s, made to be read on a screen; on a computer without it, Tahoma or DejaVu Sans
+  verdana: { name: "Verdana, like the web in the 90s", css: "", stack: 'Verdana,Geneva,Tahoma,"DejaVu Sans",sans-serif', size: "0.94", scale: "1" },
   literata: { name: "Literata, a serif made for reading on screens", css: "", stack: '"Literata","Iowan Old Style",Georgia,serif', size: "1", scale: "1.02" }
 };
