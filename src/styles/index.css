@@ -2,7 +2,7 @@
    tokens: colours, sizes and spaces. fonts: the fonts, kept on the site itself. base: the page and links. layout: the frame. sidebar: the column on the left.
    prose: the text of notes, posts and projects. components: what many pages share. pages: what one part of the site has alone.
    pixels: the little 90s pictures, drawn from pixel maps.
-   nineties: last, the look of the whole site: a homepage from 1999, with a starry sky, a purple frame, rainbows and Windows 95 buttons. */
+   plain: last, the look of the whole site: a plain HTML page from about 1996, with a handful of small pixel pictures. */
 @import "./tokens.css";
 @import "./fonts.css";
 @import "./base.css";
@@ -17,4 +17,4 @@
 @import "./pages/contact.css";
 @import "./pages/garden.css";
 @import "./pixels.css";
-@import "./nineties.css";
+@import "./plain.css";

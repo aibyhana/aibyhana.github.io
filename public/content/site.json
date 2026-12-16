@@ -124,7 +124,7 @@
   },
   "look": {
     "paper": "#ffffff",
-    "font": "verdana",
+    "font": "times",
     "flipped": true,
     "nav": true,
     "side": "photo",

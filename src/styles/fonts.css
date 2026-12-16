@@ -15,7 +15,3 @@
 @font-face{font-family:"IBM Plex Sans";src:url("/fonts/plex-sans-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"IBM Plex Sans";src:url("/fonts/plex-sans-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"IBM Plex Sans";src:url("/fonts/plex-sans-600-normal.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
-/* Comic Neue: the headings, drawn like Comic Sans; a computer with Comic Sans MS uses that. Under the SIL Open Font License. */
-@font-face{font-family:"Comic Neue";src:url("/fonts/comic-neue-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Comic Neue";src:url("/fonts/comic-neue-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Comic Neue";src:url("/fonts/comic-neue-700-normal.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}
