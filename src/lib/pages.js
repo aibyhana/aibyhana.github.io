@@ -6,7 +6,6 @@ import { PX, px } from "./pixel.js";
 import { md, setup } from "./markdown.js";
 import { link, imgSrc } from "./model.js";
 import { tagPills, HOME } from "./brain-core.js";
-import { galaxyFrame } from "./galaxy.js";
 
 const MAILTO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const nice = t => String(t || "").replace(/'/g, "’");
@@ -44,7 +43,9 @@ export function navHtml(SITE, section, sub) {
   const work = pages.filter(h => ["about", "cv"].indexOf(h.key) < 0).map(h => one(h.key, PATH[h.key], W[h.key])).join("");
   const her = pages.filter(h => ["about", "cv"].indexOf(h.key) >= 0).map(h => one(h.key, PATH[h.key], W[h.key], true)).join("") +
     (shown(SITE, "hello") && W.contact ? one("contact", PATH.contact, W.contact, true) : "");
-  return '<a class="s-name" href="/">' + esc(W.brand || SITE.name) + "</a><nav>" + work + (work && her ? '<i class="s-gap"></i>' : "") + her + "</nav>" + (sub || "");
+  // the row of pages under the name can be switched off in Settings, Appearance (look.nav)
+  const row = SITE.look.nav === false ? "" : "<nav>" + work + (work && her ? '<i class="s-gap"></i>' : "") + her + "</nav>";
+  return '<a class="s-name" href="/">' + esc(W.brand || SITE.name) + "</a>" + row + (sub || "");
 }
 export function footHtml(SITE, year, day, extra) {
   const W = SITE.words, x = extra || {};
@@ -67,10 +68,8 @@ export function footHtml(SITE, year, day, extra) {
 export function homePage(SITE, brain) {
   const W = SITE.words, LATEST = 5;
   const many = (k, one, more) => k + " " + (k === 1 ? one : more);
-  // on top, a spiral galaxy drawn in letters (scripts/galaxy.js turns it); here its first frame, so it shows without JavaScript.
-  // Her line from Settings, if she has one, stands under it; without one the heading is only there for screen readers.
-  let html = '<pre class="g-galaxy" id="galaxy" role="img" aria-label="' + attr(W.galaxy || "A spiral galaxy drawn in letters, slowly turning") + '">' + esc(galaxyFrame(0)) + "</pre>";
-  html += '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
+  // her line from Settings, if she has one, on top; without one the heading is only there for screen readers
+  let html = '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
   if (shown(SITE, "brain") && brain && brain.byDate.length) {
     const home = HOME;
     html += '<p class="h-count">' + esc(many(brain.byDate.length, "note", "notes") + " in " + many(brain.top.length, "topic", "topics") + ", last updated " + niceDate(brain.byDate[0].date) + ".") + "</p>";

@@ -126,7 +126,7 @@
     "paper": "#ffffff",
     "font": "gelasio",
     "flipped": true,
-    "nav": true,
+    "nav": false,
     "side": "photo",
     "feed": "tiles",
     "pop": "#53d5fd",
@@ -139,7 +139,7 @@
     {
       "name": "Ink",
       "ink": "#000000",
-      "stars": true
+      "stars": false
     }
   ],
   "home": [
