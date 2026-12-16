@@ -1,98 +1,82 @@
 /* ================= tokens: every colour, size and space on the site comes from here =================
-   The look is a homepage made by hand around 1999: a starry night sky to stand on, a frame on the left in deep purple,
-   and the page itself on a white panel with a double lavender edge. Everything is flat: no raised edges, no gradients.
-   Links are the web's own blue, purple once visited, red when you point at them.
-   Text is Verdana; headings are Comic Sans (Comic Neue where a computer has no Comic Sans); code is IBM Plex Mono.
-   The ink (--a), the paper (--b) and the highlighter (--pop) can be changed in Settings, Appearance.
-   "Dark mode" turns the lights off: the panel goes black, the text white, the links light blue. */
+   The look is a plain HTML page from about 1996: white paper, black Times, links in the web's own blue,
+   purple once visited, red while you click. No boxes, no colours of its own, nothing in the way of the words.
+   "Dark mode" turns the lights off: the page becomes a night sky with a few stars, the text white, the links light blue.
+   The ink (--a), the paper (--b) and the highlighter (--pop) can be changed in Settings, Appearance; so can the font. */
 :root{
   color-scheme:light;
   --ink:var(--a,#000000);
   --paper:var(--b,#ffffff);
-  --serif:var(--font,Verdana,Geneva,Tahoma,"DejaVu Sans",sans-serif);
+  --serif:var(--font,"Times New Roman",Times,"Liberation Serif",serif);
   --sans:var(--serif);
-  --comic:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive;
-  --mono:"IBM Plex Mono","Courier New",ui-monospace,monospace;
+  --mono:"Courier New",Courier,"Liberation Mono",monospace;
 
-  /* the night sky, and the frame on the left */
-  --sky:#000033;
-  --frame:#2a0a52;
-  --frame-ink:#ffffff;
-  --frame-dim:#e2d4ff;
-  --frame-link:#ffff66;
-  --frame-link-hover:#66ffff;
-  --frame-head:#7cff7c;
-  /* the double edge round the panel and the frame, and the flat buttons */
-  --edge:#b9a6e8;
-  --btn:#efe9ff;
-  --btn-ink:#1a0a33;
-  --btn-edge:#1a0a33;
-  --btn-now:#ffff66;
-
-  /* the page's own colours */
-  --surface:#eeeeee;
-  --surface-2:#dddddd;
-  --line:#c0c0c0;
-  --line-strong:#808080;
+  /* the page's own colours: greys only */
+  --surface:#f2f2f2;
+  --surface-2:#e6e6e6;
+  --line:#c8c8c8;
+  --line-strong:#888888;
   --accent:#0000ee;
-  --accent-tint:#ffff99;
-  --dim:#444444;
-  --faint:#555555;
-  --line-soft:#e4e4e4;
-  --wash:#f4f4f4;
-  --panel:#eeeeee;
-  --leaf:#ff00cc;
+  --accent-tint:#ffffcc;
+  --dim:#555555;
+  --faint:#666666;
+  --line-soft:#e6e6e6;
+  --wash:#f6f6f6;
+  --panel:#f2f2f2;
+  --leaf:#0000ee;
   --hl:var(--pop,#ffff00);
-  --hl-band:#ffff99;
+  --hl-band:#ffffcc;
   --hl-ink:#000000;
   --link:#0000ee;
-  --link-hover:#ff0000;
+  --link-hover:#ee0000;
   --link-seen:#551a8b;
   --link-now:#000000;
   --rule:var(--line);
-  --head:#000080;
-  --sub:#800080;
-  --side:var(--frame);
-  --side-edge:var(--edge);
-  --side-ink:var(--frame-ink);
-  --side-dim:var(--frame-dim);
-  --side-link:var(--frame-link);
-  --side-link-hover:var(--frame-link-hover);
-  --side-line:#5c3a8c;
+  --head:var(--ink);
+  --sub:var(--ink);
+  --side:transparent;
+  --side-edge:transparent;
+  --side-ink:var(--ink);
+  --side-dim:var(--dim);
+  --side-link:var(--link);
+  --side-link-hover:var(--link-hover);
+  --side-line:var(--line);
   --bad:#cc0000;
+  /* the night the page turns into when the lights go off */
+  --night:#000000;
 
-  /* boxed notes: each its own bright colour, with a dashed edge */
-  --note:#000080;      --note-bg:#e6f0ff;  --note-edge:#3366ff;
-  --tip:#006600;       --tip-bg:#e8ffe8;   --tip-edge:#00aa00;
-  --important:#660099; --important-bg:#f6e8ff; --important-edge:#9933cc;
-  --warning:#804000;   --warning-bg:#fff6cc; --warning-edge:#ff9900;
-  --caution:#990000;   --caution-bg:#ffe8e8; --caution-edge:#ff0000;
+  /* boxed notes: a pale wash of their own colour, the title in that colour */
+  --note:#000080;      --note-bg:#eef2ff;
+  --tip:#006600;       --tip-bg:#eefaee;
+  --important:#660099; --important-bg:#f6eefc;
+  --warning:#7a4b00;   --warning-bg:#fff7dc;
+  --caution:#990000;   --caution-bg:#ffeeee;
 
-  /* type */
-  --fs-xs:calc(11.5px * var(--fk,1));
-  --fs-sm:calc(13px * var(--fk,1));
-  --fs-base:calc(15px * var(--fk,1));
-  --fs-md:calc(15.5px * var(--fk,1));
-  --fs-lg:calc(22px * var(--fk,1));
-  --fs-xl:calc(30px * var(--fk,1));
-  --lh:1.7;
-  --lh-tight:1.25;
+  /* type: Times reads small, so it is set a little larger */
+  --fs-xs:calc(13px * var(--fk,1));
+  --fs-sm:calc(14px * var(--fk,1));
+  --fs-base:calc(18px * var(--fk,1));
+  --fs-md:calc(18px * var(--fk,1));
+  --fs-lg:calc(23px * var(--fk,1));
+  --fs-xl:calc(32px * var(--fk,1));
+  --lh:1.5;
+  --lh-tight:1.2;
 
   /* space */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
 
-  /* shape and widths: square corners, as in a table */
+  /* shape and widths: square corners, and a text as wide as a 640 by 480 screen */
   --r:0;
   --r-lg:0;
-  --panel-w:240px;
-  --text-w:760px;
+  --panel-w:236px;
+  --text-w:640px;
 
-  /* code: on a light grey slab, GitHub's light colours */
-  --c-bg:#f7f5fc; --c-bar:#efe9ff; --c-fg:#000000; --c-line:#808080; --c-com:#555555; --c-edge:#808080;
+  /* code: on a pale grey, GitHub's light colours */
+  --c-bg:#f4f4f4; --c-bar:#f4f4f4; --c-fg:#000000; --c-line:#888888; --c-com:#666666; --c-edge:#cccccc;
   --c-key:#cf222e; --c-fn:#8250df; --c-str:#0a3069; --c-num:#0550ae; --c-type:#953800;
 
   --foot:transparent;
-  --foot-dim:#e2d4ff;
+  --foot-dim:var(--dim);
 
   --pic-sky:#000033; --pic-top:#4a5a73; --pic-bottom:#263247;
   --icon-paper:#c0c0c0;
@@ -100,35 +84,34 @@
 }
 :root.neg{
   color-scheme:dark;
-  --ink:#f2f2f2;
+  --ink:#eeeeee;
   --paper:#000000;
-  --surface:#161616;
-  --surface-2:#262626;
-  --line:#555555;
+  --surface:#1a1a1a;
+  --surface-2:#2a2a2a;
+  --line:#444444;
   --line-strong:#888888;
-  --accent:#66ccff;
+  --accent:#99ccff;
   --accent-tint:#333300;
-  --dim:#cfcfcf;
-  --faint:#b5b5b5;
+  --dim:#b4b4b4;
+  --faint:#a6a6a6;
   --line-soft:#222222;
   --wash:#111111;
-  --panel:#161616;
-  --hl:#808000;
+  --panel:#1a1a1a;
+  --hl:#6b6000;
   --hl-band:#333300;
   --hl-ink:#ffffff;
-  --link:#66ccff;
-  --link-hover:#ff7777;
-  --link-seen:#d6a8ff;
+  --link:#99ccff;
+  --link-hover:#ff9090;
+  --link-seen:#d0a8ff;
   --link-now:#ffffff;
-  --head:#ffff66;
-  --sub:#c9b3ff;
+  --leaf:#99ccff;
   --bad:#ff8080;
-  --note:#9cc4ff;      --note-bg:#0b1630;  --note-edge:#3366ff;
-  --tip:#8cf08c;       --tip-bg:#0b2010;   --tip-edge:#00aa00;
-  --important:#e0b3ff; --important-bg:#1e0b2e; --important-edge:#9933cc;
-  --warning:#ffd466;   --warning-bg:#2a1f00; --warning-edge:#ff9900;
-  --caution:#ff9a9a;   --caution-bg:#2e0b0b; --caution-edge:#ff3333;
-  --c-bg:#111111; --c-bar:#2a2a2a; --c-fg:#f2f2f2; --c-line:#555555; --c-com:#9aa4ae; --c-edge:#555555;
+  --note:#a8c4ff;      --note-bg:#0c1426;
+  --tip:#8fe08f;       --tip-bg:#0c1f0c;
+  --important:#dcb3ff; --important-bg:#1c0c2a;
+  --warning:#ffd466;   --warning-bg:#261c00;
+  --caution:#ff9a9a;   --caution-bg:#2a0c0c;
+  --c-bg:#111111; --c-bar:#111111; --c-fg:#eeeeee; --c-line:#555555; --c-com:#9aa4ae; --c-edge:#333333;
   --c-key:#ff79c6; --c-fn:#50fa7b; --c-str:#f1fa8c; --c-num:#bd93f9; --c-type:#8be9fd;
 }
-@media (max-width:760px){ :root{--fs-base:calc(15.5px * var(--fk,1));--fs-xl:calc(25px * var(--fk,1))} }
+@media (max-width:760px){ :root{--fs-base:calc(17.5px * var(--fk,1));--fs-xl:calc(27px * var(--fk,1))} }
