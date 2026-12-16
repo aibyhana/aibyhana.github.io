@@ -32,6 +32,7 @@ export const FONTS = {
   // Literata, made for reading long texts on screens; kept on the site itself too
   // Verdana, the font of the web in the 90s, made to be read on a screen; on a computer without it, Tahoma or DejaVu Sans
   verdana: { name: "Verdana, like the web in the 90s", css: "", stack: 'Verdana,Geneva,Tahoma,"DejaVu Sans",sans-serif', size: "0.94", scale: "1" },
+  gelasio: { name: "Gelasio, Georgia's twin, made for screens", css: "", stack: '"Gelasio",Georgia,"Times New Roman",serif', size: "1", scale: "0.95" },
   times: { name: "Times, as a plain HTML page shows it", css: "", stack: '"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif', size: "1", scale: "1" },
   literata: { name: "Literata, a serif made for reading on screens", css: "", stack: '"Literata","Iowan Old Style",Georgia,serif', size: "1", scale: "1.02" }
 };
