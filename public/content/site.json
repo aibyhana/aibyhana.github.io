@@ -5,13 +5,15 @@
   "what": "Learning something new everyday",
   "name": "Hana's Notes",
   "intro": [
-    "Purus dolor minim qui curabitur risus curabitur aliquip viverra pariatur reprehenderit non. Consequat morbi cursus semper lacus id irure eu magna cupidatat placerat lacus.",
-    "Posuere morbi qui ultrices nisi eget diam vestibulum aute orci nisi. Laboris eget posuere non consequat feugiat elit incididunt deserunt placerat fugiat mollit.",
-    "Quis vestibulum reprehenderit vulputate scelerisque cupidatat consequat quis. Primis dolore leo culpa faucibus laboris deserunt eiusmod faucibus eu esse proident magna blandit. Ultrices primis pariatur risus."
+    "I’m an AI Engineer based in Munich/Erlangen with an M.Sc. in Data Science (ML/AI).",
+    "## Currently Currently, I build domain-adapted LLM, RAG, and guardrail systems on AWS for industrial clients. Previously, I worked on explainable AI and large-scale AWS data pipelines at BMW Group, failure-mode diagnostics for clinical computer vision at University Hospital Erlangen, and applied ML at Fraunhofer and Siemens Healthineers. Outside of industry, I review for NeurIPS (Ethics), red-team LLM safety judges, and volunteer for community events like Zurich AI Safety Day.",
+    "## Why this site exists AI coding agents are an extraordinary multiplier, but outsourcing too much thinking quietly erodes technical taste and ownership. I keep this digital garden to think in public, stay sharp on first-principles systems and ML engineering without autopilot, and document where real-world AI safety controls hold up or break.",
+    "## Interests My interests sit at the intersection of production LLM systems and technical AI safety, adversarial evaluation, and control bridging how frontier models behave in research with how they actually fail in real-world deployments.",
+    "## Outside Work Away from a terminal, you’ll usually find me reading, painting, gardening, making ceramic mugs, or tinkering with custom keyboards."
   ],
   "blueLine": {
     "name": "Blue",
-    "plain": "Lorem ipsum dolor.",
+    "plain": "A photo of me",
     "same": "Lorem ipsum dolor.",
     "other": "Lorem ipsum dolor."
   },
@@ -32,7 +34,7 @@
     "on": "ipsum"
   },
   "clock": {
-    "place": "Lorem",
+    "place": "Erlangen",
     "zone": "UTC",
     "line": "It's {time} in {place}.",
     "asleep": "",
@@ -107,35 +109,37 @@
     "play": "Play here",
     "brain": "Second Brain",
     "garden": "Garden",
-    "flip": "Switch",
+    "flipDark": "Turn the lights off",
+    "flipLight": "Turn the lights on",
     "write": "Settings",
     "skip": "Skip to the page",
     "copyright": "© {year} {name}.",
+    "lastUpdated": "Last updated {date}.",
     "portrait": "A pixel portrait of {name}",
     "photo": "A photo of {name}",
+    "flip": "Switch",
     "kindBook": "",
     "kindPaper": "",
-    "readPaper": "",
-    "flipDark": "Turn the lights off",
-    "flipLight": "Turn the lights on"
+    "readPaper": ""
   },
   "look": {
     "paper": "#ffffff",
     "font": "verdana",
-    "flipped": false,
+    "flipped": true,
     "nav": true,
-    "side": "none",
+    "side": "photo",
     "feed": "tiles",
-    "pop": "#ffff00",
+    "pop": "#53d5fd",
     "robot": false,
     "plants": false,
     "inkPicker": true,
-    "photoAs": "dots"
+    "photoAs": "plain"
   },
   "inks": [
     {
       "name": "Ink",
-      "ink": "#000000"
+      "ink": "#000000",
+      "stars": true
     }
   ],
   "home": [
@@ -157,7 +161,7 @@
     {
       "key": "garden",
       "col": "right",
-      "show": false
+      "show": true
     },
     {
       "key": "bookmarks",
@@ -187,7 +191,7 @@
     {
       "key": "hello",
       "col": "right",
-      "show": true
+      "show": false
     }
   ],
   "keepOut": {
@@ -196,10 +200,10 @@
     "google": true,
     "bing": true
   },
-  "photo": "content/img/photo.jpg",
+  "photo": "content/img/me-mxoyb2tg.jpg",
   "photoSize": [
-    600,
-    750
+    757,
+    900
   ],
   "topics": [
     "Lorem",
