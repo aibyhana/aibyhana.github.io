@@ -33,7 +33,7 @@ const commas = list => list.map(n => '<a href="' + attr(n.href) + '">' + esc(n.t
 // What stands in the column of links while you are in the second brain: a search box, its pages, and every topic with its notes.
 // A topic is folded until you are in it: on its page, or on one of its notes.
 function sub(B, at) {
-  const link = (key, href, label, count) => '<li><a href="' + href + '"' + (at.page === key ? ' class="on" aria-current="page"' : "") + ">" + esc(label) + (count != null ? "<span>" + count + "</span>" : "") + "</a></li>";
+  const link = (key, href, label, count) => '<li data-k="' + key + '"><a href="' + href + '"' + (at.page === key ? ' class="on" aria-current="page"' : "") + ">" + esc(label) + (count != null ? "<span>" + count + "</span>" : "") + "</a></li>";
   // a topic folds open to its notes; a category folds open to its topics (and any notes tagged with the category alone)
   const list = ns => "<ul>" + ns.map(n => '<li><a href="' + attr(n.href) + '"' + (n.id === at.note ? ' class="on" aria-current="page"' : "") + ">" + esc(n.title) + "</a></li>").join("") + "</ul>";
   const fold = (name, count, inner, cls) => "<details" + (cls ? ' class="' + cls + '"' : "") + "><summary>" + esc(name) + "<span>" + count + "</span></summary>" + inner + "</details>";
@@ -47,7 +47,7 @@ function sub(B, at) {
     '<div class="sb-found" id="sb-found" hidden></div>' +
     '<div class="sb-links" id="sb-links"><ul>' +
     link("home", HOME, "Overview") + link("notes", HOME + "notes/", "All notes", B.notes.length) + link("topics", HOME + "topics/", "Topics", B.topics.length) +
-    link("graph", HOME + "graph/", "Graph") + link("about", HOME + "about/", "About") + link("garden", "/garden/", "Garden") + "</ul>" +
+    link("about", HOME + "about/", "About") + link("garden", "/garden/", "Garden") + "</ul>" +
     groups.join("") +
     "</div></div>";
 }

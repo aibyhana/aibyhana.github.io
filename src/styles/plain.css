@@ -62,11 +62,11 @@ a:hover,a:active{color:var(--link-hover)}
 /* the four ways in, each with its pixel picture */
 .sb-links > ul > li > a{justify-content:flex-start}
 .sb-links > ul > li > a::before{content:"";flex:none;width:15px;height:15px;margin-right:2px;background:var(--px-star) center/contain no-repeat;image-rendering:pixelated}
-.sb-links > ul > li:nth-child(1) > a::before{background-image:var(--px-house)}
-.sb-links > ul > li:nth-child(2) > a::before{background-image:var(--px-page)}
-.sb-links > ul > li:nth-child(3) > a::before{background-image:var(--px-globe)}
-.sb-links > ul > li:nth-child(4) > a::before{background-image:var(--px-smiley)}
-.sb-links > ul > li:nth-child(6) > a::before{background-image:var(--px-flower)}
+.sb-links > ul > li[data-k="home"] > a::before{background-image:var(--px-house)}
+.sb-links > ul > li[data-k="notes"] > a::before{background-image:var(--px-page)}
+.sb-links > ul > li[data-k="topics"] > a::before{background-image:var(--px-globe)}
+.sb-links > ul > li[data-k="about"] > a::before{background-image:var(--px-star)}
+.sb-links > ul > li[data-k="garden"] > a::before{background-image:var(--px-flower)}
 .sb-links > ul > li > a span{margin-left:auto}
 .sb-links a span,.sb-links summary span{font:400 13px/1 var(--serif);color:var(--dim)}
 .sb-links a span::before,.sb-links summary span::before{content:"("}

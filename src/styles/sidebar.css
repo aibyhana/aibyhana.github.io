@@ -42,7 +42,7 @@
 .sb-links a.on:hover{text-decoration:none}
 .sb-links a span,.sb-links summary span{font:11px/1 var(--mono);color:var(--side-dim)}
 .sb-links a.on span{color:inherit}
-.sb-links > ul > li:nth-child(3){display:none}
+.sb-links > ul > li[data-k="topics"]{display:none}
 .sb-links > ul::after{content:"Topics";display:block;margin:var(--sp-4) 0 var(--sp-1);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--side-dim)}
 .sb-links details{margin-top:2px}
 .sb-links summary{display:flex;align-items:baseline;gap:7px;padding:4px 0;color:var(--side-ink);cursor:pointer;list-style:none}
