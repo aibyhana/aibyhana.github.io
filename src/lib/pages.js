@@ -6,6 +6,7 @@ import { PX, px } from "./pixel.js";
 import { md, setup } from "./markdown.js";
 import { link, imgSrc } from "./model.js";
 import { tagPills, HOME } from "./brain-core.js";
+import { galaxyFrame } from "./galaxy.js";
 
 const MAILTO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const nice = t => String(t || "").replace(/'/g, "’");
@@ -66,7 +67,10 @@ export function footHtml(SITE, year, day, extra) {
 export function homePage(SITE, brain) {
   const W = SITE.words, LATEST = 5;
   const many = (k, one, more) => k + " " + (k === 1 ? one : more);
-  let html = '<h1 class="h-what" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
+  // on top, a spiral galaxy drawn in letters (scripts/galaxy.js turns it); here its first frame, so it shows without JavaScript.
+  // Her line from Settings, if she has one, stands under it; without one the heading is only there for screen readers.
+  let html = '<pre class="g-galaxy" id="galaxy" role="img" aria-label="' + attr(W.galaxy || "A spiral galaxy drawn in letters, slowly turning") + '">' + esc(galaxyFrame(0)) + "</pre>";
+  html += '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
   if (shown(SITE, "brain") && brain && brain.byDate.length) {
     const home = HOME;
     html += '<p class="h-count">' + esc(many(brain.byDate.length, "note", "notes") + " in " + many(brain.top.length, "topic", "topics") + ", last updated " + niceDate(brain.byDate[0].date) + ".") + "</p>";

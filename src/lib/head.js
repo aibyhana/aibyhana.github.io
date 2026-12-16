@@ -20,7 +20,7 @@ export function aiTags(SITE) {
 
 // the description, the icon, the feed, the fonts, the look
 export function headHtml(SITE, page, FONTS) {
-  const f = FONTS[SITE.look.font] || FONTS.karla, about = page.description || (SITE.name + ". " + (SITE.what || ""));
+  const f = FONTS[SITE.look.font] || FONTS.karla, about = page.description || (SITE.name + (SITE.what ? ". " + SITE.what : ""));
   return '<meta name="description" content="' + attr(about) + '">' + (page.desk ? '<meta name="robots" content="noindex">' : "") + aiTags(SITE) + ICON +
     '<link rel="alternate" type="application/rss+xml" title="' + attr(SITE.name) + '" href="/feed.xml">' +
     (f.css ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
