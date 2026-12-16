@@ -9,7 +9,7 @@
   --paper:var(--b,#ffffff);
   --serif:var(--font,"Times New Roman",Times,"Liberation Serif",serif);
   --sans:var(--serif);
-  --mono:"Courier New",Courier,"Liberation Mono",monospace;
+  --mono:"JetBrains Mono",ui-monospace,"Courier New",monospace;
 
   /* the page's own colours: greys only */
   --surface:#f2f2f2;
@@ -71,9 +71,9 @@
   --panel-w:236px;
   --text-w:640px;
 
-  /* code: on a pale grey, GitHub's light colours */
-  --c-bg:#f4f4f4; --c-bar:#f4f4f4; --c-fg:#000000; --c-line:#888888; --c-com:#666666; --c-edge:#cccccc;
-  --c-key:#cf222e; --c-fn:#8250df; --c-str:#0a3069; --c-num:#0550ae; --c-type:#953800;
+  /* code: Catppuccin Latte, soft pastels on a pale grey-blue (its yellow, green and peach a touch darker, to read on light) */
+  --c-bg:#eff1f5; --c-bar:#e6e9ef; --c-fg:#4c4f69; --c-line:#bcc0cc; --c-com:#7c7f93; --c-edge:#ccd0da;
+  --c-key:#8839ef; --c-fn:#1e66f5; --c-str:#348a23; --c-num:#e05a07; --c-type:#b7740f;
 
   --foot:transparent;
   --foot-dim:var(--dim);
@@ -111,7 +111,8 @@
   --important:#dcb3ff; --important-bg:#1c0c2a;
   --warning:#ffd466;   --warning-bg:#261c00;
   --caution:#ff9a9a;   --caution-bg:#2a0c0c;
-  --c-bg:#111111; --c-bar:#111111; --c-fg:#eeeeee; --c-line:#555555; --c-com:#9aa4ae; --c-edge:#333333;
-  --c-key:#ff79c6; --c-fn:#50fa7b; --c-str:#f1fa8c; --c-num:#bd93f9; --c-type:#8be9fd;
+  /* code with the lights off: Catppuccin Mocha */
+  --c-bg:#1e1e2e; --c-bar:#181825; --c-fg:#cdd6f4; --c-line:#45475a; --c-com:#9399b2; --c-edge:#313244;
+  --c-key:#cba6f7; --c-fn:#89b4fa; --c-str:#a6e3a1; --c-num:#fab387; --c-type:#f9e2af;
 }
 @media (max-width:760px){ :root{--fs-base:calc(17.5px * var(--fk,1));--fs-xl:calc(27px * var(--fk,1))} }

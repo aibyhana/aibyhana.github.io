@@ -20,11 +20,11 @@ a:hover,a:active{color:var(--link-hover)}
 .z-bit{background:var(--link)}
 
 /* ---------- buttons: small grey ones, as a browser draws them ---------- */
-.s-size button,.s-copy,#z-foot button[data-zdo="flip"],.z-btn,.s-form button{
+.s-size button,#z-foot button[data-zdo="flip"],.z-btn,.s-form button{
   display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:1px 8px 2px;border:1px solid var(--line-strong);border-radius:2px;
   background:var(--surface);box-shadow:none;color:var(--ink);font:400 var(--fs-sm)/1.35 var(--serif);text-decoration:none;cursor:pointer;translate:none}
-:is(.s-size button,.s-copy,#z-foot button[data-zdo="flip"],.z-btn,.s-form button):hover{background:var(--surface-2);color:var(--ink)}
-:is(.s-size button,.s-copy,#z-foot button[data-zdo="flip"],.z-btn,.s-form button):active{translate:none}
+:is(.s-size button,#z-foot button[data-zdo="flip"],.z-btn,.s-form button):hover{background:var(--surface-2);color:var(--ink)}
+:is(.s-size button,#z-foot button[data-zdo="flip"],.z-btn,.s-form button):active{translate:none}
 
 /* ---------- the column on the left: the name, the pages in brackets, the search, the links ---------- */
 #z-top{background:none;color:var(--ink);font-family:var(--serif)}
@@ -190,14 +190,19 @@ a:hover,a:active{color:var(--link-hover)}
 /* a break in a text: three little pixel stars */
 .s-body hr,.reader .body hr{width:auto;height:16px;margin:1.8em 0;border:0;-webkit-mask:none;mask:none;image-rendering:pixelated;
   background:var(--px-star) calc(50% - 26px) 50%/14px 14px no-repeat,var(--px-star) 50% 50%/14px 14px no-repeat,var(--px-star) calc(50% + 26px) 50%/14px 14px no-repeat}
-/* code inside a sentence: only the typewriter letters */
-.s-body code,.reader .body code,.s-notes code{padding:0;border:0;border-radius:0;background:none;font:400 .92em/1.4 var(--mono)}
+/* code inside a sentence: only the code letters */
+.s-body code,.reader .body code,.s-notes code{padding:0;border:0;border-radius:0;background:none;font:400 .86em/1.4 var(--mono)}
+/* code reads exactly as typed: no joined signs (-> stays two letters). Marked important because every "font:" rule resets these */
+code,pre,kbd,samp{font-variant-ligatures:none !important;font-feature-settings:"liga" 0,"calt" 0 !important}
 .s-body pre code,.reader .body pre code,.s-code code{padding:0;border:0;background:none;font:inherit}
-/* a block of code: on pale grey; its file's name and the Copy button sit just above it */
-.s-code{margin:0 0 1.3em;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
-.s-code figcaption{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:0;padding:0 0 4px;border:0;background:none;color:var(--dim);font:400 var(--fs-sm)/1.3 var(--mono)}
-.s-code figcaption .s-copy{padding:0 7px 1px;font-size:13px}
-.s-code pre{margin:0;padding:12px 14px;border:0;background:var(--c-bg);color:var(--c-fg);font:400 14.5px/1.5 var(--mono)}
+/* a block of code: a box with a thin edge and round corners, the file's name and a Copy button on a strip across its top.
+   Catppuccin colours (Latte with the lights on, Mocha with them off), JetBrains Mono, keywords in bold */
+.s-code{margin:0 0 1.3em;padding:0;border:1px solid var(--c-edge);border-radius:6px;background:var(--c-bg);box-shadow:none;overflow:hidden}
+.s-code figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:0;padding:5px 8px 5px 14px;border:0;border-bottom:1px solid var(--c-edge);background:var(--c-bar);color:var(--c-com);font:400 12px/1.3 var(--mono)}
+.s-copy{flex:none;padding:2px 8px 3px;border:1px solid var(--c-line);border-radius:4px;background:none;box-shadow:none;color:var(--c-com);font:400 11.5px/1.3 var(--mono);cursor:pointer;translate:none}
+.s-copy:hover,.s-copy:focus-visible{background:var(--c-line);color:var(--c-fg)}
+.s-code pre{margin:0;padding:12px 14px 14px;border:0;background:none;color:var(--c-fg);font:400 13.5px/1.6 var(--mono)}
+.s-code .k{font-weight:700}
 /* a table: thin black lines, as in plain HTML */
 .s-table{margin:0 0 1.3em}
 .s-table table{border-collapse:collapse;border:1px solid var(--line-strong);background:none;font:400 calc(16px * var(--rs,1))/1.45 var(--serif)}
