@@ -71,8 +71,13 @@ function pathsOf(rows) {
     '<path class="p-' + ch + '" d="' + pathOf(rows.map(r => r.replace(new RegExp("[^" + ch + "]", "g"), ".").replace(new RegExp(ch, "g"), "#"))) + '"/>').join("");
 }
 export function pxc(name, size, vars) {
-  const rows = PXC[name], w = rows[0].length, h = rows.length, two = PXC[name + "_b"];
-  const style = (vars || "") + (two ? "--t:" + (TEMPO_C[name] || 1.6) + "s;--d:-" + (Math.random() * 3).toFixed(2) + "s" : "");
+  const two = PXC[name + "_b"];
+  return pxcRows(PXC[name], two, size, (vars || "") + (two ? "--t:" + (TEMPO_C[name] || 1.6) + "s;--d:-" + (Math.random() * 3).toFixed(2) + "s" : ""));
+}
+// any coloured picture from its rows (and a second frame, if it moves); used for pictures put together on the fly,
+// like the mage on the profile, whose gear depends on the level
+export function pxcRows(rows, two, size, style) {
+  const w = rows[0].length, h = rows.length;
   return '<svg class="px pxc' + (two ? " ani" : "") + '" viewBox="0 0 ' + w + " " + h + '" width="' + w * size + '" height="' + h * size + '" aria-hidden="true"' + (style ? ' style="' + style + '"' : "") + ">" +
     (two ? '<g class="f1">' + pathsOf(rows) + '</g><g class="f2">' + pathsOf(two) + "</g>" : pathsOf(rows)) + "</svg>";
 }

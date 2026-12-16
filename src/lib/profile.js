@@ -3,6 +3,26 @@
 // and the latest notes as a quest log. Everything is worked out from the notes when the site is built, so it keeps
 // itself up to date. The pictures of the badges are in styles/pixels.css; the look is in styles/pages/profile.css.
 import { esc, attr, niceDate } from "./html.js";
+import { pxcRows } from "./pixel.js";
+
+// the character: a little mage in a hooded robe, its face in shadow with two glowing eyes. Its gear grows with the level:
+// a star wand at level 3, a red cape at 5, a gold crown at 8. Letters are colours, named in styles/pages/profile.css.
+export const GEAR = [[1, "Hooded robe with gold trim"], [3, "Star wand"], [5, "Red cape"], [8, "Gold crown"]];
+function mage(level, size) {
+  const g = ["......RRRR", ".....RRRRRR", "....RRRRRRRR", "...RRDDDDDDRR", "...RDDEDDEDDR", "...RDDDDDDDDR", "...RRDDDDDDRR",
+    "..RRRRTTTTRRRR", ".RRRRRRTTRRRRRR", ".RrRRRRTTRRRRrR", ".RrRRRRTTRRRRrR", "..rRRRRTTRRRRr", "..rRRRRTTRRRRr", "..rRRRRTTRRRRr",
+    "..RRRRRTTRRRRR", "..RRRRRRRRRRRR", "..TTTTTTTTTTTT", "....bbb..bbb"].map(r => r.padEnd(18, ".").split(""));
+  const put = (y, x, c, over) => { if (g[y] && (over || g[y][x] === ".")) g[y][x] = c; };
+  if (level >= 5) for (let y = 7; y <= 16; y++) { put(y, 1, "C"); put(y, 14, "C"); if (y >= 10) { put(y, 0, "c"); put(y, 15, "c"); } }
+  if (level >= 3) {
+    for (let y = 3; y <= 17; y++) put(y, 16, "W");
+    put(0, 16, "Y"); put(1, 15, "Y"); put(1, 16, "Y"); put(1, 17, "Y"); put(2, 16, "Y"); put(0, 14, "s"); put(3, 17, "s");
+    put(9, 15, "R", true);                                   // the sleeve that holds the wand
+  }
+  if (level >= 8) { [6, 9].forEach(x => put(0, x, "Q", true)); for (let x = 5; x <= 10; x++) put(1, x, "Q", true); }
+  const rows = g.map(r => r.join(""));
+  return pxcRows(rows, rows.map(r => r.replace(/E/g, "D")), size || 6, "");   // the second frame: a blink
+}
 
 // what a note is worth: 20 XP for writing it, 1 for every 25 words of prose (at most 40), 10 for every solution
 // (a block of code), and 15 more once it has settled. The same rule is written out at the foot of the page.
@@ -74,12 +94,33 @@ export function profilePage(SITE, B, today) {
   }
 
   const quests = B.byDate.slice(0, 6);
+
+  // health and mana, as in Habitica. Health is full while she writes: it loses 10 for every day without a note after
+  // the first. Mana is 10 for every note of the last seven days. Both go up to 50.
+  const last = B.byDate.find(n => n.date), since = last ? Math.round((Date.parse(now) - Date.parse(last.date)) / DAY) : 99;
+  const hp = Math.max(0, Math.min(50, 50 - 10 * Math.max(0, since - 1)));
+  const mp = Math.min(50, 10 * notes.filter(n => n.date && Date.parse(n.date) > Date.parse(now) - 7 * DAY).length);
+  // the attributes, each counted from one thing
+  const ATTR = [["Strength", solutions, "a point for every solution"], ["Intelligence", Math.floor(words / 100), "a point for every 100 words of prose"],
+    ["Constitution", longest, "the most days written in a row"], ["Perception", leafTopics.length, "a point for every topic explored"]];
+  const who = (String(SITE.name || "").match(/^(.+?)[’']s\b/) || [])[1] || "You";
+  const row = (label, part, whole, cls, says) => '<div class="pf-row"><span class="pf-k">' + label + "</span>" + bar(part, whole, cls, says) + '<span class="pf-v">' + num(part) + " / " + num(whole) + "</span></div>";
+
   const h = '<section id="z-list" class="pf">' +
     '<h1 tabindex="-1">Profile</h1>' +
-    '<p class="pf-title">' + esc(title) + "</p>" +
-    '<div class="pf-level"><p class="pf-lv"><span>Level</span> <b>' + level + "</b></p>" +
-    bar(xp - from, to - from, "xp", (xp - from) + " of " + (to - from) + " XP to the next level") +
-    '<p class="pf-xp">' + num(xp) + " XP. " + num(to - xp) + " more to level " + (level + 1) + ".</p></div>" +
+    // the character card: the mage, its name, title and level, and its three bars
+    '<div class="pf-card"><div class="pf-av" role="img" aria-label="' + attr("Your character: a mage in a purple hooded robe" + (level >= 3 ? ", holding a star wand" : "") + (level >= 5 ? ", in a red cape" : "") + (level >= 8 ? ", with a gold crown" : "")) + '">' + mage(level) + "</div>" +
+    '<div class="pf-who"><p class="pf-name">' + esc(who) + '</p><p class="pf-title">' + esc(title) + '</p><p class="pf-lvl">Level <b>' + level + "</b> mage</p>" +
+    row("HP", hp, 50, "hp", "Health " + hp + " of 50") + row("MP", mp, 50, "mp", "Mana " + mp + " of 50") +
+    row("XP", xp - from, to - from, "xp", (xp - from) + " of " + (to - from) + " XP to the next level") +
+    '<p class="pf-xp">' + num(xp) + " XP in all. " + num(to - xp) + " more to level " + (level + 1) + ".</p></div></div>" +
+
+    '<section class="s-sec"><div class="s-head"><h2>Attributes</h2></div><table class="pf-sheet pf-attr"><tbody>' +
+    ATTR.map(a => '<tr><th scope="row">' + esc(a[0]) + "</th><td>" + num(a[1]) + "</td><td>" + esc(a[2]) + "</td></tr>").join("") + "</tbody></table></section>" +
+
+    // the gear: the mage as it looks at each level that brings something new; the ones still to come are grey
+    '<section class="s-sec"><div class="s-head"><h2>Gear</h2></div><ul class="pf-gear">' +
+    GEAR.map(g => '<li class="' + (level >= g[0] ? "won" : "locked") + '"><span class="pf-av pf-mini" aria-hidden="true">' + mage(g[0], 3) + "</span><b>" + esc(g[1]) + "</b><small>" + (level >= g[0] ? "From level " + g[0] : "At level " + g[0]) + "</small></li>").join("") + "</ul></section>" +
 
     '<section class="s-sec"><div class="s-head"><h2>Character sheet</h2></div><table class="pf-sheet"><tbody>' +
     stats.map(s => "<tr><th scope=\"row\">" + esc(s[0]) + "</th><td>" + esc(s[1]) + "</td></tr>").join("") + "</tbody></table></section>" +
@@ -96,8 +137,10 @@ export function profilePage(SITE, B, today) {
     '<section class="s-sec"><div class="s-head"><h2>Quest log</h2></div><ul class="pf-quests">' +
     quests.map(n => '<li><a href="' + attr(n.href) + '">' + esc(n.title) + '</a><span class="pf-plus">+' + xpOf(n) + " XP</span><time>" + esc(niceDate(n.date)) + "</time></li>").join("") + "</ul></section>" +
 
-    '<section class="s-sec"><div class="s-head"><h2>How XP works</h2></div><p class="pf-rule">Every note earns 20 XP, 1 more for every 25 words of prose (up to 40), 10 for every solution in it, and 15 once it has settled. ' +
-    "Level 2 starts at 100 XP, level 3 at 300, level 4 at 600, and each level after asks 100 more than the one before. Everything here is counted from the notes, as of " + esc(niceDate(now)) + ".</p></section>" +
+    '<section class="s-sec"><div class="s-head"><h2>How it works</h2></div><p class="pf-rule">Every note earns 20 XP, 1 more for every 25 words of prose (up to 40), 10 for every solution in it, and 15 once it has settled. ' +
+    "Level 2 starts at 100 XP, level 3 at 300, level 4 at 600, and each level after asks 100 more than the one before. " +
+    "Health is full while I keep writing, and loses 10 for every day without a note after the first. Mana is 10 for every note of the last seven days. " +
+    "Everything here is counted from the notes, as of " + esc(niceDate(now)) + ".</p></section>" +
     "</section>";
   return { path: "/profile/", title: "Profile", section: "profile", description: "My second brain as a game: level, XP, skills and achievements, counted from the notes.", html: h };
 }
