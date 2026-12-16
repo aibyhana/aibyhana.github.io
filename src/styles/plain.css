@@ -66,6 +66,7 @@ a:hover,a:active{color:var(--link-hover)}
 .sb-links > ul > li[data-k="notes"] > a::before{background-image:var(--px-page)}
 .sb-links > ul > li[data-k="topics"] > a::before{background-image:var(--px-globe)}
 .sb-links > ul > li[data-k="about"] > a::before{background-image:var(--px-star)}
+.sb-links > ul > li[data-k="profile"] > a::before{background-image:var(--px-trophy)}
 .sb-links > ul > li > a span{margin-left:auto}
 .sb-links a span,.sb-links summary span{font:400 13px/1 var(--serif);color:var(--dim)}
 .sb-links a span::before,.sb-links summary span::before{content:"("}
