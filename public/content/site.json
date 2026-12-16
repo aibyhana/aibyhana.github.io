@@ -151,7 +151,7 @@
     {
       "key": "research",
       "col": "left",
-      "show": true
+      "show": false
     },
     {
       "key": "blog",
@@ -161,7 +161,7 @@
     {
       "key": "garden",
       "col": "right",
-      "show": true
+      "show": false
     },
     {
       "key": "bookmarks",
