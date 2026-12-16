@@ -98,6 +98,16 @@ a:hover,a:active{color:var(--link-hover)}
 .s-head a::before{content:"["} .s-head a::after{content:"]"}
 
 /* ---------- the home page ---------- */
+/* on top, a spiral galaxy drawn in letters, turning slowly (scripts/galaxy.js). The letters are coloured from a warm core
+   out to cool arms: a gradient painted through the text. It is 72 letters wide and shrinks to fit a phone. */
+:root{--g-core:#b34700;--g-mid:#8a2d6b;--g-arm:#2b2d9e;--g-sky:#5c6385}
+:root.neg{--g-core:#fff4c2;--g-mid:#ffc98a;--g-arm:#b9a8ff;--g-sky:#8fb8ff}
+.g-galaxy{--gfs:min(14px,calc((100vw - 48px) / 43.2));width:calc(72 * 0.6em);max-width:100%;margin:0 0 20px;padding:0;overflow:hidden;white-space:pre;
+  font:400 var(--gfs)/1 var(--mono);letter-spacing:0;border:0;
+  background:radial-gradient(ellipse at 50% 50%,var(--g-core) 0%,var(--g-core) 4%,var(--g-mid) 14%,var(--g-arm) 38%,var(--g-sky) 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-user-select:none;user-select:none}
+/* a heading only screen readers hear */
+.vh{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 #z-home > .h-what{display:block;max-width:none;margin:0 0 4px;padding:0;background:none;font:700 var(--fs-xl)/1.15 var(--serif);letter-spacing:0;color:var(--head);text-wrap:balance}
 #z-home > .h-what::before,#z-home > .h-what::after{content:none}
 .h-count{margin:0;font:400 var(--fs-sm)/1.5 var(--serif);color:var(--dim)}
