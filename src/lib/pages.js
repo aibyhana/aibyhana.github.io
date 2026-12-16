@@ -44,7 +44,9 @@ export function navHtml(SITE, section, sub) {
   const work = pages.filter(h => ["about", "cv"].indexOf(h.key) < 0).map(h => one(h.key, PATH[h.key], W[h.key])).join("");
   const her = pages.filter(h => ["about", "cv"].indexOf(h.key) >= 0).map(h => one(h.key, PATH[h.key], W[h.key], true)).join("") +
     (shown(SITE, "hello") && W.contact ? one("contact", PATH.contact, W.contact, true) : "");
-  return '<a class="s-name" href="/">' + esc(W.brand || SITE.name) + "</a><nav>" + work + (work && her ? '<i class="s-gap"></i>' : "") + her + "</nav>" + (sub || "");
+  // the row of pages under the name can be switched off in Settings, Appearance (look.nav)
+  const row = SITE.look.nav === false ? "" : "<nav>" + work + (work && her ? '<i class="s-gap"></i>' : "") + her + "</nav>";
+  return '<a class="s-name" href="/">' + esc(W.brand || SITE.name) + "</a>" + row + (sub || "");
 }
 export function footHtml(SITE, year, day, extra) {
   const W = SITE.words, x = extra || {};

@@ -587,7 +587,7 @@ export function install(B) {
           T("flipped", "Start as a dark page, with ink and paper flipped", { type: "check" }),
           H("Your photo"), T("side", "On the About me page, beside your description", { type: "select", options: [["photo", "Your photo"], ["none", "Nothing. The description runs across the page."]] }),
           T("photoAs", "How the photo is shown", { type: "select", options: [["dots", "As dots, in the colour of the page"], ["plain", "As it is, in its own colours"]] }),
-          H("Small things"), T("inkPicker", "The colour list and the Flip button in the footer", { type: "check" }), T("robot", "The robot that walks on the line above the footer", { type: "check" })] })] } }
+          H("Small things"), T("nav", "The row of pages under your name, in [brackets]", { type: "check" }), T("inkPicker", "The colour list and the Flip button in the footer", { type: "check" }), T("robot", "The robot that walks on the line above the footer", { type: "check" })] })] } }
   };
 
   /* ---------- how the write page looks ---------- */

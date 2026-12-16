@@ -126,7 +126,7 @@
     "paper": "#ffffff",
     "font": "gelasio",
     "flipped": true,
-    "nav": true,
+    "nav": false,
     "side": "photo",
     "feed": "tiles",
     "pop": "#53d5fd",
