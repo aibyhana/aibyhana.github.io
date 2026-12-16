@@ -47,7 +47,7 @@ function sub(B, at) {
     '<div class="sb-found" id="sb-found" hidden></div>' +
     '<div class="sb-links" id="sb-links"><ul>' +
     link("home", HOME, "Overview") + link("notes", HOME + "notes/", "All notes", B.notes.length) + link("topics", HOME + "topics/", "Topics", B.topics.length) +
-    link("about", HOME + "about/", "About") + link("garden", "/garden/", "Garden") + "</ul>" +
+    link("about", HOME + "about/", "About") + "</ul>" +
     groups.join("") +
     "</div></div>";
 }
