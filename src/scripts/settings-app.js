@@ -52,7 +52,7 @@ export function install(B) {
     setTimeout(() => { if (b.dataset.armed) { delete b.dataset.armed; b.textContent = old; } }, 4000);
   }
   // a line of feedback. A good one gets the robot beside it.
-  function say(node, text, good) { node.innerHTML = (good ? px("bot", 2) : "") + "<span>" + esc(text) + "</span>"; }
+  function say(node, text, good) { node.innerHTML = "<span>" + esc(text) + "</span>"; }
 
   /* ---------- where things are saved ---------- */
   const KEY = "desk", UNSAVED = "desk-unsaved", SEEN = "desk-posts";
@@ -1260,7 +1260,7 @@ export function install(B) {
           return n || isToday
             ? '<button type="button" class="plot' + (isToday ? " today" : "") + '" data-d="' + day + '"' + (n ? ' data-has="1"' : "") + ' aria-label="' + (n ? "Open the entry of " + nice : "Write today’s entry") + '">' + inner + "</button>"
             : '<span class="plot" data-d="' + day + '">' + inner + "</span>";
-        }).join("") + '</div><span class="gbot" id="gbot" aria-hidden="true"><span class="bot-says" id="gbot-says"></span>' + px("bot", 3) + "</span>";
+        }).join("") + "</div>";
         const t = today(), run = streakAt(t) || streakAt(dayBefore(t)), count = posts.filter(p => !p.draft && p.date).length;
         gardenSays.textContent = (have.has(t) ? "Today is written." : "Nothing written today yet.") + (run > 1 ? " " + run + " days in a row." : "") + " " + count + (count === 1 ? " entry" : " entries") + " so far.";
         garden.dataset.next = stage(streakAt(dayBefore(t)) + 1);
@@ -1275,27 +1275,14 @@ export function install(B) {
         plot.dataset.ghost = want ? "1" : ""; plot.classList.toggle("ghost", want);
         $("svg", plot).outerHTML = want ? px("wait" + garden.dataset.next, 3) : px("here", 3);
       }
-      function cheer(line) {
-        const bot = $("#gbot", garden), bubble = $("#gbot-says", garden);
-        if (!bot || bot.classList.contains("walk")) return;
-        bubble.textContent = line; bubble.classList.add("on"); bot.classList.add("glad");
-        setTimeout(() => { bubble.classList.remove("on"); bot.classList.remove("glad"); }, 2200);
-      }
-      // after publishing, the robot walks to that day's plot and the plant comes up
+      function cheer() { /* a robot used to say a line here; the line under the calendar says enough */ }
+      // after publishing, that day's plant comes up
       async function water(day) {
-        const bot = $("#gbot", garden), bubble = $("#gbot-says", garden), plot = $('.plot[data-d="' + day + '"]', garden);
-        const speak = t => { bubble.textContent = t; bubble.classList.add("on"); setTimeout(() => bubble.classList.remove("on"), 2400); };
-        if (!plot || !plot.offsetParent || B.REDUCED) { speak("posted"); return; }
+        const plot = $('.plot[data-d="' + day + '"]', garden);
+        if (!plot || !plot.offsetParent || B.REDUCED) return;
         plot.classList.add("new");
-        const far = Math.max(0, bot.getBoundingClientRect().left - plot.getBoundingClientRect().right - 2), ms = Math.max(250, far / 260 * 1000);
-        bot.classList.add("walk", "left"); bot.style.transitionDuration = ms + "ms"; bot.style.transform = "translateX(-" + far + "px)";
-        await wait(ms + 60);
-        bot.classList.remove("walk"); bot.classList.add("glad"); speak("posted");
+        await wait(300);
         plot.classList.remove("new"); plot.classList.add("grow");
-        await wait(1700);
-        bot.classList.remove("glad", "left"); bot.classList.add("walk"); bot.style.transform = "translateX(0)";
-        await wait(ms + 60);
-        bot.classList.remove("walk");
       }
       garden.addEventListener("click", e => {
         const b = e.target.closest("button.plot"); if (!b) return;
