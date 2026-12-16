@@ -15,3 +15,9 @@
 @font-face{font-family:"IBM Plex Sans";src:url("/fonts/plex-sans-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"IBM Plex Sans";src:url("/fonts/plex-sans-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"IBM Plex Sans";src:url("/fonts/plex-sans-600-normal.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
+/* Gelasio, the words: Georgia's twin, drawn to the same widths. Georgia was made for screens in 1996, so it keeps the plain 90s look
+   but is sturdier than Times. Here so the page looks the same on every computer and phone. Under the SIL Open Font License. */
+@font-face{font-family:"Gelasio";src:url("/fonts/gelasio-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Gelasio";src:url("/fonts/gelasio-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Gelasio";src:url("/fonts/gelasio-700-normal.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Gelasio";src:url("/fonts/gelasio-700-italic.woff2") format("woff2");font-weight:600 900;font-style:italic;font-display:swap}

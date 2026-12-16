@@ -2,7 +2,7 @@
   "url": "https://aibyhana.github.io/",
   "repo": "aibyhana/aibyhana.github.io",
   "title": "Hana's Notes",
-  "what": "Learning something new everyday",
+  "what": "0.0001% better every day",
   "name": "Hana's Notes",
   "intro": [
     "I’m an AI Engineer based in Munich/Erlangen with an M.Sc. in Data Science (ML/AI).",
@@ -124,7 +124,7 @@
   },
   "look": {
     "paper": "#ffffff",
-    "font": "times",
+    "font": "gelasio",
     "flipped": true,
     "nav": true,
     "side": "photo",
