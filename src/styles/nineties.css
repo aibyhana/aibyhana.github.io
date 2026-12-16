@@ -1,68 +1,63 @@
 /* ================= nineties: the last layer, the look of the whole site =================
-   A homepage from 1999, with everything turned up: a starry sky to stand on, a purple frame on the left with
-   yellow links and little pictures, a banner with the name in rainbow letters between two spinning stars,
-   a ticker of the newest notes, an under-construction sign, folders as on a Windows 95 desktop, an odometer,
-   88 by 31 buttons and a guestbook. Buttons and boxes have the raised grey edges of Windows 95,
-   and a block of code is a little window with a blue title bar.
-   The words themselves stay easy to read: black Verdana on a white panel, blue underlined links.
-   The colours are in tokens.css and the little pictures in pixels.css. Everything that moves stands still
-   for anyone who asked their computer for less motion. Settings keeps its own plain look. */
+   A homepage made by hand around 1999, without the props: a starry sky to stand on, a deep purple frame on the left
+   with yellow links and little pixel pictures, and each page on a white panel with a double lavender edge.
+   Everything is flat: buttons are plain boxes with a dark edge, code sits in a box with its file name on a strip,
+   tables have thin lines. Headings are in Comic Sans with a pixel star; the text is Verdana, black on white.
+   The colours are in tokens.css and the little pictures in pixels.css. Settings keeps its own plain look. */
 
 /* ---------- the sky ---------- */
 html{background:var(--sky)}
 body{background:var(--sky) var(--px-sky) repeat;color:var(--ink)}
-::selection{background:#000080;color:#ffffff}
+::selection{background:#ffff66;color:#000000}
 :focus-visible{outline:2px dotted var(--link-hover);outline-offset:2px}
 a{color:var(--link);text-decoration:underline;text-underline-offset:.15em}
 a:visited{color:var(--link-seen)}
 a:hover{color:var(--link-hover)}
-#s-read{height:3px;background:var(--rainbow)}
-.z-bit{background:var(--rainbow)}
+#s-read{height:3px;background:#ffff66}
+.z-bit{background:#ffff66}
 
-/* ---------- the raised and sunken edges of Windows 95 ---------- */
-.g-button,.s-size button,.s-copy,#z-foot button[data-zdo="flip"],.z-btn,.s-form button,#z-top nav a{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:3px 12px 4px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);
-  border-radius:0;background:var(--face);box-shadow:inset -1px -1px 0 var(--lo),inset 1px 1px 0 #dfdfdf;color:#000000;font:700 12px/1.3 var(--serif);text-decoration:none;cursor:pointer}
-.g-button:hover,.s-size button:hover,.s-copy:hover,#z-foot button[data-zdo="flip"]:hover,.z-btn:hover,.s-form button:hover,#z-top nav a:hover{background:#d4d4d4;color:#000000}
-.g-button:active,.s-size button:active,.s-copy:active,#z-foot button[data-zdo="flip"]:active,.z-btn:active,.s-form button:active,#z-top nav a:active,#z-top nav a.on{
-  border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px 0 var(--lo),inset -1px -1px 0 #dfdfdf;translate:none}
-.g-button:visited{color:#000000}
+/* ---------- flat buttons: a pale lavender box with a dark edge; yellow for the one you are on ---------- */
+.s-size button,.s-copy,#z-foot button[data-zdo="flip"],.z-btn,.s-form button,#z-top nav a,.sb-topics a,.w-ring a{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:3px 11px 4px;border:2px solid var(--btn-edge);border-radius:0;
+  background:var(--btn);box-shadow:none;color:var(--btn-ink);font:700 12px/1.3 var(--serif);text-decoration:none;cursor:pointer;translate:none}
+:is(.s-size button,.s-copy,#z-foot button[data-zdo="flip"],.z-btn,.s-form button,#z-top nav a,.sb-topics a,.w-ring a):visited{color:var(--btn-ink)}
+:is(.s-size button,.s-copy,#z-foot button[data-zdo="flip"],.z-btn,.s-form button,#z-top nav a,.sb-topics a,.w-ring a):hover{background:#ffffff;color:var(--btn-ink);text-decoration:underline}
+:is(.s-size button,.s-copy,#z-foot button[data-zdo="flip"],.z-btn,.s-form button,#z-top nav a):active{translate:none}
 
 /* ---------- the frame on the left: deep purple, with stars, yellow links and little pictures ---------- */
 #z-top{background:var(--frame) var(--px-sky) repeat;color:var(--frame-ink);font-family:var(--serif)}
 @media (min-width:1100px){
-  #z-top{padding:22px 18px 24px 20px;border-right:6px ridge var(--face)}
+  #z-top{padding:24px 18px 24px 20px;border-right:4px double var(--edge)}
 }
-.s-name,.s-name:visited,.s-name:hover{display:inline-block;font:700 22px/1.15 var(--comic);color:#ffff66;text-decoration:none;text-shadow:2px 2px 0 #000000}
+.s-name,.s-name:visited,.s-name:hover{display:inline-block;font:700 23px/1.15 var(--comic);color:#ffff66;text-decoration:none}
 .s-name:hover{color:#66ffff}
-#z-top nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-#z-top nav a,#z-top nav a:visited{padding:2px 9px 3px;color:#000000;font-size:11.5px}
-#z-top nav a.on,#z-top nav a.on:visited{background:#ffff66;color:#000000}
+#z-top nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+#z-top nav a{padding:2px 9px 3px;font-size:11.5px}
+#z-top nav a.on,#z-top nav a.on:visited{background:var(--btn-now);color:#000000;text-decoration:none}
 @media (min-width:1100px){ #z-top nav .s-gap{display:none} }
 .sb-nav{margin-top:16px}
-/* search: a sunken white field, with the "/" key on it */
-.sb-find input{height:30px;padding:0 8px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);border-radius:0;background:#ffffff;background-image:none;
-  box-shadow:inset 1px 1px 0 var(--dk);font:400 12.5px var(--serif);color:#000000}
+/* search: a plain white field */
+.sb-find input{height:30px;padding:0 8px;border:2px solid var(--btn-edge);border-radius:0;background:#ffffff;background-image:none;box-shadow:none;font:400 12.5px var(--serif);color:#000000}
 .sb-find input::placeholder{color:#555555}
-.sb-find input:focus{outline:2px dotted #ffff66;outline-offset:2px;box-shadow:inset 1px 1px 0 var(--dk)}
+.sb-find input:focus{outline:2px dotted #ffff66;outline-offset:2px;box-shadow:none}
 @media (min-width:1100px){
-  .sb-find::after{right:6px;padding:0 5px;border:1px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);border-radius:0;background:var(--face);font:700 10.5px/1.5 var(--serif);color:#000000}
+  .sb-find::after{right:6px;padding:0 5px;border:1px solid #777777;border-radius:0;background:#f2f2f2;font:700 10.5px/1.5 var(--serif);color:#000000}
 }
-/* the groups: a lime heading with a sparkle */
+/* the groups: a lime heading in Comic Sans */
 .sb-links{margin-top:18px;font-family:var(--serif)}
-.sb-links > ul::before,.sb-links > ul::after{display:flex;align-items:center;gap:6px;font:700 15px/1.2 var(--comic);letter-spacing:0;text-transform:none;color:var(--frame-head);text-shadow:1px 1px 0 #000000}
+.sb-links > ul::before,.sb-links > ul::after{display:block;font:700 15px/1.2 var(--comic);letter-spacing:0;text-transform:none;color:var(--frame-head)}
 .sb-links > ul::before{content:"Second brain";margin:0 0 6px}
-.sb-links > ul::after{content:"Topics";margin:16px 0 6px;padding-top:14px;border-top:2px groove #7a5aa8}
+.sb-links > ul::after{content:"Topics";margin:16px 0 6px;padding-top:14px;border-top:3px double #6e4fa3}
 /* the ways in: yellow links, each with its little picture */
 .sb-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:3px 0;border-radius:0;background:none;color:var(--frame-link);font:400 13px/1.3 var(--serif);text-decoration:underline;text-underline-offset:.15em}
 .sb-links a:visited{color:var(--frame-link)}
 .sb-links a:hover{background:none;color:var(--frame-link-hover)}
+.sb-links > ul > li > a{justify-content:flex-start}
 .sb-links > ul > li > a::before{content:"";flex:none;width:16px;height:16px;margin-right:2px;background:var(--px-star) center/contain no-repeat;image-rendering:pixelated}
 .sb-links > ul > li:nth-child(1) > a::before{background-image:var(--px-house)}
 .sb-links > ul > li:nth-child(2) > a::before{background-image:var(--px-page)}
 .sb-links > ul > li:nth-child(3) > a::before{background-image:var(--px-globe)}
 .sb-links > ul > li:nth-child(4) > a::before{background-image:var(--px-smiley)}
-.sb-links > ul > li > a{justify-content:flex-start}
 .sb-links > ul > li > a span{margin-left:auto}
 .sb-links a span,.sb-links summary span{font:400 11.5px/1 var(--serif);color:var(--frame-dim)}
 .sb-links a span::before,.sb-links summary span::before{content:"("}
@@ -76,82 +71,47 @@ a:hover{color:var(--link-hover)}
 .sb-links summary::before{content:"";flex:none;width:17px;height:13px;margin:0 2px 0 0;border:0;rotate:none;translate:none;background:var(--px-folder) center/contain no-repeat;image-rendering:pixelated;transition:none}
 .sb-links details[open] > summary::before{content:"";rotate:none;translate:none;background-image:var(--px-folderopen)}
 .sb-links details ul{margin:2px 0 6px 8px;padding-left:12px;border-left:1px dotted #9b7fd0}
-.sb-links details ul a{padding:2px 0;font-size:12.5px}
+.sb-links details ul a{justify-content:flex-start;padding:2px 0;font-size:12.5px}
 .sb-links details ul a::before{content:"";flex:none;width:9px;height:9px;margin-right:2px;background:var(--px-sparkle) center/contain no-repeat;image-rendering:pixelated}
-.sb-links details ul a{justify-content:flex-start}
 .sb-links details ul a span{margin-left:auto}
 .sb-links a:focus-visible,.sb-links summary:focus-visible{outline:2px dotted #ffff66;outline-offset:1px}
-/* the button that folds the frame away: a little grey button (it keeps its own place, and is hidden on a phone) */
-.z-fold{border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);border-radius:0;background:var(--face);color:#000000}
-.z-fold:hover{background:#d4d4d4;color:#000000}
+/* the button that folds the frame away: a small flat box (it keeps its own place, and is hidden on a phone) */
+.z-fold{border:2px solid var(--btn-edge);border-radius:0;background:var(--btn);color:var(--btn-ink)}
+.z-fold:hover{background:#ffffff;color:var(--btn-ink)}
 
-/* ---------- the banner: the name in rainbow letters, and the ticker ---------- */
-.g-banner{max-width:var(--text-w);margin:18px 0 16px;text-align:center}
-.g-title,.g-title:visited,.g-title:hover{display:inline-flex;align-items:center;gap:14px;font:700 clamp(30px,4.6vw,48px)/1.1 var(--comic);letter-spacing:.01em;text-decoration:none;color:#ffffff}
-.g-title span{background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #000000;filter:drop-shadow(3px 3px 0 #000000) drop-shadow(0 0 6px rgba(255,255,255,.35))}
-.g-spin{flex:none;width:34px;height:34px;background:var(--px-star) center/contain no-repeat;image-rendering:pixelated;animation:g-spin 3.2s linear infinite}
-.g-spin + span + .g-spin{animation-direction:reverse}
-@keyframes g-spin{to{rotate:360deg}}
-.g-ticker{display:flex;align-items:stretch;margin-top:12px;border:3px ridge var(--face);background:#000000;text-align:left}
-.g-new{display:flex;align-items:center;flex:none;padding:0 10px;background:#ff0000;color:#ffff00;font:700 12px/1 var(--comic);text-transform:none}
-.g-window{flex:1;min-width:0;overflow:hidden;padding:5px 0}
-.g-track{display:flex;width:max-content;animation:g-scroll 34s linear infinite}
-.g-run{display:flex;align-items:center;gap:14px;padding-right:14px;white-space:nowrap}
-.g-run a,.g-run a:visited{color:#7cff7c;font:700 12.5px/1.4 var(--serif);text-decoration:none}
-.g-run a:hover,.g-run a:focus-visible{color:#ffff66;text-decoration:underline}
-.g-sep{display:inline-block;width:12px;height:12px;background:var(--px-star) center/contain no-repeat;image-rendering:pixelated}
-.g-ticker:hover .g-track,.g-ticker:focus-within .g-track{animation-play-state:paused}
-@keyframes g-scroll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){
-  .g-spin{animation:none}
-  .g-track{animation:none;width:auto}
-  .g-run{flex-wrap:wrap;white-space:normal;padding:0 10px}
-  .g-run[aria-hidden="true"]{display:none}
-}
-
-/* ---------- the white panel every page stands on, with a raised grey edge ---------- */
-:root:not(.in-desk) :is(#z-list,#z-home,.view){max-width:var(--text-w);margin:0;padding:22px 30px 30px;border:6px ridge var(--face);background:var(--paper);color:var(--ink)}
-@media (max-width:640px){ :root:not(.in-desk) :is(#z-list,#z-home,.view){padding:16px 14px 22px;border-width:4px} }
+/* ---------- the panel every page stands on: white, with a double lavender edge ---------- */
+:root:not(.in-desk) :is(#z-list,#z-home,.view){max-width:var(--text-w);margin:32px 0 0;padding:24px 32px 32px;border:4px double var(--edge);background:var(--paper);color:var(--ink)}
+@media (max-width:1099px){ :root:not(.in-desk) :is(#z-list,#z-home,.view){margin-top:18px} }
+@media (max-width:640px){ :root:not(.in-desk) :is(#z-list,#z-home,.view){padding:16px 14px 22px} }
 #z-list > h1,.view > h1,.z-art h1,.reader h1{margin:0 0 10px;font:700 var(--fs-xl)/1.2 var(--comic);letter-spacing:0;color:var(--head);text-wrap:balance}
 #z-list > h1:not(:has(+ .z-lede)),.view > h1:not(:has(+ #cv-root > .cv-id)){margin-bottom:22px}
 .z-lede,.cv-id{max-width:46em;margin:0 0 24px;font:400 var(--fs-base)/1.6 var(--serif);color:var(--dim)}
 .z-crumb,.sb-crumb{display:flex;flex-wrap:wrap;gap:0 6px;margin:0 0 12px;font:400 12px/1.5 var(--serif);color:var(--dim)}
 .z-crumb a,.sb-crumb a{color:var(--link)}
-/* a part of a page: a heading in purple Comic Sans with a sparkle, and the link to all of it on the right */
+/* a part of a page: a heading in Comic Sans with a pixel star, and the link to all of it on the right; no line under it */
 .s-sec{padding-top:30px}
-.s-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 8px;padding-bottom:6px;border-bottom:3px solid transparent;border-image:var(--rainbow) 1}
+.s-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 6px;padding:0;border:0}
 .s-head h2{display:flex;align-items:center;gap:8px;margin:0;font:700 20px/1.3 var(--comic);letter-spacing:0;text-transform:none;color:var(--sub)}
 .s-head h2::before{content:"";width:16px;height:16px;background:var(--px-star) center/contain no-repeat;image-rendering:pixelated}
 .s-head a{font:700 12.5px/1.4 var(--serif);color:var(--link)}
 
 /* ---------- the home page ---------- */
-#z-home{padding-top:16px}
-.g-construct{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 20px;padding:8px 10px;border:6px solid transparent;
-  border-image:repeating-linear-gradient(45deg,#000000 0 10px,#ffd800 10px 20px) 6;background:#ffff99;color:#000000;font:700 13px/1.3 var(--pixel);text-align:center}
-.g-digger{flex:none;width:36px;height:26px;background:var(--px-digger) center/contain no-repeat;image-rendering:pixelated}
-#z-home > .h-what{display:block;max-width:none;margin:0 0 6px;padding:0;background:none;font:700 clamp(20px,2.4vw,24px)/1.3 var(--comic);letter-spacing:0;color:var(--head);text-wrap:balance}
+#z-home > .h-what{display:block;max-width:none;margin:0 0 6px;padding:0;background:none;font:700 clamp(21px,2.5vw,25px)/1.3 var(--comic);letter-spacing:0;color:var(--head);text-wrap:balance}
 #z-home > .h-what::before,#z-home > .h-what::after{content:none}
 .h-count{margin:0;font:400 12.5px/1.5 var(--serif);color:var(--dim)}
-#z-home > .s-sec:first-of-type{padding-top:26px}
-/* topics as folders on a Windows 95 desktop */
-.g-folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:8px 0 0;padding:0;list-style:none}
+/* topics as little folders */
+.g-folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0 0;padding:0;list-style:none}
 .g-folders a,.g-folders a:visited{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;color:var(--ink);text-align:center;text-decoration:none}
 .g-folder{width:48px;height:36px;background:var(--px-folder) center/contain no-repeat;image-rendering:pixelated}
-.g-folders a span{padding:1px 4px;font:400 13px/1.3 var(--serif)}
+.g-folders a span{padding:1px 4px;font:400 13px/1.3 var(--serif);color:var(--link);text-decoration:underline;text-underline-offset:.15em}
 .g-folders a small{font:400 11px/1.3 var(--serif);color:var(--dim)}
-.g-folders a:hover span,.g-folders a:focus-visible span{background:#000080;color:#ffffff;outline:1px dotted #ffff00}
+.g-folders a:hover span,.g-folders a:focus-visible span{background:#ffff66;color:#000000}
 .g-folders a:hover .g-folder{background-image:var(--px-folderopen)}
-/* the odometer */
-.g-counter{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:30px 0 0;font:700 13px/1.4 var(--comic);color:var(--ink)}
-.g-odo{display:inline-flex;padding:3px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#000000}
-.g-odo b{display:inline-block;min-width:16px;margin:0 1px;padding:2px 2px 1px;background:linear-gradient(#222 0 50%,#000 50%);color:#7cff7c;font:400 15px/1.1 var(--pixel);text-align:center}
-.g-guest{margin:20px 0 0;text-align:center}
-.g-mail{width:18px;height:12px;background:var(--px-mail) center/contain no-repeat;image-rendering:pixelated}
 
-/* ---------- a list of notes: a star before each title, the date beside it, a dotted line between ---------- */
+/* ---------- a list of notes: a star before each title, the date beside it, space between ---------- */
 .s-log{border:0}
-.s-log li,.s-log li + li{margin:0;padding:0;border:0;border-bottom:1px dotted var(--line-strong);background:none}
-.s-log a,.s-log a:visited{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:baseline;gap:4px 10px;padding:12px 0 13px;color:var(--ink);text-decoration:none}
+.s-log li,.s-log li + li{margin:0;padding:0;border:0;background:none}
+.s-log a,.s-log a:visited{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:baseline;gap:3px 10px;padding:10px 0;color:var(--ink);text-decoration:none}
 .s-log a::before{content:"";grid-column:1;grid-row:1;align-self:start;margin-top:3px;width:16px;height:16px;background:var(--px-star) center/contain no-repeat;image-rendering:pixelated}
 .s-log .s-when{display:contents}
 .s-log time{grid-column:3;grid-row:1;font:400 11.5px/1.6 var(--serif);color:var(--dim);white-space:nowrap}
@@ -175,12 +135,12 @@ a:hover{color:var(--link-hover)}
 /* ---------- every note from A to Z, and the topics page ---------- */
 .sb-index{columns:2 260px;column-gap:36px}
 .sb-index section{break-inside:avoid;margin:0 0 22px;padding:0;background:none;box-shadow:none}
-.sb-index h2{margin:0 0 6px;padding:0 0 4px;border-bottom:2px groove var(--face);font:700 22px/1.2 var(--comic);color:var(--sub)}
+.sb-index h2{margin:0 0 4px;padding:0;border:0;font:700 22px/1.2 var(--comic);color:var(--sub)}
 .sb-index li{margin:0;padding:3px 0;border:0;font:400 13.5px/1.45 var(--serif)}
 .sb-index li::marker{content:none}
-.sb-key{display:flex;flex-wrap:wrap;gap:6px 24px;margin:12px 0 0;padding:12px 0 0;border:0;border-top:2px groove var(--face);font:400 12.5px/1.5 var(--serif);color:var(--dim)}
-.sb-by{display:block;margin:0;border:0;border-top:2px groove var(--face)}
-.sb-by > div{display:grid;grid-template-columns:minmax(10em,16em) minmax(0,1fr);gap:4px 24px;padding:12px 0;border:0;border-bottom:1px dotted var(--line-strong);background:none;box-shadow:none}
+.sb-key{display:flex;flex-wrap:wrap;gap:6px 24px;margin:16px 0 0;padding:0;border:0;font:400 12.5px/1.5 var(--serif);color:var(--dim)}
+.sb-by{display:block;margin:0;border:0}
+.sb-by > div{display:grid;grid-template-columns:minmax(10em,16em) minmax(0,1fr);gap:4px 24px;padding:9px 0;border:0;background:none;box-shadow:none}
 .sb-by dt{display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;font:700 14.5px/1.4 var(--serif)}
 .sb-by dt::before{content:"";flex:none;width:22px;height:17px;background:var(--px-folder) center/contain no-repeat;image-rendering:pixelated}
 .sb-by dt span,.sb-by dd .sb-n{margin-left:0;font:400 11.5px/1 var(--serif);color:var(--dim)}
@@ -189,12 +149,10 @@ a:hover{color:var(--link-hover)}
 .sb-by dd .sb-n{margin-left:4px}
 .sb-by dd{margin:0;padding-top:1px;font:400 13.5px/1.6 var(--serif);color:var(--dim);background:none}
 @media (max-width:640px){ .sb-by > div{grid-template-columns:minmax(0,1fr)} }
-/* a row of topics: grey buttons with a folder */
+/* a row of topics: flat buttons with a folder */
 .sb-topics{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-.sb-topics a,.sb-topics a:visited{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 4px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);border-radius:0;
-  background:var(--face);box-shadow:inset -1px -1px 0 var(--lo);color:#000000;font:700 12px/1.3 var(--serif);text-decoration:none}
 .sb-topics a::before{content:"";width:17px;height:13px;background:var(--px-folder) center/contain no-repeat;image-rendering:pixelated}
-.sb-topics a span{margin:0;font:400 11px/1 var(--serif);color:#333333}
+.sb-topics a span{margin:0;font:400 11px/1 var(--serif);color:var(--btn-ink)}
 .sb-topics a span::before{content:"("} .sb-topics a span::after{content:")"}
 #z-list > .sb-topics{margin:0 0 24px}
 
@@ -203,9 +161,9 @@ a:hover{color:var(--link-hover)}
 .z-art .s-lede{margin:0 0 12px;font:italic 400 calc(var(--fs-base) * 1.05)/1.5 var(--serif);color:var(--dim)}
 .z-meta,.reader .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0;font:400 12px/1.5 var(--serif);color:var(--dim)}
 .z-meta > span{display:inline-flex;align-items:center}
-/* the head of a text ends with a rainbow */
-.z-art > :is(h1,.s-lede,.z-meta):not(:has(~ :is(h1,.s-lede,.z-meta))){margin-left:0;margin-right:0;padding:0 0 16px;margin-bottom:26px;border-bottom:4px solid transparent;border-image:var(--rainbow) 1}
-.reader .meta{margin:0 0 26px;padding:0 0 16px;border-bottom:4px solid transparent;border-image:var(--rainbow) 1}
+/* the head of a text: no line under it, only room */
+.z-art > :is(h1,.s-lede,.z-meta):not(:has(~ :is(h1,.s-lede,.z-meta))){margin-left:0;margin-right:0;padding:0;margin-bottom:30px;border:0}
+.reader .meta{margin:0 0 30px;padding:0;border:0}
 
 /* ---------- the words of a text ---------- */
 .s-body,.reader .body{font:400 calc(var(--fs-base) * var(--rs,1))/var(--lh) var(--serif);color:var(--ink)}
@@ -217,33 +175,33 @@ a:hover{color:var(--link-hover)}
 .s-body h4,.reader .body h4{margin:1.4em 0 .3em;font:700 calc(15px * var(--rs,1))/1.4 var(--serif);color:var(--head)}
 .s-body ul,.reader .body ul{list-style:none;padding-left:1.4em}
 .s-body ul > li,.reader .body ul > li{position:relative}
-.s-body ul > li::before,.reader .body ul > li::before{content:"";position:absolute;left:-1.25em;top:.45em;width:11px;height:11px;background:var(--px-sparkle) center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 0 0 #000)}
-.s-body ul > li::marker,.reader .body ul > li::marker{content:none}
+.s-body ul > li::before,.reader .body ul > li::before{content:"";position:absolute;left:-1.25em;top:.45em;width:11px;height:11px;background:var(--px-sparkle) center/contain no-repeat;image-rendering:pixelated}
 :root:not(.neg) .s-body ul > li::before,:root:not(.neg) .reader .body ul > li::before{background-image:var(--px-star)}
+.s-body ul > li::marker,.reader .body ul > li::marker{content:none}
 .s-body ol > li::marker,.reader .body ol > li::marker{color:var(--sub);font-weight:700}
 .s-body li,.reader .body li{margin-bottom:.3em}
-.s-body a:hover,.reader .body a:hover{background:#ffff00;color:#ff0000}
+.s-body a:hover,.reader .body a:hover{background:#ffff66;color:#000000}
 .s-body strong,.reader .body strong{font-weight:700}
-/* a line across: a rainbow */
-.s-body hr,.reader .body hr{width:auto;height:4px;margin:2em 0;border:0;background:var(--rainbow);-webkit-mask:none;mask:none}
+/* a break in a text: three little stars, not a line */
+.s-body hr,.reader .body hr{width:auto;height:16px;margin:2em 0;border:0;-webkit-mask:none;mask:none;image-rendering:pixelated;
+  background:var(--px-star) calc(50% - 26px) 50%/14px 14px no-repeat,var(--px-star) 50% 50%/14px 14px no-repeat,var(--px-star) calc(50% + 26px) 50%/14px 14px no-repeat}
 /* code inside a sentence */
 .s-body code,.reader .body code,.s-notes code{padding:.05em .3em;border:1px solid var(--line);border-radius:0;background:var(--surface);font:400 .88em/1.4 var(--mono)}
 .s-body pre code,.reader .body pre code,.s-code code{padding:0;border:0;background:none;font:inherit}
-/* a block of code: a little window, with a blue title bar that holds the file's name and the Copy button */
-.s-code{margin:0 0 1.4em;padding:3px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);border-radius:0;background:var(--face);box-shadow:inset -1px -1px 0 var(--lo);overflow:visible}
-.s-code figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px;padding:2px 3px 2px 6px;border:0;background:linear-gradient(90deg,#000080,#1084d0);color:#ffffff;font:700 12px/1.3 var(--serif)}
-.s-code figcaption .s-copy{min-height:18px;padding:0 8px 1px;font-size:11px}
-.s-code pre{margin-top:3px;padding:12px 14px 14px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:var(--c-bg);color:var(--c-fg);font:400 13px/1.6 var(--mono)}
-.s-code:not(:has(figcaption)) pre{margin-top:0}
-/* a table: as in HTML with border="1", raised outside, sunken cells, a grey head */
+/* a block of code: a plain box with a double edge; the file's name and the Copy button sit on a strip at the top */
+.s-code{margin:0 0 1.4em;padding:0;border:3px double var(--line-strong);border-radius:0;background:var(--c-bg);box-shadow:none;overflow:visible}
+.s-code figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px;padding:3px 4px 3px 12px;border:0;border-bottom:1px solid var(--line-strong);background:var(--c-bar);color:var(--ink);font:400 12px/1.3 var(--mono)}
+.s-code figcaption .s-copy{min-height:18px;padding:0 8px 1px;border-width:1px;font-size:11px}
+.s-code pre{margin:0;padding:12px 14px 14px;border:0;background:none;color:var(--c-fg);font:400 13px/1.6 var(--mono)}
+/* a table: thin lines, as in plain HTML */
 .s-table{margin:0 0 1.4em}
-.s-table table{border-collapse:separate;border-spacing:2px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);background:var(--face);font:400 calc(13.5px * var(--rs,1))/1.5 var(--serif)}
-.s-table th,.s-table td{padding:6px 10px;border:1px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:var(--paper);text-align:left;vertical-align:top}
-.s-table th{background:var(--face);color:#000000;font-weight:700}
+.s-table table{border-collapse:collapse;border:2px solid var(--line-strong);background:var(--paper);font:400 calc(13.5px * var(--rs,1))/1.5 var(--serif)}
+.s-table th,.s-table td{padding:6px 10px;border:1px solid var(--line-strong);background:none;text-align:left;vertical-align:top}
+.s-table th{background:var(--c-bar);color:var(--ink);font-weight:700}
 .s-table td code,.s-table th code{padding:0;border:0;background:none}
 .s-table figcaption,.s-figure figcaption,.z-fig figcaption{margin-top:6px;font:italic 400 12.5px/1.45 var(--serif);color:var(--dim)}
-/* a quote: in a grey box, set in */
-.s-body blockquote,.reader .body blockquote{position:static;margin:0 0 1.2em;padding:10px 16px;border:0;border-left:6px solid var(--sub);background:var(--surface);color:var(--ink);font-style:italic}
+/* a quote: set in, with a purple bar */
+.s-body blockquote,.reader .body blockquote{position:static;margin:0 0 1.2em;padding:8px 16px;border:0;border-left:5px solid var(--sub);background:var(--surface);color:var(--ink);font-style:italic}
 .s-body blockquote::before,.reader .body blockquote::before{content:none}
 /* a boxed note: its own colour, a dashed edge, the title in Comic Sans */
 .s-call{--c:var(--note);--cb:var(--note-bg);--ce:var(--note-edge);margin:0 0 1.4em;padding:10px 14px 11px;border:2px dashed var(--ce);border-radius:0;background:var(--cb);box-shadow:none}
@@ -255,39 +213,34 @@ a:hover{color:var(--link-hover)}
 .s-body .s-call .s-call-t,.reader .body .s-call .s-call-t{display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:0;background:none;color:var(--c);font:700 15px/1.4 var(--comic)}
 .s-body .s-call .s-call-t::before{content:"";width:14px;height:14px;background:var(--px-star) center/contain no-repeat;image-rendering:pixelated}
 .s-body .s-call code{background:var(--paper)}
-/* a part that opens: a raised grey bar with [+] and [−] */
-.s-fold{margin:0 0 1.4em;padding:0;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);border-radius:0;background:var(--paper)}
-.s-fold summary{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--face);color:#000000;font:700 13px/1.4 var(--serif)}
+/* a part that opens: a flat bar with [+] and [−] */
+.s-fold{margin:0 0 1.4em;padding:0;border:2px solid var(--line-strong);border-radius:0;background:var(--paper)}
+.s-fold summary{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--c-bar);color:var(--ink);font:700 13px/1.4 var(--serif)}
 .s-fold summary::before{content:"[+]";width:auto;height:auto;margin:0;border:0;rotate:none;translate:none;background:none;font:700 12px/1 var(--mono);transition:none}
 .s-fold[open] summary::before{content:"[\2212]";rotate:none;translate:none}
 .s-fold > :not(summary){margin-left:12px;margin-right:12px}
 .s-fold[open]{padding-bottom:4px}
-/* drawings and pictures: in a sunken frame */
-.s-fig,.z-fig{border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);border-radius:0;background:var(--paper)}
+/* drawings and pictures: in a thin frame */
+.s-fig,.z-fig{border:1px solid var(--line-strong);border-radius:0;background:var(--paper)}
 .s-body img,.reader .body img{border-radius:0}
 /* footnotes and facts */
-.s-notes{margin-top:2.2em;padding:12px 0 0;border:0;border-top:2px groove var(--face);background:none}
+.s-notes{margin-top:2.4em;padding:0;border:0;background:none}
 .s-notes li{font:400 12.5px/1.6 var(--serif);color:var(--dim)}
-.z-facts{margin:2.2em 0 0;padding:0;border:0;border-top:2px groove var(--face);background:none}
-.z-facts div{padding:8px 0;border-bottom:1px dotted var(--line-strong)}
+.z-facts{margin:2.4em 0 0;padding:0;border:0;background:none}
+.z-facts div{padding:6px 0;border:0}
 
 /* ---------- the foot of a note ---------- */
-.sb-art > .sb-side{margin-top:28px;padding-top:16px;border-top:2px groove var(--face)}
+.sb-art > .sb-side{margin-top:32px;padding-top:0;border:0}
 .sb-side h2,.s-toc summary{margin:0 0 8px;font:700 16px/1.3 var(--comic);letter-spacing:0;text-transform:none;color:var(--sub)}
-.sb-side section li{margin:0;padding:6px 0;border:0;border-bottom:1px dotted var(--line-strong);background:none}
+.sb-side section li{margin:0;padding:5px 0;border:0;background:none}
 .sb-side section li a{font-weight:700}
 .sb-side section li span{font:400 12.5px/1.5 var(--serif);color:var(--dim)}
 .s-toc button{padding:3px 0;color:var(--link);font:400 12.5px/1.4 var(--serif);text-decoration:underline}
 .s-toc button.on{margin:0 -4px;padding:3px 4px;background:#ffff66;color:#000000;font-weight:700;text-decoration:none;border:0}
-/* on a wide screen the contents stand outside the panel, in a little grey window of their own */
+/* on a wide screen the contents stand outside the panel, in a little box of their own */
 @media (min-width:1360px){
-  .sb-art > .sb-side{top:0;margin:0;padding:10px 12px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);background:var(--face);color:#000000}
+  .sb-art > .sb-side{top:0;margin:0;padding:10px 12px;border:4px double var(--edge);background:var(--paper)}
   .z-art > .s-side{left:calc(100% + 42px);width:200px}
-  .sb-art > .sb-side h2,.sb-art > .sb-side .s-toc summary{color:#000080}
-  .sb-art > .sb-side a{color:#0000ee}
-  .sb-art > .sb-side section li{border-bottom-color:var(--lo)}
-  .sb-art > .sb-side section li span{color:#333333}
-  .sb-art > .sb-side .s-toc button{color:#0000ee}
 }
 
 /* ---------- small buttons ---------- */
@@ -295,47 +248,39 @@ a:hover{color:var(--link-hover)}
 .s-size button{min-width:30px;padding:1px 6px 2px}
 
 /* ---------- the footer, on the sky ---------- */
-footer{max-width:var(--text-w);margin:20px 0 0;padding:0 0 30px;border:0;background:none;color:var(--foot-dim);font:400 12px/1.5 var(--serif);text-align:center}
+footer{max-width:var(--text-w);margin:24px 0 0;padding:0 0 30px;border:0;background:none;color:var(--foot-dim);font:400 12px/1.5 var(--serif);text-align:center}
 footer a,footer a:visited{color:#ffff66}
 footer a:hover{color:#66ffff}
 footer > .w-foot,footer > .f-row{max-width:none}
-.w-foot{margin:0 0 18px}
-/* the note ring: two grey buttons, back and on */
+.w-foot{margin:0 0 20px}
+/* the note ring: two flat buttons, back and on */
 .w-ring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
-.w-ring a,.w-ring a:visited{display:block;padding:8px 12px 9px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);border-radius:0;background:var(--face);box-shadow:inset -1px -1px 0 var(--lo);
-  color:#000080;font:700 13px/1.35 var(--serif);text-align:left;text-decoration:underline}
-.w-ring a:hover{color:#ff0000}
-.w-ring a small{display:block;margin-bottom:2px;font:700 11px/1.3 var(--comic);color:#000000;text-decoration:none}
+.w-ring a,.w-ring a:visited{display:block;padding:8px 12px 9px;border-color:var(--edge);font:700 13px/1.35 var(--serif);text-align:left;text-decoration:underline}
+.w-ring a:hover{color:#a00000}
+.w-ring a small{display:block;margin-bottom:2px;font:700 11px/1.3 var(--comic);color:var(--btn-ink);text-decoration:none}
 .w-ring a[rel="next"]{text-align:right}
-/* the 88 by 31 buttons */
-.g-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 16px;padding:0;list-style:none}
-.g-badges li{display:flex;align-items:center;justify-content:center;width:88px;height:31px;padding:0 4px;box-sizing:border-box;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);
-  font:400 8px/1.25 var(--pixel);text-align:center;text-transform:uppercase}
-.g-badges li:nth-child(4n+1){background:#000080;color:#ffff66}
-.g-badges li:nth-child(4n+2){background:#000000;color:#7cff7c}
-.g-badges li:nth-child(4n+3){background:#c0c0c0;color:#000000}
-.g-badges li:nth-child(4n+4){background:#800080;color:#ffffff}
 .f-row{display:flex;flex-direction:column;align-items:center;gap:10px}
 .f-made p{margin:0}
 #z-updated{margin-top:2px;font-style:italic}
 .f-row #z-foot{margin:0}
+#z-foot button[data-zdo="flip"]{border-color:var(--edge)}
 .inks:empty{display:none}
 
-/* ---------- forms: sunken white fields and grey buttons ---------- */
+/* ---------- forms: plain fields ---------- */
 .s-form label{font:700 13px/1.4 var(--serif);color:var(--ink)}
-.s-form input,.s-form textarea,.sb-search input{border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);border-radius:0;background:#ffffff;box-shadow:inset 1px 1px 0 var(--dk);color:#000000;font-family:var(--serif)}
-.s-form input:focus,.s-form textarea:focus,.sb-search input:focus{outline:2px dotted var(--link-hover);outline-offset:2px;box-shadow:inset 1px 1px 0 var(--dk)}
+.s-form input,.s-form textarea,.sb-search input{border:2px solid var(--line-strong);border-radius:0;background:var(--paper);box-shadow:none;color:var(--ink);font-family:var(--serif)}
+.s-form input:focus,.s-form textarea:focus,.sb-search input:focus{outline:2px dotted var(--link-hover);outline-offset:2px;box-shadow:none}
 .z-btn,.s-form button{padding:6px 18px 7px;font-size:13px}
 .sb-search{max-width:none}
 .sb-search input{height:36px;font-size:15px}
 .sb-note-line{font:400 13px/1.5 var(--serif);color:var(--dim)}
-.sb .s-l mark{padding:0 .1em;border-radius:0;background:#ffff00;color:#000000}
+.sb .s-l mark{padding:0 .1em;border-radius:0;background:#ffff66;color:#000000}
 
 /* ---------- the other pages ---------- */
 .s-hi,.a-page{padding:0;background:none;box-shadow:none}
-.a-page .a-role{margin:0 0 20px;padding:0 0 14px;border-bottom:4px solid transparent;border-image:var(--rainbow) 1;font:italic 400 var(--fs-base)/1.5 var(--serif);color:var(--dim)}
+.a-page .a-role{margin:0 0 24px;padding:0;border:0;font:italic 400 var(--fs-base)/1.5 var(--serif);color:var(--dim)}
 .cv-sec{margin-top:30px;padding:0;background:none;box-shadow:none}
-.cv-sec h2{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:0 0 6px;border:0;border-bottom:2px groove var(--face);font:700 19px/1.3 var(--comic);letter-spacing:0;text-transform:none;color:var(--sub)}
+.cv-sec h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:0;border:0;font:700 19px/1.3 var(--comic);letter-spacing:0;text-transform:none;color:var(--sub)}
 .cv-sec h2::before{content:"";width:16px;height:16px;background:var(--px-star) center/contain no-repeat;image-rendering:pixelated}
 .dash li::before{background:var(--sub)}
 .s-grid{gap:28px 24px}
@@ -348,7 +293,7 @@ footer > .w-foot,footer > .f-row{max-width:none}
 .s-card .s-l{padding:4px 0 0;font:400 13.5px/1.55 var(--serif);color:var(--dim)}
 .s-card .s-m{padding:4px 0 0;font:400 12px/1.5 var(--serif);color:var(--dim)}
 /* the map of notes: yellow stars on the night sky */
-.sb-graph.full{border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);border-radius:0;background:var(--sky) var(--px-sky) repeat;box-shadow:none}
+.sb-graph.full{border:3px double var(--edge);border-radius:0;background:var(--sky) var(--px-sky) repeat;box-shadow:none}
 .sb-g circle.hit{fill:transparent;stroke:none}
 .sb-g .st{fill:#ffe600}
 .sb-g .me .st{fill:#ff4fd8}
@@ -361,17 +306,10 @@ footer > .w-foot,footer > .f-row{max-width:none}
 
 /* ---------- a phone: the frame becomes a purple bar across the top ---------- */
 @media (max-width:1099px){
-  #z-top{padding-top:14px;padding-bottom:12px;border-bottom:4px ridge var(--face)}
-  .g-banner{margin:14px auto 12px}
-  /* the phone's Topics button: a grey button too */
-  .sb-menu{padding:3px 10px 4px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);background:var(--face);color:#000000;font:700 12px/1.3 var(--serif)}
-  .sb-menu:hover,.sb-nav.open .sb-menu{color:#000000;background:#d4d4d4}
-}
-@media (max-width:640px){
-  .g-title,.g-title:visited{gap:8px}
-  .g-spin{width:24px;height:24px}
-  .g-construct{font-size:11px;gap:8px}
-  .g-digger{width:26px;height:19px}
+  #z-top{padding-top:14px;padding-bottom:12px;border-bottom:4px double var(--edge)}
+  /* the phone's Topics button: a flat box too */
+  .sb-menu{padding:3px 10px 4px;border:2px solid var(--btn-edge);background:var(--btn);color:var(--btn-ink);font:700 12px/1.3 var(--serif)}
+  .sb-menu:hover,.sb-nav.open .sb-menu{color:var(--btn-ink);background:#ffffff}
 }
 
 /* ---------- Settings keeps its own plain look ---------- */
@@ -388,9 +326,9 @@ footer > .w-foot,footer > .f-row{max-width:none}
 @media print{
   :root,:root.neg{--ink:#000000;--paper:#ffffff;--dim:#333333;--link:#000000;--head:#000000;--sub:#000000;color-scheme:light}
   html,body{background:#ffffff !important}
-  #z-top,.z-fold,footer,.s-size,.s-copy,.sb-side,.sb-end,#s-read,.skip,.g-banner,.g-construct,.g-counter,.g-guest{display:none !important}
+  #z-top,.z-fold,footer,.s-size,.s-copy,.sb-side,.sb-end,#s-read,.skip{display:none !important}
   main{margin:0 !important;padding:0 !important;max-width:none !important;min-height:0 !important}
-  #z-list,#z-home,.view{padding:0 !important;border:0 !important;max-width:none !important}
+  :root:not(.in-desk) :is(#z-list,#z-home,.view){margin:0 !important;padding:0 !important;border:0 !important;max-width:none !important}
   body{font-size:10.5pt}
   .s-body a[href^="http"]::after,.reader .body a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;word-break:break-all}
   .s-code,.s-call,.s-table,.s-fold,figure,blockquote{break-inside:avoid}

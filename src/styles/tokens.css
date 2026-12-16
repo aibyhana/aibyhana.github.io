@@ -1,6 +1,6 @@
 /* ================= tokens: every colour, size and space on the site comes from here =================
-   The look is a homepage from 1999: a starry night sky to stand on, a frame on the left in deep purple,
-   and the page itself on a white panel with a raised grey edge, like a table cell with border="6".
+   The look is a homepage made by hand around 1999: a starry night sky to stand on, a frame on the left in deep purple,
+   and the page itself on a white panel with a double lavender edge. Everything is flat: no raised edges, no gradients.
    Links are the web's own blue, purple once visited, red when you point at them.
    Text is Verdana; headings are Comic Sans (Comic Neue where a computer has no Comic Sans); code is IBM Plex Mono.
    The ink (--a), the paper (--b) and the highlighter (--pop) can be changed in Settings, Appearance.
@@ -12,7 +12,6 @@
   --serif:var(--font,Verdana,Geneva,Tahoma,"DejaVu Sans",sans-serif);
   --sans:var(--serif);
   --comic:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive;
-  --pixel:"Silkscreen",ui-monospace,monospace;
   --mono:"IBM Plex Mono","Courier New",ui-monospace,monospace;
 
   /* the night sky, and the frame on the left */
@@ -23,13 +22,12 @@
   --frame-link:#ffff66;
   --frame-link-hover:#66ffff;
   --frame-head:#7cff7c;
-  /* the grey of a window in 1995, and its raised edges */
-  --face:#c0c0c0;
-  --hi:#ffffff;
-  --lo:#808080;
-  --dk:#404040;
-  /* a rainbow, for lines and the big title */
-  --rainbow:linear-gradient(90deg,#ff0000,#ff8a00,#ffe600,#14e81e,#00b7ff,#3a3aff,#c000ff);
+  /* the double edge round the panel and the frame, and the flat buttons */
+  --edge:#b9a6e8;
+  --btn:#efe9ff;
+  --btn-ink:#1a0a33;
+  --btn-edge:#1a0a33;
+  --btn-now:#ffff66;
 
   /* the page's own colours */
   --surface:#eeeeee;
@@ -55,7 +53,7 @@
   --head:#000080;
   --sub:#800080;
   --side:var(--frame);
-  --side-edge:var(--lo);
+  --side-edge:var(--edge);
   --side-ink:var(--frame-ink);
   --side-dim:var(--frame-dim);
   --side-link:var(--frame-link);
@@ -90,7 +88,7 @@
   --text-w:760px;
 
   /* code: on a light grey slab, GitHub's light colours */
-  --c-bg:#f4f4f4; --c-bar:#c0c0c0; --c-fg:#000000; --c-line:#808080; --c-com:#555555; --c-edge:#808080;
+  --c-bg:#f7f5fc; --c-bar:#efe9ff; --c-fg:#000000; --c-line:#808080; --c-com:#555555; --c-edge:#808080;
   --c-key:#cf222e; --c-fn:#8250df; --c-str:#0a3069; --c-num:#0550ae; --c-type:#953800;
 
   --foot:transparent;
@@ -122,8 +120,8 @@
   --link-hover:#ff7777;
   --link-seen:#d6a8ff;
   --link-now:#ffffff;
-  --head:#7cff7c;
-  --sub:#ffcc66;
+  --head:#ffff66;
+  --sub:#c9b3ff;
   --bad:#ff8080;
   --note:#9cc4ff;      --note-bg:#0b1630;  --note-edge:#3366ff;
   --tip:#8cf08c;       --tip-bg:#0b2010;   --tip-edge:#00aa00;

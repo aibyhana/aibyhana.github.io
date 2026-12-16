@@ -50,9 +50,7 @@ export function footHtml(SITE, year, day, extra) {
   // the note ring: like a webring, it goes round the notes, newest to oldest and back to the start; under a note it names the one before and after
   const ring = x.ring ? '<nav class="w-ring" aria-label="' + attr(W.ringLabel || "The notes before and after this one") + '"><a href="' + attr(x.ring.prev.href) + '" rel="prev"><small>' + esc(W.ringPrev || "« Previous") + "</small>" + esc(x.ring.prev.title) + '</a><a href="' + attr(x.ring.next.href) + '" rel="next"><small>' + esc(W.ringNext || "Next »") + "</small>" + esc(x.ring.next.title) + "</a></nav>" : "";
   const fun = ring ? '<div class="w-foot">' + ring + "</div>" : "";
-  // the little 88 by 31 buttons every homepage had along its foot; all of them true of this site
-  const badges = '<ul class="g-badges" aria-label="About this site">' + ["Made with Astro", "Hosted on GitHub Pages", "Written in Markdown", "Best viewed with any browser"].map(b => "<li>" + esc(b) + "</li>").join("") + "</ul>";
-  return '<div class="perch" id="sill" aria-hidden="true"></div>' + fun + badges +
+  return '<div class="perch" id="sill" aria-hidden="true"></div>' + fun +
     '<button class="bot" id="bot" type="button" title="This one lets you switch it off" aria-label="A small robot. Click it to switch it off or on."><span class="bot-says" id="bot-says" aria-hidden="true"></span><span id="bot-body"></span></button>' +
     '<div class="f-row"><div class="f-made"><p id="colophon">' + esc(String(W.copyright || "").replace("{year}", year).replace("{name}", SITE.name)) + "</p>" +
     (day && W.lastUpdated ? '<p id="z-updated">' + esc(String(W.lastUpdated).replace("{date}", niceDate(day))) + "</p>" : "") + "</div>" +
@@ -61,17 +59,6 @@ export function footHtml(SITE, year, day, extra) {
     '<div id="z-foot">' + (SITE.look.inkPicker === false ? "" : (SITE.inks.length > 1 ? "<label>" + esc(W.colour || "Colour") + ' <select id="z-ink">' + SITE.inks.map((k, i) => '<option value="' + i + '">' + esc(k.name) + "</option>").join("") + "</select></label>" : "") +
       '<button type="button" data-zdo="flip" data-dark="' + attr(W.flipDark || "Dark mode") + '" data-light="' + attr(W.flipLight || "Light mode") + '">' + esc(W.flipDark || "Dark mode") + "</button>") + "</div></div>";
 }
-// The banner on top of every page, as on a homepage from 1999: the name in big rainbow letters between two spinning stars,
-// and under it a ticker that runs the newest notes past, right to left. The ticker stops while you point at it or move into it,
-// and stands still for anyone who asked their computer for less motion. Its second copy is only there to make the loop seamless.
-export function bannerHtml(SITE, notes) {
-  const W = SITE.words, list = (notes || []).slice(0, 8);
-  const run = hide => list.map(n => '<a href="' + attr(n.href) + '"' + (hide ? ' tabindex="-1"' : "") + ">" + esc(n.title) + "</a>").join('<i class="g-sep"></i>');
-  const ticker = list.length ? '<div class="g-ticker"><b class="g-new">' + esc(W.tickerNew || "New!") + '</b><div class="g-window"><div class="g-track">' +
-    '<span class="g-run">' + run(false) + '</span><span class="g-run" aria-hidden="true">' + run(true) + "</span></div></div></div>" : "";
-  return '<div class="g-banner"><a class="g-title" href="/"><i class="g-spin" aria-hidden="true"></i><span>' + esc(SITE.name) + '</span><i class="g-spin" aria-hidden="true"></i></a>' + ticker + "</div>";
-}
-
 /* ---------- the pages ---------- */
 // The home page: her line about the site, how many notes there are and when they last changed,
 // the newest notes, and the topics with how many notes each holds. Posts come after, if the blog is shown.
@@ -79,28 +66,21 @@ export function bannerHtml(SITE, notes) {
 export function homePage(SITE, brain) {
   const W = SITE.words, LATEST = 5;
   const many = (k, one, more) => k + " " + (k === 1 ? one : more);
-  // a sign that the site is always being built, as every homepage had
-  let html = '<p class="g-construct"><i class="g-digger" aria-hidden="true"></i><span>' + esc(W.construction || "This site is always under construction") + '</span><i class="g-digger" aria-hidden="true"></i></p>';
-  html += '<h1 class="h-what" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
+  let html = '<h1 class="h-what" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
   if (shown(SITE, "brain") && brain && brain.byDate.length) {
     const home = HOME;
     html += '<p class="h-count">' + esc(many(brain.byDate.length, "note", "notes") + " in " + many(brain.top.length, "topic", "topics") + ", last updated " + niceDate(brain.byDate[0].date) + ".") + "</p>";
     const latest = brain.byDate.slice(0, LATEST).map(n => ({ href: n.href, date: n.date, title: n.title, line: n.summary, topic: n.topics && n.topics[0] ? n.topics[0].name : "" }));
     html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.latestNotes || "What's new") + '</h2><a href="' + attr(home + "notes/") + '">' + esc(W.allNotes || "All notes") + "</a></div>" + sLog(latest) + "</section>";
     if (brain.top.length) html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.topicsHead || "Topics") + '</h2><a href="' + attr(home + "topics/") + '">' + esc(W.allTopics || "All topics") + "</a></div>" +
-      // each topic is a folder on the desktop, as in Windows 95, with how many notes are in it
+      // each topic is a little folder, with how many notes are in it
       '<ul class="g-folders">' + brain.top.map(e => '<li><a href="' + attr(e.href) + '"><i class="g-folder" aria-hidden="true"></i><span>' + esc(e.name) + '</span><small>' + esc(many(e.notes.length, "note", "notes")) + "</small></a></li>").join("") + "</ul></section>";
-    // the counter: not visitors, the notes written so far, on the little wheels of an odometer
-    const digits = String(brain.byDate.length).padStart(6, "0");
-    html += '<p class="g-counter">' + esc(W.counter || "Notes written so far") + ' <span class="g-odo" role="img" aria-label="' + brain.byDate.length + '">' + digits.split("").map(d => "<b>" + d + "</b>").join("") + "</span></p>";
   }
   if (shown(SITE, "blog")) {
     const posts = of(SITE, "blog");
     if (posts.length) html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.blog || "Blog") + '</h2><a href="' + attr(PATH.blog) + '">' + esc(W.allPosts || "All posts") + "</a></div>" + sLog(posts.slice(0, LATEST)) + "</section>";
   }
   if (!html.includes("s-log")) html += "<p>" + esc(W.nothingYet || "Nothing here yet.") + "</p>";
-  // the guestbook is the contact page
-  if (shown(SITE, "contact")) html += '<p class="g-guest"><a class="g-button" href="' + attr(PATH.contact) + '"><i class="g-mail" aria-hidden="true"></i>' + esc(W.guestbook || "Sign my guestbook") + "</a></p>";
   return { path: "/", title: SITE.title || SITE.name, section: "", home: true, html: '<section id="z-home">' + html + "</section>" };
 }
 
