@@ -115,16 +115,18 @@
     "photo": "A photo of {name}",
     "kindBook": "",
     "kindPaper": "",
-    "readPaper": ""
+    "readPaper": "",
+    "flipDark": "Turn the lights off",
+    "flipLight": "Turn the lights on"
   },
   "look": {
     "paper": "#ffffff",
-    "font": "literata",
+    "font": "verdana",
     "flipped": false,
     "nav": true,
     "side": "none",
     "feed": "tiles",
-    "pop": "#fff1a8",
+    "pop": "#ffff00",
     "robot": false,
     "plants": false,
     "inkPicker": true,
@@ -133,7 +135,7 @@
   "inks": [
     {
       "name": "Ink",
-      "ink": "#1b2330"
+      "ink": "#000000"
     }
   ],
   "home": [

@@ -4,7 +4,7 @@
 import "../styles/index.css";
 import { FONTS } from "../lib/defaults.js";
 import { loadSite } from "../lib/load.js";
-import { navHtml, footHtml } from "../lib/pages.js";
+import { navHtml, footHtml, bannerHtml } from "../lib/pages.js";
 import { loadBrain } from "../lib/brain.js";
 import { brainNav } from "../lib/brain-pages.js";
 import { headHtml, tabTitle, rootClass, rootStyle, earlyScript, pageData } from "../lib/head.js";
@@ -28,6 +28,7 @@ const at = all.findIndex(n => n.href === page.path);
 const ring = at >= 0 && all.length > 1 ? { prev: all[(at - 1 + all.length) % all.length], next: all[(at + 1) % all.length] } : null;
 const top = page.desk ? "" : navHtml(SITE, page.section, sub) + pic;
 const built = new Date();          // the day the site was built: the footer says it was last updated then
+const banner = page.desk ? "" : bannerHtml(SITE, all);
 const foot = page.desk ? "" : footHtml(SITE, built.getFullYear(), built.toISOString().slice(0, 10), { ring });
 // the button that folds the column away and brings it back: a panel in pixels, its left pane filled while the column is out
 const fold = page.desk ? "" : '<button class="z-fold" id="z-fold" type="button" aria-controls="z-top" aria-expanded="true" aria-label="Hide the column" title="Hide the column ( [ )">' +
@@ -51,6 +52,7 @@ const foldEarly = "try{if(localStorage.getItem('side')==='off')document.document
     <main id="main" tabindex="-1">
       <div id="z">
         <header id="z-top" set:html={top}></header>
+        <Fragment set:html={banner} />
         <Fragment set:html={inside} />
       </div>
       <Fragment set:html={beside} />
