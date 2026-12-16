@@ -139,7 +139,7 @@
     {
       "name": "Ink",
       "ink": "#000000",
-      "stars": true
+      "stars": false
     }
   ],
   "home": [

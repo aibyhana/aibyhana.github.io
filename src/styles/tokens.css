@@ -1,7 +1,7 @@
 /* ================= tokens: every colour, size and space on the site comes from here =================
    The look is a plain HTML page from about 1996: white paper, black Gelasio (Georgia's twin), links in the web's own blue,
    purple once visited, red while you click. No boxes, no colours of its own, nothing in the way of the words.
-   "Dark mode" turns the lights off: the page becomes a night sky with a few stars, the text white, the links light blue.
+   "Dark mode" turns the lights off: the page goes black, the text white, the links light blue.
    The ink (--a), the paper (--b) and the highlighter (--pop) can be changed in Settings, Appearance; so can the font. */
 :root{
   color-scheme:light;
@@ -42,7 +42,7 @@
   --side-link-hover:var(--link-hover);
   --side-line:var(--line);
   --bad:#cc0000;
-  /* the night the page turns into when the lights go off */
+  /* the black the page turns when the lights go off */
   --night:#000000;
 
   /* boxed notes: a pale wash of their own colour, the title in that colour */
