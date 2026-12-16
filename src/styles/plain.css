@@ -66,6 +66,7 @@ a:hover,a:active{color:var(--link-hover)}
 .sb-links > ul > li:nth-child(2) > a::before{background-image:var(--px-page)}
 .sb-links > ul > li:nth-child(3) > a::before{background-image:var(--px-globe)}
 .sb-links > ul > li:nth-child(4) > a::before{background-image:var(--px-smiley)}
+.sb-links > ul > li:nth-child(6) > a::before{background-image:var(--px-flower)}
 .sb-links > ul > li > a span{margin-left:auto}
 .sb-links a span,.sb-links summary span{font:400 13px/1 var(--serif);color:var(--dim)}
 .sb-links a span::before,.sb-links summary span::before{content:"("}

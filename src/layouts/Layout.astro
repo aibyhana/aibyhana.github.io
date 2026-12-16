@@ -17,7 +17,8 @@ const beside = page.view ? page.html : "";
 // Settings has no links and no footer of its own
 // every page has the same column on the left: the second brain's search, ways in and topics. A page can bring its own.
 const brain = page.desk || page.sub ? null : loadBrain();
-const sub = page.sub || (brain && brain.notes.length ? brainNav(brain, {}, SITE) : "");
+// on the garden the sidebar marks its Garden link as the page you are on
+const sub = page.sub || (brain && brain.notes.length ? brainNav(brain, { page: page.section === "garden" ? "garden" : "" }, SITE) : "");
 // the picture at the foot of the column: a night garden in pixels. Its colours come from the tokens, so it is light on the light page and dark on the dark one.
 // It is switched off for now; set showPic to true to bring it back (the picture and its styles are still here).
 const showPic = false;
