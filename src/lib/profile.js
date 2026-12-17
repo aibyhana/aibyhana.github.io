@@ -8,7 +8,7 @@ import { pxcRows } from "./pixel.js";
 // the character: a little mage in a hooded robe, its face in shadow with two glowing eyes. Its gear grows with the level:
 // a star wand at level 3, a red cape at 5, a gold crown at 8. Letters are colours, named in styles/pages/profile.css.
 export const GEAR = [[1, "Hooded robe with gold trim"], [3, "Star wand"], [5, "Red cape"], [8, "Gold crown"]];
-export function mage(level, size) {
+function mage(level, size) {
   const g = ["......RRRR", ".....RRRRRR", "....RRRRRRRR", "...RRDDDDDDRR", "...RDDEDDEDDR", "...RDDDDDDDDR", "...RRDDDDDDRR",
     "..RRRRTTTTRRRR", ".RRRRRRTTRRRRRR", ".RrRRRRTTRRRRrR", ".RrRRRRTTRRRRrR", "..rRRRRTTRRRRr", "..rRRRRTTRRRRr", "..rRRRRTTRRRRr",
     "..RRRRRTTRRRRR", "..RRRRRRRRRRRR", "..TTTTTTTTTTTT", "....bbb..bbb"].map(r => r.padEnd(18, ".").split(""));
@@ -35,9 +35,6 @@ const startOf = level => 50 * (level - 1) * level;
 export function levelOf(xp) { let l = 1; while (startOf(l + 1) <= xp) l++; return l; }
 const RANKS = [[1, "Novice"], [2, "Apprentice"], [4, "Adept"], [6, "Expert"], [9, "Master"], [13, "Grandmaster"]];
 const rankOf = level => RANKS.filter(r => level >= r[0]).pop()[1];
-
-// the level and XP, for the line on the home page
-export function levelSummary(B) { const xp = B.notes.reduce((s, n) => s + xpOf(n), 0); return { xp, level: levelOf(xp) }; }
 
 const DAY = 86400000;
 const iso = d => new Date(d).toISOString().slice(0, 10);

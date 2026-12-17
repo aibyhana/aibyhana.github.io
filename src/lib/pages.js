@@ -7,7 +7,6 @@ import { md, setup } from "./markdown.js";
 import { link, imgSrc } from "./model.js";
 import { tagPills, HOME, firstWords } from "./brain-core.js";
 import { deskScene, pixelDie, pickHtml } from "./scene.js";
-import { mage, levelSummary } from "./profile.js";
 
 const MAILTO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const nice = t => String(t || "").replace(/'/g, "’");
@@ -77,11 +76,6 @@ export function homePage(SITE, brain) {
     '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
   if (shown(SITE, "brain") && brain && brain.byDate.length) {
     const home = HOME;
-    // her little mage from the profile, its level and XP, and how many notes there are
-    const me = levelSummary(brain), who = (String(SITE.name || "").match(/^(.+?)[’']s\b/) || [])[1] || "";
-    html += '<div class="h-me"><a class="h-mage" href="/profile/" aria-label="' + attr("My profile: a level " + me.level + " mage") + '">' + mage(me.level, 2) + "</a>" +
-      '<p><a href="/profile/">' + (who ? "<b>" + esc(who) + "</b>, l" : "L") + "evel " + me.level + " mage</a>, " + me.xp.toLocaleString("en-GB") + " XP.<br>" +
-      esc(many(brain.byDate.length, "note", "notes") + " in " + many(brain.top.length, "topic", "topics") + ", last updated " + niceDate(brain.byDate[0].date) + ".") + "</p></div>";
     const latest = brain.byDate.slice(0, LATEST).map(n => ({ href: n.href, date: n.date, title: n.title, line: n.summary, topic: n.topics && n.topics[0] ? n.topics[0].name : "" }));
     html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.latestNotes || "What's new") + '</h2><a href="' + attr(home + "notes/") + '">' + esc(W.allNotes || "All notes") + "</a></div>" + sLog(latest) + "</section>";
     // pick a note: roll the pixel die for one at random (scripts/home.js); here the one for the day the site was built.
