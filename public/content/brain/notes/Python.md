@@ -26,6 +26,10 @@ for i, v in enumerate(nums):
 # looping over values
 for num in nums:
     print(num) # 3, 2, 4
+
+# do something k times
+for _ in range(k):
+
 ```
 
 ### `range(start, stop, step)`
