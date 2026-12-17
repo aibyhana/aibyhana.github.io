@@ -67,36 +67,68 @@ export function footHtml(SITE, year, day, extra) {
 /* ---------- the pages ---------- */
 // The home page: her line about the site, how many notes there are and when they last changed,
 // the newest notes, and the topics with how many notes each holds. Posts come after, if the blog is shown.
+// pick a note: the pool the die (or, in the enterprise theme, Shuffle) picks from, and the note for the day the site was built.
+// Each note shows its first lines of prose, or, for a note that is only a solution, the first lines of its code
+function pickBox(SITE, brain, ent) {
+  const W = SITE.words;
+  const codeOf = body => { const m = String(body || "").match(/(```|~~~)[^\n]*\n([\s\S]*?)\1/); return m ? m[2].split("\n").filter(l => l.trim() && !/^\s*(#|\/\/)/.test(l)).slice(0, 4).map(l => l.replace(/\s+$/, "").slice(0, 64)).join("\n") : ""; };
+  const pool = brain.notes.map(n => { const l = n.summary && firstWords(n.body) ? n.summary : ""; return { t: n.title, h: n.href, l, c: l ? "" : codeOf(n.body), k: n.topics && n.topics[0] ? n.topics[0].name : "" }; });
+  const today = pool[Math.floor(Date.now() / 86400000) % pool.length];
+  const button = ent ? '<button class="h-roll" id="h-roll" type="button">' + esc(W.shuffle || "Shuffle") + "</button>"
+    : '<button class="h-roll" id="h-roll" type="button" title="Roll for another note">' + pixelDie() + "<span>Roll</span></button>";
+  return '<section class="s-sec h-pick"><div class="s-head"><h2>' + esc(ent ? W.randomNote || "Random note" : W.pickNote || "Pick a note") + "</h2></div>" +
+    '<div class="h-pickbox">' + (ent ? "" : button) + '<div class="h-picked" id="h-picked" aria-live="polite">' + pickHtml(today) + "</div>" + (ent ? button : "") + "</div>" +
+    '<script type="application/json" id="h-notes">' + JSON.stringify(pool).replace(/</g, "\\u003c") + "</script></section>";
+}
+
 // brain is the second brain, as brain.js reads it. Without it, in a preview, those parts are left out.
+// The theme (Settings, Appearance) decides the top of the page and how the notes are laid out:
+// 90s HTML has her desk in pixels, a bulleted list and pixel folders; Enterprise has a title with a search field, a table and tiles.
 export function homePage(SITE, brain) {
-  const W = SITE.words, LATEST = 5;
+  const W = SITE.words, LATEST = 5, ent = SITE.look.theme === "enterprise";
   const many = (k, one, more) => k + " " + (k === 1 ? one : more);
-  // on top, her desk in pixels (lib/scene.js); then her line from Settings, if she has one (without one the heading is only there for screen readers)
-  let html = '<div class="h-scene">' + deskScene() + "</div>" +
-    '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
-  if (shown(SITE, "brain") && brain && brain.byDate.length) {
+  const hasBrain = shown(SITE, "brain") && brain && brain.byDate.length;
+  let html;
+  if (ent) {
+    // a band across the top: the name, large, a search field that leads to the search page, and the topics as tags
+    html = '<div class="e-lead"><h1 class="e-title" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>" +
+      (hasBrain ? '<form class="e-search" role="search" action="' + attr(HOME + "search/") + '"><label class="vh" for="e-q">' + esc(W.searchNotes || "Search the notes") + "</label>" +
+        '<input id="e-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="' + attr(W.searchHint || "Search notes") + '"><button type="submit">' + esc(W.search || "Search") + "</button></form>" +
+        '<ul class="e-tags">' + brain.top.map(e => '<li><a class="e-tag" href="' + attr(e.href) + '">' + esc(e.name) + "<span>" + e.notes.length + "</span></a></li>").join("") + "</ul>" : "") + "</div>";
+  } else {
+    // on top, her desk in pixels (lib/scene.js); then her line from Settings, if she has one (without one the heading is only there for screen readers)
+    html = '<div class="h-scene">' + deskScene() + "</div>" +
+      '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
+  }
+  if (hasBrain) {
     const home = HOME;
     const latest = brain.byDate.slice(0, LATEST).map(n => ({ href: n.href, date: n.date, title: n.title, line: n.summary, topic: n.topics && n.topics[0] ? n.topics[0].name : "" }));
-    html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.latestNotes || "What's new") + '</h2><a href="' + attr(home + "notes/") + '">' + esc(W.allNotes || "All notes") + "</a></div>" + sLog(latest) + "</section>";
-    // pick a note: roll the pixel die for one at random (scripts/home.js); here the one for the day the site was built.
-    // Each shows its first lines of prose, or, for a note that is only a solution, the first lines of its code
-    const codeOf = body => { const m = String(body || "").match(/(```|~~~)[^\n]*\n([\s\S]*?)\1/); return m ? m[2].split("\n").filter(l => l.trim() && !/^\s*(#|\/\/)/.test(l)).slice(0, 4).map(l => l.replace(/\s+$/, "").slice(0, 64)).join("\n") : ""; };
-    const pool = brain.notes.map(n => { const l = n.summary && firstWords(n.body) ? n.summary : ""; return { t: n.title, h: n.href, l, c: l ? "" : codeOf(n.body), k: n.topics && n.topics[0] ? n.topics[0].name : "" }; });
-    const today = pool[Math.floor(Date.now() / 86400000) % pool.length];
-    html += '<section class="s-sec h-pick"><div class="s-head"><h2>' + esc(W.pickNote || "Pick a note") + "</h2></div>" +
-      '<div class="h-pickbox"><button class="h-roll" id="h-roll" type="button" title="Roll for another note">' + pixelDie() + "<span>Roll</span></button>" +
-      '<div class="h-picked" id="h-picked" aria-live="polite">' + pickHtml(today) + "</div></div>" +
-      '<script type="application/json" id="h-notes">' + JSON.stringify(pool).replace(/</g, "\\u003c") + "</script></section>";
-    if (brain.top.length) html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.topicsHead || "Topics") + '</h2><a href="' + attr(home + "topics/") + '">' + esc(W.allTopics || "All topics") + "</a></div>" +
-      // each topic is a little folder, with how many notes are in it
-      '<ul class="g-folders">' + brain.top.map(e => '<li><a href="' + attr(e.href) + '"><i class="g-folder" aria-hidden="true"></i><span>' + esc(e.name) + '</span><small>' + esc(many(e.notes.length, "note", "notes")) + "</small></a></li>").join("") + "</ul></section>";
+    const head = (h, href, more) => '<div class="s-head"><h2>' + esc(h) + "</h2>" + (href ? '<a href="' + attr(href) + '">' + esc(more) + "</a>" : "") + "</div>";
+    if (ent) {
+      // what's new, as a table: the note, its topic and the day
+      html += '<section class="s-sec">' + head(W.latestNotes || "What's new", home + "notes/", W.allNotes || "All notes") +
+        '<table class="e-table"><thead><tr><th scope="col">Note</th><th scope="col">Topic</th><th scope="col">Updated</th></tr></thead><tbody>' +
+        latest.map(n => '<tr><td><a href="' + attr(n.href) + '">' + esc(n.title) + "</a></td><td>" + (n.topic ? '<span class="e-tag e-tag-s">' + esc(n.topic) + "</span>" : "") + "</td><td><time>" + esc(niceDate(n.date)) + "</time></td></tr>").join("") +
+        "</tbody></table></section>";
+      // the topics, as flat tiles: the name, how many notes, and what is inside
+      if (brain.top.length) html += '<section class="s-sec">' + head(W.topicsHead || "Topics", home + "topics/", W.allTopics || "All topics") +
+        '<ul class="e-tiles">' + brain.top.map(e => '<li><a class="e-tile" href="' + attr(e.href) + '"><b>' + esc(e.name) + "</b><small>" + esc(many(e.notes.length, "note", "notes")) + "</small>" +
+          (e.topics && e.topics.length ? "<span>" + esc(e.topics.map(t => t.name).join(", ")) + "</span>" : "") + "</a></li>").join("") + "</ul></section>";
+      html += pickBox(SITE, brain, true);
+    } else {
+      html += '<section class="s-sec">' + head(W.latestNotes || "What's new", home + "notes/", W.allNotes || "All notes") + sLog(latest) + "</section>";
+      html += pickBox(SITE, brain, false);
+      if (brain.top.length) html += '<section class="s-sec">' + head(W.topicsHead || "Topics", home + "topics/", W.allTopics || "All topics") +
+        // each topic is a little folder, with how many notes are in it
+        '<ul class="g-folders">' + brain.top.map(e => '<li><a href="' + attr(e.href) + '"><i class="g-folder" aria-hidden="true"></i><span>' + esc(e.name) + '</span><small>' + esc(many(e.notes.length, "note", "notes")) + "</small></a></li>").join("") + "</ul></section>";
+    }
   }
   if (shown(SITE, "blog")) {
     const posts = of(SITE, "blog");
     if (posts.length) html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.blog || "Blog") + '</h2><a href="' + attr(PATH.blog) + '">' + esc(W.allPosts || "All posts") + "</a></div>" + sLog(posts.slice(0, LATEST)) + "</section>";
   }
-  if (!html.includes("s-log")) html += "<p>" + esc(W.nothingYet || "Nothing here yet.") + "</p>";
-  return { path: "/", title: SITE.title || SITE.name, section: "", home: true, html: '<section id="z-home">' + html + "</section>" };
+  if (!html.includes("s-log") && !html.includes("e-table")) html += "<p>" + esc(W.nothingYet || "Nothing here yet.") + "</p>";
+  return { path: "/", title: SITE.title || SITE.name, section: "", home: true, html: '<section id="z-home"' + (ent ? ' class="e-home"' : "") + ">" + html + "</section>" };
 }
 
 // a page that lists things: Research, Blog

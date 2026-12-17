@@ -1,0 +1,288 @@
+/* ================= enterprise: the theme called Enterprise (Settings, Appearance, Theme) =================
+   An internal engineering portal: IBM Plex Sans and Plex Mono, white and light grey with one strong blue,
+   charcoal with the lights off. A dark bar runs across the top of every page with the name and the button that folds the column;
+   the column is a side menu, the page you are on marked with a blue edge. Square corners, no shadows, thin grey lines.
+   It sits on top of plain.css and counts only when html has the class t-ent. Settings keeps its own look. */
+
+/* ---------- colours, type and widths ---------- */
+:root.t-ent:not(.in-desk){
+  --ink:#161616; --paper:#ffffff; --night:#ffffff; --surface:#f4f4f4; --surface-2:#e8e8e8; --line:#e0e0e0; --line-strong:#8d8d8d; --line-soft:#e0e0e0;
+  --dim:#525252; --faint:#6f6f6f; --head:#161616; --sub:#161616;
+  --link:#0f62fe; --link-hover:#0043ce; --link-seen:#0f62fe; --accent:#0f62fe; --hl:#d0e2ff; --hl-ink:#161616;
+  /* --font is set on the page itself from Settings (the 90s font); marked important so Plex wins over it here */
+  --font:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif !important; --serif:var(--font); --sans:var(--font); --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --fs-xs:12px; --fs-sm:14px; --fs-base:16px; --fs-md:16px; --fs-lg:20px; --fs-xl:32px; --lh:1.6;
+  --text-w:760px; --panel-w:256px; --wide-w:960px;
+  /* the bar on top, the band on the home page */
+  --shell:#161616; --shell-ink:#f4f4f4; --shell-dim:#c6c6c6; --shell-line:#393939; --shell-hover:#333333; --shell-field:#262626;
+  /* the side menu */
+  --nav-bg:#f4f4f4; --nav-hover:#e8e8e8; --nav-on:#e0e0e0; --field:#ffffff;
+  --th:#e0e0e0; --tag-bg:#d0e2ff; --tag-ink:#002d9c;
+  /* code: the same syntax colours as before, on Plex greys */
+  --c-bg:#f4f4f4; --c-bar:#e8e8e8; --c-line:#e0e0e0; --c-edge:#e0e0e0; --c-com:#6f6f6f;
+  /* boxed notes: a pale wash and a line of their colour on the left */
+  --note:#0043ce;      --note-bg:#edf5ff;
+  --tip:#198038;       --tip-bg:#defbe6;
+  --important:#6929c4; --important-bg:#f6f2ff;
+  --warning:#8e6a00;   --warning-bg:#fcf4d6;
+  --caution:#da1e28;   --caution-bg:#fff1f1;
+  --sb-thumb:#c6c6c6; --sb-thumb-hover:#a8a8a8;
+}
+:root.t-ent.neg:not(.in-desk){
+  --ink:#f4f4f4; --paper:#161616; --night:#161616; --surface:#262626; --surface-2:#333333; --line:#393939; --line-strong:#6f6f6f; --line-soft:#393939;
+  --dim:#c6c6c6; --faint:#a8a8a8; --head:#f4f4f4; --sub:#f4f4f4;
+  --link:#78a9ff; --link-hover:#a6c8ff; --link-seen:#78a9ff; --accent:#78a9ff; --hl:#002d9c; --hl-ink:#ffffff;
+  --shell:#161616; --shell-line:#393939; --shell-hover:#2c2c2c; --shell-field:#262626;
+  --nav-bg:#161616; --nav-hover:#262626; --nav-on:#393939; --field:#262626;
+  --th:#393939; --tag-bg:#0043ce; --tag-ink:#e5f0ff;
+  --c-bg:#262626; --c-bar:#2e2e2e; --c-line:#393939; --c-edge:#393939; --c-com:#a8a8a8;
+  --note:#78a9ff;      --note-bg:#0b1a3a;
+  --tip:#42be65;       --tip-bg:#0b2914;
+  --important:#be95ff; --important-bg:#211333;
+  --warning:#f1c21b;   --warning-bg:#2b2100;
+  --caution:#ff8389;   --caution-bg:#330b0e;
+  --sb-thumb:#525252; --sb-thumb-hover:#6f6f6f;
+}
+
+/* ---------- the page ---------- */
+:root.t-ent:not(.in-desk) body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font:400 var(--fs-base)/var(--lh) var(--serif)}
+:root.t-ent:not(.in-desk) ::selection{background:var(--hl);color:var(--hl-ink)}
+:root.t-ent:not(.in-desk) :focus-visible{outline:2px solid var(--link);outline-offset:1px}
+:root.t-ent:not(.in-desk) a{text-decoration:none}
+:root.t-ent:not(.in-desk) a:hover{text-decoration:underline}
+:root.t-ent:not(.in-desk) a:visited{color:var(--link)}
+
+/* ---------- buttons: square; the ones that do something are outlined in blue ---------- */
+:root.t-ent:not(.in-desk) :is(#z-foot button[data-zdo="flip"],.z-btn,.s-form button){min-height:32px;padding:0 14px;border:1px solid var(--link);border-radius:0;background:transparent;color:var(--link);font:400 14px/1 var(--serif);transition:background .11s,color .11s}
+:root.t-ent:not(.in-desk) :is(#z-foot button[data-zdo="flip"],.z-btn,.s-form button):hover{background:var(--link);color:var(--paper);text-decoration:none}
+:root.t-ent:not(.in-desk) .s-size button{min-height:28px;padding:0 8px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:400 13px/1 var(--serif)}
+:root.t-ent:not(.in-desk) .s-size button:hover{background:var(--surface);color:var(--ink)}
+
+/* ---------- the bar across the top, and the column as a side menu (a wide screen) ---------- */
+@media (min-width:1100px){
+  :root.t-ent:not(.in-desk) body::before{content:"";position:fixed;z-index:5;top:0;left:0;right:0;height:48px;background:var(--shell);border-bottom:1px solid var(--shell-line)}
+  :root.t-ent:not(.in-desk) main{padding-top:48px}
+  :root.t-ent:not(.in-desk) .z-fold,:root.t-ent.side-off:not(.in-desk) .z-fold{top:0;left:0;z-index:9;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:0;color:var(--shell-ink);opacity:1}
+  :root.t-ent:not(.in-desk) .z-fold:hover,:root.t-ent:not(.in-desk) .z-fold:focus-visible{background:var(--shell-hover);color:var(--shell-ink)}
+  :root.t-ent:not(.in-desk) .z-fold:focus-visible{outline:2px solid #ffffff;outline-offset:-2px;border-radius:0}
+  :root.t-ent:not(.in-desk) .z-fold svg{width:20px;height:16px;margin:0}
+  :root.t-ent:not(.in-desk) .z-fold .pane{opacity:.6}
+  :root.t-ent.side-off:not(.in-desk) .z-fold .pane{opacity:0}
+  /* the name sits in the bar */
+  :root.t-ent:not(.in-desk) #z-top .s-name,:root.t-ent:not(.in-desk) #z-top .s-name:visited,:root.t-ent:not(.in-desk) #z-top .s-name:hover{position:fixed;z-index:9;top:0;left:48px;display:flex;align-items:center;height:48px;padding:0 16px;visibility:visible;color:var(--shell-ink);font:600 14px/1 var(--serif);letter-spacing:.16px;text-decoration:none}
+  :root.t-ent:not(.in-desk) #z-top .s-name:hover{background:var(--shell-hover)}
+  /* the side menu, under the bar; folded, it slides out to the left and the name stays */
+  :root.t-ent:not(.in-desk) #z-top{top:48px;width:var(--panel-w);padding:16px 0 32px;border-right:1px solid var(--line);background:var(--nav-bg)}
+  :root.t-ent.side-off:not(.in-desk) #z-top{transform:none;left:calc(-1 * var(--panel-w) - 1px)}
+  :root.t-ent.side-ready:not(.in-desk) #z-top{transition:left .24s cubic-bezier(.2,0,.38,.9),visibility .24s}
+  :root.t-ent:not(.in-desk) .sb-find{padding:0 16px}
+  :root.t-ent:not(.in-desk) #z-home,:root.t-ent:not(.in-desk) #z-list,:root.t-ent:not(.in-desk) .view{padding-top:40px}
+}
+@media (prefers-reduced-motion:reduce){ :root.t-ent.side-ready:not(.in-desk) #z-top{transition:none} }
+
+/* ---------- the side menu ---------- */
+:root.t-ent:not(.in-desk) #z-top{color:var(--ink);font-family:var(--serif)}
+:root.t-ent:not(.in-desk) .sb-nav{margin-top:0}
+:root.t-ent:not(.in-desk) .sb-find input{height:40px;padding:0 12px 0 38px;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;box-shadow:none;
+  background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.5' cy='6.5' r='4.75' fill='none' stroke='%238d8d8d' stroke-width='1.5'/%3E%3Cpath d='M10 10l4.5 4.5' stroke='%238d8d8d' stroke-width='1.5'/%3E%3C/svg%3E") 12px 50%/16px no-repeat;
+  color:var(--ink);font:400 14px/1 var(--serif)}
+:root.t-ent:not(.in-desk) .sb-find input::placeholder{color:var(--faint)}
+:root.t-ent:not(.in-desk) .sb-find input:focus{outline:2px solid var(--link);outline-offset:-2px}
+@media (min-width:1100px){ :root.t-ent:not(.in-desk) .sb-find::after{top:50%;right:24px;translate:0 -50%;border:1px solid var(--line);border-radius:0;background:transparent;font:400 11px/1.4 var(--mono);color:var(--faint)} }
+:root.t-ent:not(.in-desk) .sb-links{margin-top:20px}
+:root.t-ent:not(.in-desk) .sb-links > ul::before,:root.t-ent:not(.in-desk) .sb-links > ul::after{padding:0 16px;font:600 12px/1.4 var(--serif);letter-spacing:.32px;color:var(--faint)}
+:root.t-ent:not(.in-desk) .sb-links > ul::before{margin:0 0 6px}
+:root.t-ent:not(.in-desk) .sb-links > ul::after{margin:24px 0 6px}
+:root.t-ent:not(.in-desk) .sb-links a,:root.t-ent:not(.in-desk) .sb-links a:visited{display:flex;align-items:center;gap:8px;margin:0;padding:8px 16px 8px 13px;border-left:3px solid transparent;border-radius:0;background:none;color:var(--dim);font:400 14px/1.3 var(--serif);text-decoration:none}
+:root.t-ent:not(.in-desk) .sb-links a:hover{background:var(--nav-hover);color:var(--ink);text-decoration:none}
+:root.t-ent:not(.in-desk) .sb-links > ul > li > a::before{content:none}
+:root.t-ent:not(.in-desk) :is(.sb-links a.on,.sb-links > ul > li > a.on,.sb-links details ul a.on){display:flex;width:auto;margin:0;padding:8px 16px 8px 13px;border-left-color:var(--link);background:var(--nav-on);color:var(--ink);font-weight:600}
+:root.t-ent:not(.in-desk) :is(.sb-links a span,.sb-links summary span,.sb-links a.on span){margin-left:auto;font:400 12px/1 var(--serif);color:var(--faint)}
+:root.t-ent:not(.in-desk) :is(.sb-links a span,.sb-links summary span)::before,:root.t-ent:not(.in-desk) :is(.sb-links a span,.sb-links summary span)::after{content:none}
+/* a topic: a chevron that turns down when it opens */
+:root.t-ent:not(.in-desk) .sb-links summary{display:flex;align-items:center;gap:10px;margin:0;padding:8px 16px;border-radius:0;color:var(--ink);font:600 14px/1.3 var(--serif);cursor:pointer}
+:root.t-ent:not(.in-desk) .sb-links summary:hover{background:var(--nav-hover);text-decoration:none}
+:root.t-ent:not(.in-desk) .sb-links summary::before,:root.t-ent:not(.in-desk) .sb-links details[open] > summary::before{content:"";flex:none;width:6px;height:6px;margin:0 2px 0 1px;border:0;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);background:none;rotate:-45deg;translate:0 0;transition:rotate .11s}
+:root.t-ent:not(.in-desk) .sb-links details[open] > summary::before{rotate:45deg;translate:0 -2px}
+:root.t-ent:not(.in-desk) .sb-links details details > summary{padding-left:32px;font-weight:400;color:var(--dim)}
+:root.t-ent:not(.in-desk) .sb-links details ul{margin:0 0 4px;padding:0;border:0}
+:root.t-ent:not(.in-desk) .sb-links details ul a,:root.t-ent:not(.in-desk) .sb-links details ul a:visited{padding:6px 16px 6px 45px;font-size:13px}
+:root.t-ent:not(.in-desk) .sb-links details details ul a,:root.t-ent:not(.in-desk) .sb-links details details ul a:visited{padding-left:61px}
+:root.t-ent:not(.in-desk) .sb-links details ul a.on{margin-left:0;padding:6px 16px 6px 45px;background:var(--nav-on)}
+:root.t-ent:not(.in-desk) .sb-links details details ul a.on{padding-left:61px}
+
+/* the phone: the column is a dark bar on top, the side menu opens under it */
+@media (max-width:1099px){
+  :root.t-ent:not(.in-desk) #z-top{--ink:#f4f4f4;--dim:#c6c6c6;--faint:#a8a8a8;--line:#393939;--line-strong:#6f6f6f;--nav-hover:#2c2c2c;--nav-on:#393939;--field:#262626;--link:#78a9ff;
+    padding:12px 16px 12px;background:var(--shell);color:var(--ink)}
+  :root.t-ent:not(.in-desk) .s-name,:root.t-ent:not(.in-desk) .s-name:visited{color:#f4f4f4;font:600 16px/1.3 var(--serif)}
+  :root.t-ent:not(.in-desk) .sb-nav{margin-top:10px}
+  :root.t-ent:not(.in-desk) .sb-menu{min-height:40px;padding:0 14px;border:1px solid #6f6f6f;border-radius:0;background:transparent;color:#f4f4f4;font:400 14px/1 var(--serif)}
+  :root.t-ent:not(.in-desk) .sb-menu:hover,:root.t-ent:not(.in-desk) .sb-nav.open .sb-menu{background:#393939;color:#f4f4f4}
+  :root.t-ent:not(.in-desk) .sb-links{margin:8px -16px 0}
+}
+
+/* ---------- each page ---------- */
+:root.t-ent:not(.in-desk) :is(#z-list,#z-home,.view){max-width:var(--text-w);margin-top:0}
+:root.t-ent:not(.in-desk) :is(#z-list > h1,.view > h1,.z-art h1,.reader h1){margin:0 0 12px;font:400 var(--fs-xl)/1.25 var(--serif);letter-spacing:0;color:var(--head)}
+:root.t-ent:not(.in-desk) :is(.z-lede,.cv-id){font:400 16px/1.5 var(--serif);color:var(--dim)}
+:root.t-ent:not(.in-desk) :is(.z-crumb,.sb-crumb){font:400 14px/1.5 var(--serif);color:var(--faint)}
+:root.t-ent:not(.in-desk) .s-sec{padding-top:48px}
+:root.t-ent:not(.in-desk) .s-head{justify-content:space-between;align-items:baseline;margin:0 0 12px}
+:root.t-ent:not(.in-desk) .s-head h2{font:600 var(--fs-lg)/1.3 var(--serif)}
+:root.t-ent:not(.in-desk) .s-head a{font:400 14px/1.4 var(--serif);color:var(--link)}
+:root.t-ent:not(.in-desk) .s-head a::before,:root.t-ent:not(.in-desk) .s-head a::after{content:none}
+
+/* a list of notes: rows between thin lines, the title in ink, the topic as a tag */
+:root.t-ent:not(.in-desk) .s-log{border-top:1px solid var(--line)}
+:root.t-ent:not(.in-desk) .s-log li,:root.t-ent:not(.in-desk) .s-log li + li{border-bottom:1px solid var(--line)}
+:root.t-ent:not(.in-desk) .s-log a,:root.t-ent:not(.in-desk) .s-log a:visited{padding:14px 16px;color:var(--ink);text-decoration:none}
+:root.t-ent:not(.in-desk) .s-log a:hover{background:var(--surface);text-decoration:none}
+:root.t-ent:not(.in-desk) .s-log .s-t{color:var(--ink);font:600 16px/1.4 var(--serif);text-decoration:none}
+:root.t-ent:not(.in-desk) .s-log a:hover .s-t,:root.t-ent:not(.in-desk) .s-log a:focus-visible .s-t{color:var(--link)}
+:root.t-ent:not(.in-desk) .s-log time{font:400 14px/1.5 var(--serif);color:var(--faint)}
+:root.t-ent:not(.in-desk) .s-log .s-l{margin-top:2px;font:400 14px/1.5 var(--serif);color:var(--dim)}
+:root.t-ent:not(.in-desk) .s-log .s-k{justify-self:start;margin-top:6px;padding:3px 8px;border-radius:12px;background:var(--tag-bg);color:var(--tag-ink);font:400 12px/1.2 var(--serif)}
+:root.t-ent:not(.in-desk) .s-log .s-k::before{content:none}
+:root.t-ent:not(.in-desk) .s-dot{border-color:var(--faint)}
+
+/* every note from A to Z, and the topics: no folders, counts as plain numbers */
+:root.t-ent:not(.in-desk) .sb-index h2{font:600 16px/1.3 var(--serif)}
+:root.t-ent:not(.in-desk) .sb-index li{font:400 15px/1.45 var(--serif)}
+:root.t-ent:not(.in-desk) .sb-key{font:400 14px/1.5 var(--serif)}
+:root.t-ent:not(.in-desk) .sb-by > div{padding:14px 0;border-bottom:1px solid var(--line)}
+:root.t-ent:not(.in-desk) .sb-by dt{font:600 16px/1.4 var(--serif)}
+:root.t-ent:not(.in-desk) .sb-by dt::before,:root.t-ent:not(.in-desk) .sb-topics a::before{content:none}
+:root.t-ent:not(.in-desk) :is(.sb-by dt span,.sb-by dd .sb-n,.sb-topics a span){font:400 12px/1 var(--serif);color:var(--faint)}
+:root.t-ent:not(.in-desk) :is(.sb-by dt span,.sb-by dd .sb-n,.sb-topics a span)::before,:root.t-ent:not(.in-desk) :is(.sb-by dt span,.sb-by dd .sb-n,.sb-topics a span)::after{content:none}
+:root.t-ent:not(.in-desk) .sb-by dd{font:400 15px/1.5 var(--serif)}
+:root.t-ent:not(.in-desk) .sb-topics{gap:8px}
+:root.t-ent:not(.in-desk) .sb-topics a,:root.t-ent:not(.in-desk) .sb-topics a:visited{gap:6px;padding:4px 10px;border-radius:12px;background:var(--tag-bg);color:var(--tag-ink);font:400 13px/1.2 var(--serif);text-decoration:none}
+:root.t-ent:not(.in-desk) .sb-topics a:hover{text-decoration:none;filter:brightness(.96)}
+:root.t-ent:not(.in-desk) .sb-topics a span{color:inherit;opacity:.75}
+
+/* ---------- a note ---------- */
+:root.t-ent:not(.in-desk) :is(.z-meta,.reader .meta){font:400 14px/1.5 var(--serif);color:var(--faint)}
+:root.t-ent:not(.in-desk) .z-art .s-lede{font:400 18px/1.5 var(--serif);color:var(--dim)}
+:root.t-ent:not(.in-desk) :is(.s-body,.reader .body){font:400 calc(16px * var(--rs,1))/1.7 var(--serif)}
+:root.t-ent:not(.in-desk) :is(.s-body,.reader .body) a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+:root.t-ent:not(.in-desk) :is(.s-body,.reader .body) h2{margin:1.8em 0 .5em;font:600 calc(22px * var(--rs,1))/1.3 var(--serif)}
+:root.t-ent:not(.in-desk) :is(.s-body,.reader .body) h3{margin:1.5em 0 .4em;font:600 calc(18px * var(--rs,1))/1.35 var(--serif)}
+:root.t-ent:not(.in-desk) :is(.s-body,.reader .body) h4{margin:1.3em 0 .3em;font:600 calc(16px * var(--rs,1))/1.4 var(--serif)}
+/* lists: a short grey dash */
+:root.t-ent:not(.in-desk) :is(.s-body,.reader .body) ul > li:not(.s-task)::before{content:"\2013";top:0;left:-1.2em;width:auto;height:auto;background:none;color:var(--faint)}
+:root.t-ent:not(.in-desk) :is(.s-body,.reader .body) hr{height:1px;margin:2em 0;background:var(--line)}
+:root.t-ent:not(.in-desk) :is(.s-body,.reader .body,.s-notes) code{padding:1px 5px;border-radius:2px;background:var(--surface);font:400 .875em/1.4 var(--mono)}
+:root.t-ent:not(.in-desk) :is(.s-body pre code,.reader .body pre code,.s-code code){padding:0;border-radius:0;background:none;font:inherit}
+/* a block of code: flat, on grey, the file's name on a strip across its top */
+:root.t-ent:not(.in-desk) .s-code{margin:0 0 1.5em;border:0;box-shadow:none;background:var(--c-bg)}
+:root.t-ent:not(.in-desk) .s-code figcaption{padding:6px 8px 6px 16px;border-bottom:1px solid var(--c-edge);background:var(--c-bar);color:var(--c-com);font:400 12px/1.4 var(--mono)}
+:root.t-ent:not(.in-desk) .s-copy{padding:4px 10px;border:0;border-radius:0;background:transparent;color:var(--dim);font:400 12px/1.2 var(--serif)}
+:root.t-ent:not(.in-desk) .s-copy:hover,:root.t-ent:not(.in-desk) .s-copy:focus-visible{background:var(--c-line);color:var(--ink)}
+:root.t-ent:not(.in-desk) .s-code pre{padding:16px;font:400 14px/1.65 var(--mono)}
+:root.t-ent:not(.in-desk) .s-code .k{font-weight:600}
+/* a table: a grey header, lines between the rows */
+:root.t-ent:not(.in-desk) .s-table table{border:0;font:400 calc(14px * var(--rs,1))/1.45 var(--serif)}
+:root.t-ent:not(.in-desk) :is(.s-table th,.s-table td){padding:10px 16px;border:0;border-bottom:1px solid var(--line)}
+:root.t-ent:not(.in-desk) .s-table th{background:var(--th);font-weight:600}
+:root.t-ent:not(.in-desk) :is(.s-table figcaption,.s-figure figcaption,.z-fig figcaption){font:400 13px/1.45 var(--serif);color:var(--faint)}
+:root.t-ent:not(.in-desk) :is(.s-body,.reader .body) blockquote{margin:0 0 1.2em;padding:2px 0 2px 16px;border-left:3px solid var(--line-strong);color:var(--dim)}
+/* a boxed note: a wash, and a line of its colour on the left */
+:root.t-ent:not(.in-desk) .s-call{padding:12px 16px;border-left:3px solid var(--c)}
+:root.t-ent:not(.in-desk) :is(.s-body,.reader .body) .s-call .s-call-t{font:600 14px/1.4 var(--serif)}
+/* a part that opens: a chevron */
+:root.t-ent:not(.in-desk) .s-fold summary{align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font:600 16px/1.4 var(--serif);cursor:pointer}
+:root.t-ent:not(.in-desk) .s-fold summary::before,:root.t-ent:not(.in-desk) .s-fold[open] summary::before{content:"";width:6px;height:6px;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);rotate:-45deg;font:inherit}
+:root.t-ent:not(.in-desk) .s-fold[open] summary::before{rotate:45deg;translate:0 -2px}
+:root.t-ent:not(.in-desk) .s-fold > :not(summary){margin-left:0}
+:root.t-ent:not(.in-desk) .s-notes li{font:400 14px/1.5 var(--serif)}
+:root.t-ent:not(.in-desk) :is(.sb-side h2,.s-toc summary){font:600 14px/1.3 var(--serif)}
+:root.t-ent:not(.in-desk) .sb-side section li span{font:400 14px/1.45 var(--serif)}
+:root.t-ent:not(.in-desk) .s-toc button{color:var(--dim);font:400 14px/1.4 var(--serif);text-decoration:none}
+:root.t-ent:not(.in-desk) .s-toc button:hover{color:var(--ink)}
+:root.t-ent:not(.in-desk) .s-toc button.on{color:var(--ink);font-weight:600}
+
+/* ---------- the footer ---------- */
+:root.t-ent:not(.in-desk) footer{max-width:var(--text-w);margin-top:72px;padding:16px 0 32px;border-top:1px solid var(--line);font:400 12px/1.5 var(--serif);color:var(--faint)}
+:root.t-ent:not(.in-desk) .f-top{font-size:0}
+:root.t-ent:not(.in-desk) .f-top a{font:400 12px/1.5 var(--serif)}
+:root.t-ent:not(.in-desk) #z-updated{font-style:normal}
+:root.t-ent:not(.in-desk).at-home footer{max-width:var(--wide-w)}
+/* back and on: two flat tiles */
+:root.t-ent:not(.in-desk) .w-ring{gap:16px}
+:root.t-ent:not(.in-desk) .w-ring a,:root.t-ent:not(.in-desk) .w-ring a:visited{padding:14px 16px;background:var(--surface);color:var(--ink);font:400 15px/1.4 var(--serif);text-decoration:none}
+:root.t-ent:not(.in-desk) .w-ring a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+:root.t-ent:not(.in-desk) .w-ring a small{margin-bottom:4px;font:400 12px/1.3 var(--serif);color:var(--faint)}
+:root.t-ent:not(.in-desk) .s-form label{font:600 14px/1.4 var(--serif)}
+:root.t-ent:not(.in-desk) :is(.s-form input,.s-form textarea,.sb-search input){border:0;border-bottom:1px solid var(--line-strong);border-radius:0;background:var(--surface);box-shadow:none;font:400 16px/1.4 var(--serif)}
+:root.t-ent:not(.in-desk) .sb-search input{margin:0;height:48px;padding:0 16px}
+:root.t-ent:not(.in-desk) :is(.s-form input:focus,.s-form textarea:focus,.sb-search input:focus){outline:2px solid var(--link);outline-offset:-2px}
+
+/* ---------- the scrollbar: thin and grey ---------- */
+:root.t-ent:not(.in-desk)::-webkit-scrollbar,:root.t-ent:not(.in-desk) ::-webkit-scrollbar{width:12px;height:12px}
+:root.t-ent:not(.in-desk)::-webkit-scrollbar-track,:root.t-ent:not(.in-desk) ::-webkit-scrollbar-track{background:var(--paper)}
+:root.t-ent:not(.in-desk)::-webkit-scrollbar-thumb,:root.t-ent:not(.in-desk) ::-webkit-scrollbar-thumb{background:var(--sb-thumb);background-clip:padding-box;border:3px solid transparent;box-shadow:none}
+:root.t-ent:not(.in-desk)::-webkit-scrollbar-thumb:hover,:root.t-ent:not(.in-desk) ::-webkit-scrollbar-thumb:hover{background:var(--sb-thumb-hover);background-clip:padding-box}
+:root.t-ent:not(.in-desk)::-webkit-scrollbar-button,:root.t-ent:not(.in-desk) ::-webkit-scrollbar-button{display:none}
+:root.t-ent:not(.in-desk)::-webkit-scrollbar-corner,:root.t-ent:not(.in-desk) ::-webkit-scrollbar-corner{background:var(--paper)}
+@supports (-moz-appearance:none){ :root.t-ent:not(.in-desk){scrollbar-color:var(--sb-thumb) transparent;scrollbar-width:thin} }
+
+/* ---------- the home page: a dark band with the name, a search and the topics; a table; tiles; a random note ---------- */
+:root.t-ent:not(.in-desk) #z-home.e-home{max-width:none;padding-top:0}
+:root.t-ent:not(.in-desk) .e-home > .s-sec{max-width:var(--wide-w)}
+:root.t-ent:not(.in-desk) .e-lead{margin:0 calc(-1 * var(--main-r)) 0 calc(-1 * var(--main-l));padding:72px var(--main-r) 56px var(--main-l);background:var(--shell);color:var(--shell-ink)}
+:root.t-ent.neg:not(.in-desk) .e-lead{background:#262626}
+:root.t-ent:not(.in-desk) .e-lead > *{max-width:var(--wide-w)}
+:root.t-ent:not(.in-desk) .e-home .e-title{margin:0 0 32px;font:400 clamp(40px,5.2vw,60px)/1.1 var(--serif);letter-spacing:-.5px;color:var(--shell-ink)}
+:root.t-ent:not(.in-desk) .e-search{display:flex;max-width:640px}
+:root.t-ent:not(.in-desk) .e-search input{flex:1;min-width:0;height:48px;padding:0 16px 0 44px;border:0;border-bottom:1px solid #6f6f6f;border-radius:0;
+  background:var(--shell-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.5' cy='6.5' r='4.75' fill='none' stroke='%23a8a8a8' stroke-width='1.5'/%3E%3Cpath d='M10 10l4.5 4.5' stroke='%23a8a8a8' stroke-width='1.5'/%3E%3C/svg%3E") 16px 50%/16px no-repeat;
+  color:#f4f4f4;font:400 16px/1 var(--serif)}
+:root.t-ent.neg:not(.in-desk) .e-search input{background-color:#393939}
+:root.t-ent:not(.in-desk) .e-search input::placeholder{color:#a8a8a8}
+:root.t-ent:not(.in-desk) .e-search input:focus{outline:2px solid #ffffff;outline-offset:-2px}
+:root.t-ent:not(.in-desk) .e-search button{flex:none;min-width:128px;height:48px;padding:0 48px 0 16px;border:0;border-radius:0;background:#0f62fe;color:#ffffff;font:400 14px/1 var(--serif);text-align:left;cursor:pointer}
+:root.t-ent:not(.in-desk) .e-search button:hover{background:#0353e9}
+:root.t-ent:not(.in-desk) .e-search button:focus-visible{outline:2px solid #ffffff;outline-offset:-4px}
+:root.t-ent:not(.in-desk) .e-tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+:root.t-ent:not(.in-desk) .e-tags .e-tag,:root.t-ent:not(.in-desk) .e-tags .e-tag:visited{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:14px;background:#393939;color:#f4f4f4;font:400 13px/1 var(--serif);text-decoration:none}
+:root.t-ent:not(.in-desk) .e-tags .e-tag:hover{background:#4c4c4c;text-decoration:none}
+:root.t-ent:not(.in-desk) .e-tags .e-tag span{color:#c6c6c6}
+/* what's new: a table */
+:root.t-ent:not(.in-desk) .e-table{width:100%;border-collapse:collapse;font:400 14px/1.45 var(--serif)}
+:root.t-ent:not(.in-desk) .e-table th{padding:12px 16px;background:var(--th);color:var(--ink);font-weight:600;text-align:left}
+:root.t-ent:not(.in-desk) .e-table td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+:root.t-ent:not(.in-desk) .e-table tr:hover td{background:var(--surface)}
+:root.t-ent:not(.in-desk) .e-table td:first-child a,:root.t-ent:not(.in-desk) .e-table td:first-child a:visited{color:var(--ink);font:600 15px/1.4 var(--serif)}
+:root.t-ent:not(.in-desk) .e-table td:first-child a:hover{color:var(--link)}
+:root.t-ent:not(.in-desk) .e-table :is(th,td):nth-child(2){width:170px}
+:root.t-ent:not(.in-desk) .e-table :is(th,td):nth-child(3){width:120px;white-space:nowrap;color:var(--faint)}
+:root.t-ent:not(.in-desk) .e-tag-s{display:inline-block;padding:3px 8px;border-radius:12px;background:var(--tag-bg);color:var(--tag-ink);font:400 12px/1.2 var(--serif);white-space:nowrap}
+@media (max-width:640px){ :root.t-ent:not(.in-desk) .e-table :is(th,td):nth-child(2){display:none} :root.t-ent:not(.in-desk) .e-table :is(th,td){padding-left:12px;padding-right:12px} }
+/* the topics: flat tiles */
+:root.t-ent:not(.in-desk) .e-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+:root.t-ent:not(.in-desk) .e-tile,:root.t-ent:not(.in-desk) .e-tile:visited{display:flex;flex-direction:column;min-height:140px;height:100%;padding:16px;background:var(--surface);color:var(--ink);text-decoration:none;transition:background .11s}
+:root.t-ent:not(.in-desk) .e-tile:hover{background:var(--surface-2);text-decoration:none}
+:root.t-ent:not(.in-desk) .e-tile b{font:600 16px/1.35 var(--serif)}
+:root.t-ent:not(.in-desk) .e-tile small{margin-top:4px;font:400 14px/1.4 var(--serif);color:var(--dim)}
+:root.t-ent:not(.in-desk) .e-tile span{margin-top:auto;padding-top:16px;font:400 12px/1.4 var(--serif);color:var(--faint)}
+/* a random note: the note on grey, Shuffle beside it */
+:root.t-ent:not(.in-desk) .h-pickbox{gap:24px;margin:0;padding:16px;background:var(--surface);box-shadow:none}
+:root.t-ent:not(.in-desk) .h-roll{min-height:40px;padding:0 16px;border:1px solid var(--link);border-radius:0;background:transparent;color:var(--link);font:400 14px/1 var(--serif);flex-direction:row}
+:root.t-ent:not(.in-desk) .h-roll:hover{background:var(--link);color:var(--paper)}
+:root.t-ent:not(.in-desk) .h-roll:active{border-style:solid}
+:root.t-ent:not(.in-desk) .h-roll.rolling{opacity:.6}
+:root.t-ent:not(.in-desk) .h-pt,:root.t-ent:not(.in-desk) .h-pt:visited{color:var(--ink);font:600 18px/1.35 var(--serif)}
+:root.t-ent:not(.in-desk) .h-pt:hover{color:var(--link)}
+:root.t-ent:not(.in-desk) .h-pl{margin-top:6px;color:var(--dim);font:400 15px/1.55 var(--serif)}
+:root.t-ent:not(.in-desk) .h-pc{margin:10px 0 0;padding:10px 12px;background:var(--paper);box-shadow:none;font:400 13px/1.55 var(--mono)}
+:root.t-ent:not(.in-desk) .h-pk{margin-top:8px;font:400 12px/1.3 var(--serif);color:var(--faint)}
+@media (max-width:560px){ :root.t-ent:not(.in-desk) .h-pickbox{flex-direction:column;align-items:stretch} :root.t-ent:not(.in-desk) .h-picked{width:100%} :root.t-ent:not(.in-desk) .h-roll{align-self:flex-start} }
+/* a phone: the bar on top already has the search, so the band keeps only the name and the topics */
+@media (max-width:1099px){
+  :root.t-ent:not(.in-desk) .e-lead{padding-top:40px;padding-bottom:32px}
+  :root.t-ent:not(.in-desk) .e-home .e-title{margin-bottom:20px}
+  :root.t-ent:not(.in-desk) .e-search{display:none}
+  :root.t-ent:not(.in-desk) .e-tags{margin-top:0}
+  :root.t-ent:not(.in-desk) .e-tile,:root.t-ent:not(.in-desk) .e-tile:visited{min-height:0}
+}
