@@ -45,9 +45,10 @@ a:hover,a:active{color:var(--link-hover)}
 #z-top nav a.on,#z-top nav a.on:visited{background:none;color:var(--ink);font-weight:700;text-decoration:none}
 .sb-nav{margin-top:18px}
 /* search: a plain field */
-.sb-find input{height:28px;padding:0 6px;border:1px solid var(--line-strong);border-radius:0;background:var(--paper);background-image:none;box-shadow:none;font:400 15px var(--serif);color:var(--ink)}
+.sb-find input{height:28px;margin:2px 0;padding:0 6px;border:0;border-radius:0;background:var(--paper);background-image:none;font:400 15px var(--serif);color:var(--ink);
+  box-shadow:0 -2px 0 0 var(--line-strong),0 2px 0 0 var(--line-strong),-2px 0 0 0 var(--line-strong),2px 0 0 0 var(--line-strong)}
 .sb-find input::placeholder{color:var(--faint)}
-.sb-find input:focus{outline:2px dotted var(--link-hover);outline-offset:2px;box-shadow:none}
+.sb-find input:focus{outline:2px dotted var(--link-hover);outline-offset:4px}
 @media (min-width:1100px){
   .sb-find::after{right:5px;padding:0 4px;border:1px solid var(--line-strong);border-radius:2px;background:var(--surface);font:400 12px/1.4 var(--mono);color:var(--dim)}
 }
@@ -140,6 +141,17 @@ a:hover,a:active{color:var(--link-hover)}
 }
 .s-dot{width:8px;height:8px;border:1.5px solid var(--ink)}
 
+/* on the home page, "What's new" is a plain bulleted list: each title, and its date in brackets */
+#z-home .s-log{margin:4px 0 0;padding-left:1.3em;list-style:disc}
+#z-home .s-log li{display:list-item;margin:4px 0}
+#z-home .s-log li::marker{color:var(--ink)}
+#z-home .s-log a,#z-home .s-log a:visited{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;padding:0;grid-template-columns:none}
+#z-home .s-log .s-when{display:inline;order:2}
+#z-home .s-log time{white-space:nowrap}
+#z-home .s-log time::before{content:"("} #z-home .s-log time::after{content:")"}
+#z-home .s-log .s-k,#z-home .s-log .s-l,#z-home .s-log .s-dot{display:none}
+#z-home .s-log .s-t,#z-home .s-log .s-t:has(> .s-dot){display:inline}
+
 /* ---------- every note from A to Z, and the topics page ---------- */
 .sb-index{columns:2 240px;column-gap:40px}
 .sb-index section{break-inside:avoid;margin:0 0 20px;padding:0;background:none;box-shadow:none}
@@ -181,10 +193,14 @@ a:hover,a:active{color:var(--link-hover)}
 .s-body h2::before,.reader .body h2::before{content:none}
 .s-body h3,.reader .body h3{margin:1.4em 0 .3em;font:700 calc(19px * var(--rs,1))/1.3 var(--serif);color:var(--head)}
 .s-body h4,.reader .body h4{margin:1.2em 0 .2em;font:700 italic calc(18px * var(--rs,1))/1.35 var(--serif);color:var(--head)}
-.s-body ul,.reader .body ul{list-style:disc;padding-left:1.6em}
+/* lists: little shiny pixel orbs, blue, pink and green in turn, like the ball.gif bullets of old pages (checkbox lists keep their boxes) */
+.s-body ul,.reader .body ul{list-style:none;padding-left:1.6em}
 .s-body ol,.reader .body ol{padding-left:1.8em}
-.s-body ul > li::before,.reader .body ul > li::before{content:none}
-.s-body ul > li::marker,.reader .body ul > li::marker{content:normal;color:var(--ink)}
+.s-body ul > li,.reader .body ul > li{position:relative}
+.s-body ul > li:not(.s-task)::before,.reader .body ul > li:not(.s-task)::before{content:"";position:absolute;left:-1.3em;top:.42em;width:12px;height:12px;background:var(--px-orb1) center/contain no-repeat;image-rendering:pixelated}
+.s-body ul > li:nth-child(3n+2):not(.s-task)::before,.reader .body ul > li:nth-child(3n+2):not(.s-task)::before{background-image:var(--px-orb2)}
+.s-body ul > li:nth-child(3n):not(.s-task)::before,.reader .body ul > li:nth-child(3n):not(.s-task)::before{background-image:var(--px-orb3)}
+.s-body ul > li::marker,.reader .body ul > li::marker{content:none}
 .s-body ol > li::marker,.reader .body ol > li::marker{color:var(--ink);font-weight:400}
 .s-body li,.reader .body li{margin-bottom:.25em}
 .s-body strong,.reader .body strong{font-weight:700}
@@ -198,9 +214,11 @@ code,pre,kbd,samp{font-variant-ligatures:none !important;font-feature-settings:"
 .s-body pre code,.reader .body pre code,.s-code code{padding:0;border:0;background:none;font:inherit}
 /* a block of code: a box with a thin edge and round corners, the file's name and a Copy button on a strip across its top.
    Catppuccin colours (Latte with the lights on, Mocha with them off), JetBrains Mono, keywords in bold */
-.s-code{margin:0 0 1.3em;padding:0;border:1px solid var(--c-edge);border-radius:6px;background:var(--c-bg);box-shadow:none;overflow:hidden}
+.s-code{margin:3px 3px calc(1.3em + 3px);padding:0;border:0;border-radius:0;background:var(--c-bg);overflow:hidden;
+  /* a pixel border: four flat shadows, one on each side, leave the corners cut like an 8-bit box */
+  box-shadow:0 -3px 0 0 var(--c-line),0 3px 0 0 var(--c-line),-3px 0 0 0 var(--c-line),3px 0 0 0 var(--c-line)}
 .s-code figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:0;padding:5px 8px 5px 14px;border:0;border-bottom:1px solid var(--c-edge);background:var(--c-bar);color:var(--c-com);font:400 12px/1.3 var(--mono)}
-.s-copy{flex:none;padding:2px 8px 3px;border:1px solid var(--c-line);border-radius:4px;background:none;box-shadow:none;color:var(--c-com);font:400 11.5px/1.3 var(--mono);cursor:pointer;translate:none}
+.s-copy{flex:none;padding:2px 8px 3px;border:1px solid var(--c-line);border-radius:0;background:none;box-shadow:none;color:var(--c-com);font:400 11.5px/1.3 var(--mono);cursor:pointer;translate:none}
 .s-copy:hover,.s-copy:focus-visible{background:var(--c-line);color:var(--c-fg)}
 .s-code pre{margin:0;padding:12px 14px 14px;border:0;background:none;color:var(--c-fg);font:400 13.5px/1.6 var(--mono)}
 .s-code .k{font-weight:700}
@@ -266,6 +284,7 @@ footer > .w-foot,footer > .f-row{max-width:none}
 .w-ring a:hover{color:var(--link-hover)}
 .w-ring a small{display:block;margin-bottom:1px;font:400 var(--fs-sm)/1.3 var(--serif);color:var(--dim);text-decoration:none}
 .w-ring a[rel="next"]{text-align:right}
+.f-top{margin:0 0 14px;font:400 var(--fs-sm)/1.5 var(--serif);color:var(--dim)}
 .f-row{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
 .f-made p{margin:0}
 #z-updated{margin-top:0;font-style:italic}
@@ -275,7 +294,9 @@ footer > .w-foot,footer > .f-row{max-width:none}
 /* ---------- forms: plain fields ---------- */
 .s-form label{font:700 var(--fs-sm)/1.4 var(--serif);color:var(--ink)}
 .s-form input,.s-form textarea,.sb-search input{border:1px solid var(--line-strong);border-radius:0;background:var(--paper);box-shadow:none;color:var(--ink);font:400 16px/1.4 var(--serif)}
-.s-form input:focus,.s-form textarea:focus,.sb-search input:focus{outline:2px dotted var(--link-hover);outline-offset:2px;box-shadow:none}
+.sb-search input{margin:3px;border:0;box-shadow:0 -3px 0 0 var(--line-strong),0 3px 0 0 var(--line-strong),-3px 0 0 0 var(--line-strong),3px 0 0 0 var(--line-strong)}
+.s-form input:focus,.s-form textarea:focus{outline:2px dotted var(--link-hover);outline-offset:2px;box-shadow:none}
+.sb-search input:focus{outline:2px dotted var(--link-hover);outline-offset:5px}
 .z-btn,.s-form button{padding:3px 14px 4px;font-size:15px}
 .sb-search{max-width:none}
 .sb-search input{height:34px;padding:0 8px;font-size:17px}
@@ -311,6 +332,23 @@ footer > .w-foot,footer > .f-row{max-width:none}
 .sb-g text{font:400 14px var(--serif);fill:var(--ink)}
 :root.neg .sb-g .st{fill:#ffe600}
 :root.neg .sb-g line{stroke:#7f99b8}
+
+/* ---------- the scrollbar: square and chunky, pink on a lilac check, the way late-90s pages coloured theirs ---------- */
+:root{--sb-1:#efe6ff;--sb-2:#e0d2ff;--sb-thumb:#ff9ad5;--sb-thumb-hi:#ffd0ea;--sb-thumb-lo:#c4508f;--sb-btn:#b48cff;--sb-btn-hi:#d9c2ff;--sb-btn-lo:#7a5cc6}
+:root.neg{--sb-1:#2a2440;--sb-2:#1a1530}
+::-webkit-scrollbar{width:16px;height:16px}
+::-webkit-scrollbar-track{background:repeating-conic-gradient(var(--sb-1) 0 25%,var(--sb-2) 0 50%) 0 0/4px 4px}
+::-webkit-scrollbar-thumb{background:var(--sb-thumb);box-shadow:inset -2px -2px 0 var(--sb-thumb-lo),inset 2px 2px 0 var(--sb-thumb-hi)}
+::-webkit-scrollbar-thumb:hover{background:#ffb3e0}
+::-webkit-scrollbar-button:single-button{display:block;width:16px;height:16px;background:var(--sb-btn) center/7px no-repeat;box-shadow:inset -2px -2px 0 var(--sb-btn-lo),inset 2px 2px 0 var(--sb-btn-hi)}
+::-webkit-scrollbar-button:double-button{display:none}
+::-webkit-scrollbar-button:single-button:vertical:decrement{background-image:var(--px-sb-up)}
+::-webkit-scrollbar-button:single-button:vertical:increment{background-image:var(--px-sb-down)}
+::-webkit-scrollbar-button:single-button:horizontal:decrement{background-image:var(--px-sb-left);background-size:4px 7px}
+::-webkit-scrollbar-button:single-button:horizontal:increment{background-image:var(--px-sb-right);background-size:4px 7px}
+::-webkit-scrollbar-corner{background:var(--sb-2)}
+/* Firefox has only two colours to give a scrollbar */
+@supports (-moz-appearance:none){ html{scrollbar-color:var(--sb-thumb) var(--sb-2)} }
 
 /* ---------- a phone: the column becomes the top of the page ---------- */
 @media (max-width:1099px){

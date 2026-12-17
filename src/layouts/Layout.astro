@@ -46,7 +46,7 @@ const foldEarly = "try{if(localStorage.getItem('side')==='off')document.document
     <script is:inline set:html={earlyScript(SITE)}></script>
     {!page.desk && <script is:inline set:html={foldEarly}></script>}
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#main">{SITE.words.skip}</a>
     <Fragment set:html={fold} />
     <main id="main" tabindex="-1">
