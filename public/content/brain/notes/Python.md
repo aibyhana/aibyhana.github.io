@@ -64,8 +64,8 @@ source: https://replit.com/discover/how-to-sort-a-string-in-python
 # Dictionary 
 
 ```python
-# to return biggest value from dictionary
-biggest_value = max(dic, key=dic.get)
+# to return key based on biggest value from dictionary
+most_freq = max(dic, key=dic.get)
 ```
 
 # Groups 
