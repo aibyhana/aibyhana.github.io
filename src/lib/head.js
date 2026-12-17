@@ -1,10 +1,10 @@
 // What stands in the head of every page, and what the script in the browser is told.
 import { attr } from "./html.js";
 
-// the icon in the browser tab: the note page in pixels from the top of the column. It is public/favicon.svg,
+// the icon in the browser tab: a yellow pixel star. It is public/favicon.svg,
 // with favicon.ico and apple-touch-icon.png beside it for browsers and phones that take no SVG.
 // A browser keeps an icon it has seen for a long time. A new V makes it fetch the icon again: change V when the icon changes.
-const V = "page-1";
+const V = "star-1";
 const ICON = '<link rel="icon" href="/favicon.ico?v=' + V + '" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=' + V + '"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=' + V + '">';
 
 // where the font of the site comes from. The font for code (IBM Plex Mono), Literata and Nunito are kept on the site itself

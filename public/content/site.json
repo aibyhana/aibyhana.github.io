@@ -114,7 +114,7 @@
     "write": "Settings",
     "skip": "Skip to the page",
     "copyright": "© {year} {name}.",
-    "lastUpdated": "Last updated {date}.",
+    "lastUpdated": "Last modified: {date}",
     "portrait": "A pixel portrait of {name}",
     "photo": "A photo of {name}",
     "flip": "Switch",

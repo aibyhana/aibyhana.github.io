@@ -1,11 +1,13 @@
 // The pages of the site, as HTML. Every function here takes the site object from model.js and returns text.
 // Nothing here touches files or the browser, so the same code builds the site and draws previews.
-import { esc, attr, niceDate, stop, safeUrl, hostOf, playerOf } from "./html.js";
+import { esc, attr, niceDate, stop, safeUrl, hostOf, playerOf, longDate } from "./html.js";
 import { FIG } from "./figures.js";
 import { PX, px } from "./pixel.js";
 import { md, setup } from "./markdown.js";
 import { link, imgSrc } from "./model.js";
-import { tagPills, HOME } from "./brain-core.js";
+import { tagPills, HOME, firstWords } from "./brain-core.js";
+import { deskScene, pixelDie, pickHtml } from "./scene.js";
+import { mage, levelSummary } from "./profile.js";
 
 const MAILTO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const nice = t => String(t || "").replace(/'/g, "’");
@@ -54,8 +56,10 @@ export function footHtml(SITE, year, day, extra) {
   const fun = ring ? '<div class="w-foot">' + ring + "</div>" : "";
   return '<div class="perch" id="sill" aria-hidden="true"></div>' + fun +
     '<button class="bot" id="bot" type="button" title="This one lets you switch it off" aria-label="A small robot. Click it to switch it off or on."><span class="bot-says" id="bot-says" aria-hidden="true"></span><span id="bot-body"></span></button>' +
+    // a link back to the top of the page, in brackets, as old pages ended
+    '<p class="f-top">[ <a href="#top">' + esc(W.backToTop || "Back to top") + "</a> ]</p>" +
     '<div class="f-row"><div class="f-made"><p id="colophon">' + esc(String(W.copyright || "").replace("{year}", year).replace("{name}", SITE.name)) + "</p>" +
-    (day && W.lastUpdated ? '<p id="z-updated">' + esc(String(W.lastUpdated).replace("{date}", niceDate(day))) + "</p>" : "") + "</div>" +
+    (day && W.lastUpdated ? '<p id="z-updated">' + esc(String(W.lastUpdated).replace("{date}", longDate(day))) + "</p>" : "") + "</div>" +
     '<div class="inks" id="inks" role="group" aria-label="Ink colour"></div>' +
     // the key that turns the page dark says what it will do: "Dark mode" on the light page, "Light mode" on the dark one
     '<div id="z-foot">' + (SITE.look.inkPicker === false ? "" : (SITE.inks.length > 1 ? "<label>" + esc(W.colour || "Colour") + ' <select id="z-ink">' + SITE.inks.map((k, i) => '<option value="' + i + '">' + esc(k.name) + "</option>").join("") + "</select></label>" : "") +
@@ -68,13 +72,27 @@ export function footHtml(SITE, year, day, extra) {
 export function homePage(SITE, brain) {
   const W = SITE.words, LATEST = 5;
   const many = (k, one, more) => k + " " + (k === 1 ? one : more);
-  // her line from Settings, if she has one, on top; without one the heading is only there for screen readers
-  let html = '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
+  // on top, her desk in pixels (lib/scene.js); then her line from Settings, if she has one (without one the heading is only there for screen readers)
+  let html = '<div class="h-scene">' + deskScene() + "</div>" +
+    '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
   if (shown(SITE, "brain") && brain && brain.byDate.length) {
     const home = HOME;
-    html += '<p class="h-count">' + esc(many(brain.byDate.length, "note", "notes") + " in " + many(brain.top.length, "topic", "topics") + ", last updated " + niceDate(brain.byDate[0].date) + ".") + "</p>";
+    // her little mage from the profile, its level and XP, and how many notes there are
+    const me = levelSummary(brain), who = (String(SITE.name || "").match(/^(.+?)[’']s\b/) || [])[1] || "";
+    html += '<div class="h-me"><a class="h-mage" href="/profile/" aria-label="' + attr("My profile: a level " + me.level + " mage") + '">' + mage(me.level, 2) + "</a>" +
+      '<p><a href="/profile/">' + (who ? "<b>" + esc(who) + "</b>, l" : "L") + "evel " + me.level + " mage</a>, " + me.xp.toLocaleString("en-GB") + " XP.<br>" +
+      esc(many(brain.byDate.length, "note", "notes") + " in " + many(brain.top.length, "topic", "topics") + ", last updated " + niceDate(brain.byDate[0].date) + ".") + "</p></div>";
     const latest = brain.byDate.slice(0, LATEST).map(n => ({ href: n.href, date: n.date, title: n.title, line: n.summary, topic: n.topics && n.topics[0] ? n.topics[0].name : "" }));
     html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.latestNotes || "What's new") + '</h2><a href="' + attr(home + "notes/") + '">' + esc(W.allNotes || "All notes") + "</a></div>" + sLog(latest) + "</section>";
+    // pick a note: roll the pixel die for one at random (scripts/home.js); here the one for the day the site was built.
+    // Each shows its first lines of prose, or, for a note that is only a solution, the first lines of its code
+    const codeOf = body => { const m = String(body || "").match(/(```|~~~)[^\n]*\n([\s\S]*?)\1/); return m ? m[2].split("\n").filter(l => l.trim() && !/^\s*(#|\/\/)/.test(l)).slice(0, 4).map(l => l.replace(/\s+$/, "").slice(0, 64)).join("\n") : ""; };
+    const pool = brain.notes.map(n => { const l = n.summary && firstWords(n.body) ? n.summary : ""; return { t: n.title, h: n.href, l, c: l ? "" : codeOf(n.body), k: n.topics && n.topics[0] ? n.topics[0].name : "" }; });
+    const today = pool[Math.floor(Date.now() / 86400000) % pool.length];
+    html += '<section class="s-sec h-pick"><div class="s-head"><h2>' + esc(W.pickNote || "Pick a note") + "</h2></div>" +
+      '<div class="h-pickbox"><button class="h-roll" id="h-roll" type="button" title="Roll for another note">' + pixelDie() + "<span>Roll</span></button>" +
+      '<div class="h-picked" id="h-picked" aria-live="polite">' + pickHtml(today) + "</div></div>" +
+      '<script type="application/json" id="h-notes">' + JSON.stringify(pool).replace(/</g, "\\u003c") + "</script></section>";
     if (brain.top.length) html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.topicsHead || "Topics") + '</h2><a href="' + attr(home + "topics/") + '">' + esc(W.allTopics || "All topics") + "</a></div>" +
       // each topic is a little folder, with how many notes are in it
       '<ul class="g-folders">' + brain.top.map(e => '<li><a href="' + attr(e.href) + '"><i class="g-folder" aria-hidden="true"></i><span>' + esc(e.name) + '</span><small>' + esc(many(e.notes.length, "note", "notes")) + "</small></a></li>").join("") + "</ul></section>";
