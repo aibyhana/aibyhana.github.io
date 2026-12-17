@@ -106,7 +106,6 @@ a:hover,a:active{color:var(--link-hover)}
 .vh{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 #z-home > .h-what{display:block;max-width:none;margin:0 0 4px;padding:0;background:none;font:700 var(--fs-xl)/1.15 var(--serif);letter-spacing:0;color:var(--head);text-wrap:balance}
 #z-home > .h-what::before,#z-home > .h-what::after{content:none}
-.h-count{margin:0;font:400 var(--fs-sm)/1.5 var(--serif);color:var(--dim)}
 /* the topics: little pixel folders, as on a desktop */
 .g-folders{display:flex;flex-wrap:wrap;gap:8px 28px;margin:12px 0 0;padding:0;list-style:none}
 .g-folders a,.g-folders a:visited{display:flex;flex-direction:column;align-items:center;gap:3px;width:110px;padding:4px 0;color:var(--ink);text-align:center;text-decoration:none}
@@ -414,19 +413,6 @@ footer > .w-foot,footer > .f-row{max-width:none}
 @keyframes d-drift{to{transform:translateX(6px)}}
 @keyframes d-twinkle{50%{opacity:.25}}
 
-/* her mage and its level, next to the count of notes */
-#z-home .h-me{display:flex;align-items:center;gap:14px;margin:6px 0 0}
-#z-home .h-me p{margin:0;font:400 var(--fs-base)/1.5 var(--serif);color:var(--dim)}
-#z-home .h-me p a{color:var(--link)}
-.h-mage{flex:none;line-height:0;text-decoration:none}
-.h-mage svg{width:36px;height:auto;animation:h-bob 2.6s steps(1) infinite}
-@keyframes h-bob{50%{translate:0 2px}}
-.h-mage .ani .f1{animation:pf-open 4.2s steps(1) infinite} .h-mage .ani .f2{animation:pf-shut 4.2s steps(1) infinite}
-.h-mage .pxc .p-R{fill:#7b5cd6} .h-mage .pxc .p-r{fill:#5a3fb0} .h-mage .pxc .p-D{fill:#241a35} .h-mage .pxc .p-E{fill:#ffe680}
-.h-mage .pxc .p-T{fill:#ffc61a} .h-mage .pxc .p-b{fill:#6b4a2a} .h-mage .pxc .p-W{fill:#8a5a2b} .h-mage .pxc .p-Y{fill:#ffd23f}
-.h-mage .pxc .p-s{fill:#fff3a0} .h-mage .pxc .p-C{fill:#d94a5a} .h-mage .pxc .p-c{fill:#a8323f} .h-mage .pxc .p-Q{fill:#ffc61a}
-:root:not(.neg) .h-mage .pxc .p-s{fill:#e0b000} :root.neg .h-mage .pxc .p-b{fill:#6b4a2a}
-
 /* pick a note: the die on the left, the note it picked on the right */
 .h-pickbox{display:flex;align-items:flex-start;gap:16px;margin:8px 3px 0;padding:12px 14px;background:var(--surface);
   box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink)}
@@ -450,10 +436,9 @@ footer > .w-foot,footer > .f-row{max-width:none}
 .h-pk{display:block;margin-top:4px;color:var(--dim);font-size:var(--fs-sm)}
 
 @media (prefers-reduced-motion:reduce){
-  .d-cur,.d-steam,.d-cloud,.d-tw0,.d-tw1,.d-tw2,.h-mage svg,.h-mage .ani .f1,.h-mage .ani .f2,.h-roll.rolling svg{animation:none}
-  .h-mage .ani .f2{visibility:hidden}
+  .d-cur,.d-steam,.d-cloud,.d-tw0,.d-tw1,.d-tw2,.h-roll.rolling svg{animation:none}
 }
-@media (max-width:560px){ .h-pickbox{gap:12px;padding:10px} #z-home .h-me{gap:10px} }
+@media (max-width:560px){ .h-pickbox{gap:12px;padding:10px} }
 
 @media print{
   :root,:root.neg{--ink:#000000;--paper:#ffffff;--dim:#333333;--link:#000000;--head:#000000;--sub:#000000;color-scheme:light}
