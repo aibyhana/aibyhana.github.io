@@ -382,6 +382,79 @@ footer > .w-foot,footer > .f-row{max-width:none}
 .desk input[type=text],.desk input[type=password],.desk input[type=date],.desk input[type=search],.desk textarea,.desk select{border-color:var(--line-strong)}
 
 /* ---------- on paper: only the text ---------- */
+/* ---------- the home page: her desk in pixels, her mage, and a die that picks a note ---------- */
+/* the picture: a frame with cut corners, like the code boxes */
+#z-home .h-scene{margin:3px 3px 18px;line-height:0;
+  box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
+.h-desk{display:block;width:100%;height:auto}
+.d-wall{fill:#ece4fb} .d-wood{fill:#9a6a45} .d-woodk{fill:#74492c} .d-desk{fill:#c08a5c} .d-deskk{fill:#9a6a45}
+.d-skyd{fill:#8fd3ff} .d-cloud{fill:#fff} .d-sun{fill:#ffcf33}
+.d-skyn{fill:#1b1f4a} .d-moon{fill:#fff3b0} .d-star{fill:#fff}
+.d-noty{fill:#ffe066} .d-notp{fill:#ff9ad5} .d-notb{fill:#9ad0ff} .d-notl{fill:#000;fill-opacity:.28}
+.d-bk1{fill:#e05d5d} .d-bk2{fill:#4f86c6} .d-bk3{fill:#5fb06a} .d-bk4{fill:#b48cff} .d-bkl{fill:#fff;fill-opacity:.55}
+.d-gold{fill:#ffc83d} .d-goldk{fill:#c9921b}
+.d-pot{fill:#d9774b} .d-rim{fill:#b85c34} .d-potk{fill:#b85c34} .d-leaf{fill:#5cb85c} .d-leafk{fill:#2e7d32}
+.d-pencil{fill:#ffcc33} .d-pencilt{fill:#333} .d-eraser{fill:#ff9ad5}
+.d-bezel{fill:#3b3b4f} .d-base{fill:#a6abbf} .d-screen{fill:#1e1e2e}
+.d-mauve{fill:#cba6f7} .d-blue{fill:#89b4fa} .d-text{fill:#cdd6f4} .d-peach{fill:#fab387} .d-green{fill:#a6e3a1} .d-cursor{fill:#f5e0dc}
+.d-mug{fill:#fff} .d-tea{fill:#8b5a2b} .d-steam{fill:#b9aed6}
+/* lights on: the day outside; lights off: the night, and the room dims */
+.d-night{display:none}
+:root.neg .d-day{display:none} :root.neg .d-night{display:inline}
+:root.neg .d-wall{fill:#2a2440} :root.neg .d-desk{fill:#8a5f3d} :root.neg .d-deskk{fill:#6b4529} :root.neg .d-wood{fill:#7a5236} :root.neg .d-woodk{fill:#5a3a24}
+:root.neg .d-mug{fill:#e4e0f0} :root.neg .d-steam{fill:#8f86ad}
+/* what moves: the cursor blinks, the steam rises, a cloud drifts, the stars twinkle */
+.d-cur{animation:d-blink 1.1s steps(1) infinite}
+.d-steam{animation:d-rise 2.4s steps(4) infinite}
+.d-s1{animation-delay:-1.2s}
+.d-cloud{animation:d-drift 9s steps(6) infinite alternate}
+.d-tw0{animation:d-twinkle 2.2s steps(1) infinite} .d-tw1{animation:d-twinkle 3.1s steps(1) -1s infinite} .d-tw2{animation:d-twinkle 2.7s steps(1) -2s infinite}
+@keyframes d-blink{50%{opacity:0}}
+@keyframes d-rise{0%{opacity:0;transform:translateY(2px)} 25%{opacity:1} 75%{opacity:1} 100%{opacity:0;transform:translateY(-4px)}}
+@keyframes d-drift{to{transform:translateX(6px)}}
+@keyframes d-twinkle{50%{opacity:.25}}
+
+/* her mage and its level, next to the count of notes */
+#z-home .h-me{display:flex;align-items:center;gap:14px;margin:6px 0 0}
+#z-home .h-me p{margin:0;font:400 var(--fs-base)/1.5 var(--serif);color:var(--dim)}
+#z-home .h-me p a{color:var(--link)}
+.h-mage{flex:none;line-height:0;text-decoration:none}
+.h-mage svg{width:36px;height:auto;animation:h-bob 2.6s steps(1) infinite}
+@keyframes h-bob{50%{translate:0 2px}}
+.h-mage .ani .f1{animation:pf-open 4.2s steps(1) infinite} .h-mage .ani .f2{animation:pf-shut 4.2s steps(1) infinite}
+.h-mage .pxc .p-R{fill:#7b5cd6} .h-mage .pxc .p-r{fill:#5a3fb0} .h-mage .pxc .p-D{fill:#241a35} .h-mage .pxc .p-E{fill:#ffe680}
+.h-mage .pxc .p-T{fill:#ffc61a} .h-mage .pxc .p-b{fill:#6b4a2a} .h-mage .pxc .p-W{fill:#8a5a2b} .h-mage .pxc .p-Y{fill:#ffd23f}
+.h-mage .pxc .p-s{fill:#fff3a0} .h-mage .pxc .p-C{fill:#d94a5a} .h-mage .pxc .p-c{fill:#a8323f} .h-mage .pxc .p-Q{fill:#ffc61a}
+:root:not(.neg) .h-mage .pxc .p-s{fill:#e0b000} :root.neg .h-mage .pxc .p-b{fill:#6b4a2a}
+
+/* pick a note: the die on the left, the note it picked on the right */
+.h-pickbox{display:flex;align-items:flex-start;gap:16px;margin:8px 3px 0;padding:12px 14px;background:var(--surface);
+  box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink)}
+.h-roll{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 8px 4px;border:2px outset #d8d8d8;border-radius:0;
+  background:#e8e8e8;color:#000;font:400 var(--fs-sm)/1 var(--serif);cursor:pointer}
+:root.neg .h-roll{border-color:#666;background:#3a3a3a;color:#eee}
+.h-roll:active{border-style:inset}
+.h-roll:focus-visible{outline:2px dotted var(--ink);outline-offset:2px}
+.h-die-svg{display:block;width:36px;height:36px}
+.h-die-edge{fill:#000} .h-die-face{fill:#fff} .h-pip{fill:#000;display:none}
+.h-die-svg[data-face="1"] .c,.h-die-svg[data-face="2"] :is(.tl,.br),.h-die-svg[data-face="3"] :is(.tl,.c,.br),
+.h-die-svg[data-face="4"] :is(.tl,.tr,.bl,.br),.h-die-svg[data-face="5"] :is(.tl,.tr,.c,.bl,.br),.h-die-svg[data-face="6"] :is(.tl,.tr,.ml,.mr,.bl,.br){display:inline}
+.h-die-svg[data-face="1"] .c{fill:#d42a2a}
+.h-roll.rolling svg{animation:h-shake .14s steps(2) infinite}
+@keyframes h-shake{0%{rotate:-12deg} 100%{rotate:12deg}}
+.h-picked{min-width:0;flex:1}
+.h-pt{font:700 calc(19px * var(--fk,1))/1.3 var(--serif)}
+.h-pl{margin:4px 0 0;color:var(--ink);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.h-pc{margin:6px 0 0;padding:8px 10px;background:var(--c-bg);color:var(--c-fg);font:400 13px/1.5 var(--mono);white-space:pre;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 -2px 0 0 var(--c-line),0 2px 0 0 var(--c-line),-2px 0 0 0 var(--c-line),2px 0 0 0 var(--c-line);margin-inline:2px}
+.h-pk{display:block;margin-top:4px;color:var(--dim);font-size:var(--fs-sm)}
+
+@media (prefers-reduced-motion:reduce){
+  .d-cur,.d-steam,.d-cloud,.d-tw0,.d-tw1,.d-tw2,.h-mage svg,.h-mage .ani .f1,.h-mage .ani .f2,.h-roll.rolling svg{animation:none}
+  .h-mage .ani .f2{visibility:hidden}
+}
+@media (max-width:560px){ .h-pickbox{gap:12px;padding:10px} #z-home .h-me{gap:10px} }
+
 @media print{
   :root,:root.neg{--ink:#000000;--paper:#ffffff;--dim:#333333;--link:#000000;--head:#000000;--sub:#000000;color-scheme:light}
   html,body{background:#ffffff !important}

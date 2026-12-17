@@ -206,6 +206,8 @@ function page() {
   if (document.querySelector("[data-brain], [data-brain-nav]")) import("./brain.js").then(m => m.start());
   // the garden and its robot
   if (document.querySelector("[data-garden]")) import("./garden.js").then(m => m.start());
+  // the home page: the pixel die that picks a note
+  if (document.getElementById("h-roll")) import("./home.js").then(m => m.start());
 }
 if (SITE) {
   useSite(SITE); readInk();
