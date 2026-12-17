@@ -1,7 +1,7 @@
 ---
 title: "The Coming Crisis of Multi-Agent Misalignment: AI Alignment Must Be a Dynamic and Social Process"
 date: 2026-12-17
-tags: [Alignment/Papers]
+tags: [AI Safety/Papers]
 status: seed
 ---
 
