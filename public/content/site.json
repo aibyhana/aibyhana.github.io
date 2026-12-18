@@ -123,7 +123,7 @@
     "readPaper": ""
   },
   "look": {
-    "theme": "enterprise",
+    "theme": "mono",
     "paper": "#ffffff",
     "font": "gelasio",
     "flipped": true,
