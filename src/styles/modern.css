@@ -11,18 +11,29 @@
   --link:#1d4ed8; --link-hover:#1e3a8a; --link-seen:#1d4ed8; --accent:#1d4ed8; --hl:#fff1a8; --hl-ink:#111111;
   --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --fs-sm:calc(15px * var(--fk,1)); --fs-base:calc(19px * var(--fk,1)); --fs-md:calc(19px * var(--fk,1)); --fs-lg:calc(23px * var(--fk,1)); --fs-xl:calc(42px * var(--fk,1)); --lh:1.7;
-  --text-w:680px;
+  --text-w:680px; --panel-w:288px;
   --sb-thumb:#d4d4d4; --sb-thumb-hover:#b5b5b5;
+  /* the faint wash of colour behind everything, and the frosted glass that floats on it */
+  --wash-0:#f3f5fa; --wash-1:#c9d8ff; --wash-2:#e6d6ff; --wash-3:#cdebf7;
+  --glass:rgba(255,255,255,.5); --glass-edge:rgba(255,255,255,.85); --glass-line:rgba(17,17,17,.06); --glass-shadow:0 12px 40px -12px rgba(30,40,80,.16);
 }
 :root.t-modern.neg:not(.in-desk){
   --ink:#ececec; --paper:#000000; --night:#000000; --dim:#a3a3a3; --faint:#7c7c7c; --head:#ececec; --sub:#ececec;
   --surface:#111111; --surface-2:#1b1b1b; --line:#222222; --line-strong:#3c3c3c; --line-soft:#222222; --rule:#222222;
   --link:#8ab4ff; --link-hover:#c3d7ff; --link-seen:#8ab4ff; --accent:#8ab4ff; --hl:#5c5200; --hl-ink:#ffffff;
   --sb-thumb:#333333; --sb-thumb-hover:#4a4a4a;
+  --wash-0:#050608; --wash-1:#16275e; --wash-2:#2a1652; --wash-3:#0b3040;
+  --glass:rgba(24,26,34,.45); --glass-edge:rgba(255,255,255,.09); --glass-line:rgba(255,255,255,.06); --glass-shadow:0 16px 50px -16px rgba(0,0,0,.7);
 }
 
 /* ---------- the page ---------- */
+/* the page itself is clear, so the wash behind it shows (the body would cover it otherwise) */
+:root.t-modern:not(.in-desk){background:var(--wash-0)}
+:root.t-modern:not(.in-desk) body{background:transparent}
 :root.t-modern:not(.in-desk) body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* the wash: three soft clouds of colour that stay put while the page scrolls */
+:root.t-modern:not(.in-desk) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vw 50vh at 8% -5%,var(--wash-1),transparent 70%),radial-gradient(50vw 55vh at 105% 35%,var(--wash-2),transparent 70%),radial-gradient(60vw 45vh at 45% 110%,var(--wash-3),transparent 70%),var(--wash-0)}
 :root.t-modern:not(.in-desk) ::selection{background:var(--hl);color:var(--hl-ink)}
 :root.t-modern:not(.in-desk) :focus-visible{outline:2px solid var(--link);outline-offset:2px}
 :root.t-modern:not(.in-desk) a,:root.t-modern:not(.in-desk) a:visited{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--link) 35%,transparent);text-underline-offset:3px}
@@ -30,13 +41,19 @@
 
 /* ---------- the column on the left ---------- */
 @media (min-width:1100px){
-  :root.t-modern:not(.in-desk) #z-top{padding:40px 20px 32px 28px}
-  :root.t-modern:not(.in-desk) #z-list,:root.t-modern:not(.in-desk) #z-home,:root.t-modern:not(.in-desk) .view{padding-top:72px}
+  :root.t-modern:not(.in-desk) #z-top{top:16px;bottom:16px;left:16px;width:calc(var(--panel-w) - 32px);padding:26px 20px 28px 24px;border:1px solid var(--glass-edge);border-radius:18px;
+    background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--glass-shadow)}
+  :root.t-modern:not(.in-desk) #z-list,:root.t-modern:not(.in-desk) #z-home,:root.t-modern:not(.in-desk) .view{margin-top:0;padding-top:42px}
+  :root.t-modern:not(.in-desk) main{--main-l:56px}
+  /* the button that folds the column away sits in the panel's top right corner */
+  :root.t-modern:not(.in-desk) .z-fold{top:34px;left:calc(var(--panel-w) - 62px)}
+  :root.t-modern.side-off:not(.in-desk) #z-top{transform:translateX(calc(-100% - 24px))}
+  :root.t-modern.side-off:not(.in-desk) .z-fold{left:24px}
 }
 :root.t-modern:not(.in-desk) .s-name,:root.t-modern:not(.in-desk) .s-name:visited,:root.t-modern:not(.in-desk) .s-name:hover{font:700 calc(21px * var(--fk,1))/1.2 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 :root.t-modern:not(.in-desk) .sb-nav{margin-top:28px}
-:root.t-modern:not(.in-desk) .sb-find input{height:36px;margin:0;padding:0 12px 0 32px;border:1px solid var(--line);border-radius:8px;box-shadow:none;
-  background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='5.75' fill='none' stroke='%238a8a8a' stroke-width='1.6'/%3E%3Cpath d='M13 13l4.5 4.5' stroke='%238a8a8a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 10px 50%/15px no-repeat;
+:root.t-modern:not(.in-desk) .sb-find input{height:36px;margin:0;padding:0 12px 0 32px;border:1px solid var(--glass-line);border-radius:10px;box-shadow:none;
+  background:color-mix(in srgb,var(--paper) 55%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='5.75' fill='none' stroke='%238a8a8a' stroke-width='1.6'/%3E%3Cpath d='M13 13l4.5 4.5' stroke='%238a8a8a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 10px 50%/15px no-repeat;
   color:var(--ink);font:400 14px/1 var(--ui)}
 :root.t-modern:not(.in-desk) .sb-find input::placeholder{color:var(--faint)}
 :root.t-modern:not(.in-desk) .sb-find input:focus{outline:0;border-color:var(--link);box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 20%,transparent)}
@@ -59,6 +76,8 @@
 :root.t-modern:not(.in-desk) .sb-links details ul{margin:2px 0 6px 2px;padding:0 0 0 12px;border-left:1px solid var(--line)}
 :root.t-modern:not(.in-desk) .sb-links details ul a,:root.t-modern:not(.in-desk) .sb-links details ul a:visited{padding:3px 0;font-size:calc(14.5px * var(--fk,1))}
 @media (max-width:1099px){
+  :root.t-modern:not(.in-desk) #z-top{border-bottom:1px solid var(--glass-edge);background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+  :root.t-modern:not(.in-desk) #z-list,:root.t-modern:not(.in-desk) #z-home,:root.t-modern:not(.in-desk) .view{padding-top:28px}
   :root.t-modern:not(.in-desk) .sb-menu{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:500 14px/1 var(--ui)}
   :root.t-modern:not(.in-desk) .sb-menu:hover,:root.t-modern:not(.in-desk) .sb-nav.open .sb-menu{background:var(--surface);color:var(--ink)}
 }
@@ -75,7 +94,7 @@
 :root.t-modern:not(.in-desk) .s-head a{font:400 14px/1.4 var(--ui)}
 :root.t-modern:not(.in-desk) .s-head a::before,:root.t-modern:not(.in-desk) .s-head a::after{content:none}
 /* buttons: quiet, rounded */
-:root.t-modern:not(.in-desk) :is(#z-foot button[data-zdo="flip"],.z-btn,.s-form button,.s-size button){height:32px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:transparent;color:var(--ink);font:400 13.5px/1 var(--ui)}
+:root.t-modern:not(.in-desk) :is(#z-foot button[data-zdo="flip"],.z-btn,.s-form button,.s-size button){height:32px;padding:0 12px;border:1px solid var(--glass-edge);border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);font:400 13.5px/1 var(--ui)}
 :root.t-modern:not(.in-desk) :is(#z-foot button[data-zdo="flip"],.z-btn,.s-form button,.s-size button):hover{background:var(--surface);color:var(--ink)}
 :root.t-modern:not(.in-desk) .s-size button{height:28px;min-width:30px;padding:0 8px;font-size:12.5px}
 
@@ -102,7 +121,7 @@
 :root.t-modern:not(.in-desk) :is(.sb-by dt span,.sb-by dd .sb-n,.sb-topics a span)::before,:root.t-modern:not(.in-desk) :is(.sb-by dt span,.sb-by dd .sb-n,.sb-topics a span)::after{content:none}
 :root.t-modern:not(.in-desk) .sb-by > div{border-bottom:1px solid var(--line);padding:12px 0}
 :root.t-modern:not(.in-desk) .sb-topics a{font:400 calc(17px * var(--fk,1))/1.4 var(--serif)}
-:root.t-modern:not(.in-desk) .sb-search input{height:46px;margin:0;padding:0 14px;border:1px solid var(--line-strong);border-radius:10px;box-shadow:none;background:var(--paper);font:400 17px/1 var(--serif)}
+:root.t-modern:not(.in-desk) .sb-search input{height:46px;margin:0;padding:0 14px;border:1px solid var(--glass-edge);border-radius:12px;box-shadow:var(--glass-shadow);background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);font:400 17px/1 var(--serif)}
 :root.t-modern:not(.in-desk) .sb-search input:focus{outline:0;border-color:var(--link);box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 20%,transparent)}
 
 /* ---------- the home page ---------- */
@@ -114,13 +133,14 @@
 :root.t-modern:not(.in-desk) .mo-topics a:hover{color:var(--link)}
 :root.t-modern:not(.in-desk) .mo-topics span{font:400 13.5px/1.6 var(--ui);color:var(--faint)}
 /* a note at random: on a pale card, a button to pick another */
-:root.t-modern:not(.in-desk) .mo-home .h-pickbox{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;margin:4px 0 0;padding:22px 24px;border:0;border-radius:12px;background:var(--surface);box-shadow:none}
+:root.t-modern:not(.in-desk) .mo-home .h-pickbox{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;margin:4px 0 0;padding:22px 24px;border:1px solid var(--glass-edge);border-radius:16px;
+  background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:var(--glass-shadow)}
 :root.t-modern:not(.in-desk) .mo-home .h-pt,:root.t-modern:not(.in-desk) .mo-home .h-pt:visited{color:var(--ink);font:700 calc(22px * var(--fk,1))/1.3 var(--serif);text-decoration:none}
 :root.t-modern:not(.in-desk) .mo-home .h-pt:hover{color:var(--link)}
 :root.t-modern:not(.in-desk) .mo-home .h-pl{margin-top:6px;color:var(--dim);font:400 calc(17px * var(--fk,1))/1.55 var(--serif)}
 :root.t-modern:not(.in-desk) .mo-home .h-pc{margin:12px 0 0;padding:12px 14px;border-radius:8px;box-shadow:none;background:var(--c-bg);color:var(--c-fg);font:400 13.5px/1.6 var(--mono)}
 :root.t-modern:not(.in-desk) .mo-home .h-pk{margin-top:8px;font:400 13px/1.4 var(--ui);color:var(--faint)}
-:root.t-modern:not(.in-desk) .mo-home .h-roll{flex-direction:row;height:36px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--paper);color:var(--ink);font:400 14px/1 var(--ui);cursor:pointer}
+:root.t-modern:not(.in-desk) .mo-home .h-roll{flex-direction:row;height:36px;padding:0 14px;border:1px solid var(--glass-edge);border-radius:999px;background:color-mix(in srgb,var(--paper) 70%,transparent);color:var(--ink);font:400 14px/1 var(--ui);cursor:pointer}
 :root.t-modern:not(.in-desk) .mo-home .h-roll:hover{border-color:var(--ink)}
 :root.t-modern:not(.in-desk) .mo-home .h-roll:active{border-style:solid}
 
@@ -141,7 +161,7 @@
 :root.t-modern:not(.in-desk) :is(.s-body,.reader .body,.s-notes) code{padding:1px 5px;border-radius:5px;background:var(--surface-2);font:400 .85em/1.4 var(--mono)}
 :root.t-modern:not(.in-desk) :is(.s-body pre code,.reader .body pre code,.s-code code){padding:0;border-radius:0;background:none;font:inherit}
 /* a block of code: rounded, a thin line round it, no pixel border */
-:root.t-modern:not(.in-desk) .s-code{margin:0 0 1.6em;border:1px solid var(--c-edge);border-radius:10px;box-shadow:none}
+:root.t-modern:not(.in-desk) .s-code{margin:0 0 1.6em;border:1px solid var(--c-edge);border-radius:12px;box-shadow:var(--glass-shadow)}
 :root.t-modern:not(.in-desk) .s-code figcaption{padding:7px 8px 7px 16px}
 :root.t-modern:not(.in-desk) .s-copy{border-radius:6px}
 :root.t-modern:not(.in-desk) .s-code pre{padding:14px 16px 16px;font-size:13.5px}
