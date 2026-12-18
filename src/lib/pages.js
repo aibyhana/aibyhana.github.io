@@ -131,7 +131,7 @@ function pickBox(SITE, brain, ent) {
   const today = pool[Math.floor(Date.now() / 86400000) % pool.length];
   const data = '<script type="application/json" id="h-notes">' + JSON.stringify(pool).replace(/</g, "\\u003c") + "</script>";
   if (ent === "modern") return '<section class="s-sec h-pick"><div class="s-head"><h2>' + esc(W.atRandom || "A note at random") + "</h2></div>" +
-    '<div class="h-pickbox"><div class="h-picked" id="h-picked" aria-live="polite">' + pickHtml(today) + '</div><button class="h-roll" id="h-roll" type="button">' + esc(W.anotherNote || "Another note") + "</button></div>" + data + "</section>";
+    '<div class="h-pickbox"><div class="h-picked" id="h-picked" aria-live="polite">' + pickHtml(today) + '</div><button class="h-roll" id="h-roll" type="button">' + esc(W.another || "Another") + "</button></div>" + data + "</section>";
   if (ent === "mono") return '<section class="m-sec h-pick"><h2>' + esc(W.atRandomShort || "At random") + '</h2><div class="h-pickbox"><div class="h-picked" id="h-picked" aria-live="polite">' + pickHtml(today) + "</div></div>" +
     '<button class="h-roll" id="h-roll" type="button">' + esc(W.anotherShort || "another") + "</button>" + data + "</section>";
   if (ent) return '<section class="j-sec h-pick"><h2>' + esc(W.fromNotes || "From the notes") + "<small>" + esc(W.atRandom || "A note at random") + "</small></h2>" +
@@ -190,11 +190,9 @@ export function homePage(SITE, brain) {
           esc(many(e.notes.length, "note", "notes") + (e.topics && e.topics.length ? ", in " + e.topics.map(t => t.name).join(" and ") : "")) + "</span></a></li>").join("") + "</ul></section>";
       html += pickBox(SITE, brain, true);
     } else if (modern) {
-      // the newest notes, a note at random, and the topics as a plain list with how many notes each has
+      // the newest notes and a note at random; the topics are in the column on the left
       html += '<section class="s-sec">' + head(W.latestNotes || "What's new", home + "notes/", W.allNotes || "All notes") + sLog(latest) + "</section>";
       html += pickBox(SITE, brain, "modern");
-      if (brain.top.length) html += '<section class="s-sec">' + head(W.topicsHead || "Topics", home + "topics/", W.allTopics || "All topics") +
-        '<ul class="mo-topics">' + brain.top.map(e => '<li><a href="' + attr(e.href) + '">' + esc(e.name) + "</a><span>" + esc(many(e.notes.length, "note", "notes") + (e.topics && e.topics.length ? ", in " + e.topics.map(t => t.name).join(" and ") : "")) + "</span></li>").join("") + "</ul></section>";
     } else {
       html += '<section class="s-sec">' + head(W.latestNotes || "What's new", home + "notes/", W.allNotes || "All notes") + sLog(latest) + "</section>";
       html += pickBox(SITE, brain, false);

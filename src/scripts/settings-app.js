@@ -582,8 +582,8 @@ export function install(B) {
         T("inks", "", { type: "list", name: "colour", title: k => k.name, dot: k => k.ink, of: [T("name", "Name"), T("ink", "Colour", { type: "color" }),
           T("dark", "A dark page: this colour is the page and the text is light", { type: "check", opt: true }), T("stars", "Pixel stars on the dark page", { type: "check", opt: true })] }),
         T("look", "", { type: "object", fields: [
-          H("Theme"), T("theme", "How the whole site looks", { type: "select", options: [["nineties", "90s HTML: Gelasio, plain blue links, pixel pictures"], ["enterprise", "Enterprise AI: a lab's journal, with pixel figures and a terminal for searching"], ["mono", "Mono: one monospace font, black and white, links that invert"], ["modern", "Modern HTML: 90s HTML made simpler, Gelasio and blue links, no pixels"]] }),
-          N("Enterprise AI and Mono have their own colours and type. Modern HTML uses the font below; the paper and highlighter change only 90s HTML."),
+          H("Theme"), T("theme", "How the whole site looks", { type: "select", options: [["nineties", "90s HTML: Gelasio, plain blue links, pixel pictures"], ["enterprise", "Enterprise AI: a lab's journal, with pixel figures and a terminal for searching"], ["mono", "Mono: one monospace font, black and white, links that invert"], ["modern", "Modern HTML: your first theme's layout, in Geist, with your pixel icons kept small"]] }),
+          N("Enterprise AI, Mono and Modern HTML have their own colours and type, so the paper, highlighter and font below change only 90s HTML."),
           H("Paper, highlighter and type"), T("paper", "Paper colour. The column on the left is a shade greener.", { type: "color" }), T("pop", "Highlighter colour. It marks the page you are on, ==marked== words and what a search found.", { type: "color" }),
           T("font", "Font", { type: "select", options: Object.keys(B.fonts).map(k => [k, B.fonts[k].name]) }),
           T("flipped", "Start as a dark page, with ink and paper flipped", { type: "check" }),
