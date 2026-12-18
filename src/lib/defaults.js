@@ -14,7 +14,8 @@ export const WORDS = {
   brain: "Second brain", garden: "Garden", flipDark: "Dark mode", flipLight: "Light mode", write: "Settings", skip: "Skip to the page", copyright: "© {year} {name}.", lastUpdated: "Last modified: {date}", portrait: "A pixel portrait of {name}", photo: "A photo of {name}"
 };
 export const CLOCK = { place: "", zone: "UTC", line: "It's {time} in {place}.", asleep: "", run: "", weekend: "", work: "", evening: "", morning: "" };
-// theme: "nineties" (90s HTML: Gelasio, plain links, pixel pictures) or "enterprise" (Enterprise AI: a lab's journal in Newsreader, pixel figures, a terminal for searching)
+// theme: "nineties" (90s HTML: Gelasio, plain links, pixel pictures), "enterprise" (Enterprise AI: a lab's journal in Newsreader, pixel figures, a terminal for searching)
+// or "mono" (Mono: Geist Mono alone, black and white, links that invert)
 export const LOOK = { theme: "nineties", paper: "#fdfcf8", font: "karla", flipped: false, nav: true, side: "none", feed: "tiles", pop: "#ffe45c", robot: false, plants: false, inkPicker: true };
 export const PAGES = ["research", "programs", "blog", "cv"];          // the parts of the home page that have a page of their own
 export const HOME = [["research", "left"], ["programs", "left"], ["now", "right"], ["blog", "right"], ["cv", "right"], ["hello", "right"]].map(p => ({ key: p[0], col: p[1], show: true }));
