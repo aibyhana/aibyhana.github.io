@@ -208,6 +208,8 @@ function page() {
   if (document.querySelector("[data-garden]")) import("./garden.js").then(m => m.start());
   // the home page: the pixel die that picks a note
   if (document.getElementById("h-roll")) import("./home.js").then(m => m.start());
+  // the search drawn as a terminal (the theme called Enterprise AI): it answers as you type
+  if (document.querySelector("form[data-ask]")) import("./ask.js").then(m => m.start());
 }
 if (SITE) {
   useSite(SITE); readInk();
