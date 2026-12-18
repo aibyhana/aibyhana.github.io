@@ -120,7 +120,8 @@
     "flip": "Switch",
     "kindBook": "",
     "kindPaper": "",
-    "readPaper": ""
+    "readPaper": "",
+    "authorName": "Hana Ibrahim"
   },
   "look": {
     "theme": "mono",

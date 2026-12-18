@@ -29,7 +29,7 @@ export function headHtml(SITE, page, FONTS) {
 // the title in the browser tab
 export const tabTitle = (SITE, page) => page.home || !page.title ? (SITE.title || SITE.name) : page.title + " | " + (SITE.words.brand || SITE.name);
 // the classes of the page as a whole
-export const rootClass = (SITE, page) => [page.reading ? "reading" : "", page.home ? "at-home" : "", page.desk ? "in-desk" : "", SITE.look.theme === "enterprise" ? "t-ent" : SITE.look.theme === "mono" ? "t-mono" : SITE.look.theme === "modern" ? "t-modern" : "", SITE.look.flipped || SITE.inks[0].dark ? "neg" : "", SITE.inks[0].stars ? "stars" : ""].filter(Boolean).join(" ");
+export const rootClass = (SITE, page) => [page.reading ? "reading" : "", page.home ? "at-home" : "", page.desk ? "in-desk" : "", SITE.look.theme === "enterprise" ? "t-ent" : SITE.look.theme === "mono" ? "t-mono" : SITE.look.theme === "modern" ? "t-modern" : SITE.look.theme === "margins" ? "t-margins" : "", SITE.look.flipped || SITE.inks[0].dark ? "neg" : "", SITE.inks[0].stars ? "stars" : ""].filter(Boolean).join(" ");
 // the colours and the font, set on the page itself so it never shows in the wrong ones first
 export function rootStyle(SITE, FONTS) {
   const f = FONTS[SITE.look.font] || FONTS.karla, k = SITE.inks[0];

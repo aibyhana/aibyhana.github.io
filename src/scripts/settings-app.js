@@ -555,6 +555,7 @@ export function install(B) {
         T("words", "", { type: "object", fields: [
           H("Names of the pages, in the links and on the home page"), T("research", "Research"), T("blog", "Blog"), T("cv", "CV"), T("now", "Now, on the About me page"),
           H("Page titles"), T("researchTitle", "Research page"), T("blogTitle", "Blog page"), T("cvTitle", "CV page"), T("contactTitle", "Contact page"),
+          H("Margins theme"), T("authorName", "Your name, the heading of the home page in Margins. Leave it empty to show the site's name."),
           H("Small labels"), T("rightNow", "Label of the clock line. Leave it empty to hide the clock."), T("updated", "Line under Now. {month} is filled in."),
           T("project", "Before a project link under a program, on the CV page"),
           H("Posts and projects"), T("prevPost", "Before the previous posting"), T("nextPost", "Before the next posting"),
@@ -582,8 +583,8 @@ export function install(B) {
         T("inks", "", { type: "list", name: "colour", title: k => k.name, dot: k => k.ink, of: [T("name", "Name"), T("ink", "Colour", { type: "color" }),
           T("dark", "A dark page: this colour is the page and the text is light", { type: "check", opt: true }), T("stars", "Pixel stars on the dark page", { type: "check", opt: true })] }),
         T("look", "", { type: "object", fields: [
-          H("Theme"), T("theme", "How the whole site looks", { type: "select", options: [["nineties", "90s HTML: Gelasio, plain blue links, pixel pictures"], ["enterprise", "Enterprise AI: a lab's journal, with pixel figures and a terminal for searching"], ["mono", "Mono: one monospace font, black and white, links that invert"], ["modern", "Modern HTML: your first theme's layout, in Geist, with your pixel icons kept small"]] }),
-          N("Enterprise AI, Mono and Modern HTML have their own colours and type, so the paper, highlighter and font below change only 90s HTML."),
+          H("Theme"), T("theme", "How the whole site looks", { type: "select", options: [["nineties", "90s HTML: Gelasio, plain blue links, pixel pictures"], ["enterprise", "Enterprise AI: a lab's journal, with pixel figures and a terminal for searching"], ["mono", "Mono: one monospace font, black and white, links that invert"], ["modern", "Modern HTML: your first theme's layout, in Geist, with your pixel icons kept small"], ["margins", "Margins: a calm academic page in Source Serif, with notes in the margin, for researchers"]] }),
+          N("Enterprise AI, Mono, Modern HTML and Margins have their own colours and type, so the paper, highlighter and font below change only 90s HTML."),
           H("Paper, highlighter and type"), T("paper", "Paper colour. The column on the left is a shade greener.", { type: "color" }), T("pop", "Highlighter colour. It marks the page you are on, ==marked== words and what a search found.", { type: "color" }),
           T("font", "Font", { type: "select", options: Object.keys(B.fonts).map(k => [k, B.fonts[k].name]) }),
           T("flipped", "Start as a dark page, with ink and paper flipped", { type: "check" }),
