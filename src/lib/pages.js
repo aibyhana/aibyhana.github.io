@@ -110,6 +110,42 @@ function monoHome(SITE, brain) {
   return html + pickBox(SITE, brain, "mono");
 }
 
+/* ---------- the theme called Margins: a calm academic page for researchers ---------- */
+// her description (Settings, About me) in two parts: what goes in the text (the first lines, Currently, Interests)
+// and what goes in the margin beside it (the other parts, such as Why this site exists, each with its heading in bold)
+const INTRO_HEADS = ["Why this site exists", "Outside Work", "Outside work", "Currently", "Interests", "Research", "About"];
+function introParts(SITE) {
+  const main = [], side = [];
+  (SITE.intro || []).forEach(raw => {
+    let t = String(raw || "").replace(/\s*\{blue\}/, "").trim();
+    if (!t) return;
+    const m = /^##\s+/.exec(t);
+    if (!m) { main.push({ head: "", text: t }); return; }
+    t = t.slice(m[0].length);
+    const head = INTRO_HEADS.find(k => t === k || t.startsWith(k + " ")) || "", text = head ? t.slice(head.length).trim() : t;
+    (!head || /^(Currently|Interests|Research|About)$/.test(head) ? main : side).push({ head, text });
+  });
+  return { main, side };
+}
+// the home page: her name, her description with notes in the margin, the notes of her research topic, and the newest notes
+function marginsHome(SITE, brain) {
+  const W = SITE.words, has = shown(SITE, "brain") && brain && brain.byDate.length, parts = introParts(SITE);
+  const lead = parts.main.filter(p => p.head !== "Interests").map(p => p.text).join(" "), interests = parts.main.filter(p => p.head === "Interests").map(p => p.text).join(" ");
+  let main = '<h1 class="mg-title" tabindex="-1">' + esc(nice(W.authorName || SITE.what || SITE.name)) + "</h1>" +
+    (lead ? '<p class="mg-lead">' + rich(nice(lead)) + "</p>" : "") + (interests ? "<p>" + rich(nice(interests)) + "</p>" : "");
+  if (has) {
+    const entry = n => '<li><a href="' + attr(n.href) + '">' + esc(n.title) + "</a><span>" + esc(niceDate(n.date)) + (n.topics && n.topics[0] ? ", " + esc(n.topics[0].name) : "") + "</span></li>";
+    const newest = list => list.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
+    // her research topic first: the topic whose name speaks of safety, alignment, interpretability or papers
+    const lead = brain.top.find(e => /safety|alignment|interpretab|research|paper/i.test(e.name));
+    if (lead) main += '<section class="mg-sec"><h2><a href="' + attr(lead.href) + '">' + esc(lead.name) + '</a></h2><ul class="mg-list">' + newest(lead.notes).slice(0, 5).map(entry).join("") + "</ul></section>";
+    const rest = brain.byDate.filter(n => !lead || !lead.notes.includes(n)).slice(0, 5);
+    if (rest.length) main += '<section class="mg-sec"><h2><a href="' + attr(HOME + "notes/") + '">' + esc(W.recent || "Recent") + '</a></h2><ul class="mg-list">' + rest.map(entry).join("") + "</ul></section>";
+  }
+  const side = parts.side.map(p => "<p>" + (p.head ? "<b>" + esc(p.head) + ".</b> " : "") + rich(nice(p.text)) + "</p>").join("");
+  return '<div class="mg-grid"><div class="mg-main">' + main + "</div>" + (side ? '<aside class="mg-side">' + side + "</aside>" : "") + "</div>";
+}
+
 // figure 1 on the home page: the notes written on each of the last 30 days of writing, one block per note, by topic
 function figOf(brain) {
   const dates = brain.notes.map(n => n.date).filter(Boolean).sort();
@@ -130,6 +166,8 @@ function pickBox(SITE, brain, ent) {
   const pool = brain.notes.map(n => { const l = n.summary && firstWords(n.body) ? n.summary : ""; return { t: n.title, h: n.href, l, c: l ? "" : codeOf(n.body), k: n.topics && n.topics[0] ? n.topics[0].name : "" }; });
   const today = pool[Math.floor(Date.now() / 86400000) % pool.length];
   const data = '<script type="application/json" id="h-notes">' + JSON.stringify(pool).replace(/</g, "\\u003c") + "</script>";
+  if (ent === "modern") return '<section class="s-sec h-pick"><div class="s-head"><h2>' + esc(W.atRandom || "A note at random") + "</h2></div>" +
+    '<div class="h-pickbox"><div class="h-picked" id="h-picked" aria-live="polite">' + pickHtml(today) + '</div><button class="h-roll" id="h-roll" type="button">' + esc(W.another || "Another") + "</button></div>" + data + "</section>";
   if (ent === "mono") return '<section class="m-sec h-pick"><h2>' + esc(W.atRandomShort || "At random") + '</h2><div class="h-pickbox"><div class="h-picked" id="h-picked" aria-live="polite">' + pickHtml(today) + "</div></div>" +
     '<button class="h-roll" id="h-roll" type="button">' + esc(W.anotherShort || "another") + "</button>" + data + "</section>";
   if (ent) return '<section class="j-sec h-pick"><h2>' + esc(W.fromNotes || "From the notes") + "<small>" + esc(W.atRandom || "A note at random") + "</small></h2>" +
@@ -143,11 +181,12 @@ function pickBox(SITE, brain, ent) {
 // The theme (Settings, Appearance) decides the page: 90s HTML has her desk in pixels, a bulleted list and pixel folders;
 // Enterprise AI is a lab's journal: her line as the headline, a terminal to search, a pixel figure of the notes, and the notes as an index.
 export function homePage(SITE, brain) {
-  const W = SITE.words, LATEST = 5, ent = SITE.look.theme === "enterprise", mono = SITE.look.theme === "mono";
+  const W = SITE.words, LATEST = 5, ent = SITE.look.theme === "enterprise", mono = SITE.look.theme === "mono", modern = SITE.look.theme === "modern", margins = SITE.look.theme === "margins";
   const many = (k, one, more) => k + " " + (k === 1 ? one : more);
   const hasBrain = shown(SITE, "brain") && brain && brain.byDate.length;
   let html;
   if (mono) html = monoHome(SITE, brain);
+  else if (margins) html = marginsHome(SITE, brain);
   else if (ent) {
     // the headline: the first sentence of the line on her About page (Settings, Second brain), the words after its first comma set
     // in italics up to " so "; the rest of the line under it. Without that line, her name.
@@ -161,12 +200,15 @@ export function homePage(SITE, brain) {
       (fig ? '<figure class="j-fig"><canvas id="j-fig" aria-hidden="true"></canvas><div class="j-legend">' + brain.top.map((e, i) => '<span style="--k:var(--t' + (i % 6 + 1) + ')"><i></i>' + esc(e.name) + "</span>").join("") + "</div>" +
         "<figcaption><b>" + esc(W.figure || "Figure 1.") + "</b> " + esc((W.figCaption || "Notes written each day, {from} to {to}. One block is one note, in the colour of its topic.").replace("{from}", niceDate(fig.from)).replace("{to}", niceDate(fig.to))) + "</figcaption>" +
         '<script type="application/json" id="j-fig-data">' + JSON.stringify(fig) + "</script></figure>" : "") + "</div>";
+  } else if (modern) {
+    // Modern HTML: her name, and under it the line from her About page (Settings, Second brain)
+    html = '<h1 class="mo-title" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>" + (hasBrain && brain.intro ? '<p class="mo-intro">' + esc(nice(brain.intro)) + "</p>" : "");
   } else {
     // on top, her desk in pixels (lib/scene.js); then her line from Settings, if she has one (without one the heading is only there for screen readers)
     html = '<div class="h-scene">' + deskScene() + "</div>" +
       '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
   }
-  if (hasBrain && !mono) {
+  if (hasBrain && !mono && !margins) {
     const home = HOME;
     const latest = brain.byDate.slice(0, LATEST).map(n => ({ href: n.href, date: n.date, title: n.title, line: n.summary, topic: n.topics && n.topics[0] ? n.topics[0].name : "" }));
     const head = (h, href, more) => '<div class="s-head"><h2>' + esc(h) + "</h2>" + (href ? '<a href="' + attr(href) + '">' + esc(more) + "</a>" : "") + "</div>";
@@ -184,6 +226,10 @@ export function homePage(SITE, brain) {
         '<ul class="j-topics">' + brain.top.map((e, i) => '<li><a href="' + attr(e.href) + '" style="--k:var(--t' + (i % 6 + 1) + ')"><canvas data-strip="' + i + '" aria-hidden="true"></canvas><b>' + esc(e.name) + "</b><span>" +
           esc(many(e.notes.length, "note", "notes") + (e.topics && e.topics.length ? ", in " + e.topics.map(t => t.name).join(" and ") : "")) + "</span></a></li>").join("") + "</ul></section>";
       html += pickBox(SITE, brain, true);
+    } else if (modern) {
+      // the newest notes and a note at random; the topics are in the column on the left
+      html += '<section class="s-sec">' + head(W.latestNotes || "What's new", home + "notes/", W.allNotes || "All notes") + sLog(latest) + "</section>";
+      html += pickBox(SITE, brain, "modern");
     } else {
       html += '<section class="s-sec">' + head(W.latestNotes || "What's new", home + "notes/", W.allNotes || "All notes") + sLog(latest) + "</section>";
       html += pickBox(SITE, brain, false);
@@ -196,8 +242,8 @@ export function homePage(SITE, brain) {
     const posts = of(SITE, "blog");
     if (posts.length) html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.blog || "Blog") + '</h2><a href="' + attr(PATH.blog) + '">' + esc(W.allPosts || "All posts") + "</a></div>" + sLog(posts.slice(0, LATEST)) + "</section>";
   }
-  if (!html.includes("s-log") && !html.includes("j-recent") && !html.includes("m-recent")) html += "<p>" + esc(W.nothingYet || "Nothing here yet.") + "</p>";
-  return { path: "/", title: SITE.title || SITE.name, section: "", home: true, html: '<section id="z-home"' + (ent ? ' class="j-home"' : mono ? ' class="m-home"' : "") + ">" + html + "</section>" };
+  if (!html.includes("s-log") && !html.includes("j-recent") && !html.includes("m-recent") && !html.includes("mg-grid")) html += "<p>" + esc(W.nothingYet || "Nothing here yet.") + "</p>";
+  return { path: "/", title: SITE.title || SITE.name, section: "", home: true, html: '<section id="z-home"' + (ent ? ' class="j-home"' : mono ? ' class="m-home"' : modern ? ' class="mo-home"' : margins ? ' class="mg-home"' : "") + ">" + html + "</section>" };
 }
 
 // a page that lists things: Research, Blog

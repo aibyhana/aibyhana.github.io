@@ -1,0 +1,205 @@
+/* ================= modern: the theme called Modern HTML (Settings, Appearance, Theme) =================
+   The layout of 90s HTML, made modern: a pale column on the left with her pixel star, the pixel pictures of the four ways in
+   and the pixel folders of the topics, kept small; beside it a clean page in Geist. Black on white, near black with the lights off,
+   one blue for links, Catppuccin code. No gradients, no glass. It sits on top of plain.css and counts only when html has the
+   class t-modern. Settings keeps its own look. */
+
+/* ---------- colours, type and room ---------- */
+:root.t-modern:not(.in-desk){
+  --ink:#0f0f0f; --paper:#ffffff; --night:#ffffff; --dim:#6b6b6b; --faint:#8c8c8c; --head:#0f0f0f; --sub:#0f0f0f;
+  --surface:#fafafa; --surface-2:#f0f0f0; --line:#ebebeb; --line-strong:#d6d6d6; --line-soft:#ebebeb; --rule:#ebebeb;
+  --link:#0b57d0; --link-hover:#0842a0; --link-seen:#0b57d0; --accent:#0b57d0; --hl:#fff0a6; --hl-ink:#0f0f0f;
+  --side-bg:#fafafa; --side-ink:#3a3a3a; --pill:#ffffff; --pill-ring:#ebebeb; --hover:#f0f0f0;
+  --font:"Geist Variable","Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif !important; --serif:var(--font); --sans:var(--font);
+  --fs-xs:12.5px; --fs-sm:14px; --fs-base:16px; --fs-md:16px; --fs-lg:22px; --fs-xl:34px; --lh:1.7; --fk:1;
+  --panel-w:256px; --text-w:660px;
+  --sb-thumb:#d4d4d4; --sb-thumb-hover:#b5b5b5;
+}
+:root.t-modern.neg:not(.in-desk){
+  --ink:#ededed; --paper:#0a0a0a; --night:#0a0a0a; --dim:#a1a1a1; --faint:#7a7a7a; --head:#ededed; --sub:#ededed;
+  --surface:#111111; --surface-2:#1a1a1a; --line:#222222; --line-strong:#333333; --line-soft:#222222; --rule:#222222;
+  --link:#7ab0ff; --link-hover:#a9cbff; --link-seen:#7ab0ff; --accent:#7ab0ff; --hl:#4d4300; --hl-ink:#ffffff;
+  --side-bg:#111111; --side-ink:#c9c9c9; --pill:#1c1c1c; --pill-ring:#2c2c2c; --hover:#1a1a1a;
+  --sb-thumb:#333333; --sb-thumb-hover:#4a4a4a;
+}
+
+/* ---------- the page ---------- */
+:root.t-modern:not(.in-desk),:root.t-modern:not(.in-desk) body{background:var(--paper)}
+:root.t-modern:not(.in-desk) body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font:400 16px/1.7 var(--font)}
+:root.t-modern:not(.in-desk) ::selection{background:var(--hl);color:var(--hl-ink)}
+:root.t-modern:not(.in-desk) :focus-visible{outline:2px solid var(--link);outline-offset:2px}
+:root.t-modern:not(.in-desk) a,:root.t-modern:not(.in-desk) a:visited{color:var(--link);text-decoration:none}
+:root.t-modern:not(.in-desk) a:hover{color:var(--link-hover);text-decoration:none}
+
+/* ---------- the column on the left: pale, her pixel pictures kept small ---------- */
+:root.t-modern:not(.in-desk) #z-top{background:var(--side-bg);color:var(--ink);font-family:var(--font)}
+@media (min-width:1100px){
+  :root.t-modern:not(.in-desk) #z-top{padding:20px 14px 28px;border-right:1px solid var(--line)}
+  :root.t-modern:not(.in-desk) main{--main-l:64px;--main-r:48px}
+  :root.t-modern:not(.in-desk) #z-list,:root.t-modern:not(.in-desk) #z-home,:root.t-modern:not(.in-desk) .view{margin-top:0;padding-top:56px}
+  :root.t-modern:not(.in-desk) .z-fold{top:22px;left:calc(var(--panel-w) - 40px)}
+}
+:root.t-modern:not(.in-desk) .s-name,:root.t-modern:not(.in-desk) .s-name:visited,:root.t-modern:not(.in-desk) .s-name:hover{display:flex;align-items:center;gap:9px;padding:4px 8px;color:var(--ink);font:600 15px/1.3 var(--font);letter-spacing:-.005em;text-decoration:none}
+:root.t-modern:not(.in-desk) .s-name::before{content:"";flex:none;width:15px;height:15px;background:var(--px-star) center/contain no-repeat;image-rendering:pixelated}
+:root.t-modern:not(.in-desk) .sb-nav{margin-top:18px}
+:root.t-modern:not(.in-desk) .sb-find input{height:34px;margin:0;padding:0 34px 0 10px;border:1px solid var(--line);border-radius:8px;box-shadow:none;background:var(--paper);background-image:none;color:var(--ink);font:400 14px/1 var(--font)}
+:root.t-modern:not(.in-desk) .sb-find input::placeholder{color:var(--faint)}
+:root.t-modern:not(.in-desk) .sb-find input:focus{outline:0;border-color:var(--link);box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 18%,transparent)}
+@media (min-width:1100px){ :root.t-modern:not(.in-desk) .sb-find::after{right:8px;padding:0 6px;border:1px solid var(--line);border-radius:5px;background:var(--paper);font:400 11.5px/1.5 var(--font);color:var(--faint)} }
+:root.t-modern:not(.in-desk) .sb-links{margin-top:22px;font-family:var(--font)}
+:root.t-modern:not(.in-desk) .sb-links > ul::before,:root.t-modern:not(.in-desk) .sb-links > ul::after{padding:0 8px;font:500 12.5px/1.3 var(--font);letter-spacing:0;color:var(--dim)}
+:root.t-modern:not(.in-desk) .sb-links > ul::before{margin:0 0 6px}
+:root.t-modern:not(.in-desk) .sb-links > ul::after{margin:22px 0 6px}
+:root.t-modern:not(.in-desk) .sb-links a,:root.t-modern:not(.in-desk) .sb-links a:visited{display:flex;align-items:center;gap:9px;margin:1px 0;padding:6px 8px;border-radius:7px;color:var(--side-ink);font:400 14px/1.35 var(--font);text-decoration:none}
+:root.t-modern:not(.in-desk) .sb-links a:hover{background:var(--hover);color:var(--ink);text-decoration:none}
+:root.t-modern:not(.in-desk) .sb-links > ul > li > a::before{width:15px;height:15px;margin:0}
+:root.t-modern:not(.in-desk) :is(.sb-links a.on,.sb-links > ul > li > a.on,.sb-links details ul a.on){width:auto;margin:1px 0;padding:6px 8px;border:0;border-radius:7px;background:var(--pill);box-shadow:0 0 0 1px var(--pill-ring);color:var(--ink);font-weight:500}
+:root.t-modern:not(.in-desk) :is(.sb-links a span,.sb-links summary span,.sb-links a.on span){margin-left:auto;font:400 12.5px/1 var(--font);color:var(--dim)}
+:root.t-modern:not(.in-desk) :is(.sb-links a span,.sb-links summary span)::before,:root.t-modern:not(.in-desk) :is(.sb-links a span,.sb-links summary span)::after{content:none}
+/* a topic: its pixel folder, shut or open */
+:root.t-modern:not(.in-desk) .sb-links summary{gap:9px;margin:1px 0;padding:6px 8px;border-radius:7px;color:var(--side-ink);font:400 14px/1.35 var(--font)}
+:root.t-modern:not(.in-desk) .sb-links summary:hover{background:var(--hover);color:var(--ink);text-decoration:none}
+:root.t-modern:not(.in-desk) .sb-links summary::before{width:15px;height:12px;margin:0}
+:root.t-modern:not(.in-desk) .sb-links details ul{margin:0 0 4px 15px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+:root.t-modern:not(.in-desk) .sb-links details ul a,:root.t-modern:not(.in-desk) .sb-links details ul a:visited{padding:5px 8px;font-size:13.5px}
+:root.t-modern:not(.in-desk) .sb-links .sb-in{margin:0 0 2px 15px}
+:root.t-modern:not(.in-desk) .sb-links .sb-in > details > summary{font-size:13.5px}
+@media (max-width:1099px){
+  :root.t-modern:not(.in-desk) #z-top{padding:14px 16px;border-bottom:1px solid var(--line)}
+  :root.t-modern:not(.in-desk) #z-list,:root.t-modern:not(.in-desk) #z-home,:root.t-modern:not(.in-desk) .view{padding-top:32px}
+  :root.t-modern:not(.in-desk) .sb-menu{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:500 14px/1 var(--font)}
+  :root.t-modern:not(.in-desk) .sb-menu:hover,:root.t-modern:not(.in-desk) .sb-nav.open .sb-menu{background:var(--hover);color:var(--ink)}
+}
+
+/* ---------- each page ---------- */
+:root.t-modern:not(.in-desk) :is(#z-list,#z-home,.view){max-width:var(--text-w)}
+:root.t-modern:not(.in-desk) :is(#z-list > h1,.view > h1,.z-art h1,.reader h1){margin:0 0 10px;font:600 var(--fs-xl)/1.15 var(--font);letter-spacing:-.025em;color:var(--head)}
+:root.t-modern:not(.in-desk) :is(.z-lede,.cv-id){font:400 16.5px/1.6 var(--font);color:var(--dim)}
+:root.t-modern:not(.in-desk) :is(.z-crumb,.sb-crumb){margin-bottom:12px;font:400 13.5px/1.5 var(--font);color:var(--dim)}
+:root.t-modern:not(.in-desk) :is(.z-crumb,.sb-crumb) a{color:var(--dim)}
+:root.t-modern:not(.in-desk) :is(.z-crumb,.sb-crumb) a:hover{color:var(--ink)}
+:root.t-modern:not(.in-desk) .s-sec{padding-top:52px}
+:root.t-modern:not(.in-desk) .s-head{justify-content:space-between;align-items:baseline;margin:0 0 8px}
+:root.t-modern:not(.in-desk) .s-head h2{font:600 15px/1.3 var(--font);letter-spacing:0;color:var(--ink)}
+:root.t-modern:not(.in-desk) .s-head a{font:400 14px/1.4 var(--font);color:var(--link)}
+:root.t-modern:not(.in-desk) .s-head a::before,:root.t-modern:not(.in-desk) .s-head a::after{content:none}
+/* buttons: small, rounded, a thin line round them */
+:root.t-modern:not(.in-desk) :is(#z-foot button[data-zdo="flip"],.z-btn,.s-form button,.s-size button){height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:500 13.5px/1 var(--font);box-shadow:none}
+:root.t-modern:not(.in-desk) :is(#z-foot button[data-zdo="flip"],.z-btn,.s-form button,.s-size button):hover{background:var(--hover);color:var(--ink)}
+:root.t-modern:not(.in-desk) .s-size button{height:28px;min-width:30px;padding:0 8px;font-size:12.5px}
+
+/* a list of notes: rows between thin lines; the title, the topic under it, the day on the right */
+:root.t-modern:not(.in-desk) .s-log{margin:0;padding:0;border-top:1px solid var(--line);list-style:none}
+:root.t-modern:not(.in-desk) .s-log li,:root.t-modern:not(.in-desk) .s-log li + li{display:block;margin:0;border:0;border-bottom:1px solid var(--line)}
+:root.t-modern:not(.in-desk) .s-log li::marker{content:none}
+:root.t-modern:not(.in-desk) .s-log a,:root.t-modern:not(.in-desk) .s-log a:visited{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 20px;padding:12px 0;color:var(--ink);text-decoration:none}
+:root.t-modern:not(.in-desk) .s-log .s-when{display:contents}
+:root.t-modern:not(.in-desk) .s-log time{grid-column:2;grid-row:1/4;align-self:center;order:0;font:400 13.5px/1.4 var(--font);color:var(--dim);font-variant-numeric:tabular-nums}
+:root.t-modern:not(.in-desk) .s-log time::before,:root.t-modern:not(.in-desk) .s-log time::after{content:none}
+:root.t-modern:not(.in-desk) .s-log .s-when + span{grid-column:1;grid-row:1}
+:root.t-modern:not(.in-desk) .s-log .s-t,:root.t-modern:not(.in-desk) .s-log .s-t:has(> .s-dot){display:block;color:var(--ink);font:500 15px/1.45 var(--font);text-decoration:none}
+:root.t-modern:not(.in-desk) .s-log a:hover .s-t,:root.t-modern:not(.in-desk) .s-log a:focus-visible .s-t{color:var(--link)}
+:root.t-modern:not(.in-desk) .s-log .s-l{display:-webkit-box;margin-top:2px;font:400 13.5px/1.5 var(--font);color:var(--dim);-webkit-line-clamp:1}
+:root.t-modern:not(.in-desk) .s-log .s-k{display:block;grid-column:1;grid-row:2;margin:0;font:400 13.5px/1.4 var(--font);font-style:normal;color:var(--dim)}
+:root.t-modern:not(.in-desk) .s-log .s-k::before{content:none}
+:root.t-modern:not(.in-desk) .s-log .s-dot{display:none}
+/* on the home page: the title, the topic under it, the day; no first line (90s HTML's bulleted list is undone here) */
+:root.t-modern:not(.in-desk) #z-home .s-log{margin:0;padding:0;list-style:none}
+:root.t-modern:not(.in-desk) #z-home .s-log li{display:block;margin:0}
+:root.t-modern:not(.in-desk) #z-home .s-log a,:root.t-modern:not(.in-desk) #z-home .s-log a:visited{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 20px;padding:12px 0}
+:root.t-modern:not(.in-desk) #z-home .s-log .s-when{display:contents}
+:root.t-modern:not(.in-desk) #z-home .s-log time{grid-column:2;grid-row:1/3;white-space:nowrap}
+:root.t-modern:not(.in-desk) #z-home .s-log time::before,:root.t-modern:not(.in-desk) #z-home .s-log time::after{content:none}
+:root.t-modern:not(.in-desk) #z-home .s-log .s-t,:root.t-modern:not(.in-desk) #z-home .s-log .s-t:has(> .s-dot){display:block}
+:root.t-modern:not(.in-desk) #z-home .s-log .s-l{display:none}
+:root.t-modern:not(.in-desk) #z-home .s-log .s-k{display:block;grid-column:1;grid-row:2}
+/* every note from A to Z, and the topics */
+:root.t-modern:not(.in-desk) .sb-index h2{font:600 15px/1.3 var(--font)}
+:root.t-modern:not(.in-desk) .sb-index li{font:400 15px/1.5 var(--font)}
+:root.t-modern:not(.in-desk) .sb-by > div{padding:12px 0;border-bottom:1px solid var(--line)}
+:root.t-modern:not(.in-desk) .sb-by dt{font:500 15px/1.4 var(--font)}
+:root.t-modern:not(.in-desk) .sb-by dt::before{width:15px;height:12px}
+:root.t-modern:not(.in-desk) :is(.sb-by dt span,.sb-by dd .sb-n,.sb-topics a span){font:400 12.5px/1 var(--font);color:var(--dim)}
+:root.t-modern:not(.in-desk) :is(.sb-by dt span,.sb-by dd .sb-n,.sb-topics a span)::before,:root.t-modern:not(.in-desk) :is(.sb-by dt span,.sb-by dd .sb-n,.sb-topics a span)::after{content:none}
+:root.t-modern:not(.in-desk) .sb-by dd{font:400 15px/1.5 var(--font)}
+:root.t-modern:not(.in-desk) .sb-key{font:400 13.5px/1.5 var(--font)}
+:root.t-modern:not(.in-desk) .sb-topics a,:root.t-modern:not(.in-desk) .sb-topics a:visited{padding:3px 10px 3px 8px;border:1px solid var(--line);border-radius:999px;font:400 14px/1.4 var(--font);text-decoration:none}
+:root.t-modern:not(.in-desk) .sb-search input{height:44px;margin:0;padding:0 14px;border:1px solid var(--line-strong);border-radius:10px;box-shadow:none;background:var(--paper);color:var(--ink);font:400 16px/1 var(--font)}
+:root.t-modern:not(.in-desk) .sb-search input:focus{outline:0;border-color:var(--link);box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 18%,transparent)}
+
+/* ---------- the home page ---------- */
+:root.t-modern:not(.in-desk) .mo-home .mo-title{margin:0;font:600 34px/1.15 var(--font);letter-spacing:-.025em;color:var(--ink)}
+:root.t-modern:not(.in-desk) .mo-intro{max-width:560px;margin:12px 0 0;font:400 16.5px/1.6 var(--font);color:var(--dim)}
+/* a note at random: a card with a thin line round it, and a button to pick another */
+:root.t-modern:not(.in-desk) .mo-home .h-pickbox{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:20px;margin:6px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:none}
+:root.t-modern:not(.in-desk) .mo-home .h-pt,:root.t-modern:not(.in-desk) .mo-home .h-pt:visited{display:block;color:var(--ink);font:600 15px/1.45 var(--font);text-decoration:none}
+:root.t-modern:not(.in-desk) .mo-home .h-pt:hover{color:var(--link)}
+:root.t-modern:not(.in-desk) .mo-home .h-pl{margin-top:4px;color:var(--dim);font:400 14.5px/1.55 var(--font)}
+:root.t-modern:not(.in-desk) .mo-home .h-pc{margin:10px 0 0;padding:10px 12px;border:1px solid var(--c-edge);border-radius:8px;box-shadow:none;background:var(--c-bg);color:var(--c-fg);font:400 13px/1.6 var(--mono)}
+:root.t-modern:not(.in-desk) .mo-home .h-pk{margin-top:6px;font:400 13px/1.4 var(--font);color:var(--dim)}
+:root.t-modern:not(.in-desk) .mo-home .h-roll{flex-direction:row;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:500 13.5px/1 var(--font);cursor:pointer}
+:root.t-modern:not(.in-desk) .mo-home .h-roll:hover{background:var(--hover)}
+:root.t-modern:not(.in-desk) .mo-home .h-roll:active{border-style:solid}
+
+/* ---------- a note ---------- */
+:root.t-modern:not(.in-desk) :is(.z-meta,.reader .meta){font:400 13.5px/1.5 var(--font);color:var(--dim)}
+:root.t-modern:not(.in-desk) .z-art .s-lede{font:400 16.5px/1.6 var(--font);font-style:normal;color:var(--dim)}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body){font:400 calc(16px * var(--rs,1))/1.75 var(--font);color:var(--ink)}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--link) 35%,transparent);text-underline-offset:3px}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) a:hover{text-decoration-color:currentColor}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) h2{margin:2em 0 .5em;font:600 calc(22px * var(--rs,1))/1.3 var(--font);letter-spacing:-.015em}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) h3{margin:1.7em 0 .4em;font:600 calc(18px * var(--rs,1))/1.35 var(--font)}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) h4{margin:1.4em 0 .3em;font:600 calc(16px * var(--rs,1))/1.4 var(--font);font-style:normal}
+/* lists: plain round bullets */
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) ul{list-style:disc;padding-left:1.3em}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) ul > li:not(.s-task)::before,:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) ul > li:nth-child(n):not(.s-task)::before{content:none}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) ul > li::marker{content:normal;color:var(--faint)}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) ol > li::marker{color:var(--dim);font-weight:500}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) hr{height:1px;margin:2.4em 0;border:0;background:var(--line)}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body,.s-notes) code{padding:1px 5px;border-radius:5px;background:var(--surface-2);font:400 .86em/1.4 var(--mono)}
+:root.t-modern:not(.in-desk) :is(.s-body pre code,.reader .body pre code,.s-code code){padding:0;border-radius:0;background:none;font:inherit}
+/* a block of code: rounded, a thin line round it */
+:root.t-modern:not(.in-desk) .s-code{margin:0 0 1.6em;border:1px solid var(--c-edge);border-radius:10px;box-shadow:none}
+:root.t-modern:not(.in-desk) .s-code figcaption{padding:7px 8px 7px 14px;font-family:var(--mono)}
+:root.t-modern:not(.in-desk) .s-copy{border-radius:6px}
+:root.t-modern:not(.in-desk) .s-code pre{padding:14px 16px 16px;font-size:13.5px}
+:root.t-modern:not(.in-desk) .s-table table{border:0;border-collapse:collapse;font:400 calc(15px * var(--rs,1))/1.5 var(--font)}
+:root.t-modern:not(.in-desk) :is(.s-table th,.s-table td){padding:8px 16px 8px 0;border:0;border-bottom:1px solid var(--line)}
+:root.t-modern:not(.in-desk) .s-table th{border-bottom:1px solid var(--line-strong);font:500 13.5px/1.4 var(--font);color:var(--dim)}
+:root.t-modern:not(.in-desk) :is(.s-table figcaption,.s-figure figcaption,.z-fig figcaption){font:400 13.5px/1.5 var(--font);font-style:normal;color:var(--dim)}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) blockquote{margin:0 0 1.2em;padding:0 0 0 16px;border-left:3px solid var(--line-strong);color:var(--dim)}
+:root.t-modern:not(.in-desk) .s-call{border-radius:10px}
+:root.t-modern:not(.in-desk) :is(.s-body,.reader .body) .s-call .s-call-t{font:600 14.5px/1.4 var(--font)}
+:root.t-modern:not(.in-desk) .s-fold summary{font:600 15px/1.4 var(--font)}
+:root.t-modern:not(.in-desk) .s-fold summary::before{content:"";width:5px;height:5px;margin-right:4px;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);rotate:-45deg;font:inherit}
+:root.t-modern:not(.in-desk) .s-fold[open] summary::before{content:"";rotate:45deg}
+:root.t-modern:not(.in-desk) .s-fold > :not(summary){margin-left:0}
+:root.t-modern:not(.in-desk) .s-notes li{font:400 14px/1.55 var(--font)}
+:root.t-modern:not(.in-desk) :is(.sb-side h2,.s-toc summary){font:500 12.5px/1.3 var(--font);color:var(--dim)}
+:root.t-modern:not(.in-desk) .sb-side section li span{font:400 13.5px/1.45 var(--font)}
+:root.t-modern:not(.in-desk) .s-toc button{color:var(--dim);font:400 13.5px/1.45 var(--font);text-decoration:none}
+:root.t-modern:not(.in-desk) .s-toc button:hover{color:var(--ink)}
+:root.t-modern:not(.in-desk) .s-toc button.on{color:var(--ink);font-weight:500}
+
+/* ---------- the footer ---------- */
+:root.t-modern:not(.in-desk) footer{margin-top:80px;padding:20px 0 40px;border-top:1px solid var(--line);font:400 13.5px/1.6 var(--font);color:var(--dim)}
+:root.t-modern:not(.in-desk) .f-top{font-size:0}
+:root.t-modern:not(.in-desk) .f-top a{font:400 13.5px/1.6 var(--font)}
+:root.t-modern:not(.in-desk) #z-updated{font-style:normal}
+:root.t-modern:not(.in-desk) .w-ring a,:root.t-modern:not(.in-desk) .w-ring a:visited{padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:500 15px/1.4 var(--font);color:var(--ink);text-decoration:none}
+:root.t-modern:not(.in-desk) .w-ring a:hover{border-color:var(--line-strong);color:var(--link)}
+:root.t-modern:not(.in-desk) .w-ring a small{font:400 12.5px/1.3 var(--font);color:var(--dim)}
+
+/* ---------- the scrollbar: thin and grey ---------- */
+:root.t-modern:not(.in-desk)::-webkit-scrollbar,:root.t-modern:not(.in-desk) ::-webkit-scrollbar{width:12px;height:12px}
+:root.t-modern:not(.in-desk)::-webkit-scrollbar-track,:root.t-modern:not(.in-desk) ::-webkit-scrollbar-track{background:transparent}
+:root.t-modern:not(.in-desk)::-webkit-scrollbar-thumb,:root.t-modern:not(.in-desk) ::-webkit-scrollbar-thumb{background:var(--sb-thumb);background-clip:padding-box;border:3px solid transparent;border-radius:999px;box-shadow:none}
+:root.t-modern:not(.in-desk)::-webkit-scrollbar-thumb:hover,:root.t-modern:not(.in-desk) ::-webkit-scrollbar-thumb:hover{background:var(--sb-thumb-hover);background-clip:padding-box}
+:root.t-modern:not(.in-desk)::-webkit-scrollbar-button,:root.t-modern:not(.in-desk) ::-webkit-scrollbar-button{display:none}
+:root.t-modern:not(.in-desk)::-webkit-scrollbar-corner,:root.t-modern:not(.in-desk) ::-webkit-scrollbar-corner{background:transparent}
+@supports (-moz-appearance:none){ :root.t-modern:not(.in-desk){scrollbar-color:var(--sb-thumb) transparent;scrollbar-width:thin} }
+
+@media (max-width:640px){
+  :root.t-modern:not(.in-desk) .mo-home .h-pickbox{grid-template-columns:minmax(0,1fr)}
+  :root.t-modern:not(.in-desk) .mo-home .h-roll{justify-self:start}
+}
