@@ -123,6 +123,7 @@
     "readPaper": ""
   },
   "look": {
+    "theme": "enterprise",
     "paper": "#ffffff",
     "font": "gelasio",
     "flipped": true,
@@ -138,8 +139,7 @@
   "inks": [
     {
       "name": "Ink",
-      "ink": "#000000",
-      "stars": false
+      "ink": "#000000"
     }
   ],
   "home": [
