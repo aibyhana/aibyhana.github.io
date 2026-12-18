@@ -86,6 +86,30 @@ export function aiBar(SITE, page) {
     '<button type="button" class="j-flip" data-zdo="flip" aria-label="' + attr(W.lights || "Lights off") + '"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="j-moon" d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z"/><g class="j-sun"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></g></svg></button></header>';
 }
 
+/* ---------- the theme called Mono: one monospace font, black and white, a page like a well-made README ---------- */
+// the bar on top of every page: her name, the ways in, search, and the lights as a word
+export function monoBar(SITE, page) {
+  const W = SITE.words, path = page.path || "";
+  const ways = [[HOME + "notes/", W.notesLink || "notes"], [HOME + "topics/", W.topicsLink || "topics"], [HOME + "about/", W.aboutLink || "about"], ["/profile/", W.profileLink || "profile"], [HOME + "search/", W.searchLink || "search"]];
+  return '<header class="m-bar"><a class="m-name" href="/">' + esc(nice(SITE.name)) + '</a><nav class="m-links" aria-label="' + attr(W.mainNav || "Main") + '">' +
+    ways.map(w => '<a href="' + attr(w[0]) + '"' + (path.startsWith(w[0]) ? ' aria-current="page"' : "") + ">" + esc(w[1]) + "</a>").join("") +
+    '<button type="button" class="m-flip" data-zdo="flip" data-dark="' + attr(W.monoDark || "dark") + '" data-light="' + attr(W.monoLight || "light") + '">' + esc(W.monoDark || "dark") + "</button></nav></header>";
+}
+// the home page: her name and her line, a search that answers as you type, the newest notes, the topics with dotted leaders, a note at random
+function monoHome(SITE, brain) {
+  const W = SITE.words, has = shown(SITE, "brain") && brain && brain.byDate.length;
+  let html = '<h1 class="m-title" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>" + (has && brain.intro ? '<p class="m-intro">' + esc(nice(brain.intro)) + "</p>" : "");
+  if (!has) return html;
+  html += '<form class="m-ask" role="search" action="' + attr(HOME + "search/") + '" data-ask><label class="m-p" for="e-q">' + esc(W.searchWord || "search") + "</label>" +
+    '<span class="j-in"><input id="e-q" name="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="e-q-found" aria-autocomplete="list" placeholder="' + attr(W.typeWord || "type a word") + '" data-src="' + attr(HOME + "search.json") + '"></span>' +
+    '<button type="submit" class="vh">' + esc(W.search || "Search") + '</button><ul class="j-found" id="e-q-found" role="listbox" hidden></ul></form>';
+  html += '<section class="m-sec"><h2>' + esc(W.recent || "Recent") + ' <a href="' + attr(HOME + "notes/") + '">' + esc(W.allNotesShort || "all") + '</a></h2><ol class="m-recent">' +
+    brain.byDate.slice(0, 6).map(n => '<li><time datetime="' + attr(n.date) + '">' + esc(n.date) + '</time><a href="' + attr(n.href) + '">' + esc(n.title) + "</a><span>" + (n.topics && n.topics[0] ? esc(n.topics[0].name) : "") + "</span></li>").join("") + "</ol></section>";
+  if (brain.top.length) html += '<section class="m-sec"><h2>' + esc(W.topicsHead || "Topics") + '</h2><ul class="m-topics">' +
+    brain.top.map(e => '<li><a href="' + attr(e.href) + '">' + esc(e.name) + '</a><i aria-hidden="true"></i><span>' + e.notes.length + "</span></li>").join("") + "</ul></section>";
+  return html + pickBox(SITE, brain, "mono");
+}
+
 // figure 1 on the home page: the notes written on each of the last 30 days of writing, one block per note, by topic
 function figOf(brain) {
   const dates = brain.notes.map(n => n.date).filter(Boolean).sort();
@@ -106,6 +130,8 @@ function pickBox(SITE, brain, ent) {
   const pool = brain.notes.map(n => { const l = n.summary && firstWords(n.body) ? n.summary : ""; return { t: n.title, h: n.href, l, c: l ? "" : codeOf(n.body), k: n.topics && n.topics[0] ? n.topics[0].name : "" }; });
   const today = pool[Math.floor(Date.now() / 86400000) % pool.length];
   const data = '<script type="application/json" id="h-notes">' + JSON.stringify(pool).replace(/</g, "\\u003c") + "</script>";
+  if (ent === "mono") return '<section class="m-sec h-pick"><h2>' + esc(W.atRandomShort || "At random") + '</h2><div class="h-pickbox"><div class="h-picked" id="h-picked" aria-live="polite">' + pickHtml(today) + "</div></div>" +
+    '<button class="h-roll" id="h-roll" type="button">' + esc(W.anotherShort || "another") + "</button>" + data + "</section>";
   if (ent) return '<section class="j-sec h-pick"><h2>' + esc(W.fromNotes || "From the notes") + "<small>" + esc(W.atRandom || "A note at random") + "</small></h2>" +
     '<div class="h-pickbox"><div class="h-picked" id="h-picked" aria-live="polite">' + pickHtml(today) + '</div><button class="h-roll" id="h-roll" type="button">' + esc(W.anotherNote || "Another note") + "</button></div>" + data + "</section>";
   return '<section class="s-sec h-pick"><div class="s-head"><h2>' + esc(W.pickNote || "Pick a note") + "</h2></div>" +
@@ -117,11 +143,12 @@ function pickBox(SITE, brain, ent) {
 // The theme (Settings, Appearance) decides the page: 90s HTML has her desk in pixels, a bulleted list and pixel folders;
 // Enterprise AI is a lab's journal: her line as the headline, a terminal to search, a pixel figure of the notes, and the notes as an index.
 export function homePage(SITE, brain) {
-  const W = SITE.words, LATEST = 5, ent = SITE.look.theme === "enterprise";
+  const W = SITE.words, LATEST = 5, ent = SITE.look.theme === "enterprise", mono = SITE.look.theme === "mono";
   const many = (k, one, more) => k + " " + (k === 1 ? one : more);
   const hasBrain = shown(SITE, "brain") && brain && brain.byDate.length;
   let html;
-  if (ent) {
+  if (mono) html = monoHome(SITE, brain);
+  else if (ent) {
     // the headline: the first sentence of the line on her About page (Settings, Second brain), the words after its first comma set
     // in italics up to " so "; the rest of the line under it. Without that line, her name.
     const intro = hasBrain && brain.intro ? nice(brain.intro) : "", cut = intro.search(/[.!?](\s|$)/), first = cut > 0 ? intro.slice(0, cut + 1) : intro, rest = cut > 0 ? intro.slice(cut + 1).trim() : "";
@@ -139,7 +166,7 @@ export function homePage(SITE, brain) {
     html = '<div class="h-scene">' + deskScene() + "</div>" +
       '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
   }
-  if (hasBrain) {
+  if (hasBrain && !mono) {
     const home = HOME;
     const latest = brain.byDate.slice(0, LATEST).map(n => ({ href: n.href, date: n.date, title: n.title, line: n.summary, topic: n.topics && n.topics[0] ? n.topics[0].name : "" }));
     const head = (h, href, more) => '<div class="s-head"><h2>' + esc(h) + "</h2>" + (href ? '<a href="' + attr(href) + '">' + esc(more) + "</a>" : "") + "</div>";
@@ -169,8 +196,8 @@ export function homePage(SITE, brain) {
     const posts = of(SITE, "blog");
     if (posts.length) html += '<section class="s-sec"><div class="s-head"><h2>' + esc(W.blog || "Blog") + '</h2><a href="' + attr(PATH.blog) + '">' + esc(W.allPosts || "All posts") + "</a></div>" + sLog(posts.slice(0, LATEST)) + "</section>";
   }
-  if (!html.includes("s-log") && !html.includes("j-recent")) html += "<p>" + esc(W.nothingYet || "Nothing here yet.") + "</p>";
-  return { path: "/", title: SITE.title || SITE.name, section: "", home: true, html: '<section id="z-home"' + (ent ? ' class="j-home"' : "") + ">" + html + "</section>" };
+  if (!html.includes("s-log") && !html.includes("j-recent") && !html.includes("m-recent")) html += "<p>" + esc(W.nothingYet || "Nothing here yet.") + "</p>";
+  return { path: "/", title: SITE.title || SITE.name, section: "", home: true, html: '<section id="z-home"' + (ent ? ' class="j-home"' : mono ? ' class="m-home"' : "") + ">" + html + "</section>" };
 }
 
 // a page that lists things: Research, Blog

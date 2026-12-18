@@ -3,7 +3,8 @@
    prose: the text of notes, posts and projects. components: what many pages share. pages: what one part of the site has alone.
    pixels: the little 90s pictures, drawn from pixel maps.
    plain: the look of the whole site, the theme called 90s HTML: a plain HTML page from about 1996, with a handful of small pixel pictures.
-   enterprise: last, the theme called Enterprise AI, on top of plain; it counts only when html has the class t-ent (Settings, Appearance, Theme). */
+   enterprise: the theme called Enterprise AI, on top of plain; it counts only when html has the class t-ent (Settings, Appearance, Theme).
+   mono: last, the theme called Mono, also on top of plain; it counts only when html has the class t-mono. */
 @import "./tokens.css";
 @import "./fonts.css";
 @import "./base.css";
@@ -21,3 +22,4 @@
 @import "./pixels.css";
 @import "./plain.css";
 @import "./enterprise.css";
+@import "./mono.css";
