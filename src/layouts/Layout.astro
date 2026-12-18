@@ -4,7 +4,7 @@
 import "../styles/index.css";
 import { FONTS } from "../lib/defaults.js";
 import { loadSite } from "../lib/load.js";
-import { navHtml, footHtml } from "../lib/pages.js";
+import { navHtml, footHtml, aiBar } from "../lib/pages.js";
 import { loadBrain } from "../lib/brain.js";
 import { brainNav } from "../lib/brain-pages.js";
 import { headHtml, tabTitle, rootClass, rootStyle, earlyScript, pageData } from "../lib/head.js";
@@ -34,6 +34,8 @@ const foot = page.desk ? "" : footHtml(SITE, built.getFullYear(), built.toISOStr
 const fold = page.desk ? "" : '<button class="z-fold" id="z-fold" type="button" aria-controls="z-top" aria-expanded="true" aria-label="Hide the column" title="Hide the column ( [ )">' +
   '<svg viewBox="0 0 10 8" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path class="pane" d="M1 1h2v6h-2z"/><path d="M0 0h10v1h-10zM0 7h10v1h-10zM0 1h1v6h-1zM9 1h1v6h-1zM3 1h1v6h-1z"/></svg></button>';
 // a folded column stays folded on the next page, before anything is drawn
+// the enterprise theme has a bar across the top of every page, Settings aside
+const bar = SITE.look.theme === "enterprise" && !page.desk ? aiBar(SITE, page) : "";
 const foldEarly = "try{if(localStorage.getItem('side')==='off')document.documentElement.classList.add('side-off')}catch(e){}";
 ---
 <!doctype html>
@@ -48,6 +50,7 @@ const foldEarly = "try{if(localStorage.getItem('side')==='off')document.document
   </head>
   <body id="top">
     <a class="skip" href="#main">{SITE.words.skip}</a>
+    <Fragment set:html={bar} />
     <Fragment set:html={fold} />
     <main id="main" tabindex="-1">
       <div id="z">

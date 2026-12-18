@@ -2,7 +2,8 @@
    tokens: colours, sizes and spaces. fonts: the fonts, kept on the site itself. base: the page and links. layout: the frame. sidebar: the column on the left.
    prose: the text of notes, posts and projects. components: what many pages share. pages: what one part of the site has alone.
    pixels: the little 90s pictures, drawn from pixel maps.
-   plain: last, the look of the whole site: a plain HTML page from about 1996, with a handful of small pixel pictures. */
+   plain: the look of the whole site, the theme called 90s HTML: a plain HTML page from about 1996, with a handful of small pixel pictures.
+   enterprise: last, the theme called Enterprise AI, on top of plain; it counts only when html has the class t-ent (Settings, Appearance, Theme). */
 @import "./tokens.css";
 @import "./fonts.css";
 @import "./base.css";
@@ -19,3 +20,4 @@
 @import "./pages/profile.css";
 @import "./pixels.css";
 @import "./plain.css";
+@import "./enterprise.css";
