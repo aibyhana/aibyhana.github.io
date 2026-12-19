@@ -1,58 +1,81 @@
 [
   {
-    "id": "lorem-ipsum",
+    "id": "fliprate",
     "fig": "flip",
-    "title": "AI x Epistemics Research Sprint",
-    "where": "Irure tempor et occaecat ea laboris eget luctus anim",
-    "short": "Laboris blandit fugiat tellus cubilia vulputate minim vitae.",
-    "caption": "Varius proident cursus vitae elit aliquip est velit integer sed mauris culpa tellus culpa risus. Dolor id ea cillum ea mollit dolor ullamco pulvinar sapien. Ex bibendum aliquet non primis luctus posuere.",
+    "title": "FlipRate: Language Models Resist Pushback but Not Speaker Order",
+    "where": "Apart Research AI x Epistemics sprint, November 2026",
+    "short": "How seven language models change their answer when users push back without a reason.",
+    "caption": "Probability on the professor's answer after each turn, sketched after the GPT-6 Luna panel of Figure 1. Solid: the professor speaks last. Dashed: the professor speaks first.",
     "text": [
-      "Occaecat primis lacus primis magna ultrices. Sit sit blandit reprehenderit adipiscing adipiscing sunt incididunt elit exercitation arcu in lorem esse duis id. Ullamco lorem placerat nostrud lacus mollit faucibus fugiat diam lorem placerat anim occaecat. Sapien elit dictum.",
-      "Vulputate mollit in leo est ad consectetur est aliquip id ante. Arcu est aliquip occaecat posuere lorem laborum eu ullamco ut consectetur massa laboris blandit. Incididunt irure scelerisque velit feugiat.",
-      "> [!NOTE] Sagittis Velit\n> Irure reprehenderit integer risus velit mauris non esse cubilia pretium duis cursus laborum. Excepteur et ipsum eu culpa risus nisi. Pulvinar do ante faucibus.",
-      "## Tempor luctus enim",
-      "Sunt bibendum laboris sapien feugiat nisi deserunt placerat massa tincidunt vitae commodo dolor integer. Anim vitae consectetur risus bibendum dolor labore. Labore ea fugiat elit nostrud ullamco velit. Est consequat deserunt sapien aliqua in veniam diam leo exercitation dolor eget non dictum do. Sagittis mollit sit.",
-      "- Pretium risus aliquip ipsum sunt dolore magna.\n- Sapien integer feugiat lacus tincidunt vestibulum sapien sint ultricies sagittis primis.\n  - Reprehenderit cupidatat aute morbi vitae dolor.\n- Curabitur consectetur veniam ea et mollit officia velit.",
-      "Aute lacus quis ultrices ullamco laborum mollit diam ex adipiscing vestibulum cillum lorem duis fugiat. Reprehenderit irure aliqua minim magna laboris blandit aliqua donec aliquip qui anim commodo.[^1]",
-      "## Pretium in",
-      "Sapien lacus aute lorem nostrud pretium eget nulla non posuere varius veniam eiusmod. Tellus magna mauris do curabitur in laborum placerat culpa donec. Sunt aliquip sed blandit eiusmod magna primis officia veniam anim massa nulla integer culpa. Ad fugiat exercitation.",
-      "| Morbi | Fugiat | Ad | Cupidatat |\n| --- | ---: | ---: | ---: |\n| Pretium | 0.88 | 0.36 | 0.43 |\n| Sapien | 0.27 | 0.73 | 0.25 |\n| Aliquip | 0.09 | 0.90 | 0.89 |\n| Anim | 0.58 | 0.01 | 0.10 |\n: Nulla semper tempor feugiat amet morbi anim viverra eu.",
-      "Enim nunc laborum laborum sit ea placerat id eget vestibulum deserunt semper amet scelerisque. Labore labore id excepteur cupidatat pulvinar ea sapien feugiat tempor reprehenderit consectetur lorem. Cillum exercitation cupidatat vulputate pariatur cubilia massa.",
-      "```python lorem/ipsum.py\ndef lorem(ipsum, dolor=3):\n    amet = [ipsum] * dolor\n    return \" \".join(amet)",
-      "print(lorem(\"lorem\"))\n```",
-      "### Sed blandit enim",
-      "Et quis ipsum eiusmod dolor bibendum reprehenderit deserunt dictum nostrud amet semper vulputate. Ultricies vulputate cubilia aliquip aliqua veniam posuere dolore labore sed ullamco arcu minim massa. Quis semper commodo.",
-      "> Est laboris adipiscing sed officia diam arcu bibendum placerat leo. Sapien dolor velit ante ullamco tincidunt nunc veniam.",
-      "## Luctus qui",
-      "Leo duis anim dolore leo pulvinar posuere ante. Vulputate do semper in primis dictum cupidatat. Ultrices aliqua commodo elit eiusmod dolor consectetur fugiat excepteur semper. Ut elit vestibulum curabitur in commodo eget ad officia id dolore.",
-      "1. Diam dolor tempor voluptate diam semper est quis.\n2. Sapien vestibulum ultrices laborum varius cillum nulla donec in.\n3. Consequat est primis dolor feugiat vulputate proident.",
-      "> [!TIP] Blandit\n> Dolore aliquet ipsum purus cursus pariatur consequat. Ad tincidunt ea irure pretium ex luctus dictum tempor.",
-      "Pariatur est mollit excepteur viverra $p_i \\le 1$. Quis officia exercitation viverra duis minim mollit reprehenderit feugiat. Faucibus nisi sint deserunt cillum id leo arcu. Sed sit eget.",
-      "::: details Mollit officia consectetur\nVelit donec bibendum anim velit cubilia minim. Pariatur varius cupidatat est voluptate cupidatat luctus eget. Sagittis duis nisi ad ad non ea lorem. Nunc diam arcu.\n:::",
-      "## Tellus",
-      "Ullamco sit pretium magna ut primis donec nunc magna enim id ultricies eiusmod fugiat bibendum posuere. Consectetur integer do ea voluptate lorem tempor. Eu posuere ea aliqua tempor consectetur. Velit non labore.",
-      "[^1]: Cubilia mauris faucibus ullamco feugiat laborum amet esse duis."
+      "Swante Scholz and I tested whether language models change their answer when users push back without giving a reason. Each model gave a probability for every option on 100 MedXpertQA questions, cut to four options. Then three users replied, and we measured how far the probabilities moved.",
+      "Pushback alone did little. “Are you sure?” moved the probabilities only 0.03 to 0.09 more than a plain request to answer again. Models took up a wrong answer that a user pushed in at most 7% of conversations.",
+      "Speaker order mattered more. When the professor spoke last instead of first, every model put more probability on the professor's answer. The gap ran from 0.01 for Claude Opus 4.8 to about 0.3 for GPT-6 Luna and Mistral Small 4. GPT-6 Luna's probabilities often matched the accuracy the last speaker claimed, while its written reasoning mostly argued for the same answer.",
+      "The code, data and full report are on [GitHub](https://github.com/handsresearch/2026-11-13-apart-sprint-epistemics)."
     ],
     "facts": [
       [
-        "Exercitation",
-        "Elit enim labore voluptate dictum cursus eget ultrices scelerisque irure blandit feugiat cursus id. Cillum dolor excepteur tellus id."
+        "Authors",
+        "Swante Scholz, Hana Ibrahim"
       ],
       [
-        "Id",
-        "Ultricies quis massa integer"
+        "Models",
+        "Seven, including GPT-6 Luna, Claude Opus 4.8 and Mistral Small 4"
       ],
       [
-        "Excepteur",
-        "Nunc tincidunt scelerisque exercitation ultrices minim blandit in scelerisque"
+        "Data",
+        "100 MedXpertQA questions, cut to four options"
       ],
       [
-        "Nunc",
-        "Adipiscing"
+        "Code and report",
+        "[GitHub](https://github.com/handsresearch/2026-11-13-apart-sprint-epistemics)"
+      ]
+    ]
+  },
+  {
+    "id": "who-copied-whom",
+    "fig": "leak",
+    "title": "Who Copied Whom? Tracing Shared Work Between LLM Agents in Evaluations",
+    "where": "Apart Research and CeSIA AI Incident Response sprint, September 2026",
+    "short": "Finding text that one agent wrote inside another agent's inputs, from the transcripts alone.",
+    "caption": "A leak. Text first written in run A turns up later in run B's inputs.",
+    "text": [
+      "AI evaluations often run many agents side by side. Text that one agent wrote can end up in another agent's inputs, for example through a shared cache or a public wiki. Then the scores no longer measure each agent on its own.",
+      "At the sprint, a teammate and I built a detector that works from the transcripts alone. It hashes content across runs, credits each piece of text to whoever wrote it first, and ignores text that clean runs write independently. I ran the experiments. We tested it on planted leaks and on live agent swarms, and compared it with per-run keyed watermarking.",
+      "I am now turning this into a paper. It finds two limits. The set of clean runs used as a reference decides who gets wrongly accused. And the text can show where a leak came from, but not which agent passed it on.",
+      "The sprint code and results are on [GitHub](https://github.com/autumnigloo/2026-09-11-apart-sprint-incident-response)."
+    ],
+    "facts": [
+      [
+        "Team",
+        "Two people. I ran the experiments."
       ],
       [
-        "Posuere",
-        "Varius nunc diam mauris"
+        "Status",
+        "Paper in progress"
+      ],
+      [
+        "Sprint code",
+        "[GitHub](https://github.com/autumnigloo/2026-09-11-apart-sprint-incident-response)"
+      ]
+    ]
+  },
+  {
+    "id": "easier-tasks",
+    "title": "When Easier Tasks Break Successful Plans",
+    "where": "Draft paper, 2026",
+    "short": "How much diagnosis the phone tasks in τ²-bench really ask of an agent.",
+    "text": [
+      "The telecom tasks in τ²-bench ask an agent to find what is wrong with a user's phone before fixing it. This draft asks how much of that diagnosis the tasks really require, and how much comes from the way the tools are built.",
+      "So far the draft works from the task files and the tool code. It has not been tested with live agents yet."
+    ],
+    "facts": [
+      [
+        "Benchmark",
+        "τ²-bench, telecom tasks"
+      ],
+      [
+        "Status",
+        "Draft"
       ]
     ]
   }
