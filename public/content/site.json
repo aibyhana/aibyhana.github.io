@@ -5,11 +5,8 @@
   "what": "",
   "name": "Hana's Notes",
   "intro": [
-    "I’m an AI Engineer based in Munich/Erlangen with an M.Sc. in Data Science (ML/AI).",
-    "## Currently Currently, I build domain-adapted LLM, RAG, and guardrail systems on AWS for industrial clients. Previously, I worked on explainable AI and large-scale AWS data pipelines at BMW Group, failure-mode diagnostics for clinical computer vision at University Hospital Erlangen, and applied ML at Fraunhofer and Siemens Healthineers. Outside of industry, I review for NeurIPS (Ethics), red-team LLM safety judges, and volunteer for community events like Zurich AI Safety Day.",
-    "## Why this site exists AI coding agents are an extraordinary multiplier, but outsourcing too much thinking quietly erodes technical taste and ownership. I keep this digital garden to think in public, stay sharp on first-principles systems and ML engineering without autopilot, and document where real-world AI safety controls hold up or break.",
-    "## Interests My interests sit at the intersection of production LLM systems and technical AI safety, adversarial evaluation, and control bridging how frontier models behave in research with how they actually fail in real-world deployments.",
-    "## Outside Work Away from a terminal, you’ll usually find me reading, painting, gardening, making ceramic mugs, or tinkering with custom keyboards."
+    "I’m an AI Engineer based in Munich/Erlangen, with an M.Sc. in Data Science and a growing research focus on technical AI safety, model behavior, and AI control.",
+    "## Outside Work I enjoy reading, painting, gardening, ceramics, and building custom mechanical keyboards. I have a soft spot for things that reward patience, curiosity, and attention to detail."
   ],
   "blueLine": {
     "name": "Blue",
