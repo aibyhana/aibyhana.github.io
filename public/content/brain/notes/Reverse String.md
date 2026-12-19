@@ -14,7 +14,7 @@ class Solution:
         return s.reverse()
 ```
 
-# optimal solution
+# Optimal solution
 
 ```python
 class Solution:
