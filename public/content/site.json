@@ -6,20 +6,7 @@
   "name": "Hana's Notes",
   "intro": [
     "I’m an AI Engineer based in Munich/Erlangen, with an M.Sc. in Data Science and a growing research focus on technical AI safety, model behavior, and AI control.",
-    "## Currently",
-    "I work on domain-adapted language models, retrieval-augmented generation, and safety mechanisms for real-world AI systems.",
-    "My previous work spans explainable AI at BMW Group, failure-mode analysis in clinical computer vision at University Hospital Erlangen, and applied machine learning at Fraunhofer and Siemens Healthineers.",
-    "Beyond industry, I review for NeurIPS (Ethics), explore adversarial evaluations of LLM-based safety judges, and contribute to the AI safety community.",
-    "## Research Interests",
-    "I’m particularly interested in understanding, evaluating, and controlling the behavior of increasingly capable AI systems.",
-    "Some questions I find myself returning to:",
-    "- How can we reliably evaluate models whose capabilities may exceed those of their evaluators? - Under what conditions do safety mechanisms fail, particularly under adversarial pressure? - How do reward structures shape emergent behavior and agent incentives? - Can we design control mechanisms that remain effective even when models are not fully trustworthy? - How can we distinguish genuine alignment from behavior that merely appears aligned?",
-    "My engineering background informs my approach to these questions: I am interested in ideas that are not only theoretically compelling but also empirically testable.",
-    "## About This Digital Garden",
-    "This is an evolving collection of research notes, experiments, unfinished ideas, paper readings, and technical explorations.",
-    "I believe writing and implementation are both instruments of thinking. In an era where AI can increasingly automate technical work, I want to preserve the ability to reason independently, develop technical intuition, and engage deeply with problems rather than simply their solutions.",
-    "Expect incomplete thoughts, failed experiments, and occasionally more questions than answers.",
-    "## Beyond Research",
+    "## Outside Work",
     "I enjoy reading, painting, gardening, ceramics, and building custom mechanical keyboards. I have a soft spot for things that reward patience, curiosity, and attention to detail."
   ],
   "blueLine": {
