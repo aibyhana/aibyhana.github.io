@@ -133,7 +133,7 @@
     "robot": false,
     "plants": false,
     "inkPicker": true,
-    "photoAs": "plain"
+    "photoAs": "dots"
   },
   "inks": [
     {
