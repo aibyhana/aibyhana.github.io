@@ -120,6 +120,8 @@
 :root.t-margins:not(.in-desk) .mg-title{margin:0;font:400 var(--fs-xl)/1.08 var(--font);letter-spacing:-.01em;color:var(--ink)}
 :root.t-margins:not(.in-desk) .mg-main > p{margin:0 0 1em}
 :root.t-margins:not(.in-desk) .mg-lead{margin-top:28px !important}
+:root.t-margins:not(.in-desk) .mg-sub{margin:10px 0 0 !important;font:italic 400 21px/1.4 var(--font);color:var(--dim)}
+:root.t-margins:not(.in-desk) .mg-sub + .mg-lead{margin-top:22px !important}
 :root.t-margins:not(.in-desk) .mg-sec{margin-top:44px}
 :root.t-margins:not(.in-desk) .mg-sec h2{margin:0 0 14px;font:italic 400 var(--fs-lg)/1.2 var(--font)}
 :root.t-margins:not(.in-desk) .mg-sec h2 a,:root.t-margins:not(.in-desk) .mg-sec h2 a:visited{text-decoration:none}

@@ -142,7 +142,9 @@ function marginsHome(SITE, brain) {
   const lead = parts.main.filter(p => p.head !== "Interests").map(p => p.text).join(" "), interests = parts.main.filter(p => p.head === "Interests").map(p => p.text).join(" ");
   // her links (Settings, About me), leaving out any that still point at the example address
   const links = SITE.links.filter(l => l && l.href && !/(^|\.)example\.(com|org)$/i.test(hostOf(l.href) || "")).map(linkHtml).join("");
-  const top = '<h1 class="mg-title" tabindex="-1">' + esc(nice(W.authorName || SITE.what || SITE.name)) + "</h1>" +
+  // her name on top; the line about the site (Settings, About me) under it, as Settings says it stands on the home page
+  const title = W.authorName || SITE.what || SITE.name, sub = W.authorName && SITE.what ? SITE.what : "";
+  const top = '<h1 class="mg-title" tabindex="-1">' + esc(nice(title)) + "</h1>" + (sub ? '<p class="mg-sub">' + esc(nice(sub)) + "</p>" : "") +
     (lead ? '<p class="mg-lead">' + rich(nice(lead)) + "</p>" : "") + (interests ? "<p>" + rich(nice(interests)) + "</p>" : "") + (links ? '<p class="mg-links">' + links + "</p>" : "");
   const photo = SITE.photo && (SITE.look || {}).side !== "none" ? '<img class="mg-photo" src="' + attr(imgSrc(safeUrl(SITE.photo))) + '" alt="' + attr(String(W.photo || "").replace("{name}", SITE.name)) + '">' : "";
   const side = parts.side.map(p => "<p>" + (p.head ? "<b>" + esc(p.head) + ".</b> " : "") + rich(nice(p.text)) + "</p>").join("");
