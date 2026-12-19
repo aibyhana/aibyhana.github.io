@@ -7,7 +7,7 @@
     "short": "How seven language models change their answer when users push back without a reason.",
     "caption": "Probability on the professor's answer after each turn, sketched after the GPT-6 Luna panel of Figure 1. Solid: the professor speaks last. Dashed: the professor speaks first.",
     "text": [
-      "Swante Scholz and I tested whether language models change their answer when users push back without giving a reason. Each model gave a probability for every option on 100 MedXpertQA questions, cut to four options. Then three users replied, and we measured how far the probabilities moved.",
+      " I tested with a teammate whether language models change their answer when users push back without giving a reason. Each model gave a probability for every option on 100 MedXpertQA questions, cut to four options. Then three users replied, and we measured how far the probabilities moved.",
       "Pushback alone did little. “Are you sure?” moved the probabilities only 0.03 to 0.09 more than a plain request to answer again. Models took up a wrong answer that a user pushed in at most 7% of conversations.",
       "Speaker order mattered more. When the professor spoke last instead of first, every model put more probability on the professor's answer. The gap ran from 0.01 for Claude Opus 4.8 to about 0.3 for GPT-6 Luna and Mistral Small 4. GPT-6 Luna's probabilities often matched the accuracy the last speaker claimed, while its written reasoning mostly argued for the same answer.",
       "The code, data and full report are on [GitHub](https://github.com/handsresearch/2026-11-13-apart-sprint-epistemics)."
@@ -56,26 +56,6 @@
       [
         "Sprint code",
         "[GitHub](https://github.com/autumnigloo/2026-09-11-apart-sprint-incident-response)"
-      ]
-    ]
-  },
-  {
-    "id": "easier-tasks",
-    "title": "When Easier Tasks Break Successful Plans",
-    "where": "Draft paper, 2026",
-    "short": "How much diagnosis the phone tasks in τ²-bench really ask of an agent.",
-    "text": [
-      "The telecom tasks in τ²-bench ask an agent to find what is wrong with a user's phone before fixing it. This draft asks how much of that diagnosis the tasks really require, and how much comes from the way the tools are built.",
-      "So far the draft works from the task files and the tool code. It has not been tested with live agents yet."
-    ],
-    "facts": [
-      [
-        "Benchmark",
-        "τ²-bench, telecom tasks"
-      ],
-      [
-        "Status",
-        "Draft"
       ]
     ]
   }
