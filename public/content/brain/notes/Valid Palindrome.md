@@ -25,3 +25,12 @@ class Solution:
         return result
                             
 ```
+
+# Optimal solution 
+
+```python
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        kept = "".join(ch for ch in s.lower() if ch.isalnum())
+        return kept == kept[::-1]                
+            ```
