@@ -124,7 +124,7 @@
     "authorName": "Hana Ibrahim"
   },
   "look": {
-    "theme": "modern",
+    "theme": "margins",
     "paper": "#ffffff",
     "font": "gelasio",
     "flipped": true,
