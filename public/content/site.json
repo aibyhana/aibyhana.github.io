@@ -43,6 +43,7 @@
     "morning": ""
   },
   "words": {
+    "authorName": "Hana's Notes",
     "research": "Research",
     "programs": "Programs",
     "now": "Now",
@@ -118,8 +119,7 @@
     "flip": "Switch",
     "kindBook": "",
     "kindPaper": "",
-    "readPaper": "",
-    "authorName": "Hana Ibrahim"
+    "readPaper": ""
   },
   "look": {
     "theme": "margins",
