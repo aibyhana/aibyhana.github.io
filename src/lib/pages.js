@@ -135,26 +135,51 @@ function introParts(SITE) {
 }
 // her research, as a list of papers: the title, the line on what it is, and where it was done. On the Margins home page and its Research page
 const workList = list => '<ul class="mg-list mg-work">' + list.map(p => '<li><a href="' + attr(p.href) + '">' + esc(p.title) + "</a>" + (p.line ? '<span class="mg-what">' + esc(nice(p.line)) + "</span>" : "") + (p.meta ? "<span>" + esc(nice(p.meta)) + "</span>" : "") + "</li>").join("") + "</ul>";
-// the home page: her name, her description with notes in the margin, the notes of her research topic, and the newest notes
+// the home page: her name and description beside her photo, her research as framed drawings side by side,
+// then the notes of her research topic and the newest notes (code puzzles stay under All notes)
 function marginsHome(SITE, brain) {
   const W = SITE.words, has = shown(SITE, "brain") && brain && brain.byDate.length, parts = introParts(SITE);
   const lead = parts.main.filter(p => p.head !== "Interests").map(p => p.text).join(" "), interests = parts.main.filter(p => p.head === "Interests").map(p => p.text).join(" ");
-  let main = '<h1 class="mg-title" tabindex="-1">' + esc(nice(W.authorName || SITE.what || SITE.name)) + "</h1>" +
-    (lead ? '<p class="mg-lead">' + rich(nice(lead)) + "</p>" : "") + (interests ? "<p>" + rich(nice(interests)) + "</p>" : "");
-  if (SITE.research.length) main += '<section class="mg-sec"><h2><a href="' + PATH.research + '">' + esc(W.research || "Research") + "</a></h2>" + workList(of(SITE, "research")) + "</section>";
+  // her links (Settings, About me), leaving out any that still point at the example address
+  const links = SITE.links.filter(l => l && l.href && !/(^|\.)example\.(com|org)$/i.test(hostOf(l.href) || "")).map(linkHtml).join("");
+  // her name on top; the line about the site (Settings, About me) under it, as Settings says it stands on the home page
+  const title = W.authorName || SITE.what || SITE.name, sub = W.authorName && SITE.what ? SITE.what : "";
+  const top = '<h1 class="mg-title" tabindex="-1">' + esc(nice(title)) + "</h1>" + (sub ? '<p class="mg-sub">' + esc(nice(sub)) + "</p>" : "") +
+    (lead ? '<p class="mg-lead">' + rich(nice(lead)) + "</p>" : "") + (interests ? "<p>" + rich(nice(interests)) + "</p>" : "") + (links ? '<p class="mg-links">' + links + "</p>" : "");
+  const photo = SITE.photo && (SITE.look || {}).side !== "none" ? '<img class="mg-photo" src="' + attr(imgSrc(safeUrl(SITE.photo))) + '" alt="' + attr(String(W.photo || "").replace("{name}", SITE.name)) + '">' : "";
+  const side = parts.side.map(p => "<p>" + (p.head ? "<b>" + esc(p.head) + ".</b> " : "") + rich(nice(p.text)) + "</p>").join("");
+  // with her photo in the margin, the other parts of her description (such as Outside Work) move to the end of the page
+  let html = '<div class="mg-grid mg-top"><div class="mg-main">' + top + "</div>" + (photo || side ? '<aside class="mg-side' + (photo ? " has-photo" : "") + '">' + (photo || side) + "</aside>" : "") + "</div>";
+  if (SITE.research.length) html += '<section class="mg-sec mg-wide"><h2><a href="' + PATH.research + '">' + esc(W.research || "Research") + "</a></h2>" + plates(SITE, of(SITE, "research")) + "</section>";
   if (has) {
     const entry = n => '<li><a href="' + attr(n.href) + '">' + esc(n.title) + "</a><span>" + esc(niceDate(n.date)) + (n.topics && n.topics[0] ? ", " + esc(n.topics[0].name) : "") + "</span></li>";
     const newest = list => list.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
     // her research topic first: the topic whose name speaks of safety, alignment, interpretability or papers
-    const lead = brain.top.find(e => /safety|alignment|interpretab|research|paper/i.test(e.name));
-    if (lead) main += '<section class="mg-sec"><h2><a href="' + attr(lead.href) + '">' + esc(lead.name) + '</a></h2><ul class="mg-list">' + newest(lead.notes).slice(0, 5).map(entry).join("") + "</ul></section>";
-    // code puzzles (LeetCode, Advent of Code) stay under All notes, out of the newest notes here
+    const topic = brain.top.find(e => /safety|alignment|interpretab|research|paper/i.test(e.name));
     const puzzles = brain.top.filter(e => /puzzle|leetcode|neetcode|advent of code/i.test(e.name)).reduce((a, e) => a.concat(e.notes), []);
-    const rest = brain.byDate.filter(n => (!lead || !lead.notes.includes(n)) && !puzzles.includes(n)).slice(0, 5);
-    if (rest.length) main += '<section class="mg-sec"><h2><a href="' + attr(HOME + "notes/") + '">' + esc(W.recent || "Recent") + '</a></h2><ul class="mg-list">' + rest.map(entry).join("") + "</ul></section>";
+    const rest = brain.byDate.filter(n => (!topic || !topic.notes.includes(n)) && !puzzles.includes(n)).slice(0, 5);
+    const col = (href, title, list) => '<section class="mg-sec"><h2><a href="' + attr(href) + '">' + esc(title) + '</a></h2><ul class="mg-list">' + list.map(entry).join("") + "</ul></section>";
+    const cols = (topic ? col(topic.href, (W.notesOn || "Notes on {topic}").replace("{topic}", topic.name), newest(topic.notes).slice(0, 5)) : "") + (rest.length ? col(HOME + "notes/", W.recentNotes || "Recent notes", rest) : "");
+    if (cols) html += '<div class="mg-cols">' + cols + "</div>";
   }
-  const side = parts.side.map(p => "<p>" + (p.head ? "<b>" + esc(p.head) + ".</b> " : "") + rich(nice(p.text)) + "</p>").join("");
-  return '<div class="mg-grid"><div class="mg-main">' + main + "</div>" + (side ? '<aside class="mg-side">' + side + "</aside>" : "") + "</div>";
+  if (photo && side) html += '<div class="mg-end">' + side + "</div>";
+  return html;
+}
+// her projects as plates: the drawing in a frame with its caption, then the title, the authors (her name in bold),
+// where it was done, and the links and status from its facts
+function plates(SITE, list) {
+  const me = SITE.words.authorName || "Hana Ibrahim";
+  const fact = (it, re) => (it.facts || []).find(f => re.test(String(f[0] || "")));
+  return '<ul class="mg-plates">' + list.map(p => {
+    const it = p.item || {}, art = FIG[it.fig] ? FIG[it.fig]() : "", au = fact(it, /^authors?$/i), st = fact(it, /^status$/i);
+    const links = (it.facts || []).map(f => { const m = /\]\(([^)\s]+)\)/.exec(String(f[1] || "")); return m ? '<a href="' + attr(link(m[1])) + '">' + esc(String(f[0]).toLowerCase()) + "</a>" : ""; }).filter(Boolean).join("");
+    // four parts in every plate, empty or not, so the titles line up across the row
+    return "<li>" + (art ? '<a class="mg-plate fig" href="' + attr(p.href) + '" tabindex="-1" aria-hidden="true">' + art + "</a>" : "<span></span>") + '<p class="mg-cap">' + (art && it.caption ? esc(nice(it.caption)) : "") + "</p>" +
+      '<a class="mg-pt" href="' + attr(p.href) + '">' + esc(p.title) + "</a><div>" +
+      (au ? '<span class="mg-au">' + esc(au[1]).replace(esc(me), "<b>" + esc(me) + "</b>") + "</span>" : "") +
+      (p.meta ? '<span class="mg-ve">' + esc(nice(p.meta)) + "</span>" : "") +
+      (links || st ? '<span class="mg-lk">' + links + (st ? "<i>" + esc(st[1]) + "</i>" : "") + "</span>" : "") + "</div></li>";
+  }).join("") + "</ul>";
 }
 
 // figure 1 on the home page: the notes written on each of the last 30 days of writing, one block per note, by topic

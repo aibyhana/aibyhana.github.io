@@ -1,4 +1,4 @@
-// The six drawings of the research projects. Each is drawn from coordinates, so the geometry is exact.
+// The seven drawings of the research projects. Each is drawn from coordinates, so the geometry is exact.
 const CIRCUIT = {
   dup: [[0, 1], [0, 10], [3, 0]], prev: [[2, 2], [4, 11]], ind: [[5, 5], [5, 8], [5, 9], [6, 9]],
   sinh: [[7, 3], [7, 9], [8, 6], [8, 10]], nm: [[9, 6], [9, 9], [10, 0]], neg: [[10, 7], [11, 10]],
@@ -83,4 +83,14 @@ function figFlip() {
   last.forEach((q, i) => { o += '<circle class="' + (i === 3 ? "fi" : "fp") + '" cx="' + X(i) + '" cy="' + Y(q).toFixed(1) + '" r="3.1"/>'; });
   return svg(o + '<text x="194" y="' + (Y(0.85) - 10).toFixed(1) + '" text-anchor="end">professor last</text><text x="194" y="' + (Y(0.55) + 17).toFixed(1) + '" text-anchor="end">professor first</text>');
 }
-export const FIG = { ablate: figAblate, leak: figLeak, probe: figProbe, ioi: figIOI, steer: figSteer, flip: figFlip };
+function figTools() {
+  // one agent's tool calls on one task, in order: checks on the phone (hollow), then changes to it (filled)
+  const y = 74, xs = [40, 66, 92, 118, 150, 182];
+  let o = '<path class="ln fa" d="M26 ' + y + 'H216"/>';
+  xs.forEach((x, i) => { o += '<rect class="' + (i < 4 ? "fp" : "fi") + '" x="' + (x - 8) + '" y="' + (y - 9) + '" width="16" height="18"/>'; });
+  o += '<path class="ln" d="M32 50V44H126V50"/><text x="79" y="36" text-anchor="middle">diagnose</text>';
+  o += '<path class="ln" d="M142 50V44H190V50"/><text x="166" y="36" text-anchor="middle">fix</text>';
+  o += '<path class="ln fa" d="M26 116H216"/>' + arrow(216, 116, 0, "fa", 4.5) + '<text x="26" y="132">tool calls</text>';
+  return svg(o);
+}
+export const FIG = { ablate: figAblate, leak: figLeak, probe: figProbe, ioi: figIOI, steer: figSteer, flip: figFlip, tools: figTools };

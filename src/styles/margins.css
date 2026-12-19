@@ -6,7 +6,7 @@
 
 /* ---------- colours, type and widths ---------- */
 :root.t-margins:not(.in-desk){
-  --ink:#151515; --paper:#ffffff; --night:#ffffff; --dim:#666666; --faint:#8a8a8a; --head:#151515; --sub:#151515;
+  --plate:#fcfcfb; --ink:#151515; --paper:#ffffff; --night:#ffffff; --dim:#666666; --faint:#8a8a8a; --head:#151515; --sub:#151515;
   --surface:#f6f6f6; --surface-2:#efefef; --line:#e5e5e5; --line-strong:#bdbdbd; --line-soft:#e5e5e5; --rule:#e5e5e5;
   --link:#151515; --link-hover:#1a4f8b; --link-seen:#151515; --accent:#1a4f8b; --hl:#fff3b0; --hl-ink:#151515; --under:#c4c4c4;
   --font:"Source Serif 4 Variable","Source Serif 4",Georgia,"Times New Roman",serif !important; --serif:var(--font); --sans:var(--font);
@@ -15,7 +15,7 @@
   --sb-thumb:#d0d0d0; --sb-thumb-hover:#b0b0b0;
 }
 :root.t-margins.neg:not(.in-desk){
-  --ink:#e8e6e3; --paper:#141414; --night:#141414; --dim:#a19e98; --faint:#85827c; --head:#e8e6e3; --sub:#e8e6e3;
+  --plate:#191919; --ink:#e8e6e3; --paper:#141414; --night:#141414; --dim:#a19e98; --faint:#85827c; --head:#e8e6e3; --sub:#e8e6e3;
   --surface:#1b1b1b; --surface-2:#222222; --line:#2c2c2c; --line-strong:#4a4a4a; --line-soft:#2c2c2c; --rule:#2c2c2c;
   --link:#e8e6e3; --link-hover:#8fb4e6; --link-seen:#e8e6e3; --accent:#8fb4e6; --hl:#4d4520; --hl-ink:#ffffff; --under:#5a5a5a;
   --sb-thumb:#3a3a3a; --sb-thumb-hover:#555555;
@@ -120,6 +120,8 @@
 :root.t-margins:not(.in-desk) .mg-title{margin:0;font:400 var(--fs-xl)/1.08 var(--font);letter-spacing:-.01em;color:var(--ink)}
 :root.t-margins:not(.in-desk) .mg-main > p{margin:0 0 1em}
 :root.t-margins:not(.in-desk) .mg-lead{margin-top:28px !important}
+:root.t-margins:not(.in-desk) .mg-sub{margin:10px 0 0 !important;font:italic 400 21px/1.4 var(--font);color:var(--dim)}
+:root.t-margins:not(.in-desk) .mg-sub + .mg-lead{margin-top:22px !important}
 :root.t-margins:not(.in-desk) .mg-sec{margin-top:44px}
 :root.t-margins:not(.in-desk) .mg-sec h2{margin:0 0 14px;font:italic 400 var(--fs-lg)/1.2 var(--font)}
 :root.t-margins:not(.in-desk) .mg-sec h2 a,:root.t-margins:not(.in-desk) .mg-sec h2 a:visited{text-decoration:none}
@@ -136,6 +138,31 @@
 :root.t-margins:not(.in-desk) .mg-side{padding-top:110px;font:400 14.5px/1.5 var(--font);color:var(--dim)}
 :root.t-margins:not(.in-desk) .mg-side p{margin:0 0 22px}
 :root.t-margins:not(.in-desk) .mg-side b{font-weight:600;color:var(--ink)}
+/* the home page: her photo on top of the margin, her links under her description */
+:root.t-margins:not(.in-desk) .mg-side.has-photo{padding-top:6px}
+:root.t-margins:not(.in-desk) .mg-photo{display:block;width:210px;height:250px;margin:0 0 22px;object-fit:cover;object-position:50% 30%}
+:root.t-margins:not(.in-desk) .mg-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0 !important;font-size:17px}
+/* her research, as framed drawings side by side, under the description and its margin */
+:root.t-margins:not(.in-desk) .mg-wide{max-width:calc(var(--text-w) + 306px);margin-top:60px}
+:root.t-margins:not(.in-desk) .mg-plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 34px;margin:4px 0 0;padding:0;list-style:none}
+:root.t-margins:not(.in-desk) .mg-plates > li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;min-width:0}
+:root.t-margins:not(.in-desk) a.mg-plate,:root.t-margins:not(.in-desk) a.mg-plate:visited{display:flex;align-items:center;aspect-ratio:240/165;padding:12px 16px;border:1px solid var(--line);background:var(--plate);text-decoration:none}
+:root.t-margins:not(.in-desk) a.mg-plate:hover{border-color:var(--line-strong)}
+:root.t-margins:not(.in-desk) a.mg-plate svg{display:block;width:100%;height:auto}
+:root.t-margins:not(.in-desk) .mg-cap{margin:8px 0 0 !important;font:italic 400 13.5px/1.4 var(--font);color:var(--dim)}
+:root.t-margins:not(.in-desk) .mg-pt,:root.t-margins:not(.in-desk) .mg-pt:visited{display:block;margin-top:14px;font:400 19px/1.35 var(--font)}
+:root.t-margins:not(.in-desk) .mg-plates li > div > span{display:block;margin-top:5px;font:400 15.5px/1.45 var(--font);color:var(--dim)}
+:root.t-margins:not(.in-desk) .mg-plates .mg-au b{font-weight:600;color:var(--ink)}
+:root.t-margins:not(.in-desk) .mg-plates .mg-ve{font-style:italic}
+:root.t-margins:not(.in-desk) .mg-plates .mg-lk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+:root.t-margins:not(.in-desk) .mg-lk i{color:var(--faint)}
+/* the notes in two columns under the research */
+:root.t-margins:not(.in-desk) .mg-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;max-width:calc(var(--text-w) + 306px);margin-top:16px}
+:root.t-margins:not(.in-desk) .mg-cols .mg-sec{margin-top:44px}
+:root.t-margins:not(.in-desk) .mg-plates > li{margin-bottom:40px}
+:root.t-margins:not(.in-desk) .mg-end{max-width:calc(var(--text-w) + 306px);margin-top:44px;font:400 15.5px/1.55 var(--font);color:var(--dim)}
+:root.t-margins:not(.in-desk) .mg-end p{margin:0 0 12px}
+:root.t-margins:not(.in-desk) .mg-end b{font-weight:600;color:var(--ink)}
 
 /* ---------- a note ---------- */
 :root.t-margins:not(.in-desk) :is(.z-meta,.reader .meta){font:400 15.5px/1.5 var(--font);color:var(--dim)}
@@ -193,6 +220,9 @@
 @media (max-width:1100px){
   :root.t-margins:not(.in-desk) .mg-grid{grid-template-columns:minmax(0,1fr)}
   :root.t-margins:not(.in-desk) .mg-side{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+  :root.t-margins:not(.in-desk) .mg-side.has-photo{margin-top:28px;padding-top:0;border-top:0}
+  :root.t-margins:not(.in-desk) .mg-photo{width:160px;height:190px;margin:0}
+  :root.t-margins:not(.in-desk) .mg-cols{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
   :root.t-margins:not(.in-desk){--fs-xl:38px}
