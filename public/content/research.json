@@ -61,6 +61,7 @@
   },
   {
     "id": "easier-tasks",
+    "fig": "tools",
     "title": "When Easier Tasks Break Successful Plans",
     "where": "Draft paper, 2026",
     "short": "How much diagnosis the phone tasks in τ²-bench really ask of an agent.",
@@ -77,6 +78,7 @@
         "Status",
         "Draft"
       ]
-    ]
+    ],
+    "caption": "An agent's tool calls on one task. Hollow: checks on the phone. Filled: changes to it."
   }
 ]

@@ -142,7 +142,7 @@ export function install(B) {
     ["| Model | Shift |\n| --- | ---: |\n| A | 0.03 |\n: What the table shows.", "A table. ---: puts a column on the right, :---: in the middle. A line that starts with a colon is the caption."],
     ["A claim.[^1]\n\n[^1]: The note to it.", "A footnote. The notes are numbered and listed at the end."],
     ["![what it shows](address \"A caption.\")", "A picture on its own line, with a caption. The Picture button adds one from your computer."],
-    ["![A caption.](fig:flip)", "One of the drawings: leak, ablate, probe, ioi, steer, flip."],
+    ["![A caption.](fig:flip)", "One of the drawings: leak, ablate, probe, ioi, steer, flip, tools."],
     ["$p_i$\n\n$$TV(p, q) = \\half \\sum_i |p_i - q_i|$$", "A small formula, inside a sentence or on its own line. _ lowers, ^ raises, \\sum \\le \\alpha and so on give symbols."],
     ["::: details A title\nText that stays folded.\n:::", "A part that opens on a click."],
     ["---", "A line across."]
@@ -494,7 +494,7 @@ export function install(B) {
         T("title", "Title"), T("where", "Where and when"), T("date", "Date. Postings with a date are listed newest first.", { type: "date", opt: true }), T("short", "One line for the home page and the list of postings"),
         T("text", "The write-up. It takes the same formatting as a blog entry: headings, lists, code, tables, notes. Leave an empty line between paragraphs.", { type: "blocks" }),
         T("facts", "Facts", { type: "pairs", a: "Label", b: "What" }),
-        T("fig", "Drawing", { type: "select", options: [["", "None"], ["leak", "A leak between two runs"], ["ablate", "Ablation"], ["probe", "Linear probe"], ["ioi", "The IOI circuit"], ["steer", "Activation steering"], ["flip", "Two speaker orders"]] }),
+        T("fig", "Drawing", { type: "select", options: [["", "None"], ["leak", "A leak between two runs"], ["ablate", "Ablation"], ["probe", "Linear probe"], ["ioi", "The IOI circuit"], ["steer", "Activation steering"], ["flip", "Two speaker orders"], ["tools", "Tool calls: checks, then changes"]] }),
         T("caption", "Line under the drawing", { type: "area" })] } },
     bookmarks: { label: "Bookmarks", file: "content/bookmarks.json", note: "", add: "Add a bookmark", empty: () => ({ bookmarks: [] }),
       schema: { type: "object", fields: [
