@@ -10,7 +10,8 @@ const HOME = "/brain/";
 let OPT = null;
 function options(SITE) {
   const o = SITE.brain || {}, s = o.stages || {};
-  return (OPT = { intro: o.intro, map: o.map === true, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
+  // margins: the academic theme puts her research above the notes and leaves the profile (the game) out of the column
+  return (OPT = { margins: (SITE.look || {}).theme === "margins", research: Array.isArray(SITE.research) && SITE.research.length > 0, intro: o.intro, map: o.map === true, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
     stages: { seed: s.seed || "A first thought", growing: s.growing || "Still growing", settled: s.settled || "Settled" } });
 }
 const MARK = { seed: "", growing: " reading", settled: " read" };
@@ -33,6 +34,7 @@ const commas = list => list.map(n => '<a href="' + attr(n.href) + '">' + esc(n.t
 // What stands in the column of links while you are in the second brain: a search box, its pages, and every topic with its notes.
 // A topic is folded until you are in it: on its page, or on one of its notes.
 function sub(B, at) {
+  const margins = !!(OPT && OPT.margins);
   const link = (key, href, label, count) => '<li data-k="' + key + '"><a href="' + href + '"' + (at.page === key ? ' class="on" aria-current="page"' : "") + ">" + esc(label) + (count != null ? "<span>" + count + "</span>" : "") + "</a></li>";
   // a topic folds open to its notes; a category folds open to its topics (and any notes tagged with the category alone)
   const list = ns => "<ul>" + ns.map(n => '<li><a href="' + attr(n.href) + '"' + (n.id === at.note ? ' class="on" aria-current="page"' : "") + ">" + esc(n.title) + "</a></li>").join("") + "</ul>";
@@ -45,9 +47,9 @@ function sub(B, at) {
     '<input id="sb-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search notes" data-src="' + HOME + 'search.json" data-all="' + HOME + 'search/">' +
     '<button type="button" class="sb-menu" id="sb-menu" aria-expanded="false" aria-controls="sb-links" hidden>Topics</button></form>' +
     '<div class="sb-found" id="sb-found" hidden></div>' +
-    '<div class="sb-links" id="sb-links"><ul>' +
+    '<div class="sb-links" id="sb-links">' + (margins && OPT.research ? '<ul class="sb-work">' + link("research", "/research/", "Research") + "</ul>" : "") + "<ul>" +
     link("home", HOME, "Overview") + link("notes", HOME + "notes/", "All notes", B.notes.length) + link("topics", HOME + "topics/", "Topics", B.topics.length) +
-    link("about", HOME + "about/", "About") + link("profile", "/profile/", "Profile") + "</ul>" +
+    link("about", HOME + "about/", "About") + (margins ? "" : link("profile", "/profile/", "Profile")) + "</ul>" +
     groups.join("") +
     "</div></div>";
 }

@@ -114,32 +114,43 @@ function monoHome(SITE, brain) {
 // her description (Settings, About me) in two parts: what goes in the text (the first lines, Currently, Interests)
 // and what goes in the margin beside it (the other parts, such as Why this site exists, each with its heading in bold)
 const INTRO_HEADS = ["Why this site exists", "Outside Work", "Outside work", "Currently", "Interests", "Research", "About"];
+// one part of the description: "## Currently Currently, I build ..." is the heading "Currently" and the text after it.
+// A line that starts with ## but names no known heading keeps its words as text.
+function introPart(raw) {
+  let t = String(raw || "").replace(/\s*\{blue\}/, "").trim();
+  if (!t) return null;
+  const m = /^##\s+/.exec(t);
+  if (!m) return { head: "", text: t, marked: false };
+  t = t.slice(m[0].length);
+  const head = INTRO_HEADS.find(k => t === k || t.startsWith(k + " ")) || "";
+  return { head, text: head ? t.slice(head.length).trim() : t, marked: true };
+}
 function introParts(SITE) {
   const main = [], side = [];
-  (SITE.intro || []).forEach(raw => {
-    let t = String(raw || "").replace(/\s*\{blue\}/, "").trim();
-    if (!t) return;
-    const m = /^##\s+/.exec(t);
-    if (!m) { main.push({ head: "", text: t }); return; }
-    t = t.slice(m[0].length);
-    const head = INTRO_HEADS.find(k => t === k || t.startsWith(k + " ")) || "", text = head ? t.slice(head.length).trim() : t;
-    (!head || /^(Currently|Interests|Research|About)$/.test(head) ? main : side).push({ head, text });
+  (SITE.intro || []).map(introPart).filter(Boolean).forEach(p => {
+    if (!p.marked) { main.push(p); return; }
+    (!p.head || /^(Currently|Interests|Research|About)$/.test(p.head) ? main : side).push(p);
   });
   return { main, side };
 }
+// her research, as a list of papers: the title, the line on what it is, and where it was done. On the Margins home page and its Research page
+const workList = list => '<ul class="mg-list mg-work">' + list.map(p => '<li><a href="' + attr(p.href) + '">' + esc(p.title) + "</a>" + (p.line ? '<span class="mg-what">' + esc(nice(p.line)) + "</span>" : "") + (p.meta ? "<span>" + esc(nice(p.meta)) + "</span>" : "") + "</li>").join("") + "</ul>";
 // the home page: her name, her description with notes in the margin, the notes of her research topic, and the newest notes
 function marginsHome(SITE, brain) {
   const W = SITE.words, has = shown(SITE, "brain") && brain && brain.byDate.length, parts = introParts(SITE);
   const lead = parts.main.filter(p => p.head !== "Interests").map(p => p.text).join(" "), interests = parts.main.filter(p => p.head === "Interests").map(p => p.text).join(" ");
   let main = '<h1 class="mg-title" tabindex="-1">' + esc(nice(W.authorName || SITE.what || SITE.name)) + "</h1>" +
     (lead ? '<p class="mg-lead">' + rich(nice(lead)) + "</p>" : "") + (interests ? "<p>" + rich(nice(interests)) + "</p>" : "");
+  if (SITE.research.length) main += '<section class="mg-sec"><h2><a href="' + PATH.research + '">' + esc(W.research || "Research") + "</a></h2>" + workList(of(SITE, "research")) + "</section>";
   if (has) {
     const entry = n => '<li><a href="' + attr(n.href) + '">' + esc(n.title) + "</a><span>" + esc(niceDate(n.date)) + (n.topics && n.topics[0] ? ", " + esc(n.topics[0].name) : "") + "</span></li>";
     const newest = list => list.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
     // her research topic first: the topic whose name speaks of safety, alignment, interpretability or papers
     const lead = brain.top.find(e => /safety|alignment|interpretab|research|paper/i.test(e.name));
     if (lead) main += '<section class="mg-sec"><h2><a href="' + attr(lead.href) + '">' + esc(lead.name) + '</a></h2><ul class="mg-list">' + newest(lead.notes).slice(0, 5).map(entry).join("") + "</ul></section>";
-    const rest = brain.byDate.filter(n => !lead || !lead.notes.includes(n)).slice(0, 5);
+    // code puzzles (LeetCode, Advent of Code) stay under All notes, out of the newest notes here
+    const puzzles = brain.top.filter(e => /puzzle|leetcode|neetcode|advent of code/i.test(e.name)).reduce((a, e) => a.concat(e.notes), []);
+    const rest = brain.byDate.filter(n => (!lead || !lead.notes.includes(n)) && !puzzles.includes(n)).slice(0, 5);
     if (rest.length) main += '<section class="mg-sec"><h2><a href="' + attr(HOME + "notes/") + '">' + esc(W.recent || "Recent") + '</a></h2><ul class="mg-list">' + rest.map(entry).join("") + "</ul></section>";
   }
   const side = parts.side.map(p => "<p>" + (p.head ? "<b>" + esc(p.head) + ".</b> " : "") + rich(nice(p.text)) + "</p>").join("");
@@ -250,7 +261,8 @@ export function homePage(SITE, brain) {
 export function listPage(SITE, kind) {
   const W = SITE.words, list = of(SITE, kind), none = "<p>" + esc(W.nothingYet) + "</p>";
   let body;
-  if (kind === "research") body = list.length ? sCards(list) : none;
+  // in Margins the projects are a plain list of papers; their drawings stay on their own pages
+  if (kind === "research") body = list.length ? (SITE.look.theme === "margins" ? workList(list) : sCards(list)) : none;
   else {
     // the topics that have a post, hers first and in her order
     const have = [], pub = SITE.published;
@@ -287,7 +299,7 @@ export function postPage(SITE, post) {
 export function aboutPage(SITE) {
   const W = SITE.words, top = '<h1 tabindex="-1">' + esc(W.aboutTitle || W.about || "") + "</h1>" + lede(SITE, "about");
   const src = SITE.photo && (SITE.look || {}).side !== "none" ? imgSrc(safeUrl(SITE.photo)) : "", nick = SITE.blueLine && SITE.blueLine.plain ? String(SITE.blueLine.plain) : "";
-  const bio = SITE.intro.map(t => String(t || "").replace(/\s*\{blue\}/, "")).filter(Boolean);
+  const bio = SITE.intro.map(introPart).filter(Boolean);
   const links = SITE.links.map(linkHtml).join("") + (shown(SITE, "cv") ? '<a href="/cv/">' + esc(W.cv) + "</a>" : "") + (shown(SITE, "hello") && W.contact ? '<a href="/contact/">' + esc(W.contact) + "</a>" : "");
   const nowOn = shown(SITE, "now") && (SITE.now.length > 0 || !!W.rightNow);
   const now = nowOn ? '<section class="a-now" id="now"><h2 class="a-h" tabindex="-1">' + esc(W.now || "Now") + '</h2><dl class="n-list">' + SITE.now.map(n => "<div><dt>" + esc(n[0]) + "</dt><dd>" + rich(nice(n[1])) + "</dd></div>").join("") +
@@ -295,7 +307,7 @@ export function aboutPage(SITE) {
     (SITE.updated ? '<p class="n-updated">' + esc(String(W.updated).replace("{month}", SITE.updated)) + "</p>" : "") + "</section>" : "";
   return { path: "/about/", title: W.aboutTitle || W.about, section: "about",
     html: '<section id="z-list">' + top + '<div class="a-page' + (src ? "" : " solo") + '"><div class="a-text">' + (SITE.what ? '<p class="a-role">' + esc(SITE.what) + "</p>" : "") +
-      '<div class="s-bio">' + bio.map(t => "<p>" + rich(t) + "</p>").join("") + "</div>" + (links ? '<p class="a-links">' + links + "</p>" : "") + now + "</div>" +
+      '<div class="s-bio">' + bio.map(p => p.marked ? '<h2 class="a-h">' + esc(p.head || p.text) + "</h2>" + (p.head && p.text ? "<p>" + rich(p.text) + "</p>" : "") : "<p>" + rich(p.text) + "</p>").join("") + "</div>" + (links ? '<p class="a-links">' + links + "</p>" : "") + now + "</div>" +
       (src ? '<figure class="s-photo"><span class="s-print"><span class="s-sheet"><canvas data-photo aria-hidden="true"></canvas><img src="' + attr(src) + '" alt="' + attr(String(W.photo).replace("{name}", SITE.name)) + '"></span></span>' + (nick ? '<figcaption><button type="button" class="s-nick" data-zdo="pop"><span id="blue-line">' + esc(nick) + "</span></button></figcaption>" : "") + "</figure>" : "") + "</div></section>" };
 }
 
