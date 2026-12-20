@@ -11,7 +11,7 @@ let OPT = null;
 function options(SITE) {
   const o = SITE.brain || {}, s = o.stages || {};
   // margins: the academic theme puts her research above the notes and leaves the profile (the game) out of the column
-  return (OPT = { margins: (SITE.look || {}).theme === "margins", research: Array.isArray(SITE.research) && SITE.research.length > 0, intro: o.intro, map: o.map === true, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
+  return (OPT = { margins: (SITE.look || {}).theme === "margins", nineties: !(SITE.look || {}).theme || (SITE.look || {}).theme === "nineties", research: Array.isArray(SITE.research) && SITE.research.length > 0, intro: o.intro, map: o.map === true, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
     stages: { seed: s.seed || "A first thought", growing: s.growing || "Still growing", settled: s.settled || "Settled" } });
 }
 const MARK = { seed: "", growing: " reading", settled: " read" };
@@ -132,7 +132,16 @@ export function brainTopic(SITE, B, t) {
   options(SITE);
   const list = [...t.notes].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const notes = n => n + (n === 1 ? " note" : " notes");
-  // a main category: its topics first, then every note under it
+  // a main category: its topics first, then every note under it.
+  // In 90s HTML it shows only its topics, as folders to open one at a time, and any notes filed under the category itself
+  if (t.kind === "category" && OPT.nineties) {
+    const k = t.topics.length, own = [...(t.own || [])].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    return page(B, { page: "topics", topic: t.id }, t.href, t.name,
+      '<p class="z-crumb sb-up"><a href="' + HOME + 'topics/">Topics</a></p><h1 tabindex="-1">' + esc(t.name) + "</h1>" +
+      lede(notes(list.length) + " in " + k + (k === 1 ? " topic" : " topics") + ".") +
+      (k ? '<ul class="g-folders g-in">' + t.topics.map(x => '<li><a href="' + attr(x.href) + '"><i class="g-folder" aria-hidden="true"></i><span>' + esc(x.name) + "</span><small>" + esc(notes(x.notes.length)) + "</small></a></li>").join("") + "</ul>" : "") +
+      (own.length ? rows(own) : ""));
+  }
   if (t.kind === "category") {
     const k = t.topics.length;
     return page(B, { page: "topics", topic: t.id }, t.href, t.name,
