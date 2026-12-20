@@ -1,0 +1,80 @@
+/* Starlight's own look, with two changes: the greys lean blue (a midnight-blue dark mode) and the accent is blue.
+   Everything else is Starlight as it comes. */
+
+:root {
+	--sl-color-accent-low: #142154;
+	--sl-color-accent: #4769f0;
+	--sl-color-accent-high: #b8c8ff;
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #e7ebf5;
+	--sl-color-gray-2: #bcc4d8;
+	--sl-color-gray-3: #8892ad;
+	--sl-color-gray-4: #545e7a;
+	--sl-color-gray-5: #333c56;
+	--sl-color-gray-6: #1f2740;
+	--sl-color-black: #121a30;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #dbe3ff;
+	--sl-color-accent: #2f52e0;
+	--sl-color-accent-high: #1a2f86;
+	--sl-color-white: #111827;
+	--sl-color-gray-1: #1f2a44;
+	--sl-color-gray-2: #343f5c;
+	--sl-color-gray-3: #56617e;
+	--sl-color-gray-4: #8a93ab;
+	--sl-color-gray-5: #c3c9d8;
+	--sl-color-gray-6: #eaedf4;
+	--sl-color-gray-7: #f5f7fb;
+	--sl-color-black: #ffffff;
+}
+
+/* calmer headings than Starlight's: the text is the point */
+:root {
+	--sl-text-h1: 1.875rem;
+	--sl-text-h2: 1.375rem;
+	--sl-text-h3: 1.15rem;
+	--sl-text-h4: 1rem;
+}
+@media (min-width: 50em) {
+	:root {
+		--sl-text-h1: 2.25rem;
+		--sl-text-h2: 1.5rem;
+		--sl-text-h3: 1.2rem;
+		--sl-text-h4: 1.05rem;
+	}
+}
+.site-title {
+	font-size: var(--sl-text-xl);
+}
+.sl-markdown-content :is(h2, h3) {
+	letter-spacing: -0.01em;
+}
+
+/* the first paragraph of the home page */
+.sl-markdown-content .lead {
+	font-size: var(--sl-text-lg);
+	color: var(--sl-color-gray-2);
+}
+
+/* a caption under a table */
+.sl-markdown-content .table-caption {
+	margin-top: 0.5rem;
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-sm);
+}
+
+/* a link to a note not written yet */
+.sl-markdown-content .missing-link {
+	font-style: normal;
+	text-decoration: underline dashed;
+	text-decoration-color: var(--sl-color-gray-4);
+	text-underline-offset: 0.2em;
+	cursor: help;
+}
+
+/* formulas: as large as the text around them */
+.sl-markdown-content .katex {
+	font-size: 1.05em;
+}

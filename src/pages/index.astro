@@ -1,16 +1,37 @@
 ---
-// The home page: one line on who she is, the latest projects, then the latest posts beside the notes she last worked on.
-import Layout from "../layouts/Layout.astro";
-import { loadSite } from "../lib/load.js";
-import { prepare, homePage } from "../lib/pages.js";
-import { loadBrain } from "../lib/brain.js";
-import { brainNav } from "../lib/brain-pages.js";
+// The home page: what Hana works on, her research, and the newest notes.
+// The words come from src/data/site.json (Settings, "Home and About").
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+import { getCollection } from 'astro:content';
+import site from '../data/site.json';
+import { inline, byNewest } from '../lib/format.mjs';
+import NoteList from '../components/NoteList.astro';
 
-const SITE = loadSite();
-prepare(SITE);
-const brain = loadBrain();
-const page = homePage(SITE, brain);
-// the home page lists her notes, so it gets the column of the second brain too: search, topics and notes
-if (brain.notes.length) page.sub = brainNav(brain, { page: "" }, SITE);
+const research = (await getCollection('docs', (e) => e.id.startsWith('research/') && !e.data.draft)).sort(
+	(a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99)
+);
+const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
+const intro = String(site.intro || '').split(/\n\s*\n/).filter((p) => p.trim());
 ---
-<Layout page={page} />
+
+<StarlightPage frontmatter={{ title: site.headline, description: intro[0] || site.headline, tableOfContents: false, pagefind: false }}>
+	{intro.map((p) => <p class="lead" set:html={inline(p)} />)}
+
+	{
+		research.length > 0 && (
+			<>
+				<h2 id="research">Research</h2>
+				<CardGrid>
+					{research.map((r) => (
+						<LinkCard title={r.data.title} description={r.data.description || r.data.where} href={'/' + r.id + '/'} />
+					))}
+				</CardGrid>
+			</>
+		)
+	}
+
+	<h2 id="recent">Recent notes</h2>
+	<NoteList notes={notes.slice(0, 6)} />
+	<p><a href="/notes/">All {notes.length} notes</a></p>
+</StarlightPage>

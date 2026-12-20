@@ -1,16 +1,32 @@
 ---
-// Settings: the page where the site is edited. It is an empty box here.
-// The editor (src/scripts/settings-app.js) fills it in the browser, after a sign-in with a GitHub token.
-import Layout from "../layouts/Layout.astro";
-import "../styles/settings.css";
-import { loadSite } from "../lib/load.js";
-import { prepare, settingsPage } from "../lib/pages.js";
-import { listNotes } from "../lib/brain.js";
-
-const SITE = loadSite();
-prepare(SITE);
-const page = settingsPage(SITE);
-// the notes of the second brain the site was built with: the demo of Settings starts from this list
-page.data = { brain: listNotes() };
+// Settings: the page where the site is written and edited. It is an empty box here; the editor
+// (src/settings/app.js) fills it in the browser, after a sign-in with a GitHub token.
+import site from '../data/site.json';
+import '../settings/settings.css';
 ---
-<Layout page={page} />
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>Settings | {site.title}</title>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<script is:inline>
+			// the same light or dark as the site (Starlight keeps the choice in starlight-theme)
+			try {
+				const t = localStorage.getItem('starlight-theme');
+				const dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+				document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+			} catch (e) {}
+		</script>
+	</head>
+	<body>
+		<div id="app" data-repo={site.repo} data-title={site.title}></div>
+		<script>
+			import { start } from '../settings/app.js';
+			start(document.getElementById('app')!);
+		</script>
+	</body>
+</html>

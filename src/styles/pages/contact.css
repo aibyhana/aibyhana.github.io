@@ -1,6 +1,0 @@
-/* ================= Contact me: her line and her links, and a small form beside them ================= */
-.s-hi-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--sp-5) var(--sp-7);align-items:start}
-.s-hi-top.solo{grid-template-columns:minmax(0,1fr)}
-.s-hi p{margin:0 0 var(--sp-2);font-size:var(--fs-base);line-height:1.6}
-.s-hi .s-links{margin-top:var(--sp-3)}
-@media (max-width:860px){ .s-hi-top{grid-template-columns:minmax(0,1fr)} }
