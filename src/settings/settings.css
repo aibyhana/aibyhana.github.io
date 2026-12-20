@@ -137,7 +137,7 @@ code {
 /* the handwritten name, in the heading colour */
 .brand .art {
 	display: block;
-	width: 7.5rem;
+	width: 6.5rem;
 	color: var(--head);
 	line-height: 0;
 }
@@ -150,7 +150,7 @@ code {
 	display: inline-block;
 }
 .sign .brand .art {
-	width: 10rem;
+	width: 8.5rem;
 }
 .here {
 	color: var(--dim);
