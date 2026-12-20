@@ -171,15 +171,16 @@ body {
 	letter-spacing: -0.015em;
 	line-height: 1.3;
 }
-/* section headings sit on a line. In a note Starlight wraps each heading (with its # link) in
-   .sl-heading-wrapper, so the line goes on the wrapper there; the site's own pages use a plain h2. */
-.sl-markdown-content > h2,
+/* In a note, section headings sit on a line. Starlight wraps each heading (with its # link) in
+   .sl-heading-wrapper, so the line goes on the wrapper. The site's own pages (home, Notes, Research)
+   use a plain h2 with no line, since a box or table follows it and already has its own edge. */
 .sl-markdown-content .sl-heading-wrapper.level-h2 {
 	margin-top: 2.5rem;
 	padding-bottom: 0.45rem;
 	border-bottom: 1px solid var(--hn-border);
 }
 .sl-markdown-content > h2 {
+	margin-top: 2.5rem;
 	display: flex;
 	align-items: baseline;
 	justify-content: space-between;
@@ -207,8 +208,11 @@ body {
 .sl-markdown-content .sl-heading-wrapper.level-h3 {
 	margin-top: 1.75rem;
 }
-.sl-markdown-content :is(.sl-heading-wrapper, > h2) + * {
+.sl-markdown-content .sl-heading-wrapper + * {
 	margin-top: 0.9rem;
+}
+.sl-markdown-content > h2 + * {
+	margin-top: 0.75rem;
 }
 .sl-markdown-content .sl-anchor-link {
 	color: var(--hn-muted);
