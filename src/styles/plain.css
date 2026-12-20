@@ -113,6 +113,7 @@ a:hover,a:active{color:var(--link-hover)}
 .g-folders a span{font:400 15px/1.25 var(--serif);color:var(--link);text-decoration:underline}
 .g-folders a:visited span{color:var(--link-seen)}
 .g-folders a small{font:400 13px/1.3 var(--serif);color:var(--dim)}
+.g-folders.g-in{margin:24px 0 0}
 .g-folders a:hover span{color:var(--link-hover)}
 .g-folders a:hover .g-folder,.g-folders a:focus-visible .g-folder{background-image:var(--px-folderopen)}
 
@@ -148,6 +149,7 @@ a:hover,a:active{color:var(--link-hover)}
 #z-home .s-log .s-when{display:inline;order:2}
 #z-home .s-log time{white-space:nowrap}
 #z-home .s-log time::before{content:"("} #z-home .s-log time::after{content:")"}
+#z-home .s-log time:empty{display:none}
 #z-home .s-log .s-k,#z-home .s-log .s-l,#z-home .s-log .s-dot{display:none}
 #z-home .s-log .s-t,#z-home .s-log .s-t:has(> .s-dot){display:inline}
 

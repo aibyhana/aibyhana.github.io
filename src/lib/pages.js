@@ -28,6 +28,8 @@ const plateArt = p => { const it = p.item || {}; return FIG[it.fig] ? FIG[it.fig
 // research: a plate for each project
 const sCards = list => { const n = list.length; return '<ol class="s-index s-grid m' + n % 3 + (n % 2 ? " odd" : "") + '">' + list.map(p => '<li><a class="s-card" href="' + attr(p.href) + '"><span class="s-fig fig">' + plateArt(p) + "</span>" + sTitle(p.title) + (p.line ? '<span class="s-l">' + esc(p.line) + "</span>" : "") + (p.meta ? '<span class="s-m">' + esc(p.meta) + "</span>" : "") + "</a></li>").join("") + "</ol>"; };
 // a post in a list: the date, with the topic under it
+// newest first; on the same day, by title
+const newestFirst = list => list.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
 const sLog = list => '<ol class="s-index s-log">' + list.map(p => '<li data-kind="' + attr(p.topic || "") + '"><a href="' + attr(p.href) + '"><span class="s-when"><time>' + (p.date ? niceDate(p.date) : "") + "</time>" + (p.topic ? '<span class="s-k">' + esc(p.topic) + "</span>" : "") + "</span><span>" + sTitle(p.title) + (p.line ? '<span class="s-l">' + esc(p.line) + "</span>" : "") + "</span></a></li>").join("") + "</ol>";
 // the line that stays on top of a text: back to its list on the left, home on the right
 const backStrip = (SITE, to, text) => '<p class="z-crumb back-to"><a href="' + attr(to) + '">' + esc(text) + '</a><a class="s-home" href="/">' + esc(SITE.words.brand || SITE.name) + "</a></p>";
@@ -266,10 +268,17 @@ export function homePage(SITE, brain) {
       html += '<section class="s-sec">' + head(W.latestNotes || "What's new", home + "notes/", W.allNotes || "All notes") + sLog(latest) + "</section>";
       html += pickBox(SITE, brain, "modern");
     } else {
-      html += '<section class="s-sec">' + head(W.latestNotes || "What's new", home + "notes/", W.allNotes || "All notes") + sLog(latest) + "</section>";
-      if (brain.top.length) html += '<section class="s-sec">' + head(W.topicsHead || "Topics", home + "topics/", W.allTopics || "All topics") +
-        // each topic is a little folder, with how many notes are in it
-        '<ul class="g-folders">' + brain.top.map(e => '<li><a href="' + attr(e.href) + '"><i class="g-folder" aria-hidden="true"></i><span>' + esc(e.name) + '</span><small>' + esc(many(e.notes.length, "note", "notes")) + "</small></a></li>").join("") + "</ul></section>";
+      // three short sections, each with its newest few and a link to the rest: code practice (the topics about code),
+      // reading papers (the topics about papers and AI safety) and her research. The topics are in the column on the left.
+      const CODE = /puzzle|leetcode|neetcode|advent|cod(e|ing)|programming|python|kata/i, READ = /paper|reading|safety|alignment|interpretab/i;
+      const code = brain.top.filter(e => CODE.test(e.name)), read = brain.top.filter(e => !code.includes(e) && READ.test(e.name));
+      const notesOf = es => newestFirst([...new Set(es.reduce((a, e) => a.concat(e.notes), []))]).slice(0, 3)
+        .map(n => ({ href: n.href, date: n.date, title: n.title }));
+      const more = es => (es.length === 1 ? es[0].href : home + "topics/");
+      if (code.length) html += '<section class="s-sec">' + head(W.codePractice || "Code practice", more(code), W.more || "More") + sLog(notesOf(code)) + "</section>";
+      if (read.length) html += '<section class="s-sec">' + head(W.readingPapers || "Reading papers", more(read), W.more || "More") + sLog(notesOf(read)) + "</section>";
+      const work = of(SITE, "research").slice(0, 3);
+      if (work.length) html += '<section class="s-sec">' + head(W.research || "Research", PATH.research, W.more || "More") + sLog(work.map(p => ({ href: p.href, date: "", title: p.title }))) + "</section>";
     }
   }
   if (shown(SITE, "blog")) {
