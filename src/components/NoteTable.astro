@@ -1,6 +1,6 @@
 ---
 // Notes as a table: date, title, topic, stage.
-import { isoDate } from '../lib/format.mjs';
+import { isoDate, longDate, topicName, STAGE_NAME } from '../lib/format.mjs';
 
 const { notes } = Astro.props;
 ---
@@ -19,12 +19,14 @@ const { notes } = Astro.props;
 			{
 				notes.map((n) => (
 					<tr>
-						<td class="date">{isoDate(n.data.date)}</td>
+						<td class="date">
+							<time datetime={isoDate(n.data.date)}>{longDate(n.data.date)}</time>
+						</td>
 						<td>
 							<a href={'/' + n.id + '/'}>{n.data.title}</a>
 						</td>
-						<td class="topic">{n.data.topic}</td>
-						<td>{n.data.status && <span class={'tag ' + n.data.status}>{n.data.status}</span>}</td>
+						<td class="topic">{topicName(n.data.topic)}</td>
+						<td>{n.data.status && <span class={'tag ' + n.data.status}>{STAGE_NAME[n.data.status]}</span>}</td>
 					</tr>
 				))
 			}
@@ -35,6 +37,8 @@ const { notes } = Astro.props;
 <style>
 	.table-wrap {
 		overflow-x: auto;
+		border: 1px solid var(--hn-border);
+		border-radius: 0.5rem;
 	}
 	.notes {
 		width: 100%;
@@ -42,7 +46,7 @@ const { notes } = Astro.props;
 	.date,
 	.topic {
 		color: var(--hn-muted);
-		font: 0.75rem var(--sl-font-mono);
+		font-size: 0.8125rem;
 		white-space: nowrap;
 	}
 	@media (max-width: 40rem) {

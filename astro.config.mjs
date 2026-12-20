@@ -55,23 +55,23 @@ export default defineConfig({
 			lastUpdated: false,
 			credits: false,
 			expressiveCode: {
-				// greenish, quiet code colours; long lines fold under themselves instead of scrolling sideways
-				themes: ['vitesse-dark', 'vitesse-light'],
+				// quiet code colours; long lines fold under themselves instead of scrolling sideways
+				themes: ['github-dark-dimmed', 'github-light'],
 				useStarlightDarkModeSwitch: true,
 				defaultProps: { wrap: true },
 				styleOverrides: {
-					borderRadius: '0',
+					borderRadius: '0.5rem',
 					borderColor: 'var(--hn-border)',
 					codeBackground: 'var(--hn-code-bg)',
 					codeFontFamily: 'var(--sl-font-mono)',
-					uiFontFamily: 'var(--sl-font-mono)',
+					uiFontFamily: 'var(--sl-font)',
 					codeFontSize: '0.8125rem',
-					uiFontSize: '0.75rem',
+					uiFontSize: '0.8125rem',
 					frames: {
 						shadowColor: 'transparent',
 						editorTabBarBackground: 'var(--hn-surface)',
-						editorActiveTabBackground: 'var(--hn-surface)',
-						editorActiveTabForeground: 'var(--hn-green)',
+						editorActiveTabBackground: 'var(--hn-code-bg)',
+						editorActiveTabForeground: 'var(--hn-text)',
 						editorActiveTabIndicatorTopColor: 'transparent',
 						editorActiveTabIndicatorBottomColor: 'transparent',
 						editorTabBarBorderBottomColor: 'var(--hn-border)',

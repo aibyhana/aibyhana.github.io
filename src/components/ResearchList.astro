@@ -1,6 +1,6 @@
 ---
-// Research projects as a list: the project's name in the site's folder, its title, where it stands,
-// one line on what it is, where and when it was done, and its links.
+// Research projects as a list: the title, where it stands, one line on what it is, where and when
+// it was done, and its links.
 import { researchStatus } from '../lib/format.mjs';
 
 const { projects } = Astro.props;
@@ -8,24 +8,25 @@ const linksOf = (r) =>
 	(r.data.facts || []).flatMap((f) => [...String(f.value).matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)].map((m) => ({ label: f.label, url: m[2] })));
 ---
 
-<ul class="memo-list not-content">
+<ul class="projects not-content">
 	{
 		projects.map((r) => {
 			const status = researchStatus(r);
 			return (
 				<li>
-					<div class="memo-head">
-						<span class="memo-id">{r.id.split('/').pop()}</span>
-						<a href={'/' + r.id + '/'} class="memo-title">
+					<div class="head">
+						<a href={'/' + r.id + '/'} class="title">
 							{r.data.title}
 						</a>
-						{status && <span class="tag growing">{status.toLowerCase()}</span>}
+						{status && <span class="tag growing">{status}</span>}
 					</div>
-					{r.data.description && <p class="memo-desc">{r.data.description}</p>}
-					<p class="memo-where">
+					{r.data.description && <p class="desc">{r.data.description}</p>}
+					<p class="where">
 						{r.data.where && <span>{r.data.where}</span>}
 						{linksOf(r).map((l) => (
-							<a href={l.url}>{l.label.toLowerCase()} ↗</a>
+							<a href={l.url}>
+								{l.label} <span aria-hidden="true">↗</span>
+							</a>
 						))}
 					</p>
 				</li>
@@ -35,54 +36,56 @@ const linksOf = (r) =>
 </ul>
 
 <style>
-	.memo-list {
+	.projects {
+		display: grid;
+		gap: 0.75rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		border-top: 1px solid var(--hn-border);
 	}
-	.memo-list li {
-		padding: 0.9rem 0;
-		border-bottom: 1px solid var(--hn-border);
+	.projects li {
+		padding: 1rem 1.1rem;
+		border: 1px solid var(--hn-border);
+		border-radius: 0.5rem;
+		background: var(--hn-bg);
 	}
-	.memo-head {
+	.projects li:hover {
+		border-color: var(--hn-border-strong);
+	}
+	.head {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0.35rem 0.7rem;
+		gap: 0.35rem 0.75rem;
 	}
-	.memo-id {
-		color: var(--hn-green);
-		font: 0.75rem var(--sl-font-mono);
-	}
-	.memo-title {
+	.title {
 		color: var(--hn-head);
 		font-weight: 700;
+		line-height: 1.35;
 		text-decoration: none;
 	}
-	.memo-title:hover {
+	.title:hover {
 		color: var(--hn-link);
-		text-decoration: underline;
-		text-underline-offset: 3px;
 	}
-	.memo-desc {
-		margin: 0.3rem 0 0;
+	.desc {
+		margin: 0.35rem 0 0;
 		color: var(--hn-text-soft);
 		font-size: var(--sl-text-sm);
 	}
-	.memo-where {
+	.where {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.25rem 1rem;
-		margin: 0.35rem 0 0;
+		margin: 0.4rem 0 0;
 		color: var(--hn-muted);
-		font: 0.75rem var(--sl-font-mono);
+		font-size: 0.8125rem;
 	}
-	.memo-where a {
+	.where a {
 		color: var(--hn-link);
 		text-decoration: none;
 	}
-	.memo-where a:hover {
+	.where a:hover {
 		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 </style>

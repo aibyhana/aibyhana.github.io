@@ -1,41 +1,42 @@
-/* The research desk: a flat, square-cornered page in green-black (or near-white), monospace for the
-   site's own parts (paths, labels, dates, code) and Nunito for the writing. Blue links, green for
-   what is settled and current, amber for what is still growing.
-   The --hn-* colours are used by the site's own parts; the --sl-* ones set Starlight's parts
-   (search, code blocks, boxes) to match. */
+/* The site's look: a calm research page. Nunito for everything you read, a monospace only for code.
+   The colours are the --hn-* values in the two blocks below (light first, then dark); everything else
+   uses them. The --sl-* values set Starlight's own parts (search, code blocks, boxes) to match. */
 
-:root {
-	--hn-bg: #0c0e0d;
-	--hn-surface: #121514;
-	--hn-surface-hover: #171c1a;
-	--hn-border: #232a27;
-	--hn-border-strong: #323d38;
-	--hn-head: #ffffff;
-	--hn-text: #e3e7e5;
-	--hn-text-soft: #c5ceca;
-	--hn-muted: #86928c;
-	--hn-link: #8ab4f8;
-	--hn-visited: #b5a3e8;
-	--hn-green: #7ce0a3;
-	--hn-green-bg: #101b15;
-	--hn-green-line: #244030;
-	--hn-amber: #e9c46a;
-	--hn-amber-bg: #1a170e;
-	--hn-amber-line: #42371c;
-	--hn-red: #f0928a;
-	--hn-code-bg: #090b0a;
+:root,
+:root[data-theme='light'] {
+	--hn-bg: #ffffff;
+	--hn-surface: #f6f8fa;
+	--hn-surface-hover: #eef1f4;
+	--hn-border: #d8dee4;
+	--hn-border-strong: #b9c1c9;
+	--hn-head: #0f1720;
+	--hn-text: #1f2933;
+	--hn-text-soft: #3e4c59;
+	--hn-muted: #5f6b77;
+	--hn-link: #1f4fb8;
+	--hn-visited: #5b3ba8;
+	--hn-accent-soft: #e8eefb;
+	--hn-green: #1d6b40;
+	--hn-green-bg: #e7f3ec;
+	--hn-green-line: #b7d9c4;
+	--hn-amber: #8a5a00;
+	--hn-amber-bg: #fbf2dc;
+	--hn-amber-line: #ead39a;
+	--hn-red: #b3261e;
+	--hn-code-bg: #f6f8fa;
 
 	--sl-color-white: var(--hn-head);
-	--sl-color-gray-1: #e3e7e5;
-	--sl-color-gray-2: #c5ceca;
-	--sl-color-gray-3: #86928c;
-	--sl-color-gray-4: #55605a;
-	--sl-color-gray-5: #323d38;
-	--sl-color-gray-6: #171c1a;
+	--sl-color-gray-1: #1f2933;
+	--sl-color-gray-2: #3e4c59;
+	--sl-color-gray-3: #5f6b77;
+	--sl-color-gray-4: #8b96a1;
+	--sl-color-gray-5: #c5cdd5;
+	--sl-color-gray-6: #eef1f4;
+	--sl-color-gray-7: #f6f8fa;
 	--sl-color-black: var(--hn-bg);
-	--sl-color-accent-low: #15213a;
-	--sl-color-accent: #4f86e8;
-	--sl-color-accent-high: #8ab4f8;
+	--sl-color-accent-low: var(--hn-accent-soft);
+	--sl-color-accent: var(--hn-link);
+	--sl-color-accent-high: #163a87;
 	--sl-color-hairline: var(--hn-border);
 	--sl-color-hairline-light: var(--hn-border);
 	--sl-color-bg-nav: var(--hn-surface);
@@ -43,42 +44,47 @@
 	--sl-color-bg-inline-code: var(--hn-surface);
 }
 
-:root[data-theme='light'] {
-	--hn-bg: #fbfcfb;
-	--hn-surface: #f2f5f3;
-	--hn-surface-hover: #e9eeeb;
-	--hn-border: #dbe2de;
-	--hn-border-strong: #c3cdc7;
-	--hn-head: #0b100d;
-	--hn-text: #1c231f;
-	--hn-text-soft: #36403a;
-	--hn-muted: #5e6b64;
-	--hn-link: #1d5fcc;
-	--hn-visited: #6a4cc4;
-	--hn-green: #187744;
-	--hn-green-bg: #e6f4ec;
-	--hn-green-line: #b9dcc7;
-	--hn-amber: #8f5f00;
-	--hn-amber-bg: #fbf1da;
-	--hn-amber-line: #ead29b;
-	--hn-red: #b3261e;
-	--hn-code-bg: #f4f6f5;
+:root[data-theme='dark'] {
+	--hn-bg: #0f1419;
+	--hn-surface: #161c23;
+	--hn-surface-hover: #1c242d;
+	--hn-border: #29323c;
+	--hn-border-strong: #3a4552;
+	--hn-head: #f3f6f9;
+	--hn-text: #dbe2e9;
+	--hn-text-soft: #b8c3ce;
+	--hn-muted: #8796a5;
+	--hn-link: #79a6f2;
+	--hn-visited: #b39af0;
+	--hn-accent-soft: #1a2741;
+	--hn-green: #6fcf97;
+	--hn-green-bg: #13241a;
+	--hn-green-line: #24442f;
+	--hn-amber: #e6c068;
+	--hn-amber-bg: #231d0e;
+	--hn-amber-line: #4a3c19;
+	--hn-red: #f0928a;
+	--hn-code-bg: #12171d;
 
 	--sl-color-white: var(--hn-head);
-	--sl-color-gray-1: #1c231f;
-	--sl-color-gray-2: #36403a;
-	--sl-color-gray-3: #5e6b64;
-	--sl-color-gray-4: #8d9993;
-	--sl-color-gray-5: #c3cdc7;
-	--sl-color-gray-6: #e9eeeb;
-	--sl-color-gray-7: #f2f5f3;
+	--sl-color-gray-1: #dbe2e9;
+	--sl-color-gray-2: #b8c3ce;
+	--sl-color-gray-3: #8796a5;
+	--sl-color-gray-4: #5a6876;
+	--sl-color-gray-5: #3a4552;
+	--sl-color-gray-6: #1c242d;
 	--sl-color-black: var(--hn-bg);
-	--sl-color-accent-low: #dfe9fb;
-	--sl-color-accent: #1d5fcc;
-	--sl-color-accent-high: #143f87;
+	--sl-color-accent-low: var(--hn-accent-soft);
+	--sl-color-accent: #4c7fe0;
+	--sl-color-accent-high: var(--hn-link);
+	--sl-color-hairline: var(--hn-border);
+	--sl-color-hairline-light: var(--hn-border);
+	--sl-color-bg-nav: var(--hn-surface);
+	--sl-color-bg-sidebar: var(--hn-bg);
+	--sl-color-bg-inline-code: var(--hn-surface);
 }
 
-/* the type: Nunito for writing, JetBrains Mono for the site's parts and code (both kept on the site) */
+/* the type: Nunito for writing, JetBrains Mono for code (both kept on the site) */
 :root {
 	--sl-font: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--sl-font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -112,21 +118,22 @@ body {
 	line-height: 1.65;
 }
 ::selection {
-	background: var(--sl-color-accent-low);
+	background: var(--hn-accent-soft);
 }
 :focus-visible {
 	outline: 2px solid var(--hn-link);
 	outline-offset: 2px;
 }
 
-/* ---------- labels and stages, used across the site ---------- */
+/* ---------- how far along a note is, used across the site ---------- */
 .tag {
 	display: inline-block;
-	padding: 0 0.4rem;
+	padding: 0 0.45rem;
 	border: 1px solid var(--hn-border);
+	border-radius: 999px;
 	background: var(--hn-surface);
 	color: var(--hn-muted);
-	font: 0.6875rem/1.6 var(--sl-font-mono);
+	font: 600 0.6875rem/1.55 var(--sl-font);
 	white-space: nowrap;
 }
 .tag.settled {
@@ -146,23 +153,22 @@ body {
 }
 .sl-markdown-content a:not(:where(.not-content *)) {
 	color: var(--hn-link);
-	text-decoration: none;
-}
-.sl-markdown-content a:not(:where(.not-content *)):visited {
-	color: var(--hn-visited);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--hn-link) 35%, transparent);
+	text-underline-offset: 3px;
 }
 .sl-markdown-content a:not(:where(.not-content *)):hover {
-	text-decoration: underline;
-	text-underline-offset: 3px;
+	text-decoration-color: currentColor;
 }
 .sl-markdown-content .lead {
 	max-width: 62ch;
 	color: var(--hn-text-soft);
+	font-size: 1rem;
 }
 .sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
 	color: var(--hn-head);
 	font-weight: 700;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.015em;
 	line-height: 1.3;
 }
 /* section headings sit on a line. In a note Starlight wraps each heading (with its # link) in
@@ -179,6 +185,21 @@ body {
 	justify-content: space-between;
 	gap: 1rem;
 }
+/* a short note or link at the right end of a section heading, such as "All 21 notes" */
+.sl-markdown-content > h2 > :is(span, a) {
+	color: var(--hn-muted);
+	font-size: 0.8125rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-decoration: none;
+}
+.sl-markdown-content > h2 > a {
+	color: var(--hn-link);
+}
+.sl-markdown-content > h2 > a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
 .sl-markdown-content .sl-heading-wrapper > :is(h2, h3) {
 	display: inline;
 	margin: 0;
@@ -192,12 +213,6 @@ body {
 .sl-markdown-content .sl-anchor-link {
 	color: var(--hn-muted);
 }
-/* a short note at the right end of a section heading, such as "21 notes" */
-.sl-markdown-content h2 > span {
-	color: var(--hn-muted);
-	font: 400 0.75rem var(--sl-font-mono);
-	letter-spacing: 0;
-}
 .sl-markdown-content :is(h1, h2, h3, h4, h5, h6) code {
 	padding: 0;
 	border: 0;
@@ -207,7 +222,7 @@ body {
 .sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
 	padding: 0.05rem 0.3rem;
 	border: 1px solid var(--hn-border);
-	border-radius: 0;
+	border-radius: 0.3rem;
 	background: var(--hn-surface);
 	color: var(--hn-text);
 	font-size: 0.85em;
@@ -225,14 +240,12 @@ body {
 }
 .sl-markdown-content img {
 	border: 1px solid var(--hn-border);
+	border-radius: 0.5rem;
 }
 
-/* tables: flat, framed, labels in small capitals of the monospace */
+/* tables: a light frame, the heading row a shade darker */
 .sl-markdown-content table,
 .not-content table.notes {
-	display: table;
-	width: 100%;
-	border: 1px solid var(--hn-border);
 	border-collapse: collapse;
 	font-size: 0.875rem;
 }
@@ -241,36 +254,39 @@ body {
 	width: fit-content;
 	max-width: 100%;
 	overflow-x: auto;
+	border: 1px solid var(--hn-border);
+	border-radius: 0.5rem;
+}
+.not-content table.notes {
+	display: table;
+	width: 100%;
 }
 .sl-markdown-content :is(th, td),
 .not-content table.notes :is(th, td) {
-	padding: 0.5rem 0.75rem;
+	padding: 0.5rem 0.8rem;
 	border: 0;
 	border-bottom: 1px solid var(--hn-border);
 	text-align: left;
 	vertical-align: top;
 }
+.sl-markdown-content tr:last-child td,
+.not-content table.notes tr:last-child td {
+	border-bottom: 0;
+}
 .sl-markdown-content th,
 .not-content table.notes th {
 	background: var(--hn-surface);
-	color: var(--hn-muted);
-	font: 500 0.6875rem var(--sl-font-mono);
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-}
-.sl-markdown-content th code {
-	text-transform: none;
+	color: var(--hn-text-soft);
+	font-size: 0.8125rem;
+	font-weight: 700;
 }
 .sl-markdown-content tbody tr:hover,
 .not-content table.notes tbody tr:hover {
-	background: var(--hn-surface-hover);
+	background: var(--hn-surface);
 }
 .not-content table.notes a {
 	color: var(--hn-link);
 	text-decoration: none;
-}
-.not-content table.notes a:visited {
-	color: var(--hn-visited);
 }
 .not-content table.notes a:hover {
 	text-decoration: underline;
@@ -280,7 +296,7 @@ body {
 .sl-markdown-content .table-caption {
 	margin-top: 0.5rem;
 	color: var(--hn-muted);
-	font: 0.75rem var(--sl-font-mono);
+	font-size: var(--sl-text-sm);
 }
 
 /* boxes: > [!TIP] Title and the like */
@@ -290,6 +306,7 @@ body {
 	padding: 0.75rem 1rem;
 	border: 1px solid var(--hn-border);
 	border-left: 3px solid var(--sl-color-asides-border);
+	border-radius: 0.5rem;
 	background: var(--hn-surface);
 	font-size: 0.875rem;
 }
@@ -307,7 +324,8 @@ body {
 }
 .sl-markdown-content .starlight-aside__title {
 	color: var(--sl-color-asides-text-accent);
-	font: 600 0.75rem var(--sl-font-mono);
+	font-size: 0.875rem;
+	font-weight: 700;
 }
 .sl-markdown-content .starlight-aside__icon {
 	width: 0.9rem;
@@ -319,11 +337,11 @@ body {
 	padding: 0.6rem 0.9rem;
 	border: 1px solid var(--hn-border);
 	border-inline-start: 1px solid var(--hn-border);
-	background: var(--hn-surface);
+	border-radius: 0.5rem;
 }
 .sl-markdown-content details:not(:where(.not-content *)) summary {
-	color: var(--hn-text);
-	font: 0.8125rem var(--sl-font-mono);
+	color: var(--hn-head);
+	font-weight: 600;
 	cursor: pointer;
 }
 .sl-markdown-content details[open]:not(:where(.not-content *)) summary {
@@ -352,8 +370,6 @@ kbd,
 	font-variant-ligatures: none;
 	font-feature-settings: 'liga' 0, 'calt' 0;
 }
-
-/* code blocks: Expressive Code, set in astro.config.mjs; square corners and the site's frame */
 .expressive-code .frame {
 	box-shadow: none !important;
 }
@@ -363,12 +379,12 @@ site-search button[data-open-modal] {
 	display: flex !important;
 	width: 100%;
 	gap: 0.5rem;
-	padding: 0.4rem 0.6rem;
+	padding: 0.4rem 0.65rem;
 	border: 1px solid var(--hn-border);
-	border-radius: 0;
-	background: var(--hn-surface);
+	border-radius: 0.5rem;
+	background: var(--hn-bg);
 	color: var(--hn-muted);
-	font: 0.75rem var(--sl-font-mono);
+	font: 0.8125rem var(--sl-font);
 }
 site-search button[data-open-modal]:hover {
 	border-color: var(--hn-border-strong);
@@ -381,11 +397,10 @@ site-search button[data-open-modal] > span {
 }
 site-search button[data-open-modal] kbd {
 	display: flex !important;
-	border-radius: 0;
-	background: var(--hn-bg);
-	font-family: var(--sl-font-mono);
+	border-radius: 0.3rem;
+	background: var(--hn-surface);
+	font-family: var(--sl-font);
 }
 site-search dialog {
-	border-radius: 0;
 	font-family: var(--sl-font);
 }

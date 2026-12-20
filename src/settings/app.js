@@ -366,8 +366,8 @@ async function open(root, session) {
 			</div>
 			<h2>Sidebar</h2>
 			<div class="fields">
-				${field('The card under "$ finger hana", one per line as label: text', `<textarea name="plan" class="mono" rows="4" placeholder="focus: model behavior" ${OFF}>${esc(linesFrom(s.plan, 'label', 'value'))}</textarea>`)}
-				${field('Links under "elsewhere", one per line as Label: address', `<textarea name="links" rows="3" placeholder="LinkedIn: https://www.linkedin.com/in/..." ${OFF}>${esc(linesFrom(s.links, 'label', 'url'))}</textarea>`)}
+				${field('The "In short" card, one per line as Label: text', `<textarea name="plan" rows="4" placeholder="Focus: model behavior" ${OFF}>${esc(linesFrom(s.plan, 'label', 'value'))}</textarea>`)}
+				${field('The "Links" list, one per line as Label: address', `<textarea name="links" rows="3" placeholder="LinkedIn: https://www.linkedin.com/in/..." ${OFF}>${esc(linesFrom(s.links, 'label', 'url'))}</textarea>`)}
 			</div>
 			<h2>About page</h2>
 			<textarea name="body" class="body" aria-label="About page">${esc(S.about.body)}</textarea>
