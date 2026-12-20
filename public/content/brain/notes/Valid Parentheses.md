@@ -1,7 +1,7 @@
 ---
 date: 2026-12-20
 tags: [Code puzzles/neetcode-250]
-status: seed
+status: settled
 ---
 
 First stack problem after a while, let's go!
