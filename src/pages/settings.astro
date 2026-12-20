@@ -2,6 +2,7 @@
 // Settings: the page where the site is written and edited. It is an empty box here; the editor
 // (src/settings/app.js) fills it in the browser, after a sign-in with a GitHub token.
 import site from '../data/site.json';
+import titleArt from '../assets/title.svg?raw';
 import '@fontsource-variable/nunito';
 import '@fontsource-variable/jetbrains-mono';
 import '../settings/settings.css';
@@ -25,6 +26,7 @@ import '../settings/settings.css';
 		</script>
 	</head>
 	<body>
+		<template id="title-art" set:html={titleArt} />
 		<div id="app" data-repo={site.repo} data-title={site.title}></div>
 		<script>
 			import { start } from '../settings/app.js';

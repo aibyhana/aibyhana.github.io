@@ -141,10 +141,16 @@ const STEPS = `<ol>
 <li>Create the token, copy it, and paste it here.</li>
 </ol>`;
 
+// the site's name in Hana's handwriting, as on the site; the plain name if the drawing is missing
+function brandArt(root) {
+	const t = document.getElementById('title-art');
+	return t ? `<span class="art" aria-hidden="true">${t.innerHTML}</span>` : esc(root.dataset.title);
+}
+
 function signIn(root) {
 	const repo = root.dataset.repo || '';
 	root.innerHTML = `<div class="sign">
-		<p class="brand"><a href="/">${esc(root.dataset.title)}</a></p>
+		<p class="brand"><a href="/" aria-label="${esc(root.dataset.title)}">${brandArt(root)}</a></p>
 		<h1>Settings</h1>
 		<p>This page is private. Sign in with a GitHub token that can change the site's repo. If you do not have one yet:</p>
 		${STEPS}
@@ -182,7 +188,7 @@ async function open(root, session) {
 	const store = github(session);
 	const S = { store, notes: [], research: [], site: {}, about: { fm: {}, body: '' }, view: 'notes', item: null, dirty: false, query: '' };
 	root.innerHTML = `<header class="bar">
-		<a class="brand" href="/">${esc(root.dataset.title)}</a><span class="here">Settings</span>
+		<a class="brand" href="/" aria-label="${esc(root.dataset.title)}">${brandArt(root)}</a><span class="here">Settings</span>
 		<span class="grow"></span>
 		<a class="btn ghost" href="/">View site</a>
 		<button class="btn ghost" type="button" id="out">Sign out</button>
