@@ -1,5 +1,5 @@
-/* Starlight's own look, with two changes: the greys lean blue (a midnight-blue dark mode) and the accent is blue.
-   Everything else is Starlight as it comes. */
+/* Starlight's own look, with a few changes: the greys lean blue (a midnight-blue dark mode), the accent is blue,
+   the font is Nunito, and the type is smaller. Everything else is Starlight as it comes. */
 
 :root {
 	--sl-color-accent-low: #142154;
@@ -30,23 +30,58 @@
 	--sl-color-black: #ffffff;
 }
 
-/* calmer headings than Starlight's: the text is the point */
+/* the font: Nunito, kept on the site itself (no font service) */
 :root {
-	--sl-text-h1: 1.875rem;
-	--sl-text-h2: 1.375rem;
-	--sl-text-h3: 1.15rem;
-	--sl-text-h4: 1rem;
+	--sl-font: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* smaller type everywhere than Starlight's. Starlight sizes everything from this scale
+   (the sidebar, the cards, Previous and Next, the contents list), so the whole site follows it. */
+:root {
+	--sl-text-2xs: 0.6875rem; /* 11px */
+	--sl-text-xs: 0.75rem; /* 12px */
+	--sl-text-sm: 0.8125rem; /* 13px */
+	--sl-text-base: 0.9375rem; /* 15px: the text of a note */
+	--sl-text-lg: 1rem; /* 16px */
+	--sl-text-xl: 1.0625rem; /* 17px */
+	--sl-text-2xl: 1.1875rem; /* 19px */
+	--sl-text-3xl: 1.375rem; /* 22px */
+	--sl-text-4xl: 1.5rem; /* 24px */
+	--sl-text-5xl: 1.75rem; /* 28px */
+	--sl-text-6xl: 2.25rem;
+	--sl-text-code: 0.8125rem;
+	--sl-text-code-sm: 0.75rem;
+	--sl-text-h1: 1.5rem;
+	--sl-text-h2: 1.1875rem;
+	--sl-text-h3: 1.0625rem;
+	--sl-text-h4: 0.9375rem;
+	--sl-text-h5: 0.9375rem;
+	--sl-line-height: 1.7;
 }
 @media (min-width: 50em) {
 	:root {
-		--sl-text-h1: 2.25rem;
-		--sl-text-h2: 1.5rem;
-		--sl-text-h3: 1.2rem;
-		--sl-text-h4: 1.05rem;
+		--sl-text-h1: 1.75rem;
+		--sl-text-h2: 1.25rem;
+		--sl-text-h3: 1.0625rem;
+		--sl-text-h4: 0.9375rem;
 	}
 }
+/* Starlight leaves the text of a page at the browser's 16px */
+body {
+	font-size: var(--sl-text-base);
+}
 .site-title {
-	font-size: var(--sl-text-xl);
+	font-size: var(--sl-text-lg);
+}
+/* the sidebar's topic names: the same size as the notes under them, only bolder */
+.sidebar-content .large {
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+/* Nunito is light, so headings and titles are one step bolder than Starlight's */
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6),
+.sl-link-card .title {
+	font-weight: 700;
 }
 .sl-markdown-content :is(h2, h3) {
 	letter-spacing: -0.01em;
@@ -54,7 +89,7 @@
 
 /* the first paragraph of the home page */
 .sl-markdown-content .lead {
-	font-size: var(--sl-text-lg);
+	font-size: var(--sl-text-base);
 	color: var(--sl-color-gray-2);
 }
 

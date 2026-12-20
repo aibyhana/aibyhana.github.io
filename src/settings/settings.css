@@ -19,7 +19,7 @@
 	--code-bg: #282a36;
 	--code-text: #f8f8f2;
 	--code-dim: #6272a4;
-	--font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--font: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 	--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 	color-scheme: dark;
 }
@@ -320,8 +320,8 @@ code {
 	border: 0;
 	background: none;
 	color: var(--head);
-	font-size: 2rem;
-	font-weight: 600;
+	font-size: 1.6rem;
+	font-weight: 700;
 	line-height: 1.2;
 	outline: none;
 }
@@ -424,7 +424,7 @@ textarea.live-src {
 	border-radius: 0.5rem;
 	background: var(--bg);
 	color: var(--text);
-	font: 400 16px/1.75 var(--font);
+	font: 400 15px/1.7 var(--font);
 }
 .cm-editor.live.cm-focused {
 	outline: none;

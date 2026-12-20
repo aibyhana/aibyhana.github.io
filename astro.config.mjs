@@ -45,7 +45,7 @@ export default defineConfig({
 			sidebar,
 			head,
 			routeMiddleware: './src/routeData.ts',
-			customCss: ['katex/dist/katex.min.css', './src/styles/theme.css'],
+			customCss: ['@fontsource-variable/nunito', 'katex/dist/katex.min.css', './src/styles/theme.css'],
 			components: {
 				PageTitle: './src/components/PageTitle.astro',
 				MarkdownContent: './src/components/MarkdownContent.astro',
@@ -55,7 +55,7 @@ export default defineConfig({
 			credits: false,
 			expressiveCode: {
 				themes: ['dracula', 'github-light'],
-				styleOverrides: { borderRadius: '0.5rem', codeFontSize: '0.85rem' },
+				styleOverrides: { borderRadius: '0.5rem', codeFontSize: '0.8125rem' },
 			},
 		}),
 	],
