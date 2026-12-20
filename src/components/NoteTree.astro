@@ -1,0 +1,76 @@
+---
+// The notes as a file tree, drawn with lines like `tree` in a terminal. Each folder has an anchor
+// (#code-puzzles-neetcode-250) so the path above a note can point to it.
+import { noteTree, isoDate, topicAnchor } from '../lib/format.mjs';
+
+const { notes } = Astro.props;
+// the stage and date line up in one column; a name too long for the room left is cut short with …
+const COL = 44;
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function lines(dir, prefix) {
+	const items = [...dir.dirs.map((d) => ({ dir: d })), ...dir.notes.map((n) => ({ note: n }))];
+	return items
+		.map((it, i) => {
+			const last = i === items.length - 1;
+			const branch = prefix + (last ? '└── ' : '├── ');
+			const next = prefix + (last ? '    ' : '│   ');
+			if (it.dir) {
+				const d = it.dir;
+				return `${branch}<span class="dir" id="${topicAnchor(d.parts)}">${esc(d.slug)}/</span>\n` + lines(d, next);
+			}
+			const n = it.note;
+			const room = COL - [...branch].length - 1;
+			const full = n.id.split('/').pop();
+			const name = full.length > room ? full.slice(0, room - 1) + '…' : full;
+			const pad = ' '.repeat(COL - [...branch].length - name.length);
+			const stage = n.data.status ? `<span class="st-${n.data.status}">[${n.data.status}]</span>` : '';
+			const stagePad = ' '.repeat(11 - (n.data.status ? n.data.status.length + 2 : 0));
+			return `${branch}<a href="/${n.id}/" title="${esc(n.data.title)}">${esc(name)}</a>${pad}${stage}${stagePad}${isoDate(n.data.date)}\n`;
+		})
+		.join('');
+}
+const html = '<span class="dir">/notes/</span>\n' + lines(noteTree(notes), '');
+---
+
+<div class="tree not-content"><pre set:html={html} /></div>
+
+<style>
+	.tree {
+		margin: 0;
+		padding: 1rem 1.15rem;
+		overflow-x: auto;
+		border: 1px solid var(--hn-border);
+		background: var(--hn-surface);
+	}
+	pre {
+		margin: 0;
+		color: var(--hn-muted);
+		font: 0.8125rem/1.6 var(--sl-font-mono);
+	}
+	pre :global(.dir) {
+		color: var(--hn-text);
+		scroll-margin-top: 2rem;
+	}
+	pre :global(.dir:target) {
+		background: var(--hn-surface-hover);
+		color: var(--hn-green);
+	}
+	pre :global(a) {
+		color: var(--hn-link);
+		text-decoration: none;
+	}
+	pre :global(a:hover) {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	pre :global(.st-settled) {
+		color: var(--hn-green);
+	}
+	pre :global(.st-growing) {
+		color: var(--hn-amber);
+	}
+	pre :global(.st-seed) {
+		color: var(--hn-muted);
+	}
+</style>

@@ -2,7 +2,7 @@
 // The text of a page. Under a note: the notes that link to it with [[its title]].
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import { getCollection } from 'astro:content';
-import { slugify } from '../lib/format.mjs';
+import { slugify, topicName } from '../lib/format.mjs';
 
 const { entry } = Astro.locals.starlightRoute;
 let from = [];
@@ -28,6 +28,7 @@ if (entry.id?.startsWith('notes/')) {
 				{from.map((e) => (
 					<li>
 						<a href={'/' + e.id + '/'}>{e.data.title}</a>
+						{e.data.topic && <span class="where">{topicName(e.data.topic)}</span>}
 					</li>
 				))}
 			</ul>
@@ -37,15 +38,15 @@ if (entry.id?.startsWith('notes/')) {
 
 <style>
 	.backlinks {
-		margin-top: 3rem;
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--sl-color-hairline);
+		margin-top: 2.5rem;
 	}
 	.backlinks h2 {
-		margin: 0 0 0.5rem;
-		font-size: var(--sl-text-sm);
-		font-weight: 600;
-		color: var(--sl-color-gray-2);
+		margin: 0 0 0.6rem;
+		padding-bottom: 0.4rem;
+		border-bottom: 1px solid var(--hn-border);
+		color: var(--hn-head);
+		font-size: 1rem;
+		font-weight: 700;
 	}
 	.backlinks ul {
 		margin: 0;
@@ -53,13 +54,22 @@ if (entry.id?.startsWith('notes/')) {
 		list-style: none;
 	}
 	.backlinks li {
-		margin: 0.25rem 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.75rem;
+		align-items: baseline;
+		margin: 0.3rem 0;
 	}
 	.backlinks a {
-		color: var(--sl-color-text-accent);
+		color: var(--hn-link);
 		text-decoration: none;
 	}
 	.backlinks a:hover {
 		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.where {
+		color: var(--hn-muted);
+		font: 0.75rem var(--sl-font-mono);
 	}
 </style>

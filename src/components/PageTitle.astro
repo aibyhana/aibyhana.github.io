@@ -1,31 +1,66 @@
 ---
-// The page title, with a line under it: for a note its topic, date and how far along it is;
-// for a research project where it was done and its facts.
-import { Badge } from '@astrojs/starlight/components';
-import { STAGES, niceDate, isoDate, topicName, inline } from '../lib/format.mjs';
+// The top of a page: where it sits (~/notes/code-puzzles/neetcode-250/two-sum), the title, and a bar
+// with the facts: for a note its date, topic and stage; for a research project where it was done,
+// where it stands, and its other facts.
+import { inline, isoDate, topicParts, topicAnchor, slugify, researchStatus } from '../lib/format.mjs';
 
 const { entry } = Astro.locals.starlightRoute;
 const d = entry.data;
-const isNote = entry.id.startsWith('notes/');
-const isResearch = entry.id.startsWith('research/');
-const stage = d.status && STAGES[d.status];
+const path = Astro.url.pathname;
+const isNote = entry.id?.startsWith('notes/');
+const isResearch = entry.id?.startsWith('research/');
+const isHome = path === '/';
+
+// the path shown above the title, each part a link
+const crumbs = [{ text: '~', href: '/' }];
+if (isNote) {
+	crumbs.push({ text: 'notes', href: '/notes/' });
+	const parts = topicParts(d.topic);
+	parts.forEach((p, i) => crumbs.push({ text: slugify(p), href: '/notes/#' + topicAnchor(parts.slice(0, i + 1)) }));
+	crumbs.push({ text: entry.id.split('/').pop() });
+} else {
+	const segs = path.split('/').filter(Boolean);
+	segs.forEach((s, i) => crumbs.push(i < segs.length - 1 ? { text: s, href: '/' + segs.slice(0, i + 1).join('/') + '/' } : { text: s }));
+}
+const status = isResearch ? researchStatus(entry) : '';
+const facts = isResearch ? (d.facts || []).filter((f) => !/^status$/i.test(f.label)) : [];
 ---
 
-<h1 id="_top">{d.title}</h1>
 {
-	isNote && (d.topic || d.date || stage) && (
-		<p class="page-meta" data-pagefind-ignore>
-			{d.topic && <span>{topicName(d.topic)}</span>}
-			{d.date && <time datetime={isoDate(d.date)}>{niceDate(d.date)}</time>}
-			{stage && <Badge text={stage.text} variant={stage.variant} />}
+	!isHome && (
+		<p class="crumbs" data-pagefind-ignore>
+			{crumbs.map((c, i) => (
+				<>
+					{i > 1 && <span class="sep">/</span>}
+					{c.href ? <a href={c.href}>{c.text}</a> : <span class="here">{c.text}</span>}
+					{i === 0 && <span class="sep">/</span>}
+				</>
+			))}
 		</p>
 	)
 }
-{isResearch && d.where && <p class="page-meta" data-pagefind-ignore><span>{d.where}</span></p>}
+<h1 id="_top">{d.title}</h1>
 {
-	isResearch && d.facts?.length > 0 && (
+	isNote && (d.date || d.topic || d.status) && (
+		<div class="meta-bar" data-pagefind-ignore>
+			{d.date && <span>date: {isoDate(d.date)}</span>}
+			{d.topic && <span>topic: {d.topic}</span>}
+			{d.status && <span class={'tag ' + d.status}>{d.status}</span>}
+		</div>
+	)
+}
+{
+	isResearch && (d.where || status) && (
+		<div class="meta-bar" data-pagefind-ignore>
+			{d.where && <span>{d.where}</span>}
+			{status && <span class="tag growing">{status.toLowerCase()}</span>}
+		</div>
+	)
+}
+{
+	facts.length > 0 && (
 		<dl class="facts" data-pagefind-ignore>
-			{d.facts.map((f) => (
+			{facts.map((f) => (
 				<>
 					<dt>{f.label}</dt>
 					<dd set:html={inline(f.value)} />
@@ -36,50 +71,78 @@ const stage = d.status && STAGES[d.status];
 }
 
 <style>
+	.crumbs {
+		margin: 0 0 0.6rem;
+		color: var(--hn-muted);
+		font: 0.75rem var(--sl-font-mono);
+	}
+	.crumbs a {
+		color: var(--hn-muted);
+		text-decoration: none;
+	}
+	.crumbs a:hover {
+		color: var(--hn-link);
+	}
+	.crumbs .here {
+		color: var(--hn-text);
+	}
+	.sep {
+		margin: 0 0.1rem;
+		opacity: 0.6;
+	}
 	h1 {
-		margin-top: 1rem;
+		margin: 0;
+		color: var(--hn-head);
 		font-size: var(--sl-text-h1);
-		line-height: var(--sl-line-height-headings);
 		font-weight: 700;
-		color: var(--sl-color-white);
+		letter-spacing: -0.02em;
+		line-height: 1.25;
 		text-wrap: balance;
 	}
-	.page-meta {
+	.meta-bar {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.35rem 1rem;
-		margin-top: 0.75rem;
-		color: var(--sl-color-gray-3);
-		font-size: var(--sl-text-sm);
+		gap: 0.4rem 1.25rem;
+		margin-top: 0.85rem;
+		padding: 0.55rem 0.85rem;
+		border: 1px solid var(--hn-border);
+		background: var(--hn-surface);
+		color: var(--hn-muted);
+		font: 0.75rem var(--sl-font-mono);
 	}
 	.facts {
 		display: grid;
 		grid-template-columns: max-content 1fr;
-		gap: 0.5rem 1.5rem;
-		margin-top: 1.5rem;
-		padding: 1rem 1.25rem;
-		border: 1px solid var(--sl-color-hairline);
-		border-radius: 0.5rem;
+		gap: 0.35rem 1.25rem;
+		margin: 0.75rem 0 0;
+		padding: 0.7rem 0.85rem;
+		border: 1px solid var(--hn-border);
 		font-size: var(--sl-text-sm);
 	}
 	.facts dt {
-		color: var(--sl-color-gray-3);
+		color: var(--hn-muted);
+		font: 0.75rem/1.9 var(--sl-font-mono);
 	}
 	.facts dd {
 		margin: 0;
-		color: var(--sl-color-gray-1);
+		color: var(--hn-text);
 	}
 	.facts :global(a) {
-		color: var(--sl-color-text-accent);
+		color: var(--hn-link);
+		text-decoration: none;
+	}
+	.facts :global(a:hover) {
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 	@media (max-width: 30rem) {
 		.facts {
 			grid-template-columns: 1fr;
-			gap: 0.1rem;
+			gap: 0;
 		}
 		.facts dd {
-			margin-bottom: 0.6rem;
+			margin-bottom: 0.5rem;
 		}
 	}
 </style>

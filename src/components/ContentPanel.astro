@@ -1,0 +1,11 @@
+---
+// A block of the page: the title block, then the text. No borders or extra padding of Starlight's.
+---
+
+<div class="panel"><slot /></div>
+
+<style>
+	.panel + .panel {
+		margin-top: 1.75rem;
+	}
+</style>

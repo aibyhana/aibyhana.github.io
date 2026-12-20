@@ -1,7 +1,7 @@
 # Hana's Notes
 
 The site at https://aibyhana.github.io: notes on what I learn, my research, and an About page.
-It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build), the documentation theme.
+It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). Starlight reads the notes and runs the search; the layout and the look are the site's own.
 
 ## Writing
 
@@ -15,7 +15,7 @@ The files can also be edited by hand:
 | Notes | `src/content/docs/notes/<name>.md` |
 | Research projects | `src/content/docs/research/<name>.md` |
 | About page | `src/content/docs/about.md` |
-| Home page words, links, crawler switches | `src/data/site.json` |
+| Home page words, figure, open questions, the sidebar card, links, crawler switches | `src/data/site.json` |
 | Pictures | `public/images/` |
 
 A note starts like this:
@@ -53,7 +53,7 @@ npm run build   # the finished site, in dist/
 
 - `astro.config.mjs`: the site's settings. The sidebar comes from the notes' topics (`src/lib/content.mjs`).
 - `src/lib/remark-notes.mjs`: the Markdown extras listed above.
-- `src/components/`: the two-column sidebar, the line under each title, the "Linked from" list, the note lists.
-- `src/pages/`: the home page, All notes, Research, Settings and robots.txt. Every other page comes from `src/content/docs`.
+- `src/components/`: the page layout (PageFrame), the sidebar, the top of each page, the note tree and tables, the research list, the "Linked from" list, Previous and Next.
+- `src/pages/`: the home page (with the lab log, read from the commit history), Notes, Research, Settings and robots.txt. Every other page comes from `src/content/docs`.
 - `src/settings/`: the Settings editor.
 - `.github/workflows/deploy.yml`: builds and publishes the site after every change on `main`.

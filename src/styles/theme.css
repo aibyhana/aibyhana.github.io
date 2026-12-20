@@ -1,171 +1,391 @@
-/* Starlight's own look, with a few changes: the colours are sea teal (blue-green greys, a teal accent),
-   the font is Nunito, and the type is smaller. Everything else is Starlight as it comes. */
+/* The research desk: a flat, square-cornered page in green-black (or near-white), monospace for the
+   site's own parts (paths, labels, dates, code) and Nunito for the writing. Blue links, green for
+   what is settled and current, amber for what is still growing.
+   The --hn-* colours are used by the site's own parts; the --sl-* ones set Starlight's parts
+   (search, code blocks, boxes) to match. */
 
 :root {
-	--sl-color-accent-low: #0f3236;
-	--sl-color-accent: #2aa3a8;
-	--sl-color-accent-high: #a7e3e3;
-	--sl-color-white: #ffffff;
-	--sl-color-gray-1: #e4eef0;
-	--sl-color-gray-2: #b9cbcf;
-	--sl-color-gray-3: #8399a0;
-	--sl-color-gray-4: #4f656c;
-	--sl-color-gray-5: #30434a;
-	--sl-color-gray-6: #1b2a30;
-	--sl-color-black: #0f191d;
+	--hn-bg: #0c0e0d;
+	--hn-surface: #121514;
+	--hn-surface-hover: #171c1a;
+	--hn-border: #232a27;
+	--hn-border-strong: #323d38;
+	--hn-head: #ffffff;
+	--hn-text: #e3e7e5;
+	--hn-text-soft: #c5ceca;
+	--hn-muted: #86928c;
+	--hn-link: #8ab4f8;
+	--hn-visited: #b5a3e8;
+	--hn-green: #7ce0a3;
+	--hn-green-bg: #101b15;
+	--hn-green-line: #244030;
+	--hn-amber: #e9c46a;
+	--hn-amber-bg: #1a170e;
+	--hn-amber-line: #42371c;
+	--hn-red: #f0928a;
+	--hn-code-bg: #090b0a;
+
+	--sl-color-white: var(--hn-head);
+	--sl-color-gray-1: #e3e7e5;
+	--sl-color-gray-2: #c5ceca;
+	--sl-color-gray-3: #86928c;
+	--sl-color-gray-4: #55605a;
+	--sl-color-gray-5: #323d38;
+	--sl-color-gray-6: #171c1a;
+	--sl-color-black: var(--hn-bg);
+	--sl-color-accent-low: #15213a;
+	--sl-color-accent: #4f86e8;
+	--sl-color-accent-high: #8ab4f8;
+	--sl-color-hairline: var(--hn-border);
+	--sl-color-hairline-light: var(--hn-border);
+	--sl-color-bg-nav: var(--hn-surface);
+	--sl-color-bg-sidebar: var(--hn-bg);
+	--sl-color-bg-inline-code: var(--hn-surface);
 }
 
 :root[data-theme='light'] {
-	--sl-color-accent-low: #cdeeee;
-	--sl-color-accent: #137a80;
-	--sl-color-accent-high: #0b4c50;
-	--sl-color-white: #0d191c;
-	--sl-color-gray-1: #1b2b30;
-	--sl-color-gray-2: #314449;
-	--sl-color-gray-3: #53686e;
-	--sl-color-gray-4: #8a9ca1;
-	--sl-color-gray-5: #c3d0d3;
-	--sl-color-gray-6: #e7eef0;
-	--sl-color-gray-7: #f3f7f8;
-	--sl-color-black: #ffffff;
+	--hn-bg: #fbfcfb;
+	--hn-surface: #f2f5f3;
+	--hn-surface-hover: #e9eeeb;
+	--hn-border: #dbe2de;
+	--hn-border-strong: #c3cdc7;
+	--hn-head: #0b100d;
+	--hn-text: #1c231f;
+	--hn-text-soft: #36403a;
+	--hn-muted: #5e6b64;
+	--hn-link: #1d5fcc;
+	--hn-visited: #6a4cc4;
+	--hn-green: #187744;
+	--hn-green-bg: #e6f4ec;
+	--hn-green-line: #b9dcc7;
+	--hn-amber: #8f5f00;
+	--hn-amber-bg: #fbf1da;
+	--hn-amber-line: #ead29b;
+	--hn-red: #b3261e;
+	--hn-code-bg: #f4f6f5;
+
+	--sl-color-white: var(--hn-head);
+	--sl-color-gray-1: #1c231f;
+	--sl-color-gray-2: #36403a;
+	--sl-color-gray-3: #5e6b64;
+	--sl-color-gray-4: #8d9993;
+	--sl-color-gray-5: #c3cdc7;
+	--sl-color-gray-6: #e9eeeb;
+	--sl-color-gray-7: #f2f5f3;
+	--sl-color-black: var(--hn-bg);
+	--sl-color-accent-low: #dfe9fb;
+	--sl-color-accent: #1d5fcc;
+	--sl-color-accent-high: #143f87;
 }
 
-/* the font: Nunito, kept on the site itself (no font service) */
+/* the type: Nunito for writing, JetBrains Mono for the site's parts and code (both kept on the site) */
 :root {
 	--sl-font: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-
-/* smaller type everywhere than Starlight's. Starlight sizes everything from this scale
-   (the sidebar, the cards, Previous and Next, the contents list), so the whole site follows it. */
-:root {
-	--sl-text-2xs: 0.6875rem; /* 11px */
-	--sl-text-xs: 0.75rem; /* 12px */
-	--sl-text-sm: 0.8125rem; /* 13px */
-	--sl-text-base: 0.9375rem; /* 15px: the text of a note */
-	--sl-text-lg: 1rem; /* 16px */
-	--sl-text-xl: 1.0625rem; /* 17px */
-	--sl-text-2xl: 1.1875rem; /* 19px */
-	--sl-text-3xl: 1.375rem; /* 22px */
-	--sl-text-4xl: 1.5rem; /* 24px */
-	--sl-text-5xl: 1.75rem; /* 28px */
-	--sl-text-6xl: 2.25rem;
-	--sl-text-code: 0.8125rem;
-	--sl-text-code-sm: 0.75rem;
-	--sl-text-h1: 1.5rem;
-	--sl-text-h2: 1.1875rem;
-	--sl-text-h3: 1.0625rem;
+	--sl-font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--sl-text-xs: 0.75rem;
+	--sl-text-sm: 0.8125rem;
+	--sl-text-base: 0.9375rem;
+	--sl-text-lg: 1rem;
+	--sl-text-xl: 1.0625rem;
+	--sl-text-2xl: 1.1875rem;
+	--sl-text-h1: 1.75rem;
+	--sl-text-h2: 1.15rem;
+	--sl-text-h3: 1rem;
 	--sl-text-h4: 0.9375rem;
 	--sl-text-h5: 0.9375rem;
-	--sl-line-height: 1.7;
+	--sl-line-height: 1.65;
+	--sl-main-pad: 0;
 }
-@media (min-width: 50em) {
+@media (max-width: 50em) {
 	:root {
-		--sl-text-h1: 1.75rem;
-		--sl-text-h2: 1.25rem;
-		--sl-text-h3: 1.0625rem;
-		--sl-text-h4: 0.9375rem;
+		--sl-text-h1: 1.5rem;
 	}
 }
-/* Starlight leaves the text of a page at the browser's 16px */
+
+html,
 body {
+	background: var(--hn-bg);
+}
+body {
+	color: var(--hn-text);
 	font-size: var(--sl-text-base);
+	line-height: 1.65;
 }
-.site-title {
-	font-size: var(--sl-text-lg);
+::selection {
+	background: var(--sl-color-accent-low);
 }
-/* the sidebar's topic names: the same size as the notes under them, only bolder */
-.sidebar-content .large {
-	font-size: 0.875rem;
-	font-weight: 700;
-}
-/* Nunito is light, so headings and titles are one step bolder than Starlight's */
-.sl-markdown-content :is(h1, h2, h3, h4, h5, h6),
-.sl-link-card .title {
-	font-weight: 700;
-}
-.sl-markdown-content :is(h2, h3) {
-	letter-spacing: -0.01em;
+:focus-visible {
+	outline: 2px solid var(--hn-link);
+	outline-offset: 2px;
 }
 
-/* the first paragraph of the home page */
+/* ---------- labels and stages, used across the site ---------- */
+.tag {
+	display: inline-block;
+	padding: 0 0.4rem;
+	border: 1px solid var(--hn-border);
+	background: var(--hn-surface);
+	color: var(--hn-muted);
+	font: 0.6875rem/1.6 var(--sl-font-mono);
+	white-space: nowrap;
+}
+.tag.settled {
+	border-color: var(--hn-green-line);
+	background: var(--hn-green-bg);
+	color: var(--hn-green);
+}
+.tag.growing {
+	border-color: var(--hn-amber-line);
+	background: var(--hn-amber-bg);
+	color: var(--hn-amber);
+}
+
+/* ---------- the writing ---------- */
+.sl-markdown-content {
+	color: var(--hn-text);
+}
+.sl-markdown-content a:not(:where(.not-content *)) {
+	color: var(--hn-link);
+	text-decoration: none;
+}
+.sl-markdown-content a:not(:where(.not-content *)):visited {
+	color: var(--hn-visited);
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
 .sl-markdown-content .lead {
-	font-size: var(--sl-text-base);
-	color: var(--sl-color-gray-2);
+	max-width: 62ch;
+	color: var(--hn-text-soft);
+}
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
+	color: var(--hn-head);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.3;
+}
+/* section headings sit on a line. In a note Starlight wraps each heading (with its # link) in
+   .sl-heading-wrapper, so the line goes on the wrapper there; the site's own pages use a plain h2. */
+.sl-markdown-content > h2,
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+	margin-top: 2.5rem;
+	padding-bottom: 0.45rem;
+	border-bottom: 1px solid var(--hn-border);
+}
+.sl-markdown-content > h2 {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+.sl-markdown-content .sl-heading-wrapper > :is(h2, h3) {
+	display: inline;
+	margin: 0;
+}
+.sl-markdown-content .sl-heading-wrapper.level-h3 {
+	margin-top: 1.75rem;
+}
+.sl-markdown-content :is(.sl-heading-wrapper, > h2) + * {
+	margin-top: 0.9rem;
+}
+.sl-markdown-content .sl-anchor-link {
+	color: var(--hn-muted);
+}
+/* a short note at the right end of a section heading, such as "21 notes" */
+.sl-markdown-content h2 > span {
+	color: var(--hn-muted);
+	font: 400 0.75rem var(--sl-font-mono);
+	letter-spacing: 0;
+}
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6) code {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: 0.9em;
+}
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+	padding: 0.05rem 0.3rem;
+	border: 1px solid var(--hn-border);
+	border-radius: 0;
+	background: var(--hn-surface);
+	color: var(--hn-text);
+	font-size: 0.85em;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+.sl-markdown-content hr {
+	border: 0;
+	border-top: 1px solid var(--hn-border);
+}
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+	padding: 0.1rem 0 0.1rem 1rem;
+	border-left: 3px solid var(--hn-border-strong);
+	color: var(--hn-text-soft);
+}
+.sl-markdown-content img {
+	border: 1px solid var(--hn-border);
 }
 
-/* a caption under a table */
+/* tables: flat, framed, labels in small capitals of the monospace */
+.sl-markdown-content table,
+.not-content table.notes {
+	display: table;
+	width: 100%;
+	border: 1px solid var(--hn-border);
+	border-collapse: collapse;
+	font-size: 0.875rem;
+}
+.sl-markdown-content table:not(:where(.not-content *)) {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	overflow-x: auto;
+}
+.sl-markdown-content :is(th, td),
+.not-content table.notes :is(th, td) {
+	padding: 0.5rem 0.75rem;
+	border: 0;
+	border-bottom: 1px solid var(--hn-border);
+	text-align: left;
+	vertical-align: top;
+}
+.sl-markdown-content th,
+.not-content table.notes th {
+	background: var(--hn-surface);
+	color: var(--hn-muted);
+	font: 500 0.6875rem var(--sl-font-mono);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.sl-markdown-content th code {
+	text-transform: none;
+}
+.sl-markdown-content tbody tr:hover,
+.not-content table.notes tbody tr:hover {
+	background: var(--hn-surface-hover);
+}
+.not-content table.notes a {
+	color: var(--hn-link);
+	text-decoration: none;
+}
+.not-content table.notes a:visited {
+	color: var(--hn-visited);
+}
+.not-content table.notes a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+/* a caption under a table (a line starting ": " in a note) */
 .sl-markdown-content .table-caption {
 	margin-top: 0.5rem;
-	color: var(--sl-color-gray-3);
-	font-size: var(--sl-text-sm);
+	color: var(--hn-muted);
+	font: 0.75rem var(--sl-font-mono);
+}
+
+/* boxes: > [!TIP] Title and the like */
+.sl-markdown-content .starlight-aside {
+	--sl-color-asides-text-accent: var(--hn-amber);
+	--sl-color-asides-border: var(--hn-amber);
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--hn-border);
+	border-left: 3px solid var(--sl-color-asides-border);
+	background: var(--hn-surface);
+	font-size: 0.875rem;
+}
+.sl-markdown-content .starlight-aside--note {
+	--sl-color-asides-text-accent: var(--hn-link);
+	--sl-color-asides-border: var(--hn-link);
+}
+.sl-markdown-content .starlight-aside--tip {
+	--sl-color-asides-text-accent: var(--hn-green);
+	--sl-color-asides-border: var(--hn-green);
+}
+.sl-markdown-content .starlight-aside--danger {
+	--sl-color-asides-text-accent: var(--hn-red);
+	--sl-color-asides-border: var(--hn-red);
+}
+.sl-markdown-content .starlight-aside__title {
+	color: var(--sl-color-asides-text-accent);
+	font: 600 0.75rem var(--sl-font-mono);
+}
+.sl-markdown-content .starlight-aside__icon {
+	width: 0.9rem;
+	height: 0.9rem;
+}
+
+/* a part that opens on a click (::: details Title) */
+.sl-markdown-content details:not(:where(.not-content *)) {
+	padding: 0.6rem 0.9rem;
+	border: 1px solid var(--hn-border);
+	border-inline-start: 1px solid var(--hn-border);
+	background: var(--hn-surface);
+}
+.sl-markdown-content details:not(:where(.not-content *)) summary {
+	color: var(--hn-text);
+	font: 0.8125rem var(--sl-font-mono);
+	cursor: pointer;
+}
+.sl-markdown-content details[open]:not(:where(.not-content *)) summary {
+	margin-bottom: 0.6rem;
 }
 
 /* a link to a note not written yet */
 .sl-markdown-content .missing-link {
 	font-style: normal;
 	text-decoration: underline dashed;
-	text-decoration-color: var(--sl-color-gray-4);
+	text-decoration-color: var(--hn-muted);
 	text-underline-offset: 0.2em;
 	cursor: help;
 }
 
-/* formulas: as large as the text around them */
+/* formulas */
 .sl-markdown-content .katex {
 	font-size: 1.05em;
 }
 
-/* the two-column sidebar (src/components/Sidebar.astro): wider where it has two columns, narrow where it has one
-   (Starlight's own --sl-sidebar-width also sets the "On this page" column on the right, so the left one gets its own width.) */
-@media (min-width: 50em) {
-	:root {
-		--hn-left: 27rem;
-		--sl-sidebar-width: 16rem;
-	}
-	:root:has(.hn-sidebar[data-mode='rail']) {
-		--hn-left: 9.5rem;
-	}
-	/* Starlight sets this with a more specific rule of its own, hence :not(#_) */
-	html[data-has-sidebar]:not(#_) {
-		--sl-content-inline-start: var(--hn-left);
-	}
-	.sidebar-pane:has(.hn-sidebar) {
-		width: var(--hn-left);
-		overflow: hidden;
-	}
-	.sidebar-content:has(.hn-sidebar) {
-		min-height: 0;
-		padding: 0;
-		gap: 0;
-	}
-	.sidebar-content:has(.hn-sidebar)::after {
-		display: none;
-	}
+/* code: no ligatures, so != and -> read as typed */
+code,
+pre,
+kbd,
+.expressive-code {
+	font-variant-ligatures: none;
+	font-feature-settings: 'liga' 0, 'calt' 0;
 }
 
-/* the page you are on, in the sidebar: a soft band, as in Settings */
-.sidebar-content a[aria-current='page'],
-.sidebar-content a[aria-current='page']:hover,
-.sidebar-content a[aria-current='page']:focus {
-	background: var(--sl-color-accent-low);
-	color: var(--sl-color-text-accent);
-	font-weight: 600;
+/* code blocks: Expressive Code, set in astro.config.mjs; square corners and the site's frame */
+.expressive-code .frame {
+	box-shadow: none !important;
 }
 
-/* code inside a heading reads as part of the heading, not as a box */
-.sl-markdown-content :is(h1, h2, h3, h4, h5, h6) code {
-	padding: 0;
-	background: none;
-	font-size: 0.9em;
+/* search: Starlight's search button, drawn as a field in the sidebar */
+site-search button[data-open-modal] {
+	display: flex !important;
+	width: 100%;
+	gap: 0.5rem;
+	padding: 0.4rem 0.6rem;
+	border: 1px solid var(--hn-border);
+	border-radius: 0;
+	background: var(--hn-surface);
+	color: var(--hn-muted);
+	font: 0.75rem var(--sl-font-mono);
 }
-
-/* Previous and Next: the same size as the text */
-.pagination-links .link-title {
-	font-size: var(--sl-text-base);
-	font-weight: 600;
+site-search button[data-open-modal]:hover {
+	border-color: var(--hn-border-strong);
+	color: var(--hn-text);
 }
-
-/* badges (how far along a note is) in the site's font */
-.sl-badge {
+site-search button[data-open-modal] > span {
+	display: block !important;
+	flex: 1;
+	text-align: left;
+}
+site-search button[data-open-modal] kbd {
+	display: flex !important;
+	border-radius: 0;
+	background: var(--hn-bg);
+	font-family: var(--sl-font-mono);
+}
+site-search dialog {
+	border-radius: 0;
 	font-family: var(--sl-font);
-	font-weight: 600;
 }
