@@ -81,7 +81,7 @@ const askBox = (SITE, id, cls, prompt) => '<form class="j-ask ' + cls + '" role=
 // the masthead of every page in this theme: her mark and name, the four ways in, the search and the lights
 export function aiBar(SITE, page) {
   const W = SITE.words, path = page.path || "";
-  const ways = [[HOME + "notes/", W.notesLink || "Notes"], [HOME + "topics/", W.topicsLink || "Topics"], [HOME + "about/", W.aboutLink || "About"], ["/profile/", W.profileLink || "Profile"]];
+  const ways = [[HOME + "notes/", W.notesLink || "Notes"], [HOME + "topics/", W.topicsLink || "Topics"], [HOME + "about/", W.aboutLink || "About"]];
   return '<header class="j-mast"><a class="j-brand" href="/">' + pixelMark() + "<span>" + esc(nice(SITE.name)) + '</span></a><nav class="j-links" aria-label="' + attr(W.mainNav || "Main") + '">' +
     ways.map(w => '<a href="' + attr(w[0]) + '"' + (path.startsWith(w[0]) ? ' aria-current="page"' : "") + ">" + esc(w[1]) + "</a>").join("") + "</nav>" +
     (page.home ? "" : askBox(SITE, "m-q", "j-ask-s", "search>")) +
@@ -92,7 +92,7 @@ export function aiBar(SITE, page) {
 // the bar on top of every page: her name, the ways in, search, and the lights as a word
 export function monoBar(SITE, page) {
   const W = SITE.words, path = page.path || "";
-  const ways = [[HOME + "notes/", W.notesLink || "notes"], [HOME + "topics/", W.topicsLink || "topics"], [HOME + "about/", W.aboutLink || "about"], ["/profile/", W.profileLink || "profile"], [HOME + "search/", W.searchLink || "search"]];
+  const ways = [[HOME + "notes/", W.notesLink || "notes"], [HOME + "topics/", W.topicsLink || "topics"], [HOME + "about/", W.aboutLink || "about"], [HOME + "search/", W.searchLink || "search"]];
   return '<header class="m-bar"><a class="m-name" href="/">' + esc(nice(SITE.name)) + '</a><nav class="m-links" aria-label="' + attr(W.mainNav || "Main") + '">' +
     ways.map(w => '<a href="' + attr(w[0]) + '"' + (path.startsWith(w[0]) ? ' aria-current="page"' : "") + ">" + esc(w[1]) + "</a>").join("") +
     '<button type="button" class="m-flip" data-zdo="flip" data-dark="' + attr(W.monoDark || "dark") + '" data-light="' + attr(W.monoLight || "light") + '">' + esc(W.monoDark || "dark") + "</button></nav></header>";
@@ -167,14 +167,19 @@ function marginsHome(SITE, brain) {
   if (photo && side) html += '<div class="mg-end">' + side + "</div>";
   return html;
 }
+// a project's links (any fact whose value is a [link](...)), named after the fact, and its status
+function factBits(it) {
+  const facts = it.facts || [], st = facts.find(f => /^status$/i.test(String(f[0] || "")));
+  const links = facts.map(f => { const m = /\]\(([^)\s]+)\)/.exec(String(f[1] || "")); return m ? '<a href="' + attr(link(m[1])) + '">' + esc(String(f[0]).toLowerCase()) + "</a>" : ""; }).filter(Boolean).join(" ");
+  return { links, status: st ? String(st[1]) : "" };
+}
 // her projects as plates: the drawing in a frame with its caption, then the title, the authors (her name in bold),
 // where it was done, and the links and status from its facts
 function plates(SITE, list) {
   const me = SITE.words.authorName || "Hana Ibrahim";
   const fact = (it, re) => (it.facts || []).find(f => re.test(String(f[0] || "")));
   return '<ul class="mg-plates">' + list.map(p => {
-    const it = p.item || {}, art = FIG[it.fig] ? FIG[it.fig]() : "", au = fact(it, /^authors?$/i), st = fact(it, /^status$/i);
-    const links = (it.facts || []).map(f => { const m = /\]\(([^)\s]+)\)/.exec(String(f[1] || "")); return m ? '<a href="' + attr(link(m[1])) + '">' + esc(String(f[0]).toLowerCase()) + "</a>" : ""; }).filter(Boolean).join("");
+    const it = p.item || {}, art = FIG[it.fig] ? FIG[it.fig]() : "", au = fact(it, /^authors?$/i), bits = factBits(it), links = bits.links, st = bits.status ? [0, bits.status] : null;
     // four parts in every plate, empty or not, so the titles line up across the row
     return "<li>" + (art ? '<a class="mg-plate fig" href="' + attr(p.href) + '" tabindex="-1" aria-hidden="true">' + art + "</a>" : "<span></span>") + '<p class="mg-cap">' + (art && it.caption ? esc(nice(it.caption)) : "") + "</p>" +
       '<a class="mg-pt" href="' + attr(p.href) + '">' + esc(p.title) + "</a><div>" +
@@ -242,8 +247,15 @@ export function homePage(SITE, brain) {
     // Modern HTML: her name, and under it the line from her About page (Settings, Second brain)
     html = '<h1 class="mo-title" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>" + (hasBrain && brain.intro ? '<p class="mo-intro">' + esc(nice(brain.intro)) + "</p>" : "");
   } else {
-    // her line from Settings, if she has one (without one the heading is only there for screen readers)
-    html = '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
+    // her line from Settings, if she has one (without one the heading is only there for screen readers), then who she is:
+    // the parts of her description without a heading of their own (the rest is on the About page)
+    const bio = introParts(SITE).main.filter(p => !p.head || /^(Currently|Research|About)$/.test(p.head)).map(p => p.text).join(" ");
+    // a plain academic page: her name (Settings, Margins theme), her line, who she is, and the ways in, since this page has no column
+    const myLinks = SITE.links.filter(l => l && l.href && !/(^|\.)example\.(com|org)$/i.test(hostOf(l.href) || "")).map(linkHtml).join("");
+    html = '<h1 class="h-name" tabindex="-1">' + esc(nice(W.authorName || SITE.name)) + "</h1>" +
+      (SITE.what ? '<p class="h-what">' + esc(nice(SITE.what)) + "</p>" : "") +
+      (bio ? '<p class="h-bio">' + rich(nice(bio)) + "</p>" : "") +
+      '<p class="h-links"><a href="' + HOME + 'notes/">' + esc(W.allNotes || "All notes") + '</a><a href="' + HOME + 'topics/">' + esc(W.allTopics || "Topics") + '</a><a href="' + HOME + 'about/">' + esc(W.aboutLink || "About") + '</a><a href="' + HOME + 'search/">' + esc(W.searchLink || "Search") + "</a>" + myLinks + "</p>";
   }
   if (hasBrain && !mono && !margins) {
     const home = HOME;
@@ -274,11 +286,15 @@ export function homePage(SITE, brain) {
       const code = brain.top.filter(e => CODE.test(e.name)), read = brain.top.filter(e => !code.includes(e) && READ.test(e.name));
       const notesOf = es => newestFirst([...new Set(es.reduce((a, e) => a.concat(e.notes), []))]).slice(0, 3)
         .map(n => ({ href: n.href, date: n.date, title: n.title }));
-      const more = es => (es.length === 1 ? es[0].href : home + "topics/");
-      if (code.length) html += '<section class="s-sec">' + head(W.codePractice || "Code practice", more(code), W.more || "More") + sLog(notesOf(code)) + "</section>";
-      if (read.length) html += '<section class="s-sec">' + head(W.readingPapers || "Reading papers", more(read), W.more || "More") + sLog(notesOf(read)) + "</section>";
-      const work = of(SITE, "research").slice(0, 3);
-      if (work.length) html += '<section class="s-sec">' + head(W.research || "Research", PATH.research, W.more || "More") + sLog(work.map(p => ({ href: p.href, date: "", title: p.title }))) + "</section>";
+      const more = es => (es.length === 1 ? es[0].href : home + "topics/"), count = es => new Set(es.reduce((a, e) => a.concat(e.notes), [])).size;
+      // research first, as a list of papers: the title, then where it was done, its links and its status (no drawings)
+      const work = of(SITE, "research");
+      if (work.length) html += '<section class="s-sec h-research">' + head(W.research || "Research", PATH.research, many(work.length, "project", "projects")) + '<ul class="h-work">' +
+        work.map(p => { const b = factBits(p.item || {}); return '<li><a href="' + attr(p.href) + '">' + esc(p.title) + "</a><span>" + esc(nice(p.meta || "")) + (p.meta ? "." : "") + (b.links ? " " + b.links + "." : "") + (b.status ? " <i>" + esc(b.status) + ".</i>" : "") + "</span></li>"; }).join("") + "</ul></section>";
+      // then her notes: reading papers and code practice, the newest three of each
+      const col = (title, es) => '<section class="s-sec">' + head(title, more(es), many(count(es), "note", "notes")) + sLog(notesOf(es)) + "</section>";
+      if (read.length) html += col(W.readingPapers || "Reading papers", read);
+      if (code.length) html += col(W.codePractice || "Code practice", code);
     }
   }
   if (shown(SITE, "blog")) {
