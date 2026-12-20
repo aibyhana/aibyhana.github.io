@@ -115,4 +115,13 @@
   --c-bg:#1e1e2e; --c-bar:#181825; --c-fg:#cdd6f4; --c-line:#45475a; --c-com:#9399b2; --c-edge:#313244;
   --c-key:#cba6f7; --c-fn:#89b4fa; --c-str:#a6e3a1; --c-num:#fab387; --c-type:#f9e2af;
 }
+/* 90s HTML with the lights off: midnight blue instead of black (the other themes keep their own dark colours) */
+:root.neg:not(.t-ent):not(.t-mono):not(.t-modern):not(.t-margins){
+  --paper:#0b1530; --night:#0b1530;
+  --surface:#13204a; --surface-2:#1b2b5c; --panel:#13204a; --wash:#0e1a3a;
+  --line:#2c3d6e; --line-soft:#16234a;
+  --ink:#e8ecf6; --dim:#a9b4cf; --faint:#8f9cbc;
+  --link:#9cc7ff; --link-seen:#c9b2ff; --link-hover:#ffb0a0; --link-now:#ffffff;
+  --c-bg:#0e1938; --c-bar:#0a1430;
+}
 @media (max-width:760px){ :root{--fs-base:calc(17.5px * var(--fk,1));--fs-xl:calc(27px * var(--fk,1))} }

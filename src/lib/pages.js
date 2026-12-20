@@ -6,7 +6,7 @@ import { PX, px } from "./pixel.js";
 import { md, setup } from "./markdown.js";
 import { link, imgSrc } from "./model.js";
 import { tagPills, HOME, firstWords } from "./brain-core.js";
-import { deskScene, pixelDie, pickHtml } from "./scene.js";
+import { pixelDie, pickHtml } from "./scene.js";
 import { dither } from "./dither.js";
 
 const MAILTO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -240,9 +240,8 @@ export function homePage(SITE, brain) {
     // Modern HTML: her name, and under it the line from her About page (Settings, Second brain)
     html = '<h1 class="mo-title" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>" + (hasBrain && brain.intro ? '<p class="mo-intro">' + esc(nice(brain.intro)) + "</p>" : "");
   } else {
-    // on top, her desk in pixels (lib/scene.js); then her line from Settings, if she has one (without one the heading is only there for screen readers)
-    html = '<div class="h-scene">' + deskScene() + "</div>" +
-      '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
+    // her line from Settings, if she has one (without one the heading is only there for screen readers)
+    html = '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>";
   }
   if (hasBrain && !mono && !margins) {
     const home = HOME;
@@ -268,7 +267,6 @@ export function homePage(SITE, brain) {
       html += pickBox(SITE, brain, "modern");
     } else {
       html += '<section class="s-sec">' + head(W.latestNotes || "What's new", home + "notes/", W.allNotes || "All notes") + sLog(latest) + "</section>";
-      html += pickBox(SITE, brain, false);
       if (brain.top.length) html += '<section class="s-sec">' + head(W.topicsHead || "Topics", home + "topics/", W.allTopics || "All topics") +
         // each topic is a little folder, with how many notes are in it
         '<ul class="g-folders">' + brain.top.map(e => '<li><a href="' + attr(e.href) + '"><i class="g-folder" aria-hidden="true"></i><span>' + esc(e.name) + '</span><small>' + esc(many(e.notes.length, "note", "notes")) + "</small></a></li>").join("") + "</ul></section>";
