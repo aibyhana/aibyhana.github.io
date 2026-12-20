@@ -17,7 +17,8 @@ export const WORDS = {
 export const CLOCK = { place: "", zone: "UTC", line: "It's {time} in {place}.", asleep: "", run: "", weekend: "", work: "", evening: "", morning: "" };
 // theme: "nineties" (90s HTML: Gelasio, plain links, pixel pictures), "enterprise" (Enterprise AI: a lab's journal in Newsreader, pixel figures, a terminal for searching)
 // "mono" (Mono: Geist Mono alone, black and white, links that invert) "modern" (Modern HTML: the layout of 90s HTML in Geist, a pale column, the pixel icons kept small)
-// or "margins" (Margins: a calm academic page in Source Serif, notes in the margin, for researchers)
+// "margins" (Margins: a calm academic page in Source Serif, notes in the margin, for researchers)
+// or "docs" (Docs: a documentation site built on the 90s HTML pages, in Geist, with a contents list beside each note)
 export const LOOK = { theme: "nineties", paper: "#fdfcf8", font: "karla", flipped: false, nav: true, side: "none", feed: "tiles", pop: "#ffe45c", robot: false, plants: false, inkPicker: true };
 export const PAGES = ["research", "programs", "blog", "cv"];          // the parts of the home page that have a page of their own
 export const HOME = [["research", "left"], ["programs", "left"], ["now", "right"], ["blog", "right"], ["cv", "right"], ["hello", "right"]].map(p => ({ key: p[0], col: p[1], show: true }));

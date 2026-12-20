@@ -11,7 +11,7 @@ let OPT = null;
 function options(SITE) {
   const o = SITE.brain || {}, s = o.stages || {};
   // margins: the academic theme puts her research above the notes
-  return (OPT = { margins: (SITE.look || {}).theme === "margins", nineties: !(SITE.look || {}).theme || (SITE.look || {}).theme === "nineties", research: Array.isArray(SITE.research) && SITE.research.length > 0, intro: o.intro, map: o.map === true, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
+  return (OPT = { margins: (SITE.look || {}).theme === "margins", nineties: !(SITE.look || {}).theme || ["nineties", "docs"].includes((SITE.look || {}).theme), research: Array.isArray(SITE.research) && SITE.research.length > 0, intro: o.intro, map: o.map === true, latest: Number(o.latest) > 0 ? Number(o.latest) : 8, edit: o.edit !== false,
     stages: { seed: s.seed || "A first thought", growing: s.growing || "Still growing", settled: s.settled || "Settled" } });
 }
 const MARK = { seed: "", growing: " reading", settled: " read" };

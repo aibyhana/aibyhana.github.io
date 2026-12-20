@@ -122,7 +122,7 @@
     "readPaper": ""
   },
   "look": {
-    "theme": "nineties",
+    "theme": "docs",
     "paper": "#ffffff",
     "font": "gelasio",
     "flipped": true,
