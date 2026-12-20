@@ -1,0 +1,65 @@
+---
+// The text of a page. Under a note: the notes that link to it with [[its title]].
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { getCollection } from 'astro:content';
+import { slugify } from '../lib/format.mjs';
+
+const { entry } = Astro.locals.starlightRoute;
+let from = [];
+if (entry.id?.startsWith('notes/')) {
+	const id = entry.id.slice('notes/'.length);
+	const title = String(entry.data.title).toLowerCase();
+	const others = await getCollection('docs', (e) => e.id.startsWith('notes/') && e.id !== entry.id && !e.data.draft);
+	from = others.filter((e) =>
+		[...(e.body || '').matchAll(/\[\[([^[\]\n|#]+)/g)].some((m) => {
+			const t = m[1].trim().toLowerCase();
+			return t === title || slugify(t) === id;
+		})
+	);
+}
+---
+
+<Default><slot /></Default>
+{
+	from.length > 0 && (
+		<nav class="backlinks" aria-labelledby="linked-from" data-pagefind-ignore>
+			<h2 id="linked-from">Linked from</h2>
+			<ul>
+				{from.map((e) => (
+					<li>
+						<a href={'/' + e.id + '/'}>{e.data.title}</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	)
+}
+
+<style>
+	.backlinks {
+		margin-top: 3rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--sl-color-hairline);
+	}
+	.backlinks h2 {
+		margin: 0 0 0.5rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+	}
+	.backlinks ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.backlinks li {
+		margin: 0.25rem 0;
+	}
+	.backlinks a {
+		color: var(--sl-color-text-accent);
+		text-decoration: none;
+	}
+	.backlinks a:hover {
+		text-decoration: underline;
+	}
+</style>

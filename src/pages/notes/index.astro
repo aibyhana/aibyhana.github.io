@@ -1,0 +1,14 @@
+---
+// All notes, the newest first.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { byNewest } from '../../lib/format.mjs';
+import NoteList from '../../components/NoteList.astro';
+
+const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
+---
+
+<StarlightPage frontmatter={{ title: 'All notes', description: 'Every note on the site, the newest first.', tableOfContents: false, pagefind: false }}>
+	<p>{notes.length} notes, the newest first. The sidebar has them by topic.</p>
+	<NoteList notes={notes} />
+</StarlightPage>
