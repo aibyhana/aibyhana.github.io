@@ -666,12 +666,6 @@ textarea.live-src {
 	}
 }
 
-/* the home page figure is typed in monospace, as it shows on the site */
-.fields textarea.mono {
-	font: 0.8125rem/1.5 var(--mono);
-	white-space: pre;
-	overflow-x: auto;
-}
 .fields label > span,
 .item .m,
 .hint {
@@ -680,8 +674,7 @@ textarea.live-src {
 
 /* no ligatures in code, so != and == read as typed */
 .cm-editor,
-code,
-textarea.mono {
+code {
 	font-variant-ligatures: none;
 	font-feature-settings: 'liga' 0, 'calt' 0;
 }

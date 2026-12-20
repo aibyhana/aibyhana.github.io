@@ -360,13 +360,9 @@ async function open(root, session) {
 			<div class="fields">
 				${field('Headline', `<input name="headline" value="${esc(s.headline)}" ${OFF}>`)}
 				${field('Introduction, under the headline. A blank line starts a new paragraph.', `<textarea name="intro" rows="4" ${OFF}>${esc(s.intro)}</textarea>`)}
-				${field('Figure, in monospace as typed. Leave it empty for none.', `<textarea name="figure" class="mono" rows="5" ${OFF}>${esc(s.figure)}</textarea>`)}
-				${field('Figure caption', `<input name="figureCaption" value="${esc(s.figureCaption)}" ${OFF}>`)}
-				${field('Open questions, one per line', `<textarea name="questions" rows="4" ${OFF}>${esc((s.questions || []).join('\n'))}</textarea>`)}
 			</div>
 			<h2>Sidebar</h2>
 			<div class="fields">
-				${field('The "In short" card, one per line as Label: text', `<textarea name="plan" rows="4" placeholder="Focus: model behavior" ${OFF}>${esc(linesFrom(s.plan, 'label', 'value'))}</textarea>`)}
 				${field('The "Links" list, one per line as Label: address', `<textarea name="links" rows="3" placeholder="LinkedIn: https://www.linkedin.com/in/..." ${OFF}>${esc(linesFrom(s.links, 'label', 'url'))}</textarea>`)}
 			</div>
 			<h2>About page</h2>
@@ -500,13 +496,11 @@ async function open(root, session) {
 				...S.site,
 				headline: v.headline.trim(),
 				intro: v.intro.trim(),
-				plan: linesOf(v.plan, 'label', 'value').filter((l) => l.value),
-				figure: v.figure.replace(/\s+$/, ''),
-				figureCaption: v.figureCaption.trim(),
-				questions: v.questions.split('\n').map((q) => q.trim()).filter(Boolean),
 				links: linesOf(v.links, 'label', 'url').filter((l) => l.url),
 				keepOut: { training: v.training, search: v.search, google: v.google, bing: v.bing },
 			};
+			// the home page no longer shows these, so they are dropped from the file
+			for (const k of ['plan', 'figure', 'figureCaption', 'questions']) delete site[k];
 			const about = { fm: { title: 'About', ...S.about.fm }, body: v.body };
 			changes = [
 				{ path: SITE, content: JSON.stringify(site, null, 2) + '\n' },

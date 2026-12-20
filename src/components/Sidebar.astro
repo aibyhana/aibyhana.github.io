@@ -42,7 +42,6 @@ function topics(d) {
 }
 
 const toc = route.toc?.items?.filter((i) => i.slug !== '_top') ?? [];
-const plan = site.plan || [];
 const links = site.links || [];
 const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 ---
@@ -99,22 +98,6 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 							</li>
 						))}
 					</ul>
-				</section>
-			)
-		}
-
-		{
-			plan.length > 0 && (
-				<section>
-					<p class="label">In short</p>
-					<dl class="plan">
-						{plan.map((p) => (
-							<>
-								<dt>{cap(p.label)}</dt>
-								<dd>{p.value}</dd>
-							</>
-						))}
-					</dl>
 				</section>
 			)
 		}
@@ -325,27 +308,6 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 	}
 	.toc a:hover {
 		color: var(--hn-link);
-	}
-
-	/* the short card about Hana */
-	.plan {
-		display: grid;
-		grid-template-columns: max-content 1fr;
-		gap: 0.25rem 0.75rem;
-		margin: 0;
-		padding: 0.75rem 0.85rem;
-		border: 1px solid var(--hn-border);
-		border-radius: 0.5rem;
-		background: var(--hn-surface);
-		font-size: 0.8125rem;
-		line-height: 1.45;
-	}
-	.plan dt {
-		color: var(--hn-muted);
-	}
-	.plan dd {
-		margin: 0;
-		color: var(--hn-text);
 	}
 
 	.legend {
