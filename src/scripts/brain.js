@@ -168,6 +168,12 @@ function searchPage() {
 // On a small screen that list folds away behind a button.
 function column() {
   const box = $("#sb-q"), found = $("#sb-found"), links = $("#sb-links"), menu = $("#sb-menu"), nav = $("[data-brain-nav]");
+  // the page you are on, in the column: when the column scrolls on its own (wide screens), bring that row into view
+  const here = links && links.querySelector("a.on"), side = document.getElementById("z-top");
+  if (here && side && side.scrollHeight > side.clientHeight + 4) {
+    const r = here.getBoundingClientRect(), s2 = side.getBoundingClientRect();
+    if (r.bottom > s2.bottom - 24 || r.top < s2.top) side.scrollTop += r.top - s2.top - side.clientHeight / 2;
+  }
   if (!box || !found || !links || box.dataset.ready) return;
   box.dataset.ready = "1";
   const show = notes => {

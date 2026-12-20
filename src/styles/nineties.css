@@ -1,6 +1,6 @@
 /* ================= 90s HTML, set as a plain academic page =================
-   The home page is one narrow column with no side column: her name, her line, who she is, the ways in, then her
-   research as a list of papers and her newest notes. Every other page keeps the column with search and topics.
+   Every page keeps the column with search and topics. The home page beside it: her line, who she is, then her
+   research as a list of papers and her newest notes.
    The type is her font from Settings at ordinary reading sizes. There are no rules between things, no icons,
    no brackets and no bevelled boxes. Links are the colour of the text and turn a pale gold when pointed at.
    Only the 90s theme wears this (the page carries t-90s); Settings keeps its own look. */
@@ -22,35 +22,43 @@
 :root.t-90s:not(.in-desk) a:hover,:root.t-90s:not(.in-desk) a:focus-visible{color:var(--gold);text-decoration-color:currentColor}
 :root.t-90s:not(.in-desk) :focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 
-/* ---------- the column (every page but the home page) ---------- */
-:root.t-90s:not(.in-desk) .s-name,:root.t-90s:not(.in-desk) .s-name:visited{font:700 17px/1.25 var(--serif);text-decoration:none}
-:root.t-90s:not(.in-desk) .sb-find input{height:30px;padding:0 8px;border-radius:4px;background:var(--well);box-shadow:none;font:400 14px var(--serif)}
+/* ---------- the column, set like the side of a documentation site ----------
+   A clean sans for the column only; every link is a row that lights up when pointed at; the page you are on
+   stands in a soft band; a topic is a row with its count and a chevron on the right, and opens on a click.
+   The folders on the way to the page you are on stand open. */
+:root.t-90s:not(.in-desk){--ui:"Geist Variable","Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root.t-90s:not(.in-desk) .s-name,:root.t-90s:not(.in-desk) .s-name:visited{font:600 16px/1.25 var(--ui);letter-spacing:-.01em;text-decoration:none}
+:root.t-90s:not(.in-desk) .sb-find input{height:32px;padding:0 10px;border-radius:6px;background:var(--well);box-shadow:none;font:400 14px var(--ui)}
 :root.t-90s:not(.in-desk) .sb-find input:focus{outline:1px solid var(--gold);outline-offset:2px}
-:root.t-90s:not(.in-desk) .sb-menu{height:30px;padding:0 10px;border:0;border-radius:4px;background:var(--well);box-shadow:none;color:var(--dim);font:400 14px var(--serif)}
-:root.t-90s:not(.in-desk) .sb-find::after{border:0;background:none;color:var(--faint);font-family:var(--serif)}
-:root.t-90s:not(.in-desk) .sb-links{margin-top:22px}
-:root.t-90s:not(.in-desk) .sb-links > ul::before,:root.t-90s:not(.in-desk) .sb-links > ul::after{font:400 12.5px/1.3 var(--serif);color:var(--faint)}
-:root.t-90s:not(.in-desk) .sb-links > ul::before{margin:0 0 6px}
-:root.t-90s:not(.in-desk) .sb-links > ul::after{margin:20px 0 6px}
-:root.t-90s:not(.in-desk) .sb-links a,:root.t-90s:not(.in-desk) .sb-links a:visited,:root.t-90s:not(.in-desk) .sb-links summary{color:var(--dim);text-decoration:none;font:400 14px/1.5 var(--serif)}
-:root.t-90s:not(.in-desk) .sb-links details ul a{font-size:13.5px}
-:root.t-90s:not(.in-desk) .sb-links a:hover,:root.t-90s:not(.in-desk) .sb-links summary:hover{color:var(--ink)}
-:root.t-90s:not(.in-desk) .sb-links a.on{color:var(--ink);font-weight:400}
+:root.t-90s:not(.in-desk) .sb-menu{height:32px;padding:0 10px;border:0;border-radius:6px;background:var(--well);box-shadow:none;color:var(--dim);font:400 14px var(--ui)}
+:root.t-90s:not(.in-desk) .sb-find::after{border:0;background:none;color:var(--faint);font-family:var(--ui)}
+:root.t-90s:not(.in-desk) .sb-links{margin-top:20px;font-family:var(--ui)}
+:root.t-90s:not(.in-desk) .sb-links > ul{margin:0;padding:0}
+:root.t-90s:not(.in-desk) .sb-links > ul::before,:root.t-90s:not(.in-desk) .sb-links > ul::after{display:block;padding:0;font:600 12px/1.4 var(--ui);letter-spacing:0;text-transform:none;color:var(--faint)}
+:root.t-90s:not(.in-desk) .sb-links > ul::before{margin:0 0 4px}
+:root.t-90s:not(.in-desk) .sb-links > ul::after{margin:20px 0 4px}
+:root.t-90s:not(.in-desk) .sb-links li{margin:0;padding:0;list-style:none}
+:root.t-90s:not(.in-desk) .sb-links a,:root.t-90s:not(.in-desk) .sb-links a:visited,:root.t-90s:not(.in-desk) .sb-links summary{
+  display:flex;align-items:center;justify-content:flex-start;gap:8px;width:auto;margin:1px -8px;padding:5px 8px;border:0;border-radius:6px;
+  background:none;color:var(--dim);font:400 14px/1.35 var(--ui);text-decoration:none;cursor:pointer}
+:root.t-90s:not(.in-desk) .sb-links a:hover,:root.t-90s:not(.in-desk) .sb-links summary:hover{background:var(--well);color:var(--ink);text-decoration:none}
+:root.t-90s:not(.in-desk) .sb-links a.on,:root.t-90s:not(.in-desk) .sb-links > ul > li > a.on,:root.t-90s:not(.in-desk) .sb-links details ul a.on{
+  width:auto;margin:1px -8px;padding:5px 8px;border:0;background:var(--well);color:var(--ink);font-weight:500}
 :root.t-90s:not(.in-desk) .sb-links > ul > li > a::before{content:none}
-:root.t-90s:not(.in-desk) .sb-links span{font:400 12.5px/1.5 var(--serif);font-variant-numeric:tabular-nums;color:var(--faint);text-decoration:none}
+:root.t-90s:not(.in-desk) .sb-links a span,:root.t-90s:not(.in-desk) .sb-links summary span{margin-left:auto;font:400 12px/1 var(--ui);font-variant-numeric:tabular-nums;color:var(--faint)}
 :root.t-90s:not(.in-desk) .sb-links span::before,:root.t-90s:not(.in-desk) .sb-links span::after{content:none}
-/* a topic opens on a click: a small chevron that turns */
-:root.t-90s:not(.in-desk) .sb-links summary::before,:root.t-90s:not(.in-desk) .sb-links details[open] > summary::before{width:5px;height:5px;margin:0 6px 0 1px;background:none;border:solid var(--faint);border-width:0 1.3px 1.3px 0;-webkit-mask:none;mask:none;rotate:-45deg;translate:0 -1px}
-:root.t-90s:not(.in-desk) .sb-links details[open] > summary::before{rotate:45deg;translate:1px -3px}
-:root.t-90s:not(.in-desk) .sb-links details ul{margin-left:13px}
+:root.t-90s:not(.in-desk) .sb-links summary::before,:root.t-90s:not(.in-desk) .sb-links details[open] > summary::before{content:none}
+:root.t-90s:not(.in-desk) .sb-links summary::after{content:"";flex:none;width:5px;height:5px;margin:0 3px 0 2px;border:solid var(--faint);border-width:0 1.3px 1.3px 0;rotate:-45deg;transition:rotate .12s}
+:root.t-90s:not(.in-desk) .sb-links details[open] > summary::after{rotate:45deg;translate:0 -2px}
+:root.t-90s:not(.in-desk) .sb-links details{margin:0}
+:root.t-90s:not(.in-desk) .sb-links .sb-in{margin:0 0 2px 12px;padding:0}
+:root.t-90s:not(.in-desk) .sb-links details ul{margin:0 0 4px 12px;padding:0;border:0}
+:root.t-90s:not(.in-desk) .sb-links details ul a,:root.t-90s:not(.in-desk) .sb-links .sb-in > details > summary{font-size:13.5px;line-height:1.35}
 :root.t-90s:not(.in-desk) .z-fold{opacity:.45}
 
-/* ---------- the home page: one column, no side column ---------- */
-:root.t-90s:not(.in-desk):has(#z-home) #z-top,:root.t-90s:not(.in-desk):has(#z-home) .z-fold{display:none}
-:root.t-90s:not(.in-desk):has(#z-home) main{--main-l:24px;--main-r:24px;max-width:648px;margin:0 auto;padding:0 24px 56px}
-:root.t-90s:not(.in-desk) #z-home{max-width:600px;padding-top:64px}
-:root.t-90s:not(.in-desk) #z-home > .h-name{margin:0;font:700 22px/1.3 var(--serif);color:var(--ink)}
-:root.t-90s:not(.in-desk) #z-home > .h-what{margin:4px 0 0;font:italic 400 16px/1.5 var(--serif);color:var(--dim)}
+/* ---------- the home page: beside the column, her line, who she is, then the lists ---------- */
+:root.t-90s:not(.in-desk) #z-home{max-width:640px}
+:root.t-90s:not(.in-desk) #z-home > .h-what{margin:0;font:700 21px/1.35 var(--serif);color:var(--ink)}
 :root.t-90s:not(.in-desk) #z-home > .h-bio{margin:16px 0 0;font:400 16px/1.65 var(--serif);color:var(--ink)}
 :root.t-90s:not(.in-desk) #z-home > .h-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;font:400 15px/1.5 var(--serif)}
 :root.t-90s:not(.in-desk) #z-home .s-sec{padding-top:34px}
@@ -100,6 +108,3 @@
 :root.t-90s:not(.in-desk) #z-foot button[data-zdo="flip"]{padding:0;border:0;background:none;box-shadow:none;color:var(--dim);font:400 13.5px var(--serif);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--dim) 40%,transparent);text-underline-offset:.2em}
 :root.t-90s:not(.in-desk) #z-foot button[data-zdo="flip"]:hover{color:var(--gold)}
 
-@media (max-width:700px){
-  :root.t-90s:not(.in-desk) #z-home{padding-top:32px}
-}
