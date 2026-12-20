@@ -5,7 +5,7 @@ export const slugify = (s) =>
 
 export const STAGES = {
 	seed: { text: 'First thought', variant: 'caution' },
-	growing: { text: 'Growing', variant: 'note' },
+	growing: { text: 'Growing', variant: 'default' },
 	settled: { text: 'Settled', variant: 'success' },
 };
 

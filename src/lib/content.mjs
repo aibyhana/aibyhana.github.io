@@ -78,21 +78,18 @@ function topicTree(list) {
 	return items(root, 0);
 }
 
+// The sidebar has two columns (src/components/Sidebar.astro): the sections on the left, and on the right
+// what is in the section you are in. Notes holds the topics, Research the projects.
 export const sidebar = [
 	{ label: 'Home', link: '/' },
-	{ label: 'All notes', link: '/notes/' },
+	{ label: 'Notes', items: topicTree(notes) },
+	{
+		label: 'Research',
+		items: research
+			.sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99) || byName(String(a.data.title), String(b.data.title)))
+			.map((r) => ({ slug: 'research/' + r.id })),
+	},
 	{ label: 'About', slug: 'about' },
-	...(research.length
-		? [
-				{
-					label: 'Research',
-					items: research
-						.sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99) || byName(String(a.data.title), String(b.data.title)))
-						.map((r) => ({ slug: 'research/' + r.id })),
-				},
-			]
-		: []),
-	...topicTree(notes),
 ];
 
 // links between notes, written [[Title]]: the title, or the file name, finds the note
@@ -116,7 +113,6 @@ export const redirects = {
 	'/brain/topics': '/notes/',
 	'/brain/search': '/',
 	'/brain/graph': '/notes/',
-	'/research': '/',
 	'/garden': '/notes/',
 	'/blog': '/notes/',
 	...Object.fromEntries(notes.map((n) => ['/brain/notes/' + n.id, '/notes/' + n.id + '/'])),
