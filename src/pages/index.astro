@@ -1,12 +1,12 @@
 ---
 // The home page: what Hana works on, a figure from her research, the questions she is after,
-// her research projects, the newest notes, and a log of recent changes taken from the site's history.
+// her research projects, the newest notes, and recent updates taken from the site's history.
 // The words come from src/data/site.json (Settings, "Home and About").
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
 import { execSync } from 'node:child_process';
 import site from '../data/site.json';
-import { inline, byNewest, byOrder } from '../lib/format.mjs';
+import { inline, byNewest, byOrder, longDate } from '../lib/format.mjs';
 import NoteTable from '../components/NoteTable.astro';
 import ResearchList from '../components/ResearchList.astro';
 
@@ -14,6 +14,7 @@ const research = (await getCollection('docs', (e) => e.id.startsWith('research/'
 const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
 const intro = String(site.intro || '').split(/\n\s*\n/).filter((p) => p.trim());
 const questions = (site.questions || []).filter((q) => String(q).trim());
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // The log: every save in Settings is a commit named "Add note: Title", "Update note: Title" and so on.
 // The newest of those, one line per piece of writing per day. Empty when the history is not there.
@@ -75,27 +76,26 @@ try {
 		research.length > 0 && (
 			<>
 				<h2 id="research">
-					Research <span>{research.length === 1 ? '1 project' : research.length + ' projects'}</span>
+					Research <a href="/research/">All projects</a>
 				</h2>
 				<ResearchList projects={research} />
 			</>
 		)
 	}
 
-	<h2 id="notes">Notes <span>{notes.length} notes</span></h2>
+	<h2 id="notes">Recent notes <a href="/notes/">All {notes.length} notes</a></h2>
 	<NoteTable notes={notes.slice(0, 8)} />
-	<p class="more"><a href="/notes/">All {notes.length} notes, by topic and by date, in ~/notes/</a></p>
 
 	{
 		log.length > 0 && (
 			<>
-				<h2 id="log">Lab log <span>from the site's history</span></h2>
+				<h2 id="updates">Recent updates</h2>
 				<ul class="log not-content">
 					{log.map((l) => (
 						<li>
-							<time datetime={l.date}>{l.date}</time>
+							<time datetime={l.date}>{longDate(l.date)}</time>
 							<span>
-								{l.verb} {l.kind}{' '}
+								{cap(l.verb)} {l.kind}{' '}
 								{l.entry ? <a href={'/' + l.entry.id + '/'}>{l.title}</a> : <span class="gone">{l.title}</span>}
 							</span>
 						</li>
@@ -108,62 +108,59 @@ try {
 
 <style>
 	.figure {
-		margin: 1.5rem 0 1.25rem;
+		margin: 1.5rem 0 0;
 		padding: 1rem 1.2rem;
 		overflow-x: auto;
 		border: 1px solid var(--hn-border);
+		border-radius: 0.5rem;
 		background: var(--hn-surface);
 	}
 	.figure pre {
 		margin: 0;
-		color: var(--hn-green);
-		font: 0.78rem/1.5 var(--sl-font-mono);
+		color: var(--hn-text);
+		font: 0.78rem/1.55 var(--sl-font-mono);
 	}
 	.figure figcaption {
-		margin-top: 0.7rem;
+		margin-top: 0.75rem;
 		color: var(--hn-muted);
-		font: 0.72rem var(--sl-font-mono);
+		font-size: 0.8125rem;
 	}
 	.questions {
-		margin-top: 1.25rem;
+		margin-top: 1rem;
 		padding: 0.9rem 1.1rem;
 		border: 1px solid var(--hn-border);
-		background: var(--hn-surface);
+		border-left: 3px solid var(--hn-link);
+		border-radius: 0.5rem;
 	}
 	.questions .label {
 		margin: 0;
-		color: var(--hn-muted);
-		font: 0.6875rem var(--sl-font-mono);
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		color: var(--hn-head);
+		font-size: var(--sl-text-sm);
+		font-weight: 700;
 	}
 	.questions ul {
-		margin: 0.45rem 0 0;
+		margin: 0.4rem 0 0;
 		padding-left: 1.1rem;
 		color: var(--hn-text-soft);
 	}
 	.questions li {
 		margin: 0.3rem 0;
 	}
-	.more {
-		font-size: var(--sl-text-sm);
-	}
 	.log {
 		margin: 0;
-		padding: 0.8rem 1.1rem;
-		border: 1px solid var(--hn-border);
-		background: var(--hn-surface);
-		font: 0.8125rem var(--sl-font-mono);
+		padding: 0;
 		list-style: none;
+		font-size: var(--sl-text-sm);
 	}
 	.log li {
 		display: grid;
-		grid-template-columns: 6.5rem 1fr;
+		grid-template-columns: 7.5rem 1fr;
 		gap: 0.75rem;
-		padding: 0.2rem 0;
+		padding: 0.4rem 0;
+		border-bottom: 1px solid var(--hn-border);
 	}
 	.log time {
-		color: var(--hn-amber);
+		color: var(--hn-muted);
 	}
 	.log span {
 		color: var(--hn-text-soft);
@@ -183,7 +180,6 @@ try {
 		.log li {
 			grid-template-columns: 1fr;
 			gap: 0;
-			padding: 0.35rem 0;
 		}
 	}
 </style>

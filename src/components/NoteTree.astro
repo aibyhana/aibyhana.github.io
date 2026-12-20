@@ -1,76 +1,97 @@
 ---
-// The notes as a file tree, drawn with lines like `tree` in a terminal. Each folder has an anchor
-// (#code-puzzles-neetcode-250) so the path above a note can point to it.
-import { noteTree, isoDate, topicAnchor } from '../lib/format.mjs';
+// The notes by topic: each topic a heading with its notes under it, subtopics inside. Each topic has an
+// anchor (#code-puzzles-neetcode-250) so the trail above a note can point to it.
+import { noteTree, isoDate, longDate, topicAnchor, STAGE_NAME } from '../lib/format.mjs';
 
 const { notes } = Astro.props;
-// the stage and date line up in one column; a name too long for the room left is cut short with …
-const COL = 44;
+const tree = noteTree(notes);
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function lines(dir, prefix) {
-	const items = [...dir.dirs.map((d) => ({ dir: d })), ...dir.notes.map((n) => ({ note: n }))];
-	return items
-		.map((it, i) => {
-			const last = i === items.length - 1;
-			const branch = prefix + (last ? '└── ' : '├── ');
-			const next = prefix + (last ? '    ' : '│   ');
-			if (it.dir) {
-				const d = it.dir;
-				return `${branch}<span class="dir" id="${topicAnchor(d.parts)}">${esc(d.slug)}/</span>\n` + lines(d, next);
-			}
-			const n = it.note;
-			const room = COL - [...branch].length - 1;
-			const full = n.id.split('/').pop();
-			const name = full.length > room ? full.slice(0, room - 1) + '…' : full;
-			const pad = ' '.repeat(COL - [...branch].length - name.length);
-			const stage = n.data.status ? `<span class="st-${n.data.status}">[${n.data.status}]</span>` : '';
-			const stagePad = ' '.repeat(11 - (n.data.status ? n.data.status.length + 2 : 0));
-			return `${branch}<a href="/${n.id}/" title="${esc(n.data.title)}">${esc(name)}</a>${pad}${stage}${stagePad}${isoDate(n.data.date)}\n`;
-		})
-		.join('');
+function block(d, depth) {
+	const head = depth > 0 ? `<p class="topic t${Math.min(depth, 3)}" id="${topicAnchor(d.parts)}">${esc(d.name)} <span>${d.count}</span></p>` : '';
+	const list = d.notes.length
+		? '<ul>' +
+			d.notes
+				.map(
+					(n) =>
+						`<li><a href="/${n.id}/">${esc(n.data.title)}</a>` +
+						(n.data.status ? `<span class="tag ${n.data.status}">${STAGE_NAME[n.data.status]}</span>` : '') +
+						(n.data.date ? `<time datetime="${isoDate(n.data.date)}">${longDate(n.data.date)}</time>` : '') +
+						'</li>'
+				)
+				.join('') +
+			'</ul>'
+		: '';
+	const inner = d.dirs.map((x) => block(x, depth + 1)).join('');
+	return depth > 0 ? `<section class="group d${Math.min(depth, 3)}">${head}${list}${inner}</section>` : list + inner;
 }
-const html = '<span class="dir">/notes/</span>\n' + lines(noteTree(notes), '');
 ---
 
-<div class="tree not-content"><pre set:html={html} /></div>
+<div class="outline not-content" set:html={block(tree, 0)} />
 
 <style>
-	.tree {
-		margin: 0;
-		padding: 1rem 1.15rem;
-		overflow-x: auto;
+	.outline :global(.group.d1) {
+		margin-top: 1.25rem;
+		padding: 0.85rem 1rem 0.6rem;
 		border: 1px solid var(--hn-border);
-		background: var(--hn-surface);
+		border-radius: 0.5rem;
 	}
-	pre {
+	.outline :global(.group.d1:first-child) {
+		margin-top: 0;
+	}
+	.outline :global(.group.d2),
+	.outline :global(.group.d3) {
+		margin-top: 0.75rem;
+	}
+	.outline :global(.topic) {
 		margin: 0;
-		color: var(--hn-muted);
-		font: 0.8125rem/1.6 var(--sl-font-mono);
-	}
-	pre :global(.dir) {
-		color: var(--hn-text);
+		color: var(--hn-head);
+		font-weight: 700;
 		scroll-margin-top: 2rem;
 	}
-	pre :global(.dir:target) {
-		background: var(--hn-surface-hover);
-		color: var(--hn-green);
+	.outline :global(.topic.t2),
+	.outline :global(.topic.t3) {
+		color: var(--hn-text);
+		font-size: var(--sl-text-sm);
 	}
-	pre :global(a) {
+	.outline :global(.topic span) {
+		margin-left: 0.35rem;
+		color: var(--hn-muted);
+		font-size: 0.75rem;
+		font-weight: 400;
+	}
+	.outline :global(.topic:target) {
+		color: var(--hn-link);
+	}
+	.outline :global(ul) {
+		margin: 0.35rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.outline :global(li) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.2rem 0.65rem;
+		padding: 0.3rem 0;
+		border-top: 1px solid var(--hn-border);
+	}
+	.outline :global(li:first-child) {
+		border-top: 0;
+	}
+	.outline :global(li a) {
+		flex: 1 1 14rem;
 		color: var(--hn-link);
 		text-decoration: none;
 	}
-	pre :global(a:hover) {
+	.outline :global(li a:hover) {
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}
-	pre :global(.st-settled) {
-		color: var(--hn-green);
-	}
-	pre :global(.st-growing) {
-		color: var(--hn-amber);
-	}
-	pre :global(.st-seed) {
+	.outline :global(li time) {
+		width: 6.5rem;
 		color: var(--hn-muted);
+		font-size: 0.8125rem;
+		text-align: right;
 	}
 </style>

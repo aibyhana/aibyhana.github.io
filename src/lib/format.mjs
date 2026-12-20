@@ -5,11 +5,14 @@ export const slugify = (s) =>
 
 // how far along a note is, and what each stage means (the colours are .tag in src/styles/theme.css)
 export const STAGES = ['settled', 'growing', 'seed'];
+export const STAGE_NAME = { settled: 'Settled', growing: 'Growing', seed: 'Seed' };
 export const STAGE_TEXT = { settled: 'solid reference', growing: 'still changing', seed: 'early sketch' };
 
 export const isoDate = (d) => (d ? new Date(d).toISOString().slice(0, 10) : '');
 const SHORT = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 export const shortDate = (d) => (d ? SHORT.format(new Date(d)) : '');
+const LONG = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const longDate = (d) => (d ? LONG.format(new Date(d)) : '');
 
 export const topicParts = (t) => String(t || '').split('/').map((p) => p.trim()).filter(Boolean);
 export const topicName = (t) => topicParts(t).join(' / ');

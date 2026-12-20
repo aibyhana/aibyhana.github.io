@@ -8,7 +8,7 @@ const { prev, next } = Astro.locals.starlightRoute.pagination;
 		<nav class="pager print:hidden" aria-label="Previous and next">
 			{prev ? (
 				<a href={prev.href} rel="prev">
-					<span class="dir">← prev</span>
+					<span class="dir">← Previous</span>
 					<span class="t">{prev.label}</span>
 				</a>
 			) : (
@@ -16,7 +16,7 @@ const { prev, next } = Astro.locals.starlightRoute.pagination;
 			)}
 			{next && (
 				<a href={next.href} rel="next">
-					<span class="dir">next →</span>
+					<span class="dir">Next →</span>
 					<span class="t">{next.label}</span>
 				</a>
 			)}
@@ -24,8 +24,8 @@ const { prev, next } = Astro.locals.starlightRoute.pagination;
 	)
 }
 <footer class="site-foot">
-	<span>aibyhana.github.io</span>
-	<span>built with Astro and Starlight</span>
+	<span>Hana Ibrahim</span>
+	<span>Built with Astro and Starlight</span>
 </footer>
 
 <style>
@@ -41,7 +41,7 @@ const { prev, next } = Astro.locals.starlightRoute.pagination;
 		gap: 0.15rem;
 		padding: 0.65rem 0.85rem;
 		border: 1px solid var(--hn-border);
-		background: var(--hn-surface);
+		border-radius: 0.5rem;
 		text-decoration: none;
 	}
 	.pager a:hover {
@@ -54,10 +54,10 @@ const { prev, next } = Astro.locals.starlightRoute.pagination;
 	}
 	.pager .dir {
 		color: var(--hn-muted);
-		font: 0.6875rem var(--sl-font-mono);
+		font-size: 0.75rem;
 	}
 	.pager .t {
-		color: var(--hn-text);
+		color: var(--hn-link);
 		font-size: var(--sl-text-sm);
 		font-weight: 600;
 	}
@@ -70,7 +70,7 @@ const { prev, next } = Astro.locals.starlightRoute.pagination;
 		padding-top: 1rem;
 		border-top: 1px solid var(--hn-border);
 		color: var(--hn-muted);
-		font: 0.75rem var(--sl-font-mono);
+		font-size: 0.8125rem;
 	}
 	@media (max-width: 30rem) {
 		.pager {
