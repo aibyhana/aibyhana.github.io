@@ -2,8 +2,8 @@
   "title": "Hana's Notes",
   "url": "https://aibyhana.github.io/",
   "repo": "aibyhana/aibyhana.github.io",
-  "headline": "exploring model behavior & the limits of safety evaluations.",
-  "intro": "I’m an AI engineer based in Erlangen, with an M.Sc. in Data Science (ML/AI) and a growing research focus on evals.",
+  "headline": "exploring model behavior & safety evaluations.",
+  "intro": "I’m an AI engineer based in Erlangen, with an M.Sc. in Data Science (ML/AI) and a growing focus on evals.",
   "links": [
     {
       "label": "GitHub",
