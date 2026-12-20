@@ -30,6 +30,12 @@ for num in nums:
 # do something k times
 for _ in range(k):
 
+
+# compare every element
+for i in range(len(nums)):
+    for j in range(i + 1, len(nums)):   # j always starts after i
+        print(nums[i], nums[j])
+
 ```
 
 ### `range(start, stop, step)`
