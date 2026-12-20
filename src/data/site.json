@@ -4,31 +4,6 @@
   "repo": "aibyhana/aibyhana.github.io",
   "headline": "Exploring model behavior, AI control, and the limits of safety evaluations.",
   "intro": "I’m an AI Engineer based in Munich/Erlangen, with an M.Sc. in Data Science and a growing research focus on technical AI safety, model behavior, and AI control.",
-  "plan": [
-    {
-      "label": "name",
-      "value": "Hana Ibrahim"
-    },
-    {
-      "label": "focus",
-      "value": "model behavior, AI control, safety evaluations"
-    },
-    {
-      "label": "based",
-      "value": "Munich / Erlangen"
-    },
-    {
-      "label": "now",
-      "value": "neetcode-250, multi-agent misalignment"
-    }
-  ],
-  "figure": "  question ──▶ [ model ] ──▶ p(answer)\n                   ▲\n                   ├── \"Are you sure?\"          Δp  0.03 to 0.09\n                   └── expert speaks last       Δp  up to about 0.3",
-  "figureCaption": "Fig. 0. What moves a model's answer. Numbers from FlipRate, November 2026.",
-  "questions": [
-    "Why does the order of speakers move a model's answer more than pushback does?",
-    "When a model's written reasoning argues for one answer, what sets the probability it actually gives?",
-    "Which clean runs should a leak detector compare against, so that it does not accuse the wrong agent?"
-  ],
   "links": [
     {
       "label": "GitHub",

@@ -1,6 +1,5 @@
 ---
-// The home page: what Hana works on, a figure from her research, the questions she is after,
-// her research projects, the newest notes, and recent updates taken from the site's history.
+// The home page: what Hana works on, her research projects, the newest notes, and recent updates taken from the site's history.
 // The words come from src/data/site.json (Settings, "Home and About").
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
@@ -13,7 +12,6 @@ import ResearchList from '../components/ResearchList.astro';
 const research = (await getCollection('docs', (e) => e.id.startsWith('research/') && !e.data.draft)).sort(byOrder);
 const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
 const intro = String(site.intro || '').split(/\n\s*\n/).filter((p) => p.trim());
-const questions = (site.questions || []).filter((q) => String(q).trim());
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // The log: every save in Settings is a commit named "Add note: Title", "Update note: Title" and so on.
@@ -51,28 +49,6 @@ try {
 	{intro.map((p) => <p class="lead" set:html={inline(p)} />)}
 
 	{
-		site.figure && (
-			<figure class="figure not-content">
-				<pre>{site.figure}</pre>
-				{site.figureCaption && <figcaption>{site.figureCaption}</figcaption>}
-			</figure>
-		)
-	}
-
-	{
-		questions.length > 0 && (
-			<div class="questions not-content">
-				<p class="label">Open questions</p>
-				<ul>
-					{questions.map((q) => (
-						<li set:html={inline(q)} />
-					))}
-				</ul>
-			</div>
-		)
-	}
-
-	{
 		research.length > 0 && (
 			<>
 				<h2 id="research">
@@ -107,45 +83,6 @@ try {
 </StarlightPage>
 
 <style>
-	.figure {
-		margin: 1.5rem 0 0;
-		padding: 1rem 1.2rem;
-		overflow-x: auto;
-		border: 1px solid var(--hn-border);
-		border-radius: 0.5rem;
-		background: var(--hn-surface);
-	}
-	.figure pre {
-		margin: 0;
-		color: var(--hn-text);
-		font: 0.78rem/1.55 var(--sl-font-mono);
-	}
-	.figure figcaption {
-		margin-top: 0.75rem;
-		color: var(--hn-muted);
-		font-size: 0.8125rem;
-	}
-	.questions {
-		margin-top: 1rem;
-		padding: 0.9rem 1.1rem;
-		border: 1px solid var(--hn-border);
-		border-left: 3px solid var(--hn-link);
-		border-radius: 0.5rem;
-	}
-	.questions .label {
-		margin: 0;
-		color: var(--hn-head);
-		font-size: var(--sl-text-sm);
-		font-weight: 700;
-	}
-	.questions ul {
-		margin: 0.4rem 0 0;
-		padding-left: 1.1rem;
-		color: var(--hn-text-soft);
-	}
-	.questions li {
-		margin: 0.3rem 0;
-	}
 	.log {
 		margin: 0;
 		padding: 0;
