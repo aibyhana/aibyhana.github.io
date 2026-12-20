@@ -38,10 +38,12 @@ function sub(B, at) {
   const link = (key, href, label, count) => '<li data-k="' + key + '"><a href="' + href + '"' + (at.page === key ? ' class="on" aria-current="page"' : "") + ">" + esc(label) + (count != null ? "<span>" + count + "</span>" : "") + "</a></li>";
   // a topic folds open to its notes; a category folds open to its topics (and any notes tagged with the category alone)
   const list = ns => "<ul>" + ns.map(n => '<li><a href="' + attr(n.href) + '"' + (n.id === at.note ? ' class="on" aria-current="page"' : "") + ">" + esc(n.title) + "</a></li>").join("") + "</ul>";
-  const fold = (name, count, inner, cls) => "<details" + (cls ? ' class="' + cls + '"' : "") + "><summary>" + esc(name) + "<span>" + count + "</span></summary>" + inner + "</details>";
+  // like the column of a documentation site, the folders on the way to the page you are on stand open
+  const here = (id, ns) => at.topic === id || ns.some(n => n.id === at.note);
+  const fold = (name, count, inner, cls, open) => "<details" + (cls ? ' class="' + cls + '"' : "") + (open ? " open" : "") + "><summary>" + esc(name) + "<span>" + count + "</span></summary>" + inner + "</details>";
   const groups = B.top.map(e => e.kind === "category"
-    ? fold(e.name, e.notes.length, '<div class="sb-in">' + e.topics.map(t => fold(t.name, t.notes.length, list(t.notes))).join("") + (e.own.length ? list(e.own) : "") + "</div>", "sb-cat")
-    : fold(e.name, e.notes.length, list(e.notes))).concat(B.loose.length ? [fold("No topic yet", B.loose.length, list(B.loose))] : []);
+    ? fold(e.name, e.notes.length, '<div class="sb-in">' + e.topics.map(t => fold(t.name, t.notes.length, list(t.notes), "", here(t.id, t.notes))).join("") + (e.own.length ? list(e.own) : "") + "</div>", "sb-cat", here(e.id, e.notes) || e.topics.some(t => at.topic === t.id))
+    : fold(e.name, e.notes.length, list(e.notes), "", here(e.id, e.notes))).concat(B.loose.length ? [fold("No topic yet", B.loose.length, list(B.loose), "", B.loose.some(n => n.id === at.note))] : []);
   return '<div class="sb-nav" data-brain-nav>' +
     '<form class="sb-find" role="search" action="' + HOME + 'search/"><label class="s-sr" for="sb-q">Search the notes</label>' +
     '<input id="sb-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search notes" data-src="' + HOME + 'search.json" data-all="' + HOME + 'search/">' +
