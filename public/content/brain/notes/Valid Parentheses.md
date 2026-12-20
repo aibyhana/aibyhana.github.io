@@ -1,0 +1,29 @@
+---
+date: 2026-12-20
+tags: [Code puzzles/neetcode-250]
+status: seed
+---
+
+First stack problem after a while, let's go!
+```python
+class Solution:
+    def isValid(self, s: str) -> bool:
+    
+        dic = {"{":"}", "(":")", "[":"]"}
+        st = []
+        for ch in s:   
+            if ch in dic:
+                st.append(ch)
+            else:
+                if len(st) != 0:
+                    top = st.pop()
+                    if ch != dic[top]:
+                        return False
+                else: 
+                    return False
+
+        if len(st) == 0:
+            return True
+        else: 
+            return False
+```
