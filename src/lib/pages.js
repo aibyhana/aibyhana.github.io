@@ -283,9 +283,10 @@ export function homePage(SITE, brain) {
       const notesOf = es => newestFirst([...new Set(es.reduce((a, e) => a.concat(e.notes), []))]).slice(0, 3)
         .map(n => ({ href: n.href, date: n.date, title: n.title }));
       const more = es => (es.length === 1 ? es[0].href : home + "topics/"), count = es => new Set(es.reduce((a, e) => a.concat(e.notes), [])).size;
-      // research first, as her drawings side by side with each title, where it was done and its links (the same plates as in Margins)
+      // research first, as a list of papers: the title, then where it was done, its links and its status (no drawings)
       const work = of(SITE, "research");
-      if (work.length) html += '<section class="s-sec h-research">' + head(W.research || "Research", PATH.research, many(work.length, "project", "projects")) + plates(SITE, work) + "</section>";
+      if (work.length) html += '<section class="s-sec h-research">' + head(W.research || "Research", PATH.research, many(work.length, "project", "projects")) + '<ul class="h-work">' +
+        work.map(p => { const b = factBits(p.item || {}); return '<li><a href="' + attr(p.href) + '">' + esc(p.title) + "</a><span>" + esc(nice(p.meta || "")) + (p.meta ? "." : "") + (b.links ? " " + b.links + "." : "") + (b.status ? " <i>" + esc(b.status) + ".</i>" : "") + "</span></li>"; }).join("") + "</ul></section>";
       // then her notes, in two columns: reading papers and code practice, the newest three of each
       const col = (title, es) => '<section class="s-sec">' + head(title, more(es), many(count(es), "note", "notes")) + sLog(notesOf(es)) + "</section>";
       const cols = (read.length ? col(W.readingPapers || "Reading papers", read) : "") + (code.length ? col(W.codePractice || "Code practice", code) : "");

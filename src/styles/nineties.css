@@ -16,7 +16,7 @@
   --gold:#e2c27d;
   --well:#101c3c;
 }
-:root.t-90s:not(.in-desk) body{font-family:var(--serif);font-size:19px;font-optical-sizing:auto}
+:root.t-90s:not(.in-desk) body{font-family:var(--serif);font-size:17.5px;font-optical-sizing:auto}
 
 /* ---------- links: the colour of the text, a thin underline, gold when pointed at ---------- */
 :root.t-90s:not(.in-desk) a,:root.t-90s:not(.in-desk) a:visited{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,var(--ink) 28%,transparent)}
@@ -24,7 +24,7 @@
 :root.t-90s:not(.in-desk) :focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 
 /* ---------- the column ---------- */
-:root.t-90s:not(.in-desk) .s-name,:root.t-90s:not(.in-desk) .s-name:visited{font:500 22px/1.2 var(--serif);letter-spacing:-.005em;text-decoration:none}
+:root.t-90s:not(.in-desk) .s-name,:root.t-90s:not(.in-desk) .s-name:visited{font:500 19px/1.2 var(--serif);letter-spacing:-.005em;text-decoration:none}
 :root.t-90s:not(.in-desk) .sb-find input{height:34px;padding:0 10px;border-radius:6px;background:var(--well);box-shadow:none;font:400 15.5px var(--serif)}
 :root.t-90s:not(.in-desk) .sb-find input:focus{outline:1px solid var(--gold);outline-offset:2px}
 :root.t-90s:not(.in-desk) .sb-menu{height:34px;padding:0 12px;border:0;border-radius:6px;background:var(--well);box-shadow:none;color:var(--dim);font:400 15px var(--serif)}
@@ -33,8 +33,8 @@
 :root.t-90s:not(.in-desk) .sb-links > ul::before,:root.t-90s:not(.in-desk) .sb-links > ul::after{font:500 13px/1.3 var(--serif);letter-spacing:.01em;color:var(--faint)}
 :root.t-90s:not(.in-desk) .sb-links > ul::before{margin:0 0 8px}
 :root.t-90s:not(.in-desk) .sb-links > ul::after{margin:26px 0 8px}
-:root.t-90s:not(.in-desk) .sb-links a,:root.t-90s:not(.in-desk) .sb-links a:visited,:root.t-90s:not(.in-desk) .sb-links summary{color:var(--dim);text-decoration:none;font:400 16px/1.45 var(--serif)}
-:root.t-90s:not(.in-desk) .sb-links details ul a{font-size:15px}
+:root.t-90s:not(.in-desk) .sb-links a,:root.t-90s:not(.in-desk) .sb-links a:visited,:root.t-90s:not(.in-desk) .sb-links summary{color:var(--dim);text-decoration:none;font:400 15px/1.5 var(--serif)}
+:root.t-90s:not(.in-desk) .sb-links details ul a{font-size:14px}
 :root.t-90s:not(.in-desk) .sb-links a:hover,:root.t-90s:not(.in-desk) .sb-links summary:hover{color:var(--ink)}
 :root.t-90s:not(.in-desk) .sb-links a.on{color:var(--ink);font-weight:500}
 :root.t-90s:not(.in-desk) .sb-links > ul > li > a::before{content:none}
@@ -48,44 +48,39 @@
 :root.t-90s:not(.in-desk) .z-fold{opacity:.45}
 
 /* ---------- the home page ---------- */
-:root.t-90s:not(.in-desk) #z-home{max-width:940px}
-:root.t-90s:not(.in-desk) #z-home > .h-what{max-width:16.5em;margin:6px 0 0;font:400 52px/1.08 var(--serif);letter-spacing:-.018em;text-wrap:balance;color:var(--ink)}
-:root.t-90s:not(.in-desk) #z-home > .h-bio{max-width:34em;margin:26px 0 0;font:400 20px/1.55 var(--serif);color:var(--dim)}
-:root.t-90s:not(.in-desk) #z-home .s-sec{padding-top:72px}
-:root.t-90s:not(.in-desk) #z-home .s-head{justify-content:flex-start;align-items:baseline;gap:14px;margin:0 0 22px;padding:0;border:0}
-:root.t-90s:not(.in-desk) #z-home .s-head h2{font:400 30px/1.2 var(--serif);letter-spacing:-.01em;color:var(--ink)}
-:root.t-90s:not(.in-desk) #z-home .s-head a,:root.t-90s:not(.in-desk) #z-home .s-head a:visited{font:400 15px/1.4 var(--serif);color:var(--faint);text-decoration:none}
+:root.t-90s:not(.in-desk) #z-home{max-width:720px}
+:root.t-90s:not(.in-desk) #z-home > .h-what{max-width:22em;margin:4px 0 0;font:400 27px/1.3 var(--serif);letter-spacing:-.008em;text-wrap:balance;color:var(--ink)}
+:root.t-90s:not(.in-desk) #z-home > .h-bio{max-width:36em;margin:14px 0 0;font:400 17.5px/1.6 var(--serif);color:var(--dim)}
+:root.t-90s:not(.in-desk) #z-home .s-sec{padding-top:44px}
+:root.t-90s:not(.in-desk) #z-home .s-head{justify-content:flex-start;align-items:baseline;gap:12px;margin:0 0 12px;padding:0;border:0}
+:root.t-90s:not(.in-desk) #z-home .s-head h2{font:500 19px/1.3 var(--serif);letter-spacing:0;color:var(--ink)}
+:root.t-90s:not(.in-desk) #z-home .s-head a,:root.t-90s:not(.in-desk) #z-home .s-head a:visited{font:400 14px/1.4 var(--serif);color:var(--faint);text-decoration:none}
 :root.t-90s:not(.in-desk) #z-home .s-head a:hover{color:var(--gold)}
-/* her research: the drawings in quiet wells, the title under each, then where it was done and its links */
-:root.t-90s:not(.in-desk) .mg-plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:44px 40px;margin:0;padding:0;list-style:none}
-:root.t-90s:not(.in-desk) .mg-plates > li{display:flex;flex-direction:column;min-width:0}
-:root.t-90s:not(.in-desk) a.mg-plate,:root.t-90s:not(.in-desk) a.mg-plate:visited{display:flex;align-items:center;aspect-ratio:240/160;padding:18px 24px;border-radius:4px;background:var(--well);text-decoration:none;transition:background-color .15s}
-:root.t-90s:not(.in-desk) a.mg-plate:hover{background:color-mix(in srgb,var(--well) 80%,var(--gold))}
-:root.t-90s:not(.in-desk) a.mg-plate svg{display:block;width:100%;height:auto}
-:root.t-90s:not(.in-desk) .mg-cap:empty,:root.t-90s:not(.in-desk) .mg-plates .mg-cap{display:none}
-:root.t-90s:not(.in-desk) .mg-pt,:root.t-90s:not(.in-desk) .mg-pt:visited{display:block;margin-top:18px;font:400 21px/1.3 var(--serif);letter-spacing:-.005em;text-decoration:none}
-:root.t-90s:not(.in-desk) .mg-plates li > div > span{display:block;margin-top:6px;font:400 15.5px/1.45 var(--serif);color:var(--dim)}
-:root.t-90s:not(.in-desk) .mg-plates .mg-au b{font-weight:500;color:var(--ink)}
-:root.t-90s:not(.in-desk) .mg-plates .mg-lk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
-:root.t-90s:not(.in-desk) .mg-plates .mg-lk a{color:var(--dim)}
-:root.t-90s:not(.in-desk) .mg-plates .mg-lk i{color:var(--faint)}
 /* her notes: two columns, each title with its date under it */
 :root.t-90s:not(.in-desk) .h-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+/* her research: the papers in a list, each title with where it was done, its links and its status under it */
+:root.t-90s:not(.in-desk) #z-home .h-work{margin:0;padding:0;list-style:none}
+:root.t-90s:not(.in-desk) #z-home .h-work li{margin:0 0 14px}
+:root.t-90s:not(.in-desk) #z-home .h-work > li > a{font:400 17px/1.4 var(--serif);text-decoration:none}
+:root.t-90s:not(.in-desk) #z-home .h-work > li > a:hover{color:var(--gold)}
+:root.t-90s:not(.in-desk) #z-home .h-work span{display:block;margin-top:1px;font:400 14px/1.5 var(--serif);color:var(--faint)}
+:root.t-90s:not(.in-desk) #z-home .h-work span a{color:var(--dim)}
+:root.t-90s:not(.in-desk) #z-home .h-work span i{color:var(--faint)}
 :root.t-90s:not(.in-desk) #z-home .s-log{margin:0;padding:0;list-style:none}
-:root.t-90s:not(.in-desk) #z-home .s-log li{margin:0 0 18px}
-:root.t-90s:not(.in-desk) #z-home .s-log a{display:flex;flex-direction:column;gap:3px;padding:0;text-decoration:none}
+:root.t-90s:not(.in-desk) #z-home .s-log li{margin:0 0 12px}
+:root.t-90s:not(.in-desk) #z-home .s-log a{display:flex;flex-direction:column;gap:1px;padding:0;text-decoration:none}
 :root.t-90s:not(.in-desk) #z-home .s-log .s-when{display:block;order:2}
-:root.t-90s:not(.in-desk) #z-home .s-log time{font:400 14.5px/1.4 var(--serif);color:var(--faint)}
+:root.t-90s:not(.in-desk) #z-home .s-log time{font:400 14px/1.4 var(--serif);color:var(--faint)}
 :root.t-90s:not(.in-desk) #z-home .s-log time::before,:root.t-90s:not(.in-desk) #z-home .s-log time::after{content:none}
-:root.t-90s:not(.in-desk) #z-home .s-log .s-t{display:block;font:400 19px/1.35 var(--serif);color:var(--ink);text-decoration:none}
+:root.t-90s:not(.in-desk) #z-home .s-log .s-t{display:block;font:400 17px/1.4 var(--serif);color:var(--ink);text-decoration:none}
 :root.t-90s:not(.in-desk) #z-home .s-log a:hover .s-t{color:var(--gold)}
 
 /* ---------- a note ---------- */
 :root.t-90s:not(.in-desk) .sb-crumb,:root.t-90s:not(.in-desk) .z-crumb{font:400 14.5px/1.4 var(--serif);color:var(--faint)}
 :root.t-90s:not(.in-desk) .sb-crumb a,:root.t-90s:not(.in-desk) .z-crumb a{color:var(--dim);text-decoration:none}
-:root.t-90s:not(.in-desk) #main h1{font:400 44px/1.12 var(--serif);letter-spacing:-.015em;color:var(--ink)}
+:root.t-90s:not(.in-desk) #main h1{font:400 30px/1.2 var(--serif);letter-spacing:-.01em;color:var(--ink)}
 :root.t-90s:not(.in-desk) .z-meta{font:400 15px/1.4 var(--serif);color:var(--faint)}
-:root.t-90s:not(.in-desk) .s-body{font-size:19px;line-height:1.65}
+:root.t-90s:not(.in-desk) .s-body{font-size:17.5px;line-height:1.65}
 :root.t-90s:not(.in-desk) .s-code{margin:4px 0 1.4em;border-radius:6px;box-shadow:none}
 :root.t-90s:not(.in-desk) .s-code figcaption{border-bottom:0;background:none;padding:8px 14px 0}
 :root.t-90s:not(.in-desk) .s-copy{border:0;border-radius:4px}
@@ -101,7 +96,7 @@
 :root.t-90s:not(.in-desk) #z-foot button[data-zdo="flip"]:hover{color:var(--gold)}
 
 @media (max-width:900px){
-  :root.t-90s:not(.in-desk) #z-home > .h-what{font-size:36px}
+  :root.t-90s:not(.in-desk) #z-home > .h-what{font-size:23px}
   :root.t-90s:not(.in-desk) .h-cols{grid-template-columns:minmax(0,1fr)}
-  :root.t-90s:not(.in-desk) #z-home .s-sec{padding-top:52px}
+  :root.t-90s:not(.in-desk) #z-home .s-sec{padding-top:36px}
 }
