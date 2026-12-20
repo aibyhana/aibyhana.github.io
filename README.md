@@ -32,7 +32,7 @@ status: settled
 `topic` puts the note in the sidebar: `Code puzzles/neetcode-250` is the folder neetcode-250 inside Code puzzles.
 `status` is `seed`, `growing` or `settled`. `draft: true` keeps a note off the site.
 
-Besides plain Markdown, a note can use:
+A line break in a note shows as a line break. Besides plain Markdown, a note can use:
 
 - `[[Another note]]` or `[[Another note|other words]]` to link to a note. The note linked to lists it under "Linked from".
 - `> [!TIP] Title` (or NOTE, WARNING, DANGER) for a box.
@@ -53,7 +53,7 @@ npm run build   # the finished site, in dist/
 
 - `astro.config.mjs`: the site's settings. The sidebar comes from the notes' topics (`src/lib/content.mjs`).
 - `src/lib/remark-notes.mjs`: the Markdown extras listed above.
-- `src/components/`: the line under each title, the "Linked from" list, the note lists.
-- `src/pages/`: the home page, All notes, Settings and robots.txt. Every other page comes from `src/content/docs`.
+- `src/components/`: the two-column sidebar, the line under each title, the "Linked from" list, the note lists.
+- `src/pages/`: the home page, All notes, Research, Settings and robots.txt. Every other page comes from `src/content/docs`.
 - `src/settings/`: the Settings editor.
 - `.github/workflows/deploy.yml`: builds and publishes the site after every change on `main`.

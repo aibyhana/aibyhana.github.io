@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
+import remarkBreaks from 'remark-breaks';
 import rehypeKatex from 'rehype-katex';
 import remarkNotes from './src/lib/remark-notes.mjs';
 import { site, sidebar, redirects, noteIndex } from './src/lib/content.mjs';
@@ -32,7 +33,8 @@ export default defineConfig({
 	redirects,
 	markdown: {
 		processor: unified({
-			remarkPlugins: [remarkMath, [remarkNotes, { noteIndex }]],
+			// remark-breaks: a line break typed in a note shows as one, as it did on the old site
+			remarkPlugins: [remarkMath, remarkBreaks, [remarkNotes, { noteIndex }]],
 			rehypePlugins: [rehypeKatex],
 		}),
 	},
@@ -49,13 +51,20 @@ export default defineConfig({
 			components: {
 				PageTitle: './src/components/PageTitle.astro',
 				MarkdownContent: './src/components/MarkdownContent.astro',
+				Sidebar: './src/components/Sidebar.astro',
 			},
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
 			lastUpdated: false,
 			credits: false,
 			expressiveCode: {
 				themes: ['dracula', 'github-light'],
-				styleOverrides: { borderRadius: '0.5rem', codeFontSize: '0.8125rem' },
+				// long lines fold under themselves instead of scrolling sideways
+				defaultProps: { wrap: true },
+				styleOverrides: {
+					borderRadius: '0.5rem',
+					codeFontSize: '0.8125rem',
+					frames: { editorActiveTabIndicatorTopColor: 'var(--sl-color-accent)' },
+				},
 			},
 		}),
 	],

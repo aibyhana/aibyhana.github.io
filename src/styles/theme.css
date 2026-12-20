@@ -113,3 +113,59 @@ body {
 .sl-markdown-content .katex {
 	font-size: 1.05em;
 }
+
+/* the two-column sidebar (src/components/Sidebar.astro): wider where it has two columns, narrow where it has one
+   (Starlight's own --sl-sidebar-width also sets the "On this page" column on the right, so the left one gets its own width.) */
+@media (min-width: 50em) {
+	:root {
+		--hn-left: 27rem;
+		--sl-sidebar-width: 16rem;
+	}
+	:root:has(.hn-sidebar[data-mode='rail']) {
+		--hn-left: 9.5rem;
+	}
+	/* Starlight sets this with a more specific rule of its own, hence :not(#_) */
+	html[data-has-sidebar]:not(#_) {
+		--sl-content-inline-start: var(--hn-left);
+	}
+	.sidebar-pane:has(.hn-sidebar) {
+		width: var(--hn-left);
+		overflow: hidden;
+	}
+	.sidebar-content:has(.hn-sidebar) {
+		min-height: 0;
+		padding: 0;
+		gap: 0;
+	}
+	.sidebar-content:has(.hn-sidebar)::after {
+		display: none;
+	}
+}
+
+/* the page you are on, in the sidebar: a soft band, as in Settings */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+	font-weight: 600;
+}
+
+/* code inside a heading reads as part of the heading, not as a box */
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6) code {
+	padding: 0;
+	background: none;
+	font-size: 0.9em;
+}
+
+/* Previous and Next: the same size as the text */
+.pagination-links .link-title {
+	font-size: var(--sl-text-base);
+	font-weight: 600;
+}
+
+/* badges (how far along a note is) in the site's font */
+.sl-badge {
+	font-family: var(--sl-font);
+	font-weight: 600;
+}
