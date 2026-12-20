@@ -250,8 +250,12 @@ export function homePage(SITE, brain) {
     // her line from Settings, if she has one (without one the heading is only there for screen readers), then who she is:
     // the parts of her description without a heading of their own (the rest is on the About page)
     const bio = introParts(SITE).main.filter(p => !p.head || /^(Currently|Research|About)$/.test(p.head)).map(p => p.text).join(" ");
-    html = '<h1 class="h-what' + (SITE.what ? "" : " vh") + '" tabindex="-1">' + esc(nice(SITE.what || SITE.name)) + "</h1>" +
-      (bio ? '<p class="h-bio">' + rich(nice(bio)) + "</p>" : "");
+    // a plain academic page: her name (Settings, Margins theme), her line, who she is, and the ways in, since this page has no column
+    const myLinks = SITE.links.filter(l => l && l.href && !/(^|\.)example\.(com|org)$/i.test(hostOf(l.href) || "")).map(linkHtml).join("");
+    html = '<h1 class="h-name" tabindex="-1">' + esc(nice(W.authorName || SITE.name)) + "</h1>" +
+      (SITE.what ? '<p class="h-what">' + esc(nice(SITE.what)) + "</p>" : "") +
+      (bio ? '<p class="h-bio">' + rich(nice(bio)) + "</p>" : "") +
+      '<p class="h-links"><a href="' + HOME + 'notes/">' + esc(W.allNotes || "All notes") + '</a><a href="' + HOME + 'topics/">' + esc(W.allTopics || "Topics") + '</a><a href="' + HOME + 'about/">' + esc(W.aboutLink || "About") + '</a><a href="' + HOME + 'search/">' + esc(W.searchLink || "Search") + "</a>" + myLinks + "</p>";
   }
   if (hasBrain && !mono && !margins) {
     const home = HOME;
@@ -287,10 +291,10 @@ export function homePage(SITE, brain) {
       const work = of(SITE, "research");
       if (work.length) html += '<section class="s-sec h-research">' + head(W.research || "Research", PATH.research, many(work.length, "project", "projects")) + '<ul class="h-work">' +
         work.map(p => { const b = factBits(p.item || {}); return '<li><a href="' + attr(p.href) + '">' + esc(p.title) + "</a><span>" + esc(nice(p.meta || "")) + (p.meta ? "." : "") + (b.links ? " " + b.links + "." : "") + (b.status ? " <i>" + esc(b.status) + ".</i>" : "") + "</span></li>"; }).join("") + "</ul></section>";
-      // then her notes, in two columns: reading papers and code practice, the newest three of each
+      // then her notes: reading papers and code practice, the newest three of each
       const col = (title, es) => '<section class="s-sec">' + head(title, more(es), many(count(es), "note", "notes")) + sLog(notesOf(es)) + "</section>";
-      const cols = (read.length ? col(W.readingPapers || "Reading papers", read) : "") + (code.length ? col(W.codePractice || "Code practice", code) : "");
-      if (cols) html += '<div class="h-cols">' + cols + "</div>";
+      if (read.length) html += col(W.readingPapers || "Reading papers", read);
+      if (code.length) html += col(W.codePractice || "Code practice", code);
     }
   }
   if (shown(SITE, "blog")) {
