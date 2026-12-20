@@ -116,7 +116,7 @@
   --c-key:#cba6f7; --c-fn:#89b4fa; --c-str:#a6e3a1; --c-num:#fab387; --c-type:#f9e2af;
 }
 /* 90s HTML with the lights off: midnight blue instead of black (the other themes keep their own dark colours) */
-:root.neg:not(.t-ent):not(.t-mono):not(.t-modern):not(.t-margins){
+:root.neg:not(.t-ent):not(.t-mono):not(.t-modern):not(.t-margins):not(.t-docs){
   --paper:#0b1530; --night:#0b1530;
   --surface:#13204a; --surface-2:#1b2b5c; --panel:#13204a; --wash:#0e1a3a;
   --line:#2c3d6e; --line-soft:#16234a;
