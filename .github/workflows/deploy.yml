@@ -21,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # the whole history, for the lab log on the home page
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 24

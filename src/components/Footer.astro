@@ -1,0 +1,83 @@
+---
+// The end of a page: the previous and next note (or project), then the site's line.
+const { prev, next } = Astro.locals.starlightRoute.pagination;
+---
+
+{
+	(prev || next) && (
+		<nav class="pager print:hidden" aria-label="Previous and next">
+			{prev ? (
+				<a href={prev.href} rel="prev">
+					<span class="dir">← prev</span>
+					<span class="t">{prev.label}</span>
+				</a>
+			) : (
+				<span />
+			)}
+			{next && (
+				<a href={next.href} rel="next">
+					<span class="dir">next →</span>
+					<span class="t">{next.label}</span>
+				</a>
+			)}
+		</nav>
+	)
+}
+<footer class="site-foot">
+	<span>aibyhana.github.io</span>
+	<span>built with Astro and Starlight</span>
+</footer>
+
+<style>
+	.pager {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.75rem;
+		margin-top: 3rem;
+	}
+	.pager a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding: 0.65rem 0.85rem;
+		border: 1px solid var(--hn-border);
+		background: var(--hn-surface);
+		text-decoration: none;
+	}
+	.pager a:hover {
+		border-color: var(--hn-border-strong);
+		background: var(--hn-surface-hover);
+	}
+	.pager a[rel='next'] {
+		grid-column: 2;
+		text-align: right;
+	}
+	.pager .dir {
+		color: var(--hn-muted);
+		font: 0.6875rem var(--sl-font-mono);
+	}
+	.pager .t {
+		color: var(--hn-text);
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+	}
+	.site-foot {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem;
+		margin-top: 3rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--hn-border);
+		color: var(--hn-muted);
+		font: 0.75rem var(--sl-font-mono);
+	}
+	@media (max-width: 30rem) {
+		.pager {
+			grid-template-columns: 1fr;
+		}
+		.pager a[rel='next'] {
+			grid-column: 1;
+		}
+	}
+</style>

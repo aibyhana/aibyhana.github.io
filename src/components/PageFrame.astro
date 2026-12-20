@@ -1,0 +1,45 @@
+---
+// The page: one centred column with the sidebar on the left and the page beside it.
+// Starlight's top bar is not used; search and the light switch sit in the sidebar (Sidebar.astro).
+---
+
+<div class="desk">
+	<aside class="desk-side print:hidden" aria-label="Site"><slot name="sidebar" /></aside>
+	<div class="desk-main"><slot /></div>
+</div>
+
+<style>
+	.desk {
+		display: grid;
+		grid-template-columns: 15rem minmax(0, 1fr);
+		gap: 3.25rem;
+		align-items: start;
+		max-width: 70rem;
+		margin: 0 auto;
+		padding: 2.5rem 1.75rem 4rem;
+	}
+	.desk-side {
+		position: sticky;
+		top: 2rem;
+		max-height: calc(100vh - 3rem);
+		overflow-y: auto;
+		scrollbar-width: thin;
+		padding-right: 0.25rem;
+	}
+	.desk-main {
+		min-width: 0;
+	}
+	@media (max-width: 50em) {
+		.desk {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.5rem;
+			padding: 1rem 1.1rem 3rem;
+		}
+		.desk-side {
+			position: static;
+			max-height: none;
+			overflow: visible;
+			padding-right: 0;
+		}
+	}
+</style>

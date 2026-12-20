@@ -3,7 +3,7 @@ import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 
 export const onRequest = defineRouteMiddleware((context) => {
 	const route = context.locals.starlightRoute;
-	// a page with no headings gets no "On this page" column, so its text can use the room
+	// a page with no headings gets no "on this page" list in the sidebar
 	if (route.toc && route.toc.items.length <= 1) route.toc = undefined;
 	// Previous and Next stay inside a section: from note to note, from project to project.
 	// Home, About and the lists have none.

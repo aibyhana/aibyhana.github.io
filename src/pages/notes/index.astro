@@ -1,14 +1,18 @@
 ---
-// All notes, the newest first.
+// ~/notes/: every note, as a file tree by topic and as a table by date.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
 import { byNewest } from '../../lib/format.mjs';
-import NoteList from '../../components/NoteList.astro';
+import NoteTree from '../../components/NoteTree.astro';
+import NoteTable from '../../components/NoteTable.astro';
 
 const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
 ---
 
-<StarlightPage frontmatter={{ title: 'All notes', description: 'Every note on the site, the newest first.', tableOfContents: false, pagefind: false }}>
-	<p>{notes.length} notes, the newest first. The sidebar has them by topic.</p>
-	<NoteList notes={notes} />
+<StarlightPage frontmatter={{ title: 'Notes', description: 'Every note on the site, by topic and by date.', tableOfContents: false, pagefind: false }}>
+	<p class="lead">Each note is about one idea, written in my own words. The stage next to it says how settled it is.</p>
+	<h2 id="by-topic">By topic <span>{notes.length} notes</span></h2>
+	<NoteTree notes={notes} />
+	<h2 id="by-date">By date <span>newest first</span></h2>
+	<NoteTable notes={notes} />
 </StarlightPage>

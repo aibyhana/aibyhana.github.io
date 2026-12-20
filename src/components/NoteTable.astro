@@ -1,0 +1,53 @@
+---
+// Notes as a table: date, title, topic, stage.
+import { isoDate } from '../lib/format.mjs';
+
+const { notes } = Astro.props;
+---
+
+<div class="table-wrap not-content">
+	<table class="notes">
+		<thead>
+			<tr>
+				<th>Date</th>
+				<th>Title</th>
+				<th class="topic">Topic</th>
+				<th>Stage</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				notes.map((n) => (
+					<tr>
+						<td class="date">{isoDate(n.data.date)}</td>
+						<td>
+							<a href={'/' + n.id + '/'}>{n.data.title}</a>
+						</td>
+						<td class="topic">{n.data.topic}</td>
+						<td>{n.data.status && <span class={'tag ' + n.data.status}>{n.data.status}</span>}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
+
+<style>
+	.table-wrap {
+		overflow-x: auto;
+	}
+	.notes {
+		width: 100%;
+	}
+	.date,
+	.topic {
+		color: var(--hn-muted);
+		font: 0.75rem var(--sl-font-mono);
+		white-space: nowrap;
+	}
+	@media (max-width: 40rem) {
+		.topic {
+			display: none;
+		}
+	}
+</style>

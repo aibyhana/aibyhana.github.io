@@ -1,46 +1,46 @@
-/* Settings: the same colours as the site (src/styles/theme.css), in three columns:
+/* Settings: the same colours and type as the site (src/styles/theme.css), in three columns:
    what to edit, the list, the editor. On a phone the list and the editor take turns. */
 
 :root {
-	--bg: #0f191d;
-	--panel: #1b2a30;
-	--raise: #15232a;
-	--line: #30434a;
-	--line-soft: #22333a;
-	--text: #e4eef0;
+	--bg: #0c0e0d;
+	--panel: #121514;
+	--raise: #171c1a;
+	--line: #323d38;
+	--line-soft: #232a27;
+	--text: #e3e7e5;
 	--head: #ffffff;
-	--dim: #8399a0;
-	--faint: #4f656c;
-	--accent: #a7e3e3;
-	--accent-bg: #178389;
-	--accent-soft: rgba(42, 163, 168, 0.18);
-	--warn: #f0b847;
-	--danger: #ff8a8a;
-	--code-bg: #282a36;
-	--code-text: #f8f8f2;
-	--code-dim: #6272a4;
+	--dim: #86928c;
+	--faint: #55605a;
+	--accent: #7ce0a3;
+	--accent-bg: #1f7a4a;
+	--accent-soft: rgba(124, 224, 163, 0.12);
+	--warn: #e9c46a;
+	--danger: #f0928a;
+	--code-bg: #090b0a;
+	--code-text: #d9e3de;
+	--code-dim: #6b7771;
 	--font: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-	--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+	--mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	color-scheme: dark;
 }
 :root[data-theme='light'] {
-	--bg: #ffffff;
-	--panel: #f3f7f8;
-	--raise: #f3f7f8;
-	--line: #c3d0d3;
-	--line-soft: #e7eef0;
-	--text: #1b2b30;
-	--head: #0d191c;
-	--dim: #53686e;
-	--faint: #8a9ca1;
-	--accent: #137a80;
-	--accent-bg: #137a80;
-	--accent-soft: #cdeeee;
-	--warn: #a96800;
-	--danger: #c42b2b;
-	--code-bg: #f3f7f8;
-	--code-text: #1b2b30;
-	--code-dim: #8a9ca1;
+	--bg: #fbfcfb;
+	--panel: #f2f5f3;
+	--raise: #e9eeeb;
+	--line: #c3cdc7;
+	--line-soft: #dbe2de;
+	--text: #1c231f;
+	--head: #0b100d;
+	--dim: #5e6b64;
+	--faint: #8d9993;
+	--accent: #187744;
+	--accent-bg: #187744;
+	--accent-soft: #e6f4ec;
+	--warn: #8f5f00;
+	--danger: #b3261e;
+	--code-bg: #f4f6f5;
+	--code-text: #1c231f;
+	--code-dim: #8d9993;
 	color-scheme: light;
 }
 
@@ -81,7 +81,7 @@ code {
 	height: 2.1rem;
 	padding: 0 0.85rem;
 	border: 1px solid transparent;
-	border-radius: 0.4rem;
+	border-radius: 0;
 	background: none;
 	font-size: 0.875rem;
 	font-weight: 500;
@@ -171,7 +171,7 @@ code {
 	justify-content: space-between;
 	padding: 0.45rem 0.7rem;
 	border: 0;
-	border-radius: 0.4rem;
+	border-radius: 0;
 	background: none;
 	color: var(--text);
 	font-weight: 500;
@@ -210,7 +210,7 @@ code {
 	height: 2.1rem;
 	padding: 0 0.7rem;
 	border: 1px solid var(--line);
-	border-radius: 0.4rem;
+	border-radius: 0;
 	background: var(--bg);
 }
 .items {
@@ -225,7 +225,7 @@ code {
 	width: 100%;
 	padding: 0.55rem 0.7rem;
 	border: 0;
-	border-radius: 0.4rem;
+	border-radius: 0;
 	background: none;
 	text-align: left;
 	cursor: pointer;
@@ -253,7 +253,7 @@ code {
 .tag {
 	padding: 0 0.4rem;
 	border: 1px solid var(--line);
-	border-radius: 0.3rem;
+	border-radius: 0;
 	color: var(--dim);
 }
 .tag.warn {
@@ -303,7 +303,7 @@ code {
 	margin-bottom: 1rem;
 	padding: 0.6rem 0.9rem;
 	border: 1px solid var(--warn);
-	border-radius: 0.5rem;
+	border-radius: 0;
 	color: var(--text);
 	font-size: 0.875rem;
 }
@@ -355,7 +355,7 @@ code {
 	width: 100%;
 	padding: 0.45rem 0.65rem;
 	border: 1px solid var(--line);
-	border-radius: 0.4rem;
+	border-radius: 0;
 	background: var(--bg);
 	color: var(--text);
 	font-size: 0.95rem;
@@ -421,7 +421,7 @@ textarea.live-src {
 }
 .cm-editor.live {
 	border: 1px solid var(--line);
-	border-radius: 0.5rem;
+	border-radius: 0;
 	background: var(--bg);
 	color: var(--text);
 	font: 400 15px/1.7 var(--font);
@@ -482,7 +482,7 @@ textarea.live-src {
 }
 .cm-editor.live .md-code {
 	padding: 0.1em 0.3em;
-	border-radius: 0.25rem;
+	border-radius: 0;
 	background: var(--panel);
 	font: 400 0.86em/1.4 var(--mono);
 }
@@ -558,7 +558,7 @@ textarea.live-src {
 	border-radius: 0 0 0.4rem 0.4rem;
 }
 .cm-editor.live .md-pre-a.md-pre-b {
-	border-radius: 0.4rem;
+	border-radius: 0;
 }
 .cm-editor.live .md-fence,
 .cm-editor.live .md-pre .md-sign {
@@ -664,4 +664,35 @@ textarea.live-src {
 	.title {
 		font-size: 1.5rem;
 	}
+}
+
+/* the site's figure and the sidebar card are typed in monospace, as they show on the site */
+.fields textarea.mono {
+	font: 0.8125rem/1.5 var(--mono);
+	white-space: pre;
+	overflow-x: auto;
+}
+/* labels and the bar in the site's monospace */
+.brand,
+.here,
+.views button,
+.item .m,
+.tag,
+.fields label > span,
+.hint,
+.doc-top .msg {
+	font-family: var(--mono);
+}
+.fields label > span,
+.item .m,
+.hint {
+	font-size: 0.75rem;
+}
+
+/* no ligatures in code, so != and == read as typed */
+.cm-editor,
+code,
+textarea.mono {
+	font-variant-ligatures: none;
+	font-feature-settings: 'liga' 0, 'calt' 0;
 }

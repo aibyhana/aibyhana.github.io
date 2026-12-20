@@ -1,18 +1,13 @@
 ---
-// Research: every project, the newest on top as in the sidebar.
+// ~/research/: every project, in the order set in Settings.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { LinkCard } from '@astrojs/starlight/components';
 import { getCollection } from 'astro:content';
+import { byOrder } from '../../lib/format.mjs';
+import ResearchList from '../../components/ResearchList.astro';
 
-const research = (await getCollection('docs', (e) => e.id.startsWith('research/') && !e.data.draft)).sort(
-	(a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99)
-);
+const research = (await getCollection('docs', (e) => e.id.startsWith('research/') && !e.data.draft)).sort(byOrder);
 ---
 
 <StarlightPage frontmatter={{ title: 'Research', description: 'Research projects.', tableOfContents: false, pagefind: false }}>
-	{
-		research.map((r) => (
-			<LinkCard title={r.data.title} description={[r.data.description, r.data.where].filter(Boolean).join(' ')} href={'/' + r.id + '/'} />
-		))
-	}
+	<ResearchList projects={research} />
 </StarlightPage>
