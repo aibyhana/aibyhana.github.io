@@ -2,18 +2,18 @@
    what to edit, the list, the editor. On a phone the list and the editor take turns. */
 
 :root {
-	--bg: #121a30;
-	--panel: #1f2740;
-	--raise: #182038;
-	--line: #333c56;
-	--line-soft: #262f4a;
-	--text: #e7ebf5;
+	--bg: #0f191d;
+	--panel: #1b2a30;
+	--raise: #15232a;
+	--line: #30434a;
+	--line-soft: #22333a;
+	--text: #e4eef0;
 	--head: #ffffff;
-	--dim: #8892ad;
-	--faint: #545e7a;
-	--accent: #b8c8ff;
-	--accent-bg: #4769f0;
-	--accent-soft: rgba(71, 105, 240, 0.18);
+	--dim: #8399a0;
+	--faint: #4f656c;
+	--accent: #a7e3e3;
+	--accent-bg: #178389;
+	--accent-soft: rgba(42, 163, 168, 0.18);
 	--warn: #f0b847;
 	--danger: #ff8a8a;
 	--code-bg: #282a36;
@@ -25,22 +25,22 @@
 }
 :root[data-theme='light'] {
 	--bg: #ffffff;
-	--panel: #f5f7fb;
-	--raise: #f5f7fb;
-	--line: #c3c9d8;
-	--line-soft: #eaedf4;
-	--text: #1f2a44;
-	--head: #111827;
-	--dim: #56617e;
-	--faint: #8a93ab;
-	--accent: #2f52e0;
-	--accent-bg: #2f52e0;
-	--accent-soft: #dbe3ff;
+	--panel: #f3f7f8;
+	--raise: #f3f7f8;
+	--line: #c3d0d3;
+	--line-soft: #e7eef0;
+	--text: #1b2b30;
+	--head: #0d191c;
+	--dim: #53686e;
+	--faint: #8a9ca1;
+	--accent: #137a80;
+	--accent-bg: #137a80;
+	--accent-soft: #cdeeee;
 	--warn: #a96800;
 	--danger: #c42b2b;
-	--code-bg: #f5f7fb;
-	--code-text: #1f2a44;
-	--code-dim: #8a93ab;
+	--code-bg: #f3f7f8;
+	--code-text: #1b2b30;
+	--code-dim: #8a9ca1;
 	color-scheme: light;
 }
 

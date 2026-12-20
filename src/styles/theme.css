@@ -1,32 +1,32 @@
-/* Starlight's own look, with a few changes: the greys lean blue (a midnight-blue dark mode), the accent is blue,
+/* Starlight's own look, with a few changes: the colours are sea teal (blue-green greys, a teal accent),
    the font is Nunito, and the type is smaller. Everything else is Starlight as it comes. */
 
 :root {
-	--sl-color-accent-low: #142154;
-	--sl-color-accent: #4769f0;
-	--sl-color-accent-high: #b8c8ff;
+	--sl-color-accent-low: #0f3236;
+	--sl-color-accent: #2aa3a8;
+	--sl-color-accent-high: #a7e3e3;
 	--sl-color-white: #ffffff;
-	--sl-color-gray-1: #e7ebf5;
-	--sl-color-gray-2: #bcc4d8;
-	--sl-color-gray-3: #8892ad;
-	--sl-color-gray-4: #545e7a;
-	--sl-color-gray-5: #333c56;
-	--sl-color-gray-6: #1f2740;
-	--sl-color-black: #121a30;
+	--sl-color-gray-1: #e4eef0;
+	--sl-color-gray-2: #b9cbcf;
+	--sl-color-gray-3: #8399a0;
+	--sl-color-gray-4: #4f656c;
+	--sl-color-gray-5: #30434a;
+	--sl-color-gray-6: #1b2a30;
+	--sl-color-black: #0f191d;
 }
 
 :root[data-theme='light'] {
-	--sl-color-accent-low: #dbe3ff;
-	--sl-color-accent: #2f52e0;
-	--sl-color-accent-high: #1a2f86;
-	--sl-color-white: #111827;
-	--sl-color-gray-1: #1f2a44;
-	--sl-color-gray-2: #343f5c;
-	--sl-color-gray-3: #56617e;
-	--sl-color-gray-4: #8a93ab;
-	--sl-color-gray-5: #c3c9d8;
-	--sl-color-gray-6: #eaedf4;
-	--sl-color-gray-7: #f5f7fb;
+	--sl-color-accent-low: #cdeeee;
+	--sl-color-accent: #137a80;
+	--sl-color-accent-high: #0b4c50;
+	--sl-color-white: #0d191c;
+	--sl-color-gray-1: #1b2b30;
+	--sl-color-gray-2: #314449;
+	--sl-color-gray-3: #53686e;
+	--sl-color-gray-4: #8a9ca1;
+	--sl-color-gray-5: #c3d0d3;
+	--sl-color-gray-6: #e7eef0;
+	--sl-color-gray-7: #f3f7f8;
 	--sl-color-black: #ffffff;
 }
 
