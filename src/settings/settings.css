@@ -134,6 +134,24 @@ code {
 	font-size: 1.1rem;
 	text-decoration: none;
 }
+/* the handwritten name, in the heading colour */
+.brand .art {
+	display: block;
+	width: 7.5rem;
+	color: var(--head);
+	line-height: 0;
+}
+.brand .art svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.brand a {
+	display: inline-block;
+}
+.sign .brand .art {
+	width: 10rem;
+}
 .here {
 	color: var(--dim);
 }

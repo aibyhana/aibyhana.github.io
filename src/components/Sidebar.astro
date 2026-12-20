@@ -1,10 +1,11 @@
 ---
-// The sidebar, top to bottom: the site's name, search, the contents (Home, Research, the notes by
-// topic, About), the headings of this page, a short card about Hana, what the note stages mean,
-// links, and the light switch. On a phone it folds away behind a "Menu" button.
+// The sidebar, top to bottom: the site's name in Hana's handwriting (src/assets/title.svg), search,
+// the contents (Home, Research, the notes by topic, About), the headings of this page, what the note
+// stages mean, links, and the light switch. On a phone it folds away behind a "Menu" button.
 import Search from '@astrojs/starlight/components/Search.astro';
 import { getCollection } from 'astro:content';
 import site from '../data/site.json';
+import titleArt from '../assets/title.svg?raw';
 import { noteTree, byOrder, isoDate, longDate, topicParts, STAGES, STAGE_NAME, STAGE_TEXT } from '../lib/format.mjs';
 
 const route = Astro.locals.starlightRoute;
@@ -49,7 +50,7 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 <div class="side">
 	<div class="brand">
 		<div>
-			<a class="brand-name" href="/">{site.title}</a>
+			<a class="brand-name" href="/" aria-label={site.title}><span aria-hidden="true" set:html={titleArt} /></a>
 			{latest.getTime() > 0 && <p class="updated">Updated <time datetime={isoDate(latest)}>{longDate(latest)}</time></p>}
 		</div>
 		<button class="menu" type="button" aria-expanded="false" aria-controls="side-body">Menu</button>
@@ -185,18 +186,23 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 		gap: 0.75rem;
 		margin-bottom: 1.25rem;
 	}
+	/* the handwritten name takes the text colour, so it turns light in dark mode */
 	.brand-name {
+		display: block;
+		width: 10.5rem;
 		color: var(--hn-head);
-		font-size: 1.0625rem;
-		font-weight: 700;
-		letter-spacing: -0.01em;
-		text-decoration: none;
+		line-height: 0;
+	}
+	.brand-name :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
 	}
 	.brand-name:hover {
 		color: var(--hn-link);
 	}
 	.updated {
-		margin: 0.15rem 0 0;
+		margin: 0.4rem 0 0;
 		color: var(--hn-muted);
 		font-size: 0.75rem;
 	}
@@ -366,6 +372,9 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 		.brand {
 			align-items: center;
 			margin-bottom: 0;
+		}
+		.brand-name {
+			width: 9rem;
 		}
 		.menu {
 			display: block;
