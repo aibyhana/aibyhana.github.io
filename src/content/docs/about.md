@@ -2,7 +2,7 @@
 title: About
 ---
 
-I’m an AI Engineer based in Munich/Erlangen, with an M.Sc. in Data Science and a growing research focus on technical AI safety, model behavior, and AI control.
+I’m an AI engineer based in Erlangen, with an M.Sc. in Data Science (ML/AI) and a growing research focus on evals.
 
 ## Outside Work
 
