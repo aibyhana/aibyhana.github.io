@@ -6,8 +6,6 @@ sidebar:
 description: Finding text that one agent wrote inside another agent's inputs, from the transcripts alone.
 where: Apart Research and CeSIA AI Incident Response sprint, September 2026
 facts:
-  - label: Team
-    value: Two people. I ran the experiments.
   - label: Status
     value: Paper in progress
   - label: Sprint code
