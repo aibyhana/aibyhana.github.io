@@ -2,7 +2,7 @@
 title: Product Except Self
 date: 2026-12-20
 topic: Code puzzles/neetcode-250
-status: settled
+status: growing
 ---
 
 # My Solution (that failed from being too slow) 
