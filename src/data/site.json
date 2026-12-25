@@ -15,5 +15,7 @@
     "search": true,
     "google": true,
     "bing": true
-  }
+  },
+  "stars": true,
+  "scheme": "midnight"
 }
