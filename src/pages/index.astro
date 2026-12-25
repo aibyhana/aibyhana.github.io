@@ -1,6 +1,6 @@
 ---
 // The home page, plain: what Hana works on, her research, a small glowing sky of stars that is also a
-// neural network, the papers by other people she is reading and replicating (notes filed under a Papers
+// neural network, her notes on other people's papers, read or replicated (notes filed under a Papers
 // topic, such as AI Safety/Papers), the notes by topic, the newest notes and her links.
 // The words come from src/data/site.json (Settings, "Home and About").
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
@@ -47,7 +47,7 @@ const href = (e) => '/' + e.id + '/';
 		papers.length > 0 && (
 			<>
 				<h2 id="papers">
-					Papers I'm reading and replicating
+					Notes on papers
 					{papers.length > 6 && <a href={'/notes/#' + topicAnchor(paperParts)}>All {papers.length}</a>}
 				</h2>
 				<ul class="dated not-content">
