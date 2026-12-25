@@ -1,0 +1,124 @@
+---
+// Search, as a plain page: a box to type in and a list of the notes that match.
+// It reads the search index Starlight builds with Pagefind (/pagefind/), so it works on the built site only.
+// /search/?q=words opens with those words already searched.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage frontmatter={{ title: 'Search', tableOfContents: false, pagefind: false }}>
+	<form class="find not-content" role="search" action="/search/">
+		<label for="q" class="sr-only">Search the notes</label>
+		<input id="q" name="q" type="search" placeholder="Search the notes" autocomplete="off" spellcheck="false" autofocus />
+	</form>
+	<p class="count not-content" aria-live="polite"></p>
+	<ol class="hits not-content"></ol>
+</StarlightPage>
+
+<script>
+	const input = document.querySelector<HTMLInputElement>('#q')!;
+	const count = document.querySelector<HTMLElement>('.count')!;
+	const hits = document.querySelector<HTMLOListElement>('.hits')!;
+	const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+	// a page's title without the site's name that Starlight adds
+	const title = (t: string) => t.replace(/\s*\|\s*Hana['’]s Notes\s*$/i, '');
+
+	let index: any = null;
+	async function load() {
+		if (!index) {
+			const url = '/pagefind/pagefind.js';
+			index = await import(/* @vite-ignore */ url);
+			await index.options({ excerptLength: 26 });
+		}
+		return index;
+	}
+
+	// each search gets a number; only the newest one may change the page, so fast typing never shows old results
+	let latest = 0;
+	async function run() {
+		const id = ++latest;
+		const q = input.value.trim();
+		history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname);
+		if (!q) {
+			count.textContent = '';
+			hits.replaceChildren();
+			return;
+		}
+		let found;
+		try {
+			const pf = await load();
+			found = await pf.debouncedSearch(q, {}, 150);
+		} catch {
+			if (id !== latest) return;
+			count.textContent = 'Search is not ready here. It works on the published site.';
+			return;
+		}
+		if (!found || id !== latest) return; // a newer search took over
+		const pages = await Promise.all(found.results.slice(0, 25).map((r: any) => r.data()));
+		if (id !== latest) return;
+		count.textContent = pages.length ? `${found.results.length} ${found.results.length === 1 ? 'note' : 'notes'} with “${q}”` : `Nothing has “${q}” in it.`;
+		hits.innerHTML = pages
+			.map((p: any) => `<li><a href="${esc(p.url)}">${esc(title(p.meta?.title || p.url))}</a><p>${p.excerpt}</p></li>`)
+			.join('');
+	}
+
+	input.addEventListener('input', run);
+	document.querySelector('form.find')!.addEventListener('submit', (e) => {
+		e.preventDefault();
+		run();
+	});
+	const start = new URLSearchParams(location.search).get('q');
+	if (start) {
+		input.value = start;
+		run();
+	}
+</script>
+
+<style>
+	.find input {
+		width: 100%;
+		max-width: 32rem;
+		height: 2.4rem;
+		padding: 0 0.6rem;
+		border: 1px solid var(--hn-head);
+		border-radius: 0;
+		background: var(--hn-bg);
+		color: var(--hn-text);
+		font: 1rem var(--sl-font);
+	}
+	.find input:focus {
+		border-color: var(--hn-link);
+		outline: none;
+		box-shadow: inset 0 0 0 1px var(--hn-link);
+	}
+	.count {
+		margin: 1rem 0 0.5rem;
+		color: var(--hn-muted);
+		font-size: 0.875rem;
+	}
+	.hits {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.hits :global(li) {
+		margin: 0 0 1rem;
+	}
+	.hits :global(a) {
+		color: var(--hn-link);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+	.hits :global(a:visited) {
+		color: var(--hn-visited);
+	}
+	.hits :global(p) {
+		margin: 0.15rem 0 0;
+		color: var(--hn-muted);
+		font-size: 0.875rem;
+	}
+	.hits :global(mark) {
+		background: none;
+		color: var(--hn-text);
+		font-weight: 800;
+	}
+</style>
