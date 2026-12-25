@@ -695,6 +695,7 @@ export function richText(t, opts = {}) {
 	};
 	// the rest go in one menu, so the toolbar stays on one row
 	const more = [
+		['Table', (v) => table(v.state, v.dispatch)],
 		['Quote', (v) => quote(v.state, v.dispatch)],
 		['Box', (v) => box('TIP')(v.state, v.dispatch)],
 		['Fold-out', (v) => foldOut(v.state, v.dispatch)],
@@ -704,7 +705,7 @@ export function richText(t, opts = {}) {
 		['Picture', () => pickPicture()],
 		['Line', (v) => line(v.state, v.dispatch)],
 	];
-	const insert = el('select', { class: 'tb-kind tb-insert', title: 'Insert a box, fold-out, formula, note link, picture or line', 'aria-label': 'Insert' }, el('option', { value: '' }, 'Insert…'), ...more.map(([t], i) => el('option', { value: String(i) }, t)));
+	const insert = el('select', { class: 'tb-kind tb-insert', title: 'Insert a table, box, fold-out, formula, note link, picture or line', 'aria-label': 'Insert' }, el('option', { value: '' }, 'Insert…'), ...more.map(([t], i) => el('option', { value: String(i) }, t)));
 	insert.addEventListener('change', () => {
 		const pick = more[+insert.value];
 		insert.value = '';
@@ -715,7 +716,7 @@ export function richText(t, opts = {}) {
 	const modeBtn = el('button', { type: 'button', class: 'tb tb-mode', title: 'Show the plain Markdown', 'aria-pressed': 'false' }, 'Markdown');
 	const focusBtn = el('button', { type: 'button', class: 'tb tb-focus', title: `Focus mode (${mac ? '⌘⇧F' : 'Ctrl+Shift+F'}). Esc to leave.` }, 'Focus');
 	const sep = () => el('span', { class: 'tb-sep', 'aria-hidden': 'true' });
-	const formatting = el('div', { class: 'tb-group' }, kind, sep(), btn.bold, btn.italic, btn.code, btn.link, sep(), btn.ul, btn.ol, sep(), btn.codeblock, btn.table, insert);
+	const formatting = el('div', { class: 'tb-group' }, kind, sep(), btn.bold, btn.italic, btn.code, btn.link, sep(), btn.ul, btn.ol, sep(), btn.codeblock, insert);
 	const bar = el('div', { class: 'rich-bar', role: 'toolbar', 'aria-label': 'Formatting' }, formatting, el('span', { class: 'tb-grow' }), modeBtn, focusBtn);
 	const tableBar = el(
 		'div',

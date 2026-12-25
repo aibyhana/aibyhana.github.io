@@ -10,7 +10,7 @@
 // Every save is one commit, made with a GitHub token that stays in this browser.
 import YAML from 'yaml';
 import { github, why } from './github.js';
-import { SCHEMES } from '../lib/schemes.mjs';
+import { SCHEMES, schemeById } from '../lib/schemes.mjs';
 
 const DIR = { notes: 'src/content/docs/notes/', research: 'src/content/docs/research/' };
 const ABOUT = 'src/content/docs/about.md';
@@ -19,7 +19,9 @@ const IMAGES = 'public/images/';
 const KEY = 'desk'; // the sign-in. The same key as the old Settings, so a sign-in carries over.
 const UNSAVED = 'settings-unsaved';
 const CACHE = 'settings-files'; // this browser's copy of the notes, so Settings opens at once next time
-const STAGES = [['seed', 'First thought'], ['growing', 'Growing'], ['settled', 'Settled']];
+const STAGES = [['seed', 'Seed'], ['growing', 'Growing'], ['settled', 'Settled']];
+const FOLDERS = 'settings-closed-folders'; // the topic folders closed in the list
+const PREVIEW = 'settings-preview'; // whether the preview shows, and in light or dark
 const OFF = 'spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"';
 
 /* ---------- small helpers ---------- */
@@ -189,6 +191,8 @@ function signIn(root) {
 // the editor is most of Settings' code, so it loads on its own: right after the list shows, before it is needed
 let editorCode = null;
 const loadEditor = () => (editorCode ||= import('./rich-editor.js'));
+let previewCode = null;
+const loadPreview = () => (previewCode ||= import('./preview.js'));
 
 // the files Settings edits, and this browser's copy of them: { repo, branch, files: [{ path, sha }], texts: { sha: text } }
 const wanted = (f) => ((f.path.startsWith(DIR.notes) || f.path.startsWith(DIR.research)) && /\.mdx?$/.test(f.path)) || f.path === ABOUT || f.path === SITE;
@@ -249,20 +253,43 @@ async function open(root, session) {
 	root.innerHTML = `<header class="bar">
 		<a class="brand" href="/" aria-label="${esc(root.dataset.title)}">${brandArt(root)}</a><span class="here">Settings</span>
 		<span class="grow"></span>
-		<a class="btn ghost" href="/">View site</a>
+		<span class="status" id="status" role="status"></span>
+		<button class="btn ghost" type="button" id="pv" aria-pressed="false">Preview</button>
+		<a class="btn ghost site-link" href="/">View site</a>
+		<button class="btn primary" type="button" id="publish" disabled>Publish</button>
 		<button class="btn ghost" type="button" id="out">Sign out</button>
 	</header>
 	<div class="shell" data-view="notes">
-		<nav class="views" aria-label="What to edit">
-			<button type="button" data-view="notes">Notes <span class="count"></span></button>
-			<button type="button" data-view="research">Research</button>
-			<button type="button" data-view="home">Home and About</button>
-			<button type="button" data-view="look">Look</button>
+		<nav class="side" aria-label="What to edit">
+			<div class="views">
+				<button type="button" data-view="notes">Notes <span class="count"></span></button>
+				<button type="button" data-view="research">Research <span class="count rc"></span></button>
+				<button type="button" data-view="home">Home and About</button>
+				<button type="button" data-view="look">Look</button>
+			</div>
+			<section class="list" aria-label="List"><p class="empty">Loading your notes from GitHub.</p></section>
 		</nav>
-		<section class="list" aria-label="List"><p class="empty">Loading your notes from GitHub.</p></section>
 		<main class="editor" tabindex="-1"></main>
+		<aside class="preview" aria-label="Preview" hidden>
+			<div class="pv-top"><span>Preview, as it will look on your site</span><span class="grow"></span>
+				<button type="button" class="btn ghost" data-pv="light">Light</button><button type="button" class="btn ghost" data-pv="dark">Dark</button></div>
+			<div class="pv-page"></div>
+		</aside>
 	</div>`;
 	const shell = $('.shell', root), list = $('.list', root), editor = $('.editor', root);
+	const statusEl = $('#status', root), publishBtn = $('#publish', root), pvBtn = $('#pv', root), pvPane = $('.preview', root), pvPage = $('.pv-page', root);
+	const say = (text) => (statusEl.textContent = text);
+	publishBtn.addEventListener('click', () => {
+		const form = $('form', editor);
+		if (form) form.requestSubmit();
+	});
+	// Ctrl+S or Cmd+S publishes, wherever the cursor is
+	document.addEventListener('keydown', (e) => {
+		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+			e.preventDefault();
+			if (!publishBtn.disabled) publishBtn.click();
+		}
+	});
 
 	$('#out', root).addEventListener('click', (e) => {
 		const b = e.currentTarget;
@@ -281,9 +308,6 @@ async function open(root, session) {
 		} catch {}
 		signIn(root);
 	});
-	window.addEventListener('beforeunload', (e) => {
-		if (S.dirty) e.preventDefault();
-	});
 
 	/* ---------- the list on the left ---------- */
 	const keyOf = (item) => item.path || 'new:' + item.kind;
@@ -295,6 +319,7 @@ async function open(root, session) {
 	function drawList() {
 		$$('.views button', root).forEach((b) => b.setAttribute('aria-current', String(b.dataset.view === S.view)));
 		$('.views .count', root).textContent = S.notes.length;
+		$('.views .rc', root).textContent = S.research.length;
 		shell.dataset.view = S.view;
 		if (S.view === 'home' || S.view === 'look') {
 			list.innerHTML = '';
@@ -314,24 +339,138 @@ async function open(root, session) {
 			});
 		drawItems();
 	}
+	// which topic folders are closed, kept in this browser
+	const closed = new Set((() => {
+		try {
+			return JSON.parse(localStorage.getItem(FOLDERS)) || [];
+		} catch {
+			return [];
+		}
+	})());
+	const keepClosed = () => {
+		try {
+			localStorage.setItem(FOLDERS, JSON.stringify([...closed]));
+		} catch {}
+	};
+	const partsOf = (topic) => String(topic || '').split('/').map((p) => p.trim()).filter(Boolean);
+	// one row for a note or project in the list
+	function itemRow(it, waiting, depth) {
+		const marks = (it.fm.draft ? '<span class="tag">Draft</span>' : '') + (waiting[it.path] ? '<span class="tag warn">Not published</span>' : '');
+		const meta = it.kind === 'research' && it.fm.where ? `<span class="m"><span>${esc(it.fm.where)}</span>${marks}</span>` : marks ? `<span class="m">${marks}</span>` : '';
+		return `<li><button type="button" class="item" style="--d:${depth}" data-path="${esc(it.path)}" aria-current="${S.item && S.item.path === it.path}">
+			<span class="t">${esc(it.fm.title || 'Untitled')}</span>${meta}</button></li>`;
+	}
 	function drawItems() {
 		const ul = $('.items', list);
 		if (!ul) return;
 		const q = S.query.trim().toLowerCase();
 		const waiting = unsaved.all();
 		const items = sorted(S.view).filter((it) => !q || (String(it.fm.title) + ' ' + String(it.fm.topic || '')).toLowerCase().includes(q));
-		ul.innerHTML = items.length
-			? items
-					.map((it) => {
-						const meta = it.kind === 'notes' ? [topicName(it.fm.topic), niceDate(isoOf(it.fm.date))] : [it.fm.where || ''];
-						return `<li><button type="button" class="item" data-path="${esc(it.path)}" aria-current="${S.item && S.item.path === it.path}">
-							<span class="t">${esc(it.fm.title || 'Untitled')}</span>
-							<span class="m">${meta.filter(Boolean).map((m) => `<span>${esc(m)}</span>`).join('')}${it.fm.draft ? '<span class="tag">Draft</span>' : ''}${waiting[it.path] ? '<span class="tag warn">Not saved</span>' : ''}</span>
-						</button></li>`;
+		if (!items.length) ul.innerHTML = `<li class="empty">${q ? 'No note has that in its title or topic.' : 'Nothing here yet.'}</li>`;
+		else if (S.view === 'research') ul.innerHTML = items.map((it) => itemRow(it, waiting, 0)).join('');
+		else {
+			// the notes as folders, by topic, like the Notes page on the site; while searching, every folder is open
+			const root = { dirs: new Map(), notes: [] };
+			for (const it of items) {
+				let at = root;
+				const parts = partsOf(it.fm.topic);
+				parts.forEach((p, i) => {
+					if (!at.dirs.has(p)) at.dirs.set(p, { name: p, key: parts.slice(0, i + 1).join('/'), dirs: new Map(), notes: [] });
+					at = at.dirs.get(p);
+				});
+				at.notes.push(it);
+			}
+			const byName = (a, b) => a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true });
+			const count = (d) => d.notes.length + [...d.dirs.values()].reduce((n, x) => n + count(x), 0);
+			const draw = (d, depth) =>
+				[...d.dirs.values()]
+					.sort((a, b) => byName(a.name, b.name))
+					.map((x) => {
+						const open = q || !closed.has(x.key);
+						return `<li class="folder-li"><button type="button" class="folder" style="--d:${depth}" data-key="${esc(x.key)}" aria-expanded="${!!open}">
+							<span class="chev" aria-hidden="true">${open ? '▾' : '▸'}</span><span class="fname">${esc(x.name)}</span><span class="n">${count(x)}</span></button>
+							${open ? `<ul>${draw(x, depth + 1)}</ul>` : ''}</li>`;
 					})
-					.join('')
-			: `<li class="empty">${q ? 'No note has that in its title or topic.' : 'Nothing here yet.'}</li>`;
+					.join('') +
+				[...d.notes]
+					.sort((a, b) => byName(String(a.fm.title), String(b.fm.title)))
+					.map((it) => itemRow(it, waiting, depth))
+					.join('');
+			ul.innerHTML = draw(root, 0);
+			$$('.folder', ul).forEach((b) =>
+				b.addEventListener('click', () => {
+					if (q) return;
+					closed.has(b.dataset.key) ? closed.delete(b.dataset.key) : closed.add(b.dataset.key);
+					keepClosed();
+					drawItems();
+					$(`.folder[data-key="${CSS.escape(b.dataset.key)}"]`, ul)?.focus();
+				})
+			);
+		}
 		$$('.item', ul).forEach((b) => b.addEventListener('click', () => openItem(S[S.view].find((it) => it.path === b.dataset.path))));
+	}
+
+	/* ---------- the preview beside the editor ---------- */
+	// on a wide screen the preview starts on; on a phone it takes the editor's place, so it starts off
+	const wide = () => matchMedia('(min-width: 60.01rem)').matches;
+	let pvPrefs = (() => {
+		try {
+			return { show: wide(), dark: document.documentElement.dataset.theme !== 'light', ...JSON.parse(localStorage.getItem(PREVIEW)) };
+		} catch {
+			return { show: wide(), dark: document.documentElement.dataset.theme !== 'light' };
+		}
+	})();
+	const keepPv = () => {
+		try {
+			localStorage.setItem(PREVIEW, JSON.stringify(pvPrefs));
+		} catch {}
+	};
+	const previewable = () => !!(S.item && (S.item.kind === 'notes' || S.item.kind === 'research') && $('form', editor));
+	function placePreview() {
+		const on = pvPrefs.show && previewable();
+		shell.classList.toggle('pv-on', on);
+		pvPane.hidden = !on;
+		pvBtn.hidden = !previewable();
+		pvBtn.setAttribute('aria-pressed', String(on));
+		$$('[data-pv]', pvPane).forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.pv === 'dark') === pvPrefs.dark)));
+		if (on) drawPreview();
+	}
+	pvBtn.addEventListener('click', () => {
+		pvPrefs.show = !pvPrefs.show;
+		keepPv();
+		placePreview();
+	});
+	$$('[data-pv]', pvPane).forEach((b) =>
+		b.addEventListener('click', () => {
+			pvPrefs.dark = b.dataset.pv === 'dark';
+			keepPv();
+			placePreview();
+		})
+	);
+	let pvTimer = 0;
+	const schedulePreview = () => {
+		clearTimeout(pvTimer);
+		pvTimer = setTimeout(drawPreview, 200);
+	};
+	async function drawPreview() {
+		const form = $('form', editor);
+		if (!form || pvPane.hidden) return;
+		const v = valuesOf(form), item = S.item;
+		const c = schemeById(S.site.scheme)[pvPrefs.dark ? 'dark' : 'light'];
+		Object.entries({ bg: c.bg, text: c.text, head: c.head, muted: c.muted, link: c.link, band: c.surface, code: c.codeBg, line: c.border }).forEach(([k, val]) => pvPage.style.setProperty('--pv-' + k, val));
+		const isNote = item.kind === 'notes';
+		const trail = isNote ? ['Notes', ...partsOf(v.topic)] : ['Research'];
+		const stage = (STAGES.find(([id]) => id === v.status) || [])[1];
+		const facts = isNote ? [] : linesOf(v.facts || '', 'label', 'value');
+		pvPage.innerHTML = `<div class="pv-band"><span class="pv-name">${brandArt(root)}</span><span class="pv-nav"><span>Home</span><span${isNote ? '' : ' class="on"'}>Research</span><span${isNote ? ' class="on"' : ''}>Notes</span><span>About</span><span>Search</span></span></div>
+			<p class="pv-trail">${trail.map(esc).join(' › ')}</p>
+			<h1 class="pv-title">${esc(v.title || 'Untitled')}</h1>
+			${isNote ? `<p class="pv-meta">${[stage, v.date ? niceDate(v.date) : ''].filter(Boolean).map(esc).join(' · ')}${v.draft ? ' · kept off the site' : ''}</p>` : `<p class="pv-meta">${esc(v.where || '')}</p>`}
+			${facts.length ? `<dl class="pv-facts">${facts.map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join('')}</dl>` : ''}
+			<div class="pv-body"></div>`;
+		const { drawBody } = await loadPreview();
+		const target = $('.pv-body', pvPage);
+		if (target) drawBody(target, v.body);
 	}
 
 	/* ---------- the editor ---------- */
@@ -352,48 +491,51 @@ async function open(root, session) {
 		const fm = item.fm, isNew = !item.path;
 		const kept = unsaved.get(keyOf(item));
 		const site = item.kind === 'notes' ? '/notes/' + item.id + '/' : '/research/' + item.id + '/';
-		const top = `<div class="doc-top">
-			<button type="button" class="btn ghost back">Back</button>
-			<p class="msg" role="status"></p>
-			${!isNew && !fm.draft ? `<a class="btn ghost" href="${site}" target="_blank" rel="noopener">Open on site</a>` : ''}
-			<button type="submit" class="btn primary">Save</button>
-		</div>
-		<div class="kept" hidden><span>Unsaved changes from earlier are back in the editor.</span><button type="button" class="btn ghost" id="drop">Discard them</button></div>`;
+		const top = `<button type="button" class="btn ghost back">Back to the list</button>
+		<div class="kept" hidden><span>Your unpublished changes from earlier are back.</span><button type="button" class="btn ghost" id="drop">Discard them</button></div>`;
+		const end = (what) =>
+			isNew ? '' : `<div class="doc-end">${!fm.draft ? `<a class="btn ghost" href="${site}" target="_blank" rel="noopener">Open on the site</a>` : ''}<span class="grow"></span><button type="button" class="btn danger" id="del">Delete ${what}</button></div>`;
 		let html;
 		if (item.kind === 'notes')
 			html = `${top}
-			<input class="title" name="title" placeholder="Title" value="${esc(fm.title)}" aria-label="Title" ${OFF}>
-			<div class="fields grid">
-				${field('Topic', `<input name="topic" list="topics" placeholder="Topic/Subtopic" value="${esc(fm.topic)}" ${OFF}>`)}
-				${field('Date', `<input name="date" type="date" value="${esc(isoOf(fm.date) || today())}">`)}
-				${field('How far along', `<select name="status">${STAGES.map(([v, t]) => `<option value="${v}" ${(fm.status || 'seed') === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`)}
-				<label class="check"><input type="checkbox" name="draft" ${fm.draft ? 'checked' : ''}><span>Draft: keep it off the site</span></label>
+			<div class="meta">
+				<label class="m-topic"><span>Topic</span><input name="topic" list="topics" placeholder="Topic/Subtopic" value="${esc(fm.topic)}" ${OFF}></label>
+				<span class="stages" role="radiogroup" aria-label="Stage">${STAGES.map(([v, t]) => `<label class="stage"><input type="radio" name="status" value="${v}" ${(fm.status || 'seed') === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}</span>
+				<label class="m-date"><span>Date</span><input name="date" type="date" value="${esc(isoOf(fm.date) || today())}"></label>
+				<label class="check"><input type="checkbox" name="draft" ${fm.draft ? 'checked' : ''}><span>Keep off the site</span></label>
 			</div>
+			<input class="title" name="title" placeholder="Title" value="${esc(fm.title)}" aria-label="Title" ${OFF}>
 			<datalist id="topics">${topicsList().map((t) => `<option value="${esc(t)}">`).join('')}</datalist>
 			<textarea name="body" class="body" placeholder="Write the note. Type / for headings, code blocks, tables, boxes and more." aria-label="Text">${esc(item.body)}</textarea>
-			<p class="hint">Type <kbd>/</kbd> for a menu. <kbd>[[</kbd> starts a note link, <kbd>$</kbd>…<kbd>$</kbd> a formula. Paste a picture to add it. Focus mode: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</p>
-			${isNew ? '' : '<div class="doc-end"><button type="button" class="btn danger" id="del">Delete note</button></div>'}`;
+			<p class="hint">Your writing is kept on this computer as you type. Publish puts it on the site. Type <kbd>/</kbd> for a menu, <kbd>[[</kbd> for a note link, <kbd>$</kbd>…<kbd>$</kbd> for a formula. Focus mode: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</p>
+			${end('note')}`;
 		else
 			html = `${top}
 			<input class="title" name="title" placeholder="Title of the project" value="${esc(fm.title)}" aria-label="Title" ${OFF}>
 			<div class="fields">
-				${field('Short name in the sidebar', `<input name="label" value="${esc(fm.sidebar?.label)}" placeholder="FlipRate" ${OFF}>`)}
+				${field('Short name in the list', `<input name="label" value="${esc(fm.sidebar?.label)}" placeholder="FlipRate" ${OFF}>`)}
 				${field('One line on what it is', `<input name="description" value="${esc(fm.description)}" ${OFF}>`)}
 				${field('Where and when', `<input name="where" value="${esc(fm.where)}" placeholder="Apart Research sprint, November 2026" ${OFF}>`)}
 				${field('Facts, one per line as Label: value', `<textarea name="facts" rows="4" ${OFF}>${esc(linesFrom(fm.facts, 'label', 'value'))}</textarea>`)}
-				<label class="check"><input type="checkbox" name="draft" ${fm.draft ? 'checked' : ''}><span>Draft: keep it off the site</span></label>
+				<label class="check"><input type="checkbox" name="draft" ${fm.draft ? 'checked' : ''}><span>Keep off the site</span></label>
 			</div>
 			<textarea name="body" class="body" placeholder="What the project is, what you did, what you found." aria-label="Text">${esc(item.body)}</textarea>
-			${isNew ? '' : '<div class="doc-end"><button type="button" class="btn danger" id="del">Delete project</button></div>'}`;
+			${end('project')}`;
 		editor.innerHTML = `<form class="doc">${html}</form>`;
 		const form = $('form', editor);
+		say('');
 		if (kept) {
 			fill(form, kept.values);
 			$('.kept', form).hidden = false;
 			S.dirty = true;
+			say('Unpublished changes, kept on this computer');
 		}
+		if (item.kind === 'notes') partsOf(item.fm.topic).forEach((_, i, ps) => closed.delete(ps.slice(0, i + 1).join('/')));
 		wire(form, item);
 		drawItems();
+		placePreview();
+		const here = $('.item[aria-current="true"]', list);
+		if (here) here.scrollIntoView({ block: 'nearest' });
 		(isNew ? F(form, 'title') : F(form, 'body')).focus({ preventScroll: true });
 	}
 
@@ -403,8 +545,7 @@ async function open(root, session) {
 		const s = S.site, keep = s.keepOut || {};
 		const kept = unsaved.get(SITE);
 		editor.innerHTML = `<form class="doc">
-			<div class="doc-top"><p class="msg" role="status"></p><button type="submit" class="btn primary">Save</button></div>
-			<div class="kept" hidden><span>Unsaved changes from earlier are back in the editor.</span><button type="button" class="btn ghost" id="drop">Discard them</button></div>
+			<div class="kept" hidden><span>Your unpublished changes from earlier are back.</span><button type="button" class="btn ghost" id="drop">Discard them</button></div>
 			<h2>Home page</h2>
 			<div class="fields">
 				${field('Headline', `<input name="headline" value="${esc(s.headline)}" ${OFF}>`)}
@@ -425,12 +566,15 @@ async function open(root, session) {
 			</div>
 		</form>`;
 		const form = $('form', editor);
+		say('');
 		if (kept) {
 			fill(form, kept.values);
 			$('.kept', form).hidden = false;
 			S.dirty = true;
+			say('Unpublished changes, kept on this computer');
 		}
 		wire(form, S.item);
+		placePreview();
 	}
 
 	// a little page in a scheme's colours, for its button in Look
@@ -449,8 +593,7 @@ async function open(root, session) {
 		const scheme = SCHEMES.some((x) => x.id === s.scheme) ? s.scheme : 'classic';
 		const kept = unsaved.get(S.item.path);
 		editor.innerHTML = `<form class="doc look">
-			<div class="doc-top"><p class="msg" role="status"></p><button type="submit" class="btn primary">Save</button></div>
-			<div class="kept" hidden><span>Unsaved changes from earlier are back in the editor.</span><button type="button" class="btn ghost" id="drop">Discard them</button></div>
+			<div class="kept" hidden><span>Your unpublished changes from earlier are back.</span><button type="button" class="btn ghost" id="drop">Discard them</button></div>
 			<h2>Mind of stars</h2>
 			<div class="fields">
 				<label class="switch"><input type="checkbox" role="switch" name="stars" ${s.stars !== false ? 'checked' : ''}><span class="knob" aria-hidden="true"></span><span>Show the mind of stars on the home page, above Notes on papers</span></label>
@@ -469,12 +612,15 @@ async function open(root, session) {
 			</div>
 		</form>`;
 		const form = $('form', editor);
+		say('');
 		if (kept) {
 			fill(form, kept.values);
 			$('.kept', form).hidden = false;
 			S.dirty = true;
+			say('Unpublished changes, kept on this computer');
 		}
 		wire(form, S.item);
+		placePreview();
 	}
 
 	const valuesOf = (form) =>
@@ -494,8 +640,7 @@ async function open(root, session) {
 
 	function wire(form, item) {
 		const body = F(form, 'body');
-		const msg = $('.msg', form);
-		const say = (text) => (msg.textContent = text);
+		publishBtn.disabled = false;
 		if (body) {
 			body.classList.add('loading');
 			loadEditor().then(({ richText }) => {
@@ -505,20 +650,17 @@ async function open(root, session) {
 			});
 		}
 		form.addEventListener('input', () => {
+			const first = !S.dirty;
 			S.dirty = true;
 			unsaved.set(keyOf(item), { values: valuesOf(form) });
-			say('Not saved yet.');
+			say('Draft saved on this computer');
+			if (first) drawItems();
+			schedulePreview();
 		});
 		form.addEventListener('change', () => form.dispatchEvent(new Event('input')));
 		form.addEventListener('submit', (e) => {
 			e.preventDefault();
 			save(form, item, say);
-		});
-		form.addEventListener('keydown', (e) => {
-			if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-				e.preventDefault();
-				save(form, item, say);
-			}
 		});
 		const back = $('.back', form);
 		if (back) back.addEventListener('click', () => shell.classList.remove('editing'));
@@ -648,30 +790,33 @@ async function open(root, session) {
 				if (isNew) S[item.kind].push(item);
 			};
 		}
-		say('Saving.');
+		say('Publishing…');
 		$$('button', form).forEach((b) => (b.disabled = true));
+		publishBtn.disabled = true;
 		try {
 			await store.commit(message, changes);
 			rememberSaved(session, changes);
 		} catch (err) {
 			say(why(err));
 			$$('button', form).forEach((b) => (b.disabled = false));
+			publishBtn.disabled = false;
 			return;
 		}
 		after();
 		unsaved.drop(keyOf(item));
 		S.dirty = false;
 		$$('button', form).forEach((b) => (b.disabled = false));
+		publishBtn.disabled = false;
 		const kept = $('.kept', form);
 		if (kept) kept.hidden = true;
-		if (item.kind === 'home' || item.kind === 'look') say('Saved. The site shows it in about a minute.');
+		if (item.kind === 'home' || item.kind === 'look') say('Published. The site shows it in about a minute.');
 		else {
 			// the form now belongs to a saved file: draw it again so the address and Delete appear
 			const was = F(form, 'body') && F(form, 'body').selectionStart;
 			openItem(item);
 			const now = $('form', editor);
 			if (was != null && F(now, 'body')) F(now, 'body').setSelectionRange(was, was);
-			$('.msg', now).textContent = item.fm.draft ? 'Saved as a draft. It stays off the site.' : 'Saved. The site shows it in about a minute.';
+			say(item.fm.draft ? 'Saved, and kept off the site.' : 'Published. The site shows it in about a minute.');
 		}
 		drawItems();
 	}
@@ -690,6 +835,9 @@ async function open(root, session) {
 			editor.innerHTML = `<p class="empty">Pick ${view === 'notes' ? 'a note' : 'a project'} on the left, or start a new one.</p>`;
 			S.item = null;
 			S.dirty = false;
+			publishBtn.disabled = true;
+			say('');
+			placePreview();
 		}
 	}
 	$$('.views button', root).forEach((b) => b.addEventListener('click', () => show(b.dataset.view)));
