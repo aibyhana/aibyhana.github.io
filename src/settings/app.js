@@ -466,7 +466,7 @@ async function open(root, session) {
 		pvPage.innerHTML = `<div class="pv-band"><span class="pv-name">${brandArt(root)}</span><span class="pv-nav"><span>Home</span><span${isNote ? '' : ' class="on"'}>Research</span><span${isNote ? ' class="on"' : ''}>Notes</span><span>About</span><span>Search</span></span></div>
 			<p class="pv-trail">${trail.map(esc).join(' › ')}</p>
 			<h1 class="pv-title">${esc(v.title || 'Untitled')}</h1>
-			${isNote ? `<p class="pv-meta">${[stage, v.date ? niceDate(v.date) : ''].filter(Boolean).map(esc).join(' · ')}${v.draft ? ' · kept off the site' : ''}</p>${(partsOf(v.topic)[0] || '').toLowerCase() === 'ai projects' ? `<p class="pv-meta">The robot means an AI generated project. I don't use AI generation for my text.</p>` : ''}` : `<p class="pv-meta">${esc(v.where || '')}</p>`}
+			${isNote ? `<p class="pv-meta">${[stage, v.date ? niceDate(v.date) : ''].filter(Boolean).map(esc).join(' · ')}${v.draft ? ' · kept off the site' : ''}</p>${(partsOf(v.topic)[0] || '').toLowerCase() === 'ai projects' ? `<p class="pv-meta">This is an AI generated project. I don't use AI generation for anything else not labelled by a robot.</p>` : ''}` : `<p class="pv-meta">${esc(v.where || '')}</p>`}
 			${facts.length ? `<dl class="pv-facts">${facts.map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join('')}</dl>` : ''}
 			<div class="pv-body"></div>`;
 		const { drawBody } = await loadPreview();
