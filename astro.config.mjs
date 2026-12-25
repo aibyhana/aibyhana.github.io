@@ -37,7 +37,6 @@ export default defineConfig({
 			head,
 			routeMiddleware: './src/routeData.ts',
 			customCss: [
-				'@fontsource-variable/nunito',
 				// Georgia's free look-alike, for phones and computers that have no Georgia
 				'@fontsource/gelasio/400.css',
 				'@fontsource/gelasio/400-italic.css',

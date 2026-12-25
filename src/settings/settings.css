@@ -823,8 +823,8 @@ textarea.rich-src {
 .rich-text p {
 	margin: 0 0 0.9em;
 }
-/* the writing in Georgia, as on the site (Gelasio where there is no Georgia) */
-.rich-text :is(p, li, blockquote, td, th),
+/* the writing in Georgia, headings too, as on the site (Gelasio where there is no Georgia) */
+.rich-text :is(p, li, blockquote, td, th, h1, h2, h3, h4, h5, h6),
 .rich-text p.table-caption {
 	font-family: Georgia, Gelasio, 'Times New Roman', serif;
 }

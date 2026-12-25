@@ -1,5 +1,4 @@
-/* The site's look: a flat, plain HTML page. Georgia for the writing, Nunito for titles, headings, menus and
-   lists, a monospace only for code,
+/* The site's look: a flat, plain HTML page. Georgia for everything, a monospace only for code,
    links blue and underlined (purple once visited), black and white everywhere else.
    The colours are the --hn-* values in the two blocks below (light first, then dark); everything else
    uses them. The --sl-* values set Starlight's own parts (search, code blocks, boxes) to match. */
@@ -86,11 +85,11 @@
 	--sl-color-bg-inline-code: var(--hn-surface);
 }
 
-/* the type: Georgia for the writing (Gelasio, kept on the site, where there is no Georgia), Nunito for the
-   rest, JetBrains Mono for code */
+/* the type: Georgia for everything (Gelasio, kept on the site, where there is no Georgia), JetBrains Mono
+   for code */
 :root {
 	--hn-serif: Georgia, Gelasio, 'Times New Roman', serif;
-	--sl-font: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--sl-font: Georgia, Gelasio, 'Times New Roman', serif;
 	--sl-font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	--sl-text-xs: 0.875rem;
 	--sl-text-sm: 1rem;
@@ -143,16 +142,6 @@ body {
 /* ---------- the writing ---------- */
 .sl-markdown-content {
 	color: var(--hn-text);
-}
-/* paragraphs, lists, quotes and tables in a note read in Georgia; lists of notes stay in Nunito */
-.sl-markdown-content :is(p, li, blockquote, dd):not(.not-content):not(:where(.not-content *)),
-.sl-markdown-content :is(td, th):not(:where(.not-content *)),
-.sl-markdown-content .lead {
-	font-family: var(--hn-serif);
-}
-.sl-markdown-content .starlight-aside__title,
-.sl-markdown-content details > summary {
-	font-family: var(--sl-font);
 }
 .sl-markdown-content a:not(:where(.not-content *)) {
 	color: var(--hn-link);
