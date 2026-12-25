@@ -18,13 +18,11 @@ import { inputRules, wrappingInputRule, textblockTypeInputRule, InputRule } from
 import { dropCursor } from 'prosemirror-dropcursor';
 import { gapCursor } from 'prosemirror-gapcursor';
 import { tableEditing, goToNextCell, addRowAfter, addColumnAfter, deleteRow, deleteColumn, deleteTable, isInTable } from 'prosemirror-tables';
-import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import 'prosemirror-view/style/prosemirror.css';
 import 'prosemirror-gapcursor/style/gapcursor.css';
 import 'prosemirror-tables/style/tables.css';
 import { schema, parse, write, BOX_KINDS } from './rich-markdown.js';
-import { liveText } from './live-editor.js';
 
 const N = schema.nodes, M = schema.marks;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -45,7 +43,15 @@ function el(tag, attrs = {}, ...kids) {
 	for (const k of kids) if (k != null) e.append(k);
 	return e;
 }
+// KaTeX and the Markdown view's editor are big, so they load on their own, after the editor shows
+let katex = null;
+const katexReady = import('katex').then((m) => (katex = m.default));
 const tex = (target, src, display) => {
+	if (src.trim() && !katex) {
+		target.textContent = src;
+		katexReady.then(() => tex(target, src, display));
+		return;
+	}
 	if (!src.trim()) {
 		target.textContent = display ? 'Formula' : 'formula';
 		target.classList.add('blank');
@@ -798,7 +804,7 @@ export function richText(t, opts = {}) {
 			src = el('textarea', { class: 'body', 'aria-label': 'Markdown' });
 			source.append(src);
 			src.value = text;
-			liveText(src);
+			import('./live-editor.js').then(({ liveText }) => liveText(src));
 			src.addEventListener('paste', async (e) => {
 				const files = e.clipboardData && e.clipboardData.files;
 				const pics = [...(files || [])].filter((f) => /^image\//.test(f.type));

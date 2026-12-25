@@ -9,7 +9,6 @@
 //   public/images/                   pictures pasted into a note
 // Every save is one commit, made with a GitHub token that stays in this browser.
 import YAML from 'yaml';
-import { richText } from './rich-editor.js';
 import { github, why } from './github.js';
 import { SCHEMES } from '../lib/schemes.mjs';
 
@@ -19,6 +18,7 @@ const SITE = 'src/data/site.json';
 const IMAGES = 'public/images/';
 const KEY = 'desk'; // the sign-in. The same key as the old Settings, so a sign-in carries over.
 const UNSAVED = 'settings-unsaved';
+const CACHE = 'settings-files'; // this browser's copy of the notes, so Settings opens at once next time
 const STAGES = [['seed', 'First thought'], ['growing', 'Growing'], ['settled', 'Settled']];
 const OFF = 'spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"';
 
@@ -186,6 +186,63 @@ function signIn(root) {
 	});
 }
 
+// the editor is most of Settings' code, so it loads on its own: right after the list shows, before it is needed
+let editorCode = null;
+const loadEditor = () => (editorCode ||= import('./rich-editor.js'));
+
+// the files Settings edits, and this browser's copy of them: { repo, branch, files: [{ path, sha }], texts: { sha: text } }
+const wanted = (f) => ((f.path.startsWith(DIR.notes) || f.path.startsWith(DIR.research)) && /\.mdx?$/.test(f.path)) || f.path === ABOUT || f.path === SITE;
+function readCache(session) {
+	try {
+		const c = JSON.parse(localStorage.getItem(CACHE));
+		return c && c.repo === session.repo && c.branch === (session.branch || 'main') ? c : null;
+	} catch {
+		return null;
+	}
+}
+function writeCache(session, files, texts) {
+	try {
+		localStorage.setItem(CACHE, JSON.stringify({ repo: session.repo, branch: session.branch || 'main', files, texts }));
+	} catch {
+		// full or turned off: Settings still works, it just reads from GitHub each time
+	}
+}
+// after a save, this browser's copy learns the new texts, under the mark GitHub gives them (a SHA-1 of
+// "blob <bytes>\0<text>"), so the next opening needs nothing from GitHub
+async function blobSha(text) {
+	const bytes = new TextEncoder().encode(text);
+	const head = new TextEncoder().encode('blob ' + bytes.length + '\0');
+	const all = new Uint8Array(head.length + bytes.length);
+	all.set(head);
+	all.set(bytes, head.length);
+	const hash = await crypto.subtle.digest('SHA-1', all);
+	return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function rememberSaved(session, changes) {
+	const c = readCache(session);
+	if (!c) return;
+	try {
+		for (const ch of changes) {
+			if (!wanted(ch)) continue;
+			c.files = c.files.filter((f) => f.path !== ch.path);
+			if (ch.remove) continue;
+			const sha = await blobSha(ch.content);
+			c.files.push({ path: ch.path, sha });
+			c.texts[sha] = ch.content;
+		}
+		const used = new Set(c.files.map((f) => f.sha));
+		for (const k of Object.keys(c.texts)) if (!used.has(k)) delete c.texts[k];
+		writeCache(session, c.files, c.texts);
+	} catch {
+		// no SHA-1 here: the next opening reads the changed files from GitHub instead
+	}
+}
+const sameFiles = (a, b) => {
+	if (a.length !== b.length) return false;
+	const marks = new Map(b.map((f) => [f.path, f.sha]));
+	return a.every((f) => marks.get(f.path) === f.sha);
+};
+
 async function open(root, session) {
 	const store = github(session);
 	const S = { store, notes: [], research: [], site: {}, about: { fm: {}, body: '' }, view: 'notes', item: null, dirty: false, query: '' };
@@ -219,31 +276,14 @@ async function open(root, session) {
 			return;
 		}
 		keepSession(null);
+		try {
+			localStorage.removeItem(CACHE);
+		} catch {}
 		signIn(root);
 	});
 	window.addEventListener('beforeunload', (e) => {
 		if (S.dirty) e.preventDefault();
 	});
-
-	/* ---------- reading everything ---------- */
-	try {
-		const files = await store.files();
-		const want = files.filter((f) => ((f.path.startsWith(DIR.notes) || f.path.startsWith(DIR.research)) && /\.mdx?$/.test(f.path)) || f.path === ABOUT || f.path === SITE);
-		const texts = await pool(want, 6, (f) => store.read(f.sha));
-		want.forEach((f, i) => {
-			const text = texts[i];
-			if (f.path === SITE) S.site = JSON.parse(text);
-			else if (f.path === ABOUT) S.about = splitDoc(text);
-			else {
-				const kind = f.path.startsWith(DIR.notes) ? 'notes' : 'research';
-				const { fm, body } = splitDoc(text);
-				S[kind].push({ kind, path: f.path, id: f.path.slice(DIR[kind].length).replace(/\.mdx?$/, ''), fm, body });
-			}
-		});
-	} catch (err) {
-		list.innerHTML = `<p class="empty">${esc(why(err))}</p>`;
-		return;
-	}
 
 	/* ---------- the list on the left ---------- */
 	const keyOf = (item) => item.path || 'new:' + item.kind;
@@ -456,7 +496,14 @@ async function open(root, session) {
 		const body = F(form, 'body');
 		const msg = $('.msg', form);
 		const say = (text) => (msg.textContent = text);
-		if (body) richText(body, { upload: (f) => savePicture(f, say), notes: () => S.notes.map((n) => n.fm.title).filter(Boolean) });
+		if (body) {
+			body.classList.add('loading');
+			loadEditor().then(({ richText }) => {
+				if (!body.isConnected) return;
+				body.classList.remove('loading');
+				richText(body, { upload: (f) => savePicture(f, say), notes: () => S.notes.map((n) => n.fm.title).filter(Boolean) });
+			});
+		}
 		form.addEventListener('input', () => {
 			S.dirty = true;
 			unsaved.set(keyOf(item), { values: valuesOf(form) });
@@ -500,6 +547,7 @@ async function open(root, session) {
 				say('Deleting.');
 				try {
 					await store.commit((item.kind === 'notes' ? 'Delete note: ' : 'Delete project: ') + item.fm.title, [{ path: item.path, remove: true }]);
+					rememberSaved(session, [{ path: item.path, remove: true }]);
 				} catch (err) {
 					return say(why(err));
 				}
@@ -604,6 +652,7 @@ async function open(root, session) {
 		$$('button', form).forEach((b) => (b.disabled = true));
 		try {
 			await store.commit(message, changes);
+			rememberSaved(session, changes);
 		} catch (err) {
 			say(why(err));
 			$$('button', form).forEach((b) => (b.disabled = false));
@@ -629,6 +678,7 @@ async function open(root, session) {
 
 	/* ---------- switching between Notes, Research, Home and Look ---------- */
 	function show(view) {
+		if (!editorCode) setTimeout(loadEditor, 200);
 		S.view = view;
 		S.query = '';
 		drawList();
@@ -643,5 +693,54 @@ async function open(root, session) {
 		}
 	}
 	$$('.views button', root).forEach((b) => b.addEventListener('click', () => show(b.dataset.view)));
-	show('notes');
+
+	/* ---------- reading everything: this browser's copy first, then only what changed on GitHub ---------- */
+	// fill S from the files and their texts, keeping the same objects for notes already here, so an open
+	// note stays the one in the list
+	function take(files, texts) {
+		const old = new Map([...S.notes, ...S.research].map((it) => [it.path, it]));
+		const next = { notes: [], research: [] };
+		for (const f of files) {
+			const text = texts[f.sha];
+			if (text == null) continue;
+			if (f.path === SITE) S.site = JSON.parse(text);
+			else if (f.path === ABOUT) S.about = splitDoc(text);
+			else {
+				const kind = f.path.startsWith(DIR.notes) ? 'notes' : 'research';
+				const { fm, body } = splitDoc(text);
+				const fresh = { kind, path: f.path, id: f.path.slice(DIR[kind].length).replace(/\.mdx?$/, ''), fm, body };
+				next[kind].push(old.has(f.path) ? Object.assign(old.get(f.path), fresh) : fresh);
+			}
+		}
+		S.notes = next.notes;
+		S.research = next.research;
+	}
+	const cached = readCache(session);
+	if (cached) {
+		take(cached.files, cached.texts);
+		show('notes');
+	}
+	try {
+		const files = (await store.files()).filter(wanted);
+		if (cached && sameFiles(files, cached.files)) return;
+		const have = cached ? cached.texts : {};
+		const need = files.filter((f) => !(f.sha in have));
+		const got = await pool(need, 12, (f) => store.read(f.sha));
+		const texts = {};
+		for (const f of files) if (f.sha in have) texts[f.sha] = have[f.sha];
+		need.forEach((f, i) => (texts[f.sha] = got[i]));
+		writeCache(session, files, texts);
+		const openBefore = S.item && S.item.path && JSON.stringify([S.item.fm, S.item.body]);
+		take(files, texts);
+		if (!cached) return show('notes');
+		// something changed elsewhere (another device, or GitHub itself): show it, without touching unsaved work
+		drawList();
+		if (S.item && !S.dirty) {
+			if (S.item.kind === 'home') openHome();
+			else if (S.item.kind === 'look') openLook();
+			else if (S.item.path && JSON.stringify([S.item.fm, S.item.body]) !== openBefore) openItem(S.item);
+		}
+	} catch (err) {
+		if (!cached) list.innerHTML = `<p class="empty">${esc(why(err))}</p>`;
+	}
 }

@@ -26,6 +26,16 @@ export function github({ repo, token, branch = 'main' }) {
 		return raw ? r.text() : r.json();
 	}
 
+	// the commit at the tip of the branch, and its tree: kept from the last read or save, so a save
+	// usually takes three calls (tree, commit, move the branch) instead of five
+	let head = null;
+	async function freshHead() {
+		const ref = await api('GET', '/git/ref/heads/' + enc(branch));
+		const commit = await api('GET', '/git/commits/' + ref.object.sha);
+		head = { commit: ref.object.sha, tree: commit.tree.sha };
+		return head;
+	}
+
 	return {
 		// the repo's main branch, if this token may write to it
 		async check() {
@@ -33,35 +43,40 @@ export function github({ repo, token, branch = 'main' }) {
 			if (r.permissions && !r.permissions.push) throw Object.assign(new Error('read only'), { status: 403 });
 			return r.default_branch;
 		},
-		// every file on the branch, with the mark GitHub gives its content
+		// every file on the branch, with the mark GitHub gives its content. Two calls: the branch's tip, then
+		// its whole tree (GitHub takes the commit itself where a tree is asked for)
 		async files() {
 			const ref = await api('GET', '/git/ref/heads/' + enc(branch));
-			const commit = await api('GET', '/git/commits/' + ref.object.sha);
-			const tree = await api('GET', '/git/trees/' + commit.tree.sha + '?recursive=1');
+			const tree = await api('GET', '/git/trees/' + ref.object.sha + '?recursive=1');
+			head = { commit: ref.object.sha, tree: tree.sha };
 			return tree.tree.filter((t) => t.type === 'blob').map((t) => ({ path: t.path, sha: t.sha }));
 		},
 		read: (sha) => api('GET', '/git/blobs/' + sha, null, true),
 		// changes: [{ path, content }] for text, [{ path, base64 }] for a picture, [{ path, remove: true }] to delete
 		async commit(message, changes) {
-			for (let attempt = 0; ; attempt++) {
-				try {
-					const ref = await api('GET', '/git/ref/heads/' + enc(branch));
-					const head = await api('GET', '/git/commits/' + ref.object.sha);
-					const tree = [];
-					for (const c of changes) {
-						if (c.remove) tree.push({ path: c.path, mode: '100644', type: 'blob', sha: null });
-						else if (c.base64) {
-							const blob = await api('POST', '/git/blobs', { content: c.base64, encoding: 'base64' });
-							tree.push({ path: c.path, mode: '100644', type: 'blob', sha: blob.sha });
-						} else tree.push({ path: c.path, mode: '100644', type: 'blob', content: c.content });
+			// pictures go up first, all at once; text goes inside the tree itself
+			const tree = await Promise.all(
+				changes.map(async (c) => {
+					if (c.remove) return { path: c.path, mode: '100644', type: 'blob', sha: null };
+					if (c.base64) {
+						const blob = await api('POST', '/git/blobs', { content: c.base64, encoding: 'base64' });
+						return { path: c.path, mode: '100644', type: 'blob', sha: blob.sha };
 					}
-					const made = await api('POST', '/git/trees', { base_tree: head.tree.sha, tree });
-					const commit = await api('POST', '/git/commits', { message, tree: made.sha, parents: [ref.object.sha] });
-					await api('PATCH', '/git/refs/heads/' + enc(branch), { sha: commit.sha });
+					return { path: c.path, mode: '100644', type: 'blob', content: c.content };
+				})
+			);
+			for (let attempt = 0; ; attempt++) {
+				const at = head && attempt === 0 ? head : await freshHead();
+				try {
+					const made = await api('POST', '/git/trees', { base_tree: at.tree, tree });
+					const commit = await api('POST', '/git/commits', { message, tree: made.sha, parents: [at.commit] });
+					// not forced: if the branch moved on (a save from another device), GitHub refuses, and the
+					// change is made again on top of the newer tip, so nothing of either is lost
+					await api('PATCH', '/git/refs/heads/' + enc(branch), { sha: commit.sha, force: false });
+					head = { commit: commit.sha, tree: made.sha };
 					return commit.sha;
 				} catch (e) {
-					// someone else saved in between: try once more on top of their change
-					if (attempt < 1 && (e.status === 409 || e.status === 422)) continue;
+					if (attempt < 2 && (e.status === 409 || e.status === 422)) continue;
 					throw e;
 				}
 			}
