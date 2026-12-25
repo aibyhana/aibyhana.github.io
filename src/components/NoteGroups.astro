@@ -1,14 +1,16 @@
 ---
 // The notes by topic, each topic a clear group: a heading on a light grey band, its notes, and its
 // subtopics indented under it, so you can see what is inside what. Notes on
-// papers come first. Every topic keeps an anchor (#code-puzzles-neetcode-250, #papers), so the trail
+// papers come first and AI Projects last. Every topic keeps an anchor (#code-puzzles-neetcode-250, #papers), so the trail
 // above a note and the home page can point to it.
 import { noteTree, isPaper, isAiMade, isAiTopic, AI_MARK, AI_NOTE, ROBOT, isoDate, longDate, topicAnchor, STAGE_NAME } from '../lib/format.mjs';
 
 const { notes } = Astro.props;
 const papers = notes.filter(isPaper);
 const tree = noteTree(notes.filter((n) => !isPaper(n)));
-const groups = [...(papers.length ? [{ name: 'Notes on papers', anchor: 'papers', count: papers.length, notes: papers, dirs: [] }] : []), ...tree.dirs.map((d) => ({ ...d, anchor: topicAnchor(d.parts) }))];
+// Notes on papers first, the topics in order, and AI Projects last
+const topics = tree.dirs.map((d) => ({ ...d, anchor: topicAnchor(d.parts) }));
+const groups = [...(papers.length ? [{ name: 'Notes on papers', anchor: 'papers', count: papers.length, notes: papers, dirs: [] }] : []), ...topics.filter((d) => !isAiTopic(d.name)), ...topics.filter((d) => isAiTopic(d.name))];
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const thisYear = new Date().getFullYear();
 // the date without the year while it is this year
