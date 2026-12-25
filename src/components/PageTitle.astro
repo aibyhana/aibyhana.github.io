@@ -2,7 +2,7 @@
 // The top of a page: where it sits (Notes / Code puzzles / neetcode-250), the title, and a line with
 // the facts: for a note its date and stage; for a research project where it was done, where it stands,
 // and its other facts.
-import { inline, isoDate, longDate, topicParts, topicAnchor, researchStatus, STAGE_NAME } from '../lib/format.mjs';
+import { inline, isoDate, longDate, topicParts, topicAnchor, researchStatus, isPaper, STAGE_NAME } from '../lib/format.mjs';
 
 const { entry } = Astro.locals.starlightRoute;
 const d = entry.data;
@@ -16,7 +16,9 @@ const crumbs = [];
 if (isNote) {
 	crumbs.push({ text: 'Notes', href: '/notes/' });
 	const parts = topicParts(d.topic);
-	parts.forEach((p, i) => crumbs.push({ text: p, href: '/notes/#' + topicAnchor(parts.slice(0, i + 1)) }));
+	// a note on a paper sits in Notes on papers, not in its topic
+	if (isPaper(entry)) crumbs.push({ text: 'Notes on papers', href: '/notes/#papers' });
+	else parts.forEach((p, i) => crumbs.push({ text: p, href: '/notes/#' + topicAnchor(parts.slice(0, i + 1)) }));
 } else if (isResearch) {
 	crumbs.push({ text: 'Research', href: '/research/' });
 }

@@ -16,6 +16,9 @@ export const longDate = (d) => (d ? LONG.format(new Date(d)) : '');
 
 export const topicParts = (t) => String(t || '').split('/').map((p) => p.trim()).filter(Boolean);
 export const topicName = (t) => topicParts(t).join(' / ');
+// a note on someone else's paper, read or replicated: its topic has a "Papers" part, such as AI Safety/Papers.
+// These have their own section, "Notes on papers", on the home page and the Notes page (#papers).
+export const isPaper = (n) => topicParts(n.data.topic).some((p) => p.toLowerCase() === 'papers');
 // the place of a topic on the Notes page: "Code puzzles/neetcode-250" is #code-puzzles-neetcode-250
 export const topicAnchor = (parts) => parts.map(slugify).join('-');
 

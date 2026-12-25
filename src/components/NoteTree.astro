@@ -1,10 +1,11 @@
 ---
 // The notes by topic: each topic a heading with its notes under it, subtopics inside. Each topic has an
 // anchor (#code-puzzles-neetcode-250) so the trail above a note can point to it.
+// With flat, the notes are one list as given, with no topic headings (the Notes on papers section).
 import { noteTree, isoDate, longDate, topicAnchor, STAGE_NAME } from '../lib/format.mjs';
 
-const { notes } = Astro.props;
-const tree = noteTree(notes);
+const { notes, flat = false } = Astro.props;
+const tree = flat ? { parts: [], dirs: [], notes } : noteTree(notes);
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function block(d, depth) {
