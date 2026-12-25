@@ -110,6 +110,13 @@
 		--sl-text-h1: 1.5rem;
 	}
 }
+/* on a laptop or desktop everything is a little larger (17px instead of 16px for each rem), so the
+   writing is 19px; phones stay as they are */
+@media (min-width: 50em) {
+	html {
+		font-size: 106.25%;
+	}
+}
 
 html,
 body {
