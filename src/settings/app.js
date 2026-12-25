@@ -793,8 +793,9 @@ async function open(root, session) {
 		say('Publishing…');
 		$$('button', form).forEach((b) => (b.disabled = true));
 		publishBtn.disabled = true;
+		let made;
 		try {
-			await store.commit(message, changes);
+			made = await store.commit(message, changes);
 			rememberSaved(session, changes);
 		} catch (err) {
 			say(why(err));
@@ -809,16 +810,39 @@ async function open(root, session) {
 		publishBtn.disabled = false;
 		const kept = $('.kept', form);
 		if (kept) kept.hidden = true;
-		if (item.kind === 'home' || item.kind === 'look') say('Published. The site shows it in about a minute.');
+		const done = item.fm && item.fm.draft ? 'Saved, and kept off the site.' : 'Published. Building the site…';
+		if (item.kind === 'home' || item.kind === 'look') say(done);
 		else {
 			// the form now belongs to a saved file: draw it again so the address and Delete appear
 			const was = F(form, 'body') && F(form, 'body').selectionStart;
 			openItem(item);
 			const now = $('form', editor);
 			if (was != null && F(now, 'body')) F(now, 'body').setSelectionRange(was, was);
-			say(item.fm.draft ? 'Saved, and kept off the site.' : 'Published. The site shows it in about a minute.');
+			say(done);
 		}
+		if (!(item.fm && item.fm.draft)) watchLive(made);
 		drawItems();
+	}
+
+	// after Publish: the site's /build.json says which commit it was built from, so Settings can say when
+	// the change is live. Only the newest publish is watched; it gives up after five minutes.
+	let watching = 0;
+	async function watchLive(made) {
+		if (!made || !made.sha) return;
+		const mine = ++watching, since = Date.now(), ours = made.date ? Date.parse(made.date) : null;
+		while (mine === watching && Date.now() - since < 5 * 60 * 1000) {
+			await new Promise((r) => setTimeout(r, 3000));
+			try {
+				const b = await (await fetch('/build.json?t=' + Date.now(), { cache: 'no-store' })).json();
+				const live = b.commit === made.sha || (ours && b.date && Date.parse(b.date) >= ours);
+				if (!live) continue;
+				if (mine === watching && !S.dirty) say(`Live on the site now (${Math.round((Date.now() - since) / 1000) + 1} seconds).`);
+				return;
+			} catch {
+				// the site could not be reached just now: try again
+			}
+		}
+		if (mine === watching && !S.dirty) say('Published. GitHub is taking longer than usual to build the site.');
 	}
 
 	/* ---------- switching between Notes, Research, Home and Look ---------- */
