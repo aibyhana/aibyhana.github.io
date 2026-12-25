@@ -1,21 +1,22 @@
 ---
 // The home page, plain: what Hana works on, her research, a small glowing sky of stars that is also a
 // neural network, her notes on other people's papers, read or replicated (notes filed under a Papers
-// topic, such as AI Safety/Papers), the notes by topic, the newest notes and her links.
+// topic, such as AI Safety/Papers), the code puzzles she solved lately and her links. All notes are on the Notes page.
 // The words come from src/data/site.json (Settings, "Home and About"); whether the stars show comes
 // from there too (Settings, "Look").
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import MindOfStars from '../components/MindOfStars.astro';
 import { getCollection } from 'astro:content';
 import site from '../data/site.json';
-import { inline, byNewest, byOrder, longDate, isoDate, noteTree, topicAnchor, isPaper, isAiMade, isAiTopic, AI_MARK } from '../lib/format.mjs';
+import { inline, byNewest, byOrder, longDate, isoDate, topicParts, topicAnchor, isPaper } from '../lib/format.mjs';
 
 const research = (await getCollection('docs', (e) => e.id.startsWith('research/') && !e.data.draft)).sort(byOrder);
 const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
-// notes on other people's papers have their own section; the topics list the rest
+// notes on other people's papers have their own section, and so do the code puzzles (any note filed under
+// Code puzzles, such as Code puzzles/neetcode-250)
 const papers = notes.filter(isPaper);
-// AI Projects goes last, as on the Notes page
-const topics = noteTree(notes.filter((n) => !isPaper(n))).dirs.sort((a, b) => Number(isAiTopic(a.name)) - Number(isAiTopic(b.name)));
+const isPuzzle = (n) => (topicParts(n.data.topic)[0] || '').toLowerCase() === 'code puzzles';
+const puzzles = notes.filter(isPuzzle);
 const intro = String(site.intro || '').split(/\n\s*\n/).filter((p) => p.trim());
 const links = site.links || [];
 const href = (e) => '/' + e.id + '/';
@@ -27,7 +28,7 @@ const href = (e) => '/' + e.id + '/';
 	{
 		research.length > 0 && (
 			<>
-				<h2 id="research">Research</h2>
+				<h2 class="band" id="research">Research</h2>
 				<ul class="plain not-content">
 					{research.map((r) => (
 						<li>
@@ -45,7 +46,7 @@ const href = (e) => '/' + e.id + '/';
 	{
 		papers.length > 0 && (
 			<>
-				<h2 id="papers">
+				<h2 class="band" id="papers">
 					Notes on papers
 					{papers.length > 6 && <a href="/notes/#papers">All {papers.length}</a>}
 				</h2>
@@ -62,13 +63,17 @@ const href = (e) => '/' + e.id + '/';
 	}
 
 	{
-		topics.length > 0 && (
+		puzzles.length > 0 && (
 			<>
-				<h2 id="topics">Notes by topic</h2>
-				<ul class="topics not-content">
-					{topics.map((t) => (
+				<h2 class="band" id="puzzles">
+					Code puzzles
+					{puzzles.length > 6 && <a href={'/notes/#' + topicAnchor(['Code puzzles'])}>All {puzzles.length}</a>}
+				</h2>
+				<ul class="dated not-content">
+					{puzzles.slice(0, 6).map((n) => (
 						<li>
-							<a href={'/notes/#' + topicAnchor(t.parts)}>{t.name}{isAiTopic(t.name) && <Fragment set:html={AI_MARK} />}</a> <span class="n">({t.count})</span>
+							<time datetime={isoDate(n.data.date)}>{longDate(n.data.date)}</time>
+							<a href={href(n)}>{n.data.title}</a>
 						</li>
 					))}
 				</ul>
@@ -76,21 +81,10 @@ const href = (e) => '/' + e.id + '/';
 		)
 	}
 
-	<h2 id="latest">Latest notes</h2>
-	<ul class="dated not-content">
-		{notes.slice(0, 6).map((n) => (
-			<li>
-				<time datetime={isoDate(n.data.date)}>{longDate(n.data.date)}</time>
-				<a href={href(n)}>{n.data.title}{isAiMade(n) && <Fragment set:html={AI_MARK} />}</a>
-			</li>
-		))}
-	</ul>
-	<p class="all not-content"><a href="/notes/">All {notes.length} notes</a></p>
-
 	{
 		links.length > 0 && (
 			<>
-				<h2 id="elsewhere">Elsewhere</h2>
+				<h2 class="band" id="elsewhere">Elsewhere</h2>
 				<p class="elsewhere not-content">
 					{links.map((l) => (
 						<a href={l.url}>{l.label}</a>
@@ -102,12 +96,23 @@ const href = (e) => '/' + e.id + '/';
 </StarlightPage>
 
 <style>
+	/* section headings sit on the same light grey band as the Notes page's topics */
+	.band {
+		margin: 2.25rem 0 0;
+		padding: 0.45rem 0.75rem;
+		background: var(--hn-surface);
+		color: var(--hn-head);
+		font-size: 1.2rem;
+		align-items: baseline;
+	}
 	.plain,
-	.topics,
 	.dated {
 		margin: 0.5rem 0 0;
-		padding: 0;
+		padding: 0 0.75rem;
 		list-style: none;
+	}
+	.elsewhere {
+		padding: 0 0.75rem;
 	}
 	.plain li {
 		margin: 0 0 0.85rem;
@@ -117,10 +122,6 @@ const href = (e) => '/' + e.id + '/';
 		font-family: var(--hn-serif);
 		color: var(--hn-muted);
 		font-size: 1rem;
-	}
-	.topics li {
-		display: inline-block;
-		margin: 0 1.25rem 0.2rem 0;
 	}
 	.n,
 	.dated time {
@@ -134,9 +135,6 @@ const href = (e) => '/' + e.id + '/';
 	}
 	.dated time {
 		font-size: 1rem;
-	}
-	.all {
-		margin-top: 0.6rem;
 	}
 	.elsewhere {
 		margin: 0.5rem 0 0;
