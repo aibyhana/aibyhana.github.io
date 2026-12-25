@@ -1,7 +1,8 @@
 ---
-// The home page, plain: what Hana works on, her research, the notes by topic, the newest notes and her links.
+// The home page, plain: what Hana works on, a small glowing butterfly, her research, the notes by topic, the newest notes and her links.
 // The words come from src/data/site.json (Settings, "Home and About").
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import GlowButterfly from '../components/GlowButterfly.astro';
 import { getCollection } from 'astro:content';
 import site from '../data/site.json';
 import { inline, byNewest, byOrder, longDate, isoDate, noteTree, topicAnchor } from '../lib/format.mjs';
@@ -16,6 +17,8 @@ const href = (e) => '/' + e.id + '/';
 
 <StarlightPage frontmatter={{ title: site.headline, description: intro[0] || site.headline, tableOfContents: false, pagefind: false }}>
 	{intro.map((p) => <p class="lead" set:html={inline(p)} />)}
+
+	<GlowButterfly />
 
 	{
 		research.length > 0 && (
