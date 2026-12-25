@@ -4,12 +4,14 @@
 //   src/content/docs/notes/*.md      the notes
 //   src/content/docs/research/*.md   the research projects
 //   src/content/docs/about.md        the About page
-//   src/data/site.json               the home page's words, the links, the crawler switches
+//   src/data/site.json               the home page's words, the links, the crawler switches, and the look:
+//                                    whether the mind of stars shows, and the colour scheme
 //   public/images/                   pictures pasted into a note
 // Every save is one commit, made with a GitHub token that stays in this browser.
 import YAML from 'yaml';
 import { richText } from './rich-editor.js';
 import { github, why } from './github.js';
+import { SCHEMES } from '../lib/schemes.mjs';
 
 const DIR = { notes: 'src/content/docs/notes/', research: 'src/content/docs/research/' };
 const ABOUT = 'src/content/docs/about.md';
@@ -198,6 +200,7 @@ async function open(root, session) {
 			<button type="button" data-view="notes">Notes <span class="count"></span></button>
 			<button type="button" data-view="research">Research</button>
 			<button type="button" data-view="home">Home and About</button>
+			<button type="button" data-view="look">Look</button>
 		</nav>
 		<section class="list" aria-label="List"><p class="empty">Loading your notes from GitHub.</p></section>
 		<main class="editor" tabindex="-1"></main>
@@ -253,7 +256,7 @@ async function open(root, session) {
 		$$('.views button', root).forEach((b) => b.setAttribute('aria-current', String(b.dataset.view === S.view)));
 		$('.views .count', root).textContent = S.notes.length;
 		shell.dataset.view = S.view;
-		if (S.view === 'home') {
+		if (S.view === 'home' || S.view === 'look') {
 			list.innerHTML = '';
 			return;
 		}
@@ -390,11 +393,61 @@ async function open(root, session) {
 		wire(form, S.item);
 	}
 
-	const valuesOf = (form) => Object.fromEntries($$('[name]', form).map((el) => [el.name, el.type === 'checkbox' ? el.checked : el.value]));
+	// a little page in a scheme's colours, for its button in Look
+	const preview = (c) => `<span class="mini" style="background:${c.bg};color:${c.text}">
+		<span class="mini-bar" style="background:${c.surface}"><b style="background:${c.head}"></b><i style="background:${c.link}"></i></span>
+		<span class="mini-line" style="background:${c.head};width:55%"></span>
+		<span class="mini-line" style="background:${c.muted};width:85%"></span>
+		<span class="mini-line" style="background:${c.muted};width:70%"></span>
+		<span class="mini-link" style="color:${c.link}">link</span>
+	</span>`;
+
+	function openLook() {
+		S.item = { kind: 'look', path: SITE + '#look' };
+		S.dirty = false;
+		const s = S.site;
+		const scheme = SCHEMES.some((x) => x.id === s.scheme) ? s.scheme : 'classic';
+		const kept = unsaved.get(S.item.path);
+		editor.innerHTML = `<form class="doc look">
+			<div class="doc-top"><p class="msg" role="status"></p><button type="submit" class="btn primary">Save</button></div>
+			<div class="kept" hidden><span>Unsaved changes from earlier are back in the editor.</span><button type="button" class="btn ghost" id="drop">Discard them</button></div>
+			<h2>Mind of stars</h2>
+			<div class="fields">
+				<label class="switch"><input type="checkbox" role="switch" name="stars" ${s.stars !== false ? 'checked' : ''}><span class="knob" aria-hidden="true"></span><span>Show the mind of stars on the home page, above Notes on papers</span></label>
+			</div>
+			<h2>Color schemes</h2>
+			<p class="hint">Each scheme has a light and a dark side. The Light, Dark and Auto switch at the bottom of the site picks between them.</p>
+			<div class="schemes" role="radiogroup" aria-label="Color scheme">
+				${SCHEMES.map(
+					(x) => `<label class="scheme">
+					<input type="radio" name="scheme" value="${x.id}" ${x.id === scheme ? 'checked' : ''}>
+					<span class="pair">${preview(x.light)}${preview(x.dark)}</span>
+					<span class="scheme-name">${esc(x.name)}${x.id === scheme ? '<span class="in-use"> (in use)</span>' : ''}</span>
+					<span class="scheme-note">${esc(x.note)}</span>
+				</label>`
+				).join('')}
+			</div>
+		</form>`;
+		const form = $('form', editor);
+		if (kept) {
+			fill(form, kept.values);
+			$('.kept', form).hidden = false;
+			S.dirty = true;
+		}
+		wire(form, S.item);
+	}
+
+	const valuesOf = (form) =>
+		Object.fromEntries(
+			$$('[name]', form)
+				.filter((el) => el.type !== 'radio' || el.checked)
+				.map((el) => [el.name, el.type === 'checkbox' ? el.checked : el.value])
+		);
 	function fill(form, values) {
 		$$('[name]', form).forEach((el) => {
 			if (!(el.name in values)) return;
 			if (el.type === 'checkbox') el.checked = values[el.name];
+			else if (el.type === 'radio') el.checked = el.value === values[el.name];
 			else el.value = values[el.name];
 		});
 	}
@@ -427,6 +480,7 @@ async function open(root, session) {
 			drop.addEventListener('click', () => {
 				unsaved.drop(keyOf(item));
 				if (item.kind === 'home') openHome();
+				else if (item.kind === 'look') openLook();
 				else if (item.path) openItem(item);
 				else openItem({ kind: item.kind, path: null, id: null, fm: {}, body: '' });
 				drawItems();
@@ -483,7 +537,15 @@ async function open(root, session) {
 	async function save(form, item, say) {
 		const v = valuesOf(form);
 		let changes, message, after;
-		if (item.kind === 'home') {
+		if (item.kind === 'look') {
+			const site = { ...S.site, stars: v.stars, scheme: v.scheme || 'classic' };
+			const name = (SCHEMES.find((x) => x.id === site.scheme) || SCHEMES[0]).name;
+			changes = [{ path: SITE, content: JSON.stringify(site, null, 2) + '\n' }];
+			message = `Update look: ${name} colors, stars ${site.stars ? 'on' : 'off'}`;
+			after = () => {
+				S.site = site;
+			};
+		} else if (item.kind === 'home') {
 			const site = {
 				...S.site,
 				headline: v.headline.trim(),
@@ -553,7 +615,7 @@ async function open(root, session) {
 		$$('button', form).forEach((b) => (b.disabled = false));
 		const kept = $('.kept', form);
 		if (kept) kept.hidden = true;
-		if (item.kind === 'home') say('Saved. The site shows it in about a minute.');
+		if (item.kind === 'home' || item.kind === 'look') say('Saved. The site shows it in about a minute.');
 		else {
 			// the form now belongs to a saved file: draw it again so the address and Delete appear
 			const was = F(form, 'body') && F(form, 'body').selectionStart;
@@ -565,14 +627,14 @@ async function open(root, session) {
 		drawItems();
 	}
 
-	/* ---------- switching between Notes, Research and Home ---------- */
+	/* ---------- switching between Notes, Research, Home and Look ---------- */
 	function show(view) {
 		S.view = view;
 		S.query = '';
 		drawList();
-		if (view === 'home') {
+		if (view === 'home' || view === 'look') {
 			shell.classList.add('editing');
-			openHome();
+			view === 'home' ? openHome() : openLook();
 		} else {
 			shell.classList.remove('editing');
 			editor.innerHTML = `<p class="empty">Pick ${view === 'notes' ? 'a note' : 'a project'} on the left, or start a new one.</p>`;

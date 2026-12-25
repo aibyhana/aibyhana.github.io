@@ -2,7 +2,8 @@
 // The home page, plain: what Hana works on, her research, a small glowing sky of stars that is also a
 // neural network, her notes on other people's papers, read or replicated (notes filed under a Papers
 // topic, such as AI Safety/Papers), the notes by topic, the newest notes and her links.
-// The words come from src/data/site.json (Settings, "Home and About").
+// The words come from src/data/site.json (Settings, "Home and About"); whether the stars show comes
+// from there too (Settings, "Look").
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import MindOfStars from '../components/MindOfStars.astro';
 import { getCollection } from 'astro:content';
@@ -38,7 +39,7 @@ const href = (e) => '/' + e.id + '/';
 		)
 	}
 
-	<MindOfStars />
+	{site.stars !== false && <MindOfStars />}
 
 	{
 		papers.length > 0 && (
