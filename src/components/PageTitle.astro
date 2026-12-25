@@ -97,7 +97,7 @@ const facts = isResearch ? (d.facts || []).filter((f) => !/^status$/i.test(f.lab
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.4rem 0.9rem;
+		gap: 0.4rem 0.35rem;
 		margin: 0.6rem 0 0;
 		color: var(--hn-muted);
 		font-size: var(--sl-text-sm);
@@ -107,10 +107,9 @@ const facts = isResearch ? (d.facts || []).filter((f) => !/^status$/i.test(f.lab
 		grid-template-columns: max-content 1fr;
 		gap: 0.4rem 1.5rem;
 		margin: 1rem 0 0;
-		padding: 0.85rem 1rem;
-		border: 1px solid var(--hn-border);
-		border-radius: 0.5rem;
-		background: var(--hn-surface);
+		padding: 0;
+		border: 0;
+		background: none;
 		font-size: var(--sl-text-sm);
 	}
 	.facts dt {

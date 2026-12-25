@@ -44,13 +44,12 @@ const linksOf = (r) =>
 		list-style: none;
 	}
 	.projects li {
-		padding: 1rem 1.1rem;
-		border: 1px solid var(--hn-border);
-		border-radius: 0.5rem;
-		background: var(--hn-bg);
+		padding: 0;
+		border: 0;
+		background: none;
 	}
 	.projects li:hover {
-		border-color: var(--hn-border-strong);
+		border-color: transparent;
 	}
 	.head {
 		display: flex;
@@ -61,11 +60,13 @@ const linksOf = (r) =>
 	.title {
 		color: var(--hn-head);
 		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 2px;
 		line-height: 1.35;
 		text-decoration: none;
 	}
 	.title:hover {
-		color: var(--hn-link);
+		text-decoration-thickness: 2px;
 	}
 	.desc {
 		margin: 0.35rem 0 0;
@@ -82,10 +83,10 @@ const linksOf = (r) =>
 	}
 	.where a {
 		color: var(--hn-link);
-		text-decoration: none;
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 	.where a:hover {
-		text-decoration: underline;
-		text-underline-offset: 3px;
+		text-decoration-thickness: 2px;
 	}
 </style>

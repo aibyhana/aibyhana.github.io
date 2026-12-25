@@ -37,7 +37,6 @@ export default defineConfig({
 			head,
 			routeMiddleware: './src/routeData.ts',
 			customCss: [
-				'@fontsource-variable/nunito',
 				'@fontsource-variable/jetbrains-mono',
 				'katex/dist/katex.min.css',
 				'./src/styles/theme.css',
@@ -60,7 +59,7 @@ export default defineConfig({
 				useStarlightDarkModeSwitch: true,
 				defaultProps: { wrap: true },
 				styleOverrides: {
-					borderRadius: '0.5rem',
+					borderRadius: '0',
 					borderColor: 'var(--hn-border)',
 					codeBackground: 'var(--hn-code-bg)',
 					codeFontFamily: 'var(--sl-font-mono)',

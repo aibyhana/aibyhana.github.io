@@ -39,14 +39,13 @@ const { prev, next } = Astro.locals.starlightRoute.pagination;
 		display: flex;
 		flex-direction: column;
 		gap: 0.15rem;
-		padding: 0.65rem 0.85rem;
-		border: 1px solid var(--hn-border);
-		border-radius: 0.5rem;
+		padding: 0.4rem 0;
+		border: 0;
 		text-decoration: none;
 	}
 	.pager a:hover {
-		border-color: var(--hn-border-strong);
-		background: var(--hn-surface-hover);
+		border-color: transparent;
+		background: none;
 	}
 	.pager a[rel='next'] {
 		grid-column: 2;
@@ -58,6 +57,8 @@ const { prev, next } = Astro.locals.starlightRoute.pagination;
 	}
 	.pager .t {
 		color: var(--hn-link);
+		text-decoration: underline;
+		text-underline-offset: 2px;
 		font-size: var(--sl-text-sm);
 		font-weight: 600;
 	}

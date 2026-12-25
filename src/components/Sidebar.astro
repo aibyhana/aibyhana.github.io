@@ -209,9 +209,9 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 	.menu {
 		display: none;
 		padding: 0.3rem 0.7rem;
-		border: 1px solid var(--hn-border-strong);
-		border-radius: 0.375rem;
-		background: var(--hn-surface);
+		border: 1px solid var(--hn-text);
+		border-radius: 0;
+		background: var(--hn-bg);
 		color: var(--hn-text);
 		font: 600 0.8125rem var(--sl-font);
 		cursor: pointer;
@@ -233,16 +233,17 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 	.dir :global(a),
 	.dir :global(summary) {
 		display: block;
-		padding: 0.2rem 0.5rem;
-		border-radius: 0.375rem;
-		color: var(--hn-text-soft);
+		padding: 0.15rem 0;
+		color: var(--hn-text);
 		line-height: 1.4;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+	.dir :global(summary) {
 		text-decoration: none;
 	}
-	.dir :global(a:hover),
-	.dir :global(summary:hover) {
-		background: var(--hn-surface);
-		color: var(--hn-head);
+	.dir :global(a:hover) {
+		text-decoration-thickness: 2px;
 	}
 	.dir .top {
 		margin-top: 0.35rem;
@@ -250,9 +251,12 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 		font-weight: 700;
 	}
 	.dir :global(a.on) {
-		background: var(--hn-accent-soft);
-		color: var(--hn-link);
-		font-weight: 600;
+		color: var(--hn-head);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.dir :global(a.on)::before {
+		content: '> ';
 	}
 	.dir :global(ul.sub) {
 		margin: 0.1rem 0 0.25rem 0.6rem;
@@ -350,9 +354,9 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 		margin: 0 0.4rem 0 0;
 	}
 	.theme button {
-		padding: 0.15rem 0.5rem;
-		border: 1px solid transparent;
-		border-radius: 0.375rem;
+		padding: 0.15rem 0.35rem;
+		border: 0;
+		border-radius: 0;
 		background: none;
 		color: var(--hn-muted);
 		font: 0.8125rem var(--sl-font);
@@ -361,11 +365,12 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 	.theme button:hover {
 		color: var(--hn-text);
 	}
+	.theme button[aria-pressed='true']::before {
+		content: '> ';
+	}
 	.theme button[aria-pressed='true'] {
-		border-color: var(--hn-border);
-		background: var(--hn-surface);
 		color: var(--hn-head);
-		font-weight: 600;
+		font-weight: 700;
 	}
 
 	@media (max-width: 50em) {
