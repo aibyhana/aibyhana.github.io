@@ -1,8 +1,8 @@
 ---
 // The bar along the top of every page: the site's name in Hana's handwriting (src/assets/title.svg),
-// then Home, Research, Notes, About and Search. Starlight calls this part the sidebar; on this site
-// it is a plain line of links on top. The light switch is at the bottom of the page (Footer.astro).
-import Search from '@astrojs/starlight/components/Search.astro';
+// then Home, Research, Notes, About and Search (a plain page, src/pages/search.astro). Starlight calls this
+// part the sidebar; on this site it is a plain line of links on top. The light switch is at the bottom of the
+// page (Footer.astro).
 import site from '../data/site.json';
 import titleArt from '../assets/title.svg?raw';
 const path = Astro.url.pathname;
@@ -11,6 +11,7 @@ const links = [
 	['/research/', 'Research'],
 	['/notes/', 'Notes'],
 	['/about/', 'About'],
+	['/search/', 'Search'],
 ];
 // the link of the part of the site you are in: "page" on that page itself, "true" further down in it
 const current = (href) => (path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'true' : undefined);
@@ -20,7 +21,6 @@ const current = (href) => (path === href ? 'page' : href !== '/' && path.startsW
 	<a class="brand-name" href="/" aria-label={site.title}><span aria-hidden="true" set:html={titleArt} /></a>
 	<nav class="links" aria-label="Site">
 		{links.map(([href, name]) => <a href={href} aria-current={current(href)}>{name}</a>)}
-		<span class="find"><Search /></span>
 	</nav>
 </header>
 

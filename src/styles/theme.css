@@ -163,13 +163,10 @@ body {
 	letter-spacing: -0.015em;
 	line-height: 1.3;
 }
-/* In a note, section headings sit on a line. Starlight wraps each heading (with its # link) in
-   .sl-heading-wrapper, so the line goes on the wrapper. The site's own pages (home, Notes, Research)
-   use a plain h2 with no line, since a box or table follows it and already has its own edge. */
+/* Section headings: plain, with space above and no line under them. In a note Starlight wraps each
+   heading (with its # link) in .sl-heading-wrapper; the site's own pages use a plain h2. */
 .sl-markdown-content .sl-heading-wrapper.level-h2 {
-	margin-top: 2.5rem;
-	padding-bottom: 0.45rem;
-	border-bottom: 1px solid var(--hn-border);
+	margin-top: 2.25rem;
 }
 .sl-markdown-content > h2 {
 	margin-top: 2.5rem;
@@ -379,29 +376,6 @@ kbd,
 	box-shadow: none !important;
 }
 
-/* search: Starlight's search button, shown as a plain link in the bar on top */
-site-search button[data-open-modal] {
-	display: inline !important;
-	width: auto;
-	padding: 0;
-	border: 0;
-	border-radius: 0;
-	background: none;
-	color: var(--hn-link);
-	font: 0.9375rem var(--sl-font);
-	text-decoration: underline;
-	text-underline-offset: 2px;
-	cursor: pointer;
-}
-site-search button[data-open-modal] > span {
-	display: inline !important;
-}
-site-search button[data-open-modal] :is(svg, kbd) {
-	display: none !important;
-}
-site-search dialog {
-	font-family: var(--sl-font);
-}
 
 /* a stage written after other words on the same line reads "· Settled" */
 .projects .tag::before,
