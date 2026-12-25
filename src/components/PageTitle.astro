@@ -2,7 +2,7 @@
 // The top of a page: where it sits (Notes / Code puzzles / neetcode-250), the title, and a line with
 // the facts: for a note its date and stage; for a research project where it was done, where it stands,
 // and its other facts.
-import { inline, isoDate, longDate, topicParts, topicAnchor, researchStatus, isPaper, STAGE_NAME } from '../lib/format.mjs';
+import { inline, isoDate, longDate, topicParts, topicAnchor, researchStatus, isPaper, isAiMade, ROBOT, AI_NOTE, STAGE_NAME } from '../lib/format.mjs';
 
 const { entry } = Astro.locals.starlightRoute;
 const d = entry.data;
@@ -44,6 +44,14 @@ const facts = isResearch ? (d.facts || []).filter((f) => !/^status$/i.test(f.lab
 		<p class="meta" data-pagefind-ignore>
 			{d.date && <time datetime={isoDate(d.date)}>{longDate(d.date)}</time>}
 			{d.status && <span class={'tag ' + d.status}>{STAGE_NAME[d.status]}</span>}
+		</p>
+	)
+}
+{
+	isNote && isAiMade(entry) && (
+		<p class="ai-note" data-pagefind-ignore>
+			<Fragment set:html={ROBOT} />
+			{AI_NOTE}
 		</p>
 	)
 }

@@ -59,3 +59,18 @@ export function noteTree(notes) {
 
 // the fact that says where a research project stands, if it has one
 export const researchStatus = (r) => (r.data.facts || []).find((f) => /^status$/i.test(f.label))?.value || '';
+
+// a note in AI Projects is something built with AI: its page and every list mark it "AI generated",
+// with a little robot (any note whose topic starts with AI Projects)
+export const isAiMade = (n) => (topicParts(n.data.topic)[0] || '').toLowerCase() === 'ai projects';
+export const isAiTopic = (name) => String(name).trim().toLowerCase() === 'ai projects';
+export const ROBOT =
+	'<svg class="robot" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+	'<path d="M8 2.6v1.6"/><circle cx="8" cy="1.9" r="0.9" fill="currentColor" stroke="none"/>' +
+	'<rect x="2.7" y="4.2" width="10.6" height="8.4" rx="2.2"/>' +
+	'<circle cx="5.9" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="10.1" cy="8" r="1" fill="currentColor" stroke="none"/>' +
+	'<path d="M6.3 10.6h3.4"/><path d="M1.2 7.3v2M14.8 7.3v2"/></svg>';
+// what the robot means, in Hana's words: the project is made with AI, the writing is not
+export const AI_NOTE = "The robot means an AI generated project. I don't use AI generation for my text.";
+// the robot after a title in a list, read out as "AI generated project"
+export const AI_MARK = `<span class="ai-mark" title="${AI_NOTE}">${ROBOT}<span class="sr-only">AI generated project</span></span>`;

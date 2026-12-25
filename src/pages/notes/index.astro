@@ -1,29 +1,100 @@
 ---
-// Notes: the notes on papers, the other notes by topic, then every note by date.
+// Notes: every note once, either by topic (clear groups, the default) or by date, with a switch
+// between the two. The choice is kept in this browser, and /notes/#by-date opens the dates.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
-import { byNewest, isPaper } from '../../lib/format.mjs';
-import NoteTree from '../../components/NoteTree.astro';
+import { byNewest, isAiMade, ROBOT, AI_NOTE } from '../../lib/format.mjs';
+import NoteGroups from '../../components/NoteGroups.astro';
 import NoteTable from '../../components/NoteTable.astro';
 
 const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
-const papers = notes.filter(isPaper);
-const others = notes.filter((n) => !isPaper(n));
-const count = (n) => n + (n === 1 ? ' note' : ' notes');
 ---
 
-<StarlightPage frontmatter={{ title: 'Notes', description: 'Every note on the site, by topic and by date.', tableOfContents: false, pagefind: false }}>
-	<p class="lead">Each note is about one idea, written in my own words. Next to each is how far along it is: Seed is an early sketch, Growing is still changing, Settled is a solid reference.</p>
-	{
-		papers.length > 0 && (
-			<>
-				<h2 id="papers">Notes on papers <span>{count(papers.length)}</span></h2>
-				<NoteTree notes={papers} flat />
-			</>
-		)
-	}
-	<h2 id="by-topic">By topic <span>{count(others.length)}</span></h2>
-	<NoteTree notes={others} />
-	<h2 id="by-date">By date <span>newest first</span></h2>
-	<NoteTable notes={notes} />
+<StarlightPage frontmatter={{ title: 'Notes', description: 'Every note on the site, by topic or by date.', tableOfContents: false, pagefind: false }}>
+	<p class="lead">Each note is about one idea, written in my own words. Seed is an early sketch, Growing is still changing, Settled is a solid reference.</p>
+	{notes.some(isAiMade) && <p class="ai-key"><Fragment set:html={ROBOT} />{AI_NOTE}</p>}
+	<div class="switch not-content" role="group" aria-label="Show the notes">
+		<button type="button" data-show="topic" aria-pressed="true">By topic</button>
+		<button type="button" data-show="date" aria-pressed="false">By date</button>
+	</div>
+	<div class="view" data-view="topic"><NoteGroups notes={notes} /></div>
+	<div class="view" data-view="date" id="by-date" hidden><NoteTable notes={notes} /></div>
+	<noscript><style>.view[hidden] { display: block !important; } .switch { display: none; }</style></noscript>
 </StarlightPage>
+
+<script>
+	const views = document.querySelectorAll<HTMLElement>('.view');
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.switch button');
+	const show = (which: string) => {
+		views.forEach((v) => (v.hidden = v.dataset.view !== which));
+		buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === which)));
+	};
+	buttons.forEach((b) =>
+		b.addEventListener('click', () => {
+			show(b.dataset.show!);
+			try {
+				localStorage.setItem('notes-view', b.dataset.show!);
+			} catch {}
+		})
+	);
+	// a link to a topic opens the topics; #by-date opens the dates; otherwise the last choice here
+	let start = 'topic';
+	try {
+		start = localStorage.getItem('notes-view') || 'topic';
+	} catch {}
+	const fromHash = () => {
+		if (location.hash === '#by-date') return show('date');
+		if (!location.hash) return;
+		show('topic');
+		document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+	};
+	show(start);
+	fromHash();
+	addEventListener('hashchange', fromHash);
+</script>
+
+<style>
+	.ai-key {
+		display: flex;
+		align-items: baseline;
+		gap: 0.45rem;
+		margin: -0.25rem 0 1rem;
+		color: var(--hn-muted);
+		font-size: 0.95rem;
+	}
+	.ai-key :global(.robot) {
+		align-self: center;
+	}
+	/* the switch reads like the links in the top bar: the view you are on in bold, the other in link blue */
+	.switch {
+		display: flex;
+		align-items: baseline;
+		gap: 1.1rem;
+		margin: 0.25rem 0 1.75rem;
+	}
+	.switch button {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--hn-link);
+		font: inherit;
+		cursor: pointer;
+	}
+	.switch button:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.switch button[aria-pressed='true'] {
+		color: var(--hn-head);
+		font-weight: 700;
+		cursor: default;
+		text-decoration: none;
+	}
+	:root[data-theme='dark'] .switch button[aria-pressed='false'] {
+		text-shadow: 0 0 7px color-mix(in srgb, currentColor 38%, transparent);
+	}
+	.switch button:focus-visible {
+		outline: 2px solid var(--hn-link);
+		outline-offset: 3px;
+	}
+</style>
