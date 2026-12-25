@@ -8,7 +8,7 @@
 //   public/images/                   pictures pasted into a note
 // Every save is one commit, made with a GitHub token that stays in this browser.
 import YAML from 'yaml';
-import { liveText } from './live-editor.js';
+import { richText } from './rich-editor.js';
 import { github, why } from './github.js';
 
 const DIR = { notes: 'src/content/docs/notes/', research: 'src/content/docs/research/' };
@@ -327,8 +327,8 @@ async function open(root, session) {
 				<label class="check"><input type="checkbox" name="draft" ${fm.draft ? 'checked' : ''}><span>Draft: keep it off the site</span></label>
 			</div>
 			<datalist id="topics">${topicsList().map((t) => `<option value="${esc(t)}">`).join('')}</datalist>
-			<textarea name="body" class="body" placeholder="Write the note. Paste a picture to add it." aria-label="Text">${esc(item.body)}</textarea>
-			<p class="hint">Markdown. <code>[[Another note]]</code> links to a note. <code>&gt; [!TIP] Title</code> makes a box. <code>::: details Title</code> up to <code>:::</code> opens on a click. <code>$O(n)$</code> is a formula.</p>
+			<textarea name="body" class="body" placeholder="Write the note. Type / for headings, code blocks, tables, boxes and more." aria-label="Text">${esc(item.body)}</textarea>
+			<p class="hint">Type <kbd>/</kbd> for a menu. <kbd>[[</kbd> starts a note link, <kbd>$</kbd>…<kbd>$</kbd> a formula. Paste a picture to add it. Focus mode: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</p>
 			${isNew ? '' : '<div class="doc-end"><button type="button" class="btn danger" id="del">Delete note</button></div>'}`;
 		else
 			html = `${top}
@@ -401,9 +401,9 @@ async function open(root, session) {
 
 	function wire(form, item) {
 		const body = F(form, 'body');
-		if (body) liveText(body);
 		const msg = $('.msg', form);
 		const say = (text) => (msg.textContent = text);
+		if (body) richText(body, { upload: (f) => savePicture(f, say), notes: () => S.notes.map((n) => n.fm.title).filter(Boolean) });
 		form.addEventListener('input', () => {
 			S.dirty = true;
 			unsaved.set(keyOf(item), { values: valuesOf(form) });
@@ -415,12 +415,6 @@ async function open(root, session) {
 			save(form, item, say);
 		});
 		form.addEventListener('keydown', (e) => {
-			if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-				e.preventDefault();
-				save(form, item, say);
-			}
-		});
-		if (body) body.addEventListener('keydown', (e) => {
 			if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
 				e.preventDefault();
 				save(form, item, say);
@@ -463,35 +457,27 @@ async function open(root, session) {
 				shell.classList.remove('editing');
 				drawList();
 			});
-		if (body) {
-			// a picture pasted or dropped into the text is saved to the site and put in as Markdown
-			const take = async (files, e) => {
-				const pics = [...(files || [])].filter((f) => /^image\//.test(f.type));
-				if (!pics.length) return;
-				e.preventDefault();
-				for (const f of pics) {
-					const ext = (f.name.match(/\.\w+$/) || ['.' + (f.type.split('/')[1] || 'png')])[0].toLowerCase().replace('.jpeg', '.jpg');
-					const name = today() + '-' + slugify(f.name.replace(/\.\w+$/, '') || 'picture') + '-' + Date.now().toString(36) + ext;
-					say('Saving the picture.');
-					try {
-						const base64 = await new Promise((ok, no) => {
-							const r = new FileReader();
-							r.onload = () => ok(String(r.result).split(',')[1]);
-							r.onerror = no;
-							r.readAsDataURL(f);
-						});
-						await store.commit('Add picture: ' + name, [{ path: IMAGES + name, base64 }]);
-					} catch (err) {
-						return say(why(err));
-					}
-					body.setRangeText('![](/images/' + name + ')', body.selectionStart, body.selectionEnd, 'end');
-					body.dispatchEvent(new Event('input', { bubbles: true }));
-					say('Picture saved. It shows on the site with the next save of the note.');
-				}
-			};
-			body.addEventListener('paste', (e) => take(e.clipboardData && e.clipboardData.files, e));
-			body.addEventListener('drop', (e) => take(e.dataTransfer && e.dataTransfer.files, e));
+	}
+
+	// a picture pasted, dropped or picked in the editor is saved to the site first; the editor puts it in
+	async function savePicture(f, say) {
+		const ext = (f.name.match(/\.\w+$/) || ['.' + (f.type.split('/')[1] || 'png')])[0].toLowerCase().replace('.jpeg', '.jpg');
+		const name = today() + '-' + slugify(f.name.replace(/\.\w+$/, '') || 'picture') + '-' + Date.now().toString(36) + ext;
+		say('Saving the picture.');
+		try {
+			const base64 = await new Promise((ok, no) => {
+				const r = new FileReader();
+				r.onload = () => ok(String(r.result).split(',')[1]);
+				r.onerror = no;
+				r.readAsDataURL(f);
+			});
+			await store.commit('Add picture: ' + name, [{ path: IMAGES + name, base64 }]);
+		} catch (err) {
+			say(why(err));
+			return null;
 		}
+		say('Picture saved. It shows on the site with the next save of the note.');
+		return '/images/' + name;
 	}
 
 	async function save(form, item, say) {
