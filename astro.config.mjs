@@ -18,6 +18,8 @@ const head = [
 ];
 
 export default defineConfig({
+	// a page starts loading when a link to it is hovered or touched, so clicking feels instant
+	prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 	site: site.url,
 	trailingSlash: 'always',
 	redirects,

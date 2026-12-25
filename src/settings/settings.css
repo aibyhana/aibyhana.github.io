@@ -1336,3 +1336,8 @@ textarea.rich-src {
 	margin: 1px 8px 0;
 	text-decoration: underline;
 }
+
+/* a note's text while the editor is still loading (it loads on its own, usually before you open a note) */
+.doc textarea.body.loading {
+	opacity: 0.55;
+}
