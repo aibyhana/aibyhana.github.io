@@ -1,18 +1,29 @@
 ---
-// Notes: every note, by topic and by date.
+// Notes: the notes on papers, the other notes by topic, then every note by date.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
-import { byNewest } from '../../lib/format.mjs';
+import { byNewest, isPaper } from '../../lib/format.mjs';
 import NoteTree from '../../components/NoteTree.astro';
 import NoteTable from '../../components/NoteTable.astro';
 
 const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
+const papers = notes.filter(isPaper);
+const others = notes.filter((n) => !isPaper(n));
+const count = (n) => n + (n === 1 ? ' note' : ' notes');
 ---
 
 <StarlightPage frontmatter={{ title: 'Notes', description: 'Every note on the site, by topic and by date.', tableOfContents: false, pagefind: false }}>
 	<p class="lead">Each note is about one idea, written in my own words. Next to each is how far along it is: Seed is an early sketch, Growing is still changing, Settled is a solid reference.</p>
-	<h2 id="by-topic">By topic <span>{notes.length} notes</span></h2>
-	<NoteTree notes={notes} />
+	{
+		papers.length > 0 && (
+			<>
+				<h2 id="papers">Notes on papers <span>{count(papers.length)}</span></h2>
+				<NoteTree notes={papers} flat />
+			</>
+		)
+	}
+	<h2 id="by-topic">By topic <span>{count(others.length)}</span></h2>
+	<NoteTree notes={others} />
 	<h2 id="by-date">By date <span>newest first</span></h2>
 	<NoteTable notes={notes} />
 </StarlightPage>
