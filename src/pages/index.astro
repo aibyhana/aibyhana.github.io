@@ -1,48 +1,17 @@
 ---
-// The home page: what Hana works on, her research projects, the newest notes, and recent updates taken from the site's history.
+// The home page, plain: what Hana works on, her research, the notes by topic, the newest notes and her links.
 // The words come from src/data/site.json (Settings, "Home and About").
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
-import { execSync } from 'node:child_process';
 import site from '../data/site.json';
-import { inline, byNewest, byOrder, longDate } from '../lib/format.mjs';
-import NoteTable from '../components/NoteTable.astro';
-import ResearchList from '../components/ResearchList.astro';
+import { inline, byNewest, byOrder, longDate, isoDate, noteTree, topicAnchor } from '../lib/format.mjs';
 
 const research = (await getCollection('docs', (e) => e.id.startsWith('research/') && !e.data.draft)).sort(byOrder);
 const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
+const topics = noteTree(notes).dirs;
 const intro = String(site.intro || '').split(/\n\s*\n/).filter((p) => p.trim());
-const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-
-// The log: every save in Settings is a commit named "Add note: Title", "Update note: Title" and so on.
-// The newest of those, one line per piece of writing per day. Empty when the history is not there.
-const byTitle = new Map([...notes, ...research].map((e) => [String(e.data.title).toLowerCase(), e]));
-let log = [];
-try {
-	const out = execSync('git log --date=short --format=%ad%x09%s -n 800', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-	const days = new Map();
-	for (const line of out.split('\n')) {
-		const [date, subject = ''] = line.split('\t');
-		const m = /^(Add|Update|Delete) (note|project): (.+)$/.exec(subject);
-		if (!m) continue;
-		const key = date + '\t' + m[3];
-		if (!days.has(key)) days.set(key, { date, title: m[3], kind: m[2], verbs: new Set() });
-		days.get(key).verbs.add(m[1]);
-	}
-	// one line per piece of writing (its newest day); a title that no longer exists was renamed, so it is
-	// left out, unless it was removed
-	const seen = new Set();
-	log = [...days.values()]
-		.map((d) => ({
-			...d,
-			verb: d.verbs.has('Add') ? 'added' : d.verbs.has('Delete') ? 'removed' : 'updated',
-			entry: byTitle.get(d.title.toLowerCase()),
-		}))
-		.filter((d) => (d.entry || d.verb === 'removed') && !seen.has(d.title) && seen.add(d.title))
-		.slice(0, 7);
-} catch {
-	log = [];
-}
+const links = site.links || [];
+const href = (e) => '/' + e.id + '/';
 ---
 
 <StarlightPage frontmatter={{ title: site.headline, description: intro[0] || site.headline, tableOfContents: false, pagefind: false }}>
@@ -51,71 +20,114 @@ try {
 	{
 		research.length > 0 && (
 			<>
-				<h2 id="research">
-					Research <a href="/research/">All projects</a>
-				</h2>
-				<ResearchList projects={research} />
-			</>
-		)
-	}
-
-	<h2 id="notes">Recent notes <a href="/notes/">All {notes.length} notes</a></h2>
-	<NoteTable notes={notes.slice(0, 8)} />
-
-	{
-		log.length > 0 && (
-			<>
-				<h2 id="updates">Recent updates</h2>
-				<ul class="log not-content">
-					{log.map((l) => (
+				<h2 id="research">Research</h2>
+				<ul class="plain not-content">
+					{research.map((r) => (
 						<li>
-							<time datetime={l.date}>{longDate(l.date)}</time>
-							<span>
-								{cap(l.verb)} {l.kind}{' '}
-								{l.entry ? <a href={'/' + l.entry.id + '/'}>{l.title}</a> : <span class="gone">{l.title}</span>}
-							</span>
+							<a href={href(r)}>{r.data.title}</a>
+							{r.data.description && <span class="sub">{r.data.description}</span>}
 						</li>
 					))}
 				</ul>
 			</>
 		)
 	}
+
+	{
+		topics.length > 0 && (
+			<>
+				<h2 id="topics">Notes by topic</h2>
+				<ul class="topics not-content">
+					{topics.map((t) => (
+						<li>
+							<a href={'/notes/#' + topicAnchor(t.parts)}>{t.name}</a> <span class="n">({t.count})</span>
+						</li>
+					))}
+				</ul>
+			</>
+		)
+	}
+
+	<h2 id="latest">Latest notes</h2>
+	<ul class="dated not-content">
+		{notes.slice(0, 6).map((n) => (
+			<li>
+				<time datetime={isoDate(n.data.date)}>{longDate(n.data.date)}</time>
+				<a href={href(n)}>{n.data.title}</a>
+			</li>
+		))}
+	</ul>
+	<p class="all not-content"><a href="/notes/">All {notes.length} notes</a></p>
+
+	{
+		links.length > 0 && (
+			<>
+				<h2 id="elsewhere">Elsewhere</h2>
+				<p class="elsewhere not-content">
+					{links.map((l) => (
+						<a href={l.url}>{l.label}</a>
+					))}
+				</p>
+			</>
+		)
+	}
 </StarlightPage>
 
 <style>
-	.log {
-		margin: 0.6rem 0 0;
+	.plain,
+	.topics,
+	.dated {
+		margin: 0.5rem 0 0;
 		padding: 0;
 		list-style: none;
-		font-size: var(--sl-text-sm);
 	}
-	.log li {
-		display: grid;
-		grid-template-columns: 7.5rem 1fr;
-		gap: 0.75rem;
-		padding: 0.3rem 0;
+	.plain li {
+		margin: 0 0 0.7rem;
 	}
-	.log time {
+	.plain .sub {
+		display: block;
+		color: var(--hn-muted);
+		font-size: 0.875rem;
+	}
+	.topics li {
+		display: inline-block;
+		margin: 0 1.25rem 0.2rem 0;
+	}
+	.n,
+	.dated time {
 		color: var(--hn-muted);
 	}
-	.log span {
-		color: var(--hn-text-soft);
+	.dated li {
+		display: grid;
+		grid-template-columns: 7.5rem 1fr;
+		gap: 0.5rem;
+		margin: 0 0 0.25rem;
 	}
-	.log a {
+	.dated time {
+		font-size: 0.875rem;
+	}
+	.all {
+		margin-top: 0.6rem;
+	}
+	.elsewhere {
+		margin: 0.5rem 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
+	}
+	.not-content a {
 		color: var(--hn-link);
 		text-decoration: underline;
 		text-underline-offset: 2px;
 	}
-	.log a:hover {
-		text-decoration-thickness: 2px;
+	.not-content a:visited {
+		color: var(--hn-visited);
 	}
-	.log .gone {
-		color: var(--hn-muted);
-	}
-	@media (max-width: 30rem) {
-		.log li {
+	@media (max-width: 34em) {
+		.dated li {
 			grid-template-columns: 1fr;
 			gap: 0;
+			margin-bottom: 0.5rem;
 		}
 	}
 </style>

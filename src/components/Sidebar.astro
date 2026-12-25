@@ -1,195 +1,42 @@
 ---
-// The sidebar, top to bottom: the site's name in Hana's handwriting (src/assets/title.svg), search,
-// the contents (Home, Research, the notes by topic, About), the headings of this page, what the note
-// stages mean, links, and the light switch. On a phone it folds away behind a "Menu" button.
+// The bar along the top of every page: the site's name in Hana's handwriting (src/assets/title.svg),
+// then Home, Research, Notes, About and Search. Starlight calls this part the sidebar; on this site
+// it is a plain line of links on top. The light switch is at the bottom of the page (Footer.astro).
 import Search from '@astrojs/starlight/components/Search.astro';
-import { getCollection } from 'astro:content';
 import site from '../data/site.json';
 import titleArt from '../assets/title.svg?raw';
-import { noteTree, byOrder, isoDate, longDate, topicParts, STAGES, STAGE_NAME, STAGE_TEXT } from '../lib/format.mjs';
-
-const route = Astro.locals.starlightRoute;
 const path = Astro.url.pathname;
-const all = await getCollection('docs', (e) => !e.data.draft);
-const notes = all.filter((e) => e.id.startsWith('notes/'));
-const research = all.filter((e) => e.id.startsWith('research/')).sort(byOrder);
-const tree = noteTree(notes);
-const latest = notes.reduce((m, n) => (n.data.date && new Date(n.data.date) > m ? new Date(n.data.date) : m), new Date(0));
-
-// the topic the page you are on sits in, so the list opens down to it
-const hereNote = route.entry?.id?.startsWith('notes/') ? route.entry : null;
-const hereParts = hereNote ? topicParts(hereNote.data.topic) : [];
-const isOpen = (parts) => parts.every((p, i) => hereParts[i] === p);
-const href = (e) => '/' + e.id + '/';
-// a long title gets a shorter name here: the part before the colon
-const short = (e) => {
-	const t = String(e.data.sidebar?.label || e.data.title);
-	return t.length > 48 && t.includes(':') ? t.slice(0, t.indexOf(':')) : t;
-};
-
-// the topics as nested lists, written out as HTML (a topic holds topics, so this calls itself)
-const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-function topics(d) {
-	const dirs = d.dirs
-		.map(
-			(x) =>
-				`<li><details${isOpen(x.parts) ? ' open' : ''}><summary><span class="name">${esc(x.name)}</span><span class="n">${x.count}</span></summary>${topics(x)}</details></li>`
-		)
-		.join('');
-	const files = d.notes
-		.map((n) => `<li><a href="${href(n)}"${path === href(n) ? ' class="on" aria-current="page"' : ''}>${esc(short(n))}</a></li>`)
-		.join('');
-	return dirs || files ? `<ul class="sub">${dirs}${files}</ul>` : '';
-}
-
-const toc = route.toc?.items?.filter((i) => i.slug !== '_top') ?? [];
-const links = site.links || [];
-const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+const links = [
+	['/', 'Home'],
+	['/research/', 'Research'],
+	['/notes/', 'Notes'],
+	['/about/', 'About'],
+];
+// the link of the part of the site you are in: "page" on that page itself, "true" further down in it
+const current = (href) => (path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'true' : undefined);
 ---
 
-<div class="side">
-	<div class="brand">
-		<div>
-			<a class="brand-name" href="/" aria-label={site.title}><span aria-hidden="true" set:html={titleArt} /></a>
-			{latest.getTime() > 0 && <p class="updated">Updated <time datetime={isoDate(latest)}>{longDate(latest)}</time></p>}
-		</div>
-		<button class="menu" type="button" aria-expanded="false" aria-controls="side-body">Menu</button>
-	</div>
-
-	<div class="side-body" id="side-body">
-		<div class="find"><Search /></div>
-
-		<nav class="dir" aria-label="Contents">
-			<a href="/" class:list={['top', { on: path === '/' }]}>Home</a>
-
-			<a href="/research/" class:list={['top', { on: path === '/research/' }]}>Research</a>
-			<ul class="sub">
-				{research.map((r) => (
-					<li>
-						<a href={href(r)} class:list={{ on: path === href(r) }} aria-current={path === href(r) ? 'page' : undefined}>
-							{short(r)}
-						</a>
-					</li>
-				))}
-			</ul>
-
-			<a href="/notes/" class:list={['top', { on: path === '/notes/' }]}>Notes</a>
-			<Fragment set:html={topics(tree)} />
-
-			<a href="/about/" class:list={['top', { on: path === '/about/' }]}>About</a>
-		</nav>
-
-		{
-			toc.length > 0 && (
-				<section>
-					<p class="label">On this page</p>
-					<ul class="toc">
-						{toc.map((i) => (
-							<li>
-								<a href={'#' + i.slug}>{i.text}</a>
-								{i.children.length > 0 && (
-									<ul>
-										{i.children.map((c) => (
-											<li>
-												<a href={'#' + c.slug}>{c.text}</a>
-											</li>
-										))}
-									</ul>
-								)}
-							</li>
-						))}
-					</ul>
-				</section>
-			)
-		}
-
-		<section>
-			<p class="label">Note stages</p>
-			<ul class="legend">
-				{STAGES.map((s) => (
-					<li>
-						<span class={'tag ' + s}>{STAGE_NAME[s]}</span> {STAGE_TEXT[s]}
-					</li>
-				))}
-			</ul>
-		</section>
-
-		{
-			links.length > 0 && (
-				<section>
-					<p class="label">Links</p>
-					<nav class="out" aria-label="Links">
-						{links.map((l) => (
-							<a href={l.url} rel="me noopener">
-								{l.label} <span aria-hidden="true">↗</span>
-							</a>
-						))}
-					</nav>
-				</section>
-			)
-		}
-
-		<section class="theme" aria-label="Colours">
-			<span class="label">Theme</span>
-			<button type="button" data-theme-pick="light">Light</button>
-			<button type="button" data-theme-pick="dark">Dark</button>
-			<button type="button" data-theme-pick="auto">Auto</button>
-		</section>
-	</div>
-</div>
-
-<script>
-	// the menu button on a phone, and the light switch (Starlight keeps the choice in starlight-theme)
-	const side = document.querySelector<HTMLElement>('.side');
-	const menu = side?.querySelector<HTMLButtonElement>('.menu');
-	menu?.addEventListener('click', () => {
-		const open = side!.dataset.open !== 'true';
-		side!.dataset.open = String(open);
-		menu.setAttribute('aria-expanded', String(open));
-		menu.textContent = open ? 'Close' : 'Menu';
-	});
-	const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-theme-pick]')];
-	const stored = () => {
-		try {
-			return localStorage.getItem('starlight-theme') || 'auto';
-		} catch {
-			return 'auto';
-		}
-	};
-	const apply = (pick: string) => {
-		const dark = pick === 'dark' || (pick === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-		picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themePick === pick)));
-	};
-	picks.forEach((b) =>
-		b.addEventListener('click', () => {
-			const pick = b.dataset.themePick!;
-			try {
-				localStorage.setItem('starlight-theme', pick === 'auto' ? '' : pick);
-			} catch {
-				/* the choice lasts for this page only */
-			}
-			apply(pick);
-		})
-	);
-	apply(stored());
-</script>
+<header class="top">
+	<a class="brand-name" href="/" aria-label={site.title}><span aria-hidden="true" set:html={titleArt} /></a>
+	<nav class="links" aria-label="Site">
+		{links.map(([href, name]) => <a href={href} aria-current={current(href)}>{name}</a>)}
+		<span class="find"><Search /></span>
+	</nav>
+</header>
 
 <style>
-	.side {
-		font-size: var(--sl-text-sm);
-	}
-	.brand {
+	.top {
 		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 0.75rem;
-		margin-bottom: 1.25rem;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.5rem;
+		padding-bottom: 0.85rem;
+		border-bottom: 1px solid var(--hn-head);
 	}
-	/* the handwritten name takes the text colour, so it turns light in dark mode */
 	.brand-name {
 		display: block;
 		width: 7.5rem;
+		margin-right: auto;
 		color: var(--hn-head);
 		line-height: 0;
 	}
@@ -198,198 +45,27 @@ const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 		width: 100%;
 		height: auto;
 	}
-	.brand-name:hover {
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 1.25rem;
+		font-size: 0.9375rem;
+	}
+	.links a {
 		color: var(--hn-link);
-	}
-	.updated {
-		margin: 0.4rem 0 0;
-		color: var(--hn-muted);
-		font-size: 0.75rem;
-	}
-	.menu {
-		display: none;
-		padding: 0.3rem 0.7rem;
-		border: 1px solid var(--hn-text);
-		border-radius: 0;
-		background: var(--hn-bg);
-		color: var(--hn-text);
-		font: 600 0.8125rem var(--sl-font);
-		cursor: pointer;
-	}
-	section {
-		margin-top: 1.75rem;
-	}
-	.label {
-		margin: 0 0 0.5rem;
-		color: var(--hn-muted);
-		font-size: 0.75rem;
-		font-weight: 700;
-	}
-	.find {
-		margin-bottom: 1.25rem;
-	}
-
-	/* the contents */
-	.dir :global(a),
-	.dir :global(summary) {
-		display: block;
-		padding: 0.15rem 0;
-		color: var(--hn-text);
-		line-height: 1.4;
 		text-decoration: underline;
 		text-underline-offset: 2px;
 	}
-	.dir :global(summary) {
-		text-decoration: none;
-	}
-	.dir :global(a:hover) {
-		text-decoration-thickness: 2px;
-	}
-	.dir .top {
-		margin-top: 0.35rem;
+	.links a[aria-current] {
 		color: var(--hn-head);
-		font-weight: 700;
-	}
-	.dir :global(a.on) {
-		color: var(--hn-head);
-		font-weight: 700;
+		font-weight: 800;
 		text-decoration: none;
 	}
-	.dir :global(a.on)::before {
-		content: '> ';
-	}
-	.dir :global(ul.sub) {
-		margin: 0.1rem 0 0.25rem 0.6rem;
-		padding: 0 0 0 0.4rem;
-		border-left: 1px solid var(--hn-border);
-		list-style: none;
-	}
-	.dir :global(li) {
-		margin: 0;
-	}
-	.dir :global(summary) {
-		display: flex;
-		justify-content: space-between;
-		gap: 0.5rem;
-		color: var(--hn-text);
-		font-weight: 600;
-		cursor: pointer;
-		list-style: none;
-	}
-	.dir :global(summary::-webkit-details-marker) {
-		display: none;
-	}
-	.dir :global(summary .name::after) {
-		content: '';
-		display: inline-block;
-		width: 0.35rem;
-		height: 0.35rem;
-		margin-left: 0.45rem;
-		border: solid var(--hn-muted);
-		border-width: 0 1.5px 1.5px 0;
-		transform: translateY(-0.15rem) rotate(45deg);
-		transition: transform 0.15s;
-	}
-	.dir :global(details:not([open]) > summary .name::after) {
-		transform: translateY(-0.05rem) rotate(-45deg);
-	}
-	.dir :global(summary .n) {
-		color: var(--hn-muted);
-		font-size: 0.75rem;
-		font-weight: 400;
-	}
-
-	/* this page's headings */
-	.toc,
-	.toc ul {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	.toc ul {
-		padding-left: 0.75rem;
-	}
-	.toc a {
-		display: block;
-		padding: 0.15rem 0;
-		color: var(--hn-muted);
-		line-height: 1.4;
-		text-decoration: none;
-	}
-	.toc a:hover {
-		color: var(--hn-link);
-	}
-
-	.legend {
-		display: grid;
-		gap: 0.35rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		color: var(--hn-muted);
-		font-size: 0.8125rem;
-	}
-
-	.out a {
-		display: block;
-		padding: 0.15rem 0;
-		color: var(--hn-text);
-		text-decoration: none;
-	}
-	.out a:hover {
-		color: var(--hn-link);
-	}
-	.out span {
-		color: var(--hn-muted);
-	}
-
-	.theme {
-		display: flex;
-		align-items: center;
-		gap: 0.25rem;
-		padding-top: 1rem;
-		border-top: 1px solid var(--hn-border);
-	}
-	.theme .label {
-		margin: 0 0.4rem 0 0;
-	}
-	.theme button {
-		padding: 0.15rem 0.35rem;
-		border: 0;
-		border-radius: 0;
-		background: none;
-		color: var(--hn-muted);
-		font: 0.8125rem var(--sl-font);
-		cursor: pointer;
-	}
-	.theme button:hover {
-		color: var(--hn-text);
-	}
-	.theme button[aria-pressed='true']::before {
-		content: '> ';
-	}
-	.theme button[aria-pressed='true'] {
-		color: var(--hn-head);
-		font-weight: 700;
-	}
-
-	@media (max-width: 50em) {
-		.brand {
-			align-items: center;
-			margin-bottom: 0;
-		}
-		.brand-name {
-			width: 6.75rem;
-		}
-		.menu {
-			display: block;
-		}
-		.side-body {
-			display: none;
-			padding-top: 1rem;
-		}
-		.side[data-open='true'] .side-body {
-			display: block;
+	@media (max-width: 34em) {
+		.top {
+			flex-direction: column;
+			align-items: flex-start;
 		}
 	}
 </style>

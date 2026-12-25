@@ -10,7 +10,7 @@ const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !
 ---
 
 <StarlightPage frontmatter={{ title: 'Notes', description: 'Every note on the site, by topic and by date.', tableOfContents: false, pagefind: false }}>
-	<p class="lead">Each note is about one idea, written in my own words. The stage next to it says how settled it is.</p>
+	<p class="lead">Each note is about one idea, written in my own words. Next to each is how far along it is: Seed is an early sketch, Growing is still changing, Settled is a solid reference.</p>
 	<h2 id="by-topic">By topic <span>{notes.length} notes</span></h2>
 	<NoteTree notes={notes} />
 	<h2 id="by-date">By date <span>newest first</span></h2>
