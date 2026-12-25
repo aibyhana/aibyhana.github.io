@@ -20,6 +20,8 @@ export const collections = {
 				// research
 				where: z.string().optional(),
 				facts: z.array(z.object({ label: z.string(), value: z.string() })).optional(),
+				// a picture beside the text (the About page has Hana's photo)
+				photo: z.string().optional(),
 			}),
 		}),
 	}),

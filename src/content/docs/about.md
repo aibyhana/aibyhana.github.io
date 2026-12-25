@@ -1,5 +1,6 @@
 ---
 title: About
+photo: /images/hana.jpg
 ---
 
 I’m an AI engineer based in Erlangen, with an M.Sc. in Data Science (ML/AI) and a growing  focus on evals. I have worked in both industry and academia.

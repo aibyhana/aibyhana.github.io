@@ -1,5 +1,6 @@
 ---
-// The text of a page. Under a note: the notes that link to it with [[its title]].
+// The text of a page. A page with a photo in its front matter (the About page) shows it beside the text.
+// Under a note: the notes that link to it with [[its title]].
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import { getCollection } from 'astro:content';
 import { slugify, topicName } from '../lib/format.mjs';
@@ -19,7 +20,10 @@ if (entry.id?.startsWith('notes/')) {
 }
 ---
 
-<Default><slot /></Default>
+<Default>
+	{entry.data.photo && <img class="portrait" src={entry.data.photo} alt={entry.data.title === 'About' ? 'Hana Ibrahim' : ''} width="480" height="600" />}
+	<slot />
+</Default>
 {
 	from.length > 0 && (
 		<nav class="backlinks" aria-labelledby="linked-from" data-pagefind-ignore>
@@ -37,6 +41,21 @@ if (entry.id?.startsWith('notes/')) {
 }
 
 <style>
+	.portrait {
+		float: right;
+		width: 13rem;
+		height: auto;
+		margin: 0.35rem 0 1rem 1.75rem;
+		border: 0 !important;
+	}
+	@media (max-width: 34em) {
+		.portrait {
+			float: none;
+			display: block;
+			width: 11rem;
+			margin: 0 0 1.25rem;
+		}
+	}
 	.backlinks {
 		margin-top: 2.5rem;
 	}
