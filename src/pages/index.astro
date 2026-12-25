@@ -1,15 +1,22 @@
 ---
-// The home page, plain: what Hana works on, a small glowing sky of stars that is also a neural network, her research, the notes by topic, the newest notes and her links.
+// The home page, plain: what Hana works on, her research, a small glowing sky of stars that is also a
+// neural network, her notes on other people's papers, read or replicated (notes filed under a Papers
+// topic, such as AI Safety/Papers), the notes by topic, the newest notes and her links.
 // The words come from src/data/site.json (Settings, "Home and About").
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import MindOfStars from '../components/MindOfStars.astro';
 import { getCollection } from 'astro:content';
 import site from '../data/site.json';
-import { inline, byNewest, byOrder, longDate, isoDate, noteTree, topicAnchor } from '../lib/format.mjs';
+import { inline, byNewest, byOrder, longDate, isoDate, noteTree, topicAnchor, topicParts } from '../lib/format.mjs';
 
 const research = (await getCollection('docs', (e) => e.id.startsWith('research/') && !e.data.draft)).sort(byOrder);
 const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
 const topics = noteTree(notes).dirs;
+// notes on other people's papers: any note whose topic has a "Papers" part, such as AI Safety/Papers
+const isPaper = (n) => topicParts(n.data.topic).some((p) => p.toLowerCase() === 'papers');
+const papers = notes.filter(isPaper);
+const paperTopic = papers.length ? topicParts(papers[0].data.topic) : [];
+const paperParts = paperTopic.slice(0, paperTopic.findIndex((p) => p.toLowerCase() === 'papers') + 1);
 const intro = String(site.intro || '').split(/\n\s*\n/).filter((p) => p.trim());
 const links = site.links || [];
 const href = (e) => '/' + e.id + '/';
@@ -17,8 +24,6 @@ const href = (e) => '/' + e.id + '/';
 
 <StarlightPage frontmatter={{ title: site.headline, description: intro[0] || site.headline, tableOfContents: false, pagefind: false }}>
 	{intro.map((p) => <p class="lead" set:html={inline(p)} />)}
-
-	<MindOfStars />
 
 	{
 		research.length > 0 && (
@@ -29,6 +34,27 @@ const href = (e) => '/' + e.id + '/';
 						<li>
 							<a href={href(r)}>{r.data.title}</a>
 							{r.data.description && <span class="sub">{r.data.description}</span>}
+						</li>
+					))}
+				</ul>
+			</>
+		)
+	}
+
+	<MindOfStars />
+
+	{
+		papers.length > 0 && (
+			<>
+				<h2 id="papers">
+					Notes on papers
+					{papers.length > 6 && <a href={'/notes/#' + topicAnchor(paperParts)}>All {papers.length}</a>}
+				</h2>
+				<ul class="dated not-content">
+					{papers.slice(0, 6).map((n) => (
+						<li>
+							<time datetime={isoDate(n.data.date)}>{longDate(n.data.date)}</time>
+							<a href={href(n)}>{n.data.title}</a>
 						</li>
 					))}
 				</ul>
