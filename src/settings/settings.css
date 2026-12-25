@@ -1684,3 +1684,9 @@ textarea.rich-src {
 .btn[hidden] {
 	display: none;
 }
+
+/* links in the preview glow a little on its dark side, as on the site */
+.pv-page.pv-dark a,
+.pv-page.pv-dark .pv-nav span:not(.on) {
+	text-shadow: 0 0 7px color-mix(in srgb, currentColor 38%, transparent);
+}

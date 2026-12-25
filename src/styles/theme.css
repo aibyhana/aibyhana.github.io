@@ -394,3 +394,19 @@ kbd,
 .meta .tag::before {
 	content: '· ';
 }
+
+/* ---------- links glow a little in dark mode ---------- */
+/* a soft halo in each link's own colour (blue, or purple once visited, or the colour scheme's), a touch
+   stronger on hover; light mode stays flat */
+:root[data-theme='dark'] a:not(.brand-name):not(:has(img, svg)) {
+	text-shadow: 0 0 7px color-mix(in srgb, currentColor 38%, transparent);
+	transition: text-shadow 0.15s;
+}
+:root[data-theme='dark'] a:not(.brand-name):not(:has(img, svg)):hover {
+	text-shadow: 0 0 9px color-mix(in srgb, currentColor 60%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+	:root[data-theme='dark'] a {
+		transition: none;
+	}
+}

@@ -457,6 +457,7 @@ async function open(root, session) {
 		if (!form || pvPane.hidden) return;
 		const v = valuesOf(form), item = S.item;
 		const c = schemeById(S.site.scheme)[pvPrefs.dark ? 'dark' : 'light'];
+		pvPage.classList.toggle('pv-dark', pvPrefs.dark);
 		Object.entries({ bg: c.bg, text: c.text, head: c.head, muted: c.muted, link: c.link, band: c.surface, code: c.codeBg, line: c.border }).forEach(([k, val]) => pvPage.style.setProperty('--pv-' + k, val));
 		const isNote = item.kind === 'notes';
 		const trail = isNote ? ['Notes', ...partsOf(v.topic)] : ['Research'];
