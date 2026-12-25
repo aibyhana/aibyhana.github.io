@@ -1,0 +1,265 @@
+---
+// "Mind of stars", on the home page above Research: a starry sky drawn in text characters that is also
+// a small neural network. Pulses of light run from layer to layer, and each star flares as one arrives.
+// Deep colours on white in light mode, glowing on the dark page in dark mode.
+// It runs at about 14 frames a second, pauses when it is off screen or the tab is hidden,
+// and holds still for people who ask their system for less motion.
+---
+
+<div class="glow-art" data-pagefind-ignore>
+	<pre role="img" aria-label="A starry sky that is also a neural network, with pulses of light passing through it"></pre>
+</div>
+
+<script>
+	type Cell = [string, string];
+	type Node = { L: number; i: number; x: number; y: number };
+
+	const W = 60; // columns
+	const H = 18; // rows
+	const AR = 1.97; // a row is this many columns tall
+	const LX = [5, 17, 30, 43, 55]; // the column of each layer
+	const LN = [3, 5, 6, 5, 3]; // how many stars in each layer
+	const EVERY = 0.32; // a new pulse starts this often (seconds)
+	const HOP = 0.5; // seconds for a pulse to go from one layer to the next
+
+	// a fixed random number for each set of whole numbers, so the same star always gets the same answer
+	const hash = (...n: number[]) => {
+		let h = 2166136261;
+		for (const v of n) {
+			h ^= (v * 374761393) | 0;
+			h = Math.imul(h ^ (h >>> 13), 1274126177);
+		}
+		h ^= h >>> 16;
+		return (h >>> 0) / 4294967296;
+	};
+	// the character that best draws a line going this way (dx in columns, dy in rows, down is positive)
+	const slope = (dx: number, dy: number) => {
+		let d = (Math.atan2(-dy * AR, dx) * 180) / Math.PI;
+		if (d < 0) d += 180;
+		return d < 22.5 || d >= 157.5 ? '-' : d < 67.5 ? '/' : d < 112.5 ? '|' : '\\';
+	};
+
+	// the network: stars in five layers, each linked to the nearest two or three in the next layer
+	const nodes: Node[] = [];
+	LX.forEach((x, L) => {
+		for (let i = 0; i < LN[L]; i++)
+			nodes.push({
+				L,
+				i,
+				x: x + Math.round((hash(L, i, 2) - 0.5) * (L % 4 ? 5 : 2)),
+				y: 1.6 + ((i + 0.5) * 14) / LN[L] + (hash(L, i, 1) - 0.5) * 1.6,
+			});
+	});
+	const layer = (L: number) => nodes.filter((n) => n.L === L);
+	const nearest = (list: Node[], y: number) => [...list].sort((p, q) => Math.abs(p.y - y) - Math.abs(q.y - y));
+	const out = new Map<Node, Node[]>(nodes.map((n) => [n, []]));
+	for (let L = 0; L < 4; L++) {
+		const next = layer(L + 1);
+		for (const a of layer(L)) {
+			const near = nearest(next, a.y);
+			out.get(a)!.push(near[0], near[1]);
+			if (hash(a.L, a.i, 5) < 0.45) out.get(a)!.push(near[2]);
+		}
+		// every star gets at least one link coming in
+		for (const b of next)
+			if (!layer(L).some((a) => out.get(a)!.includes(b))) out.get(nearest(layer(L), b.y)[0])!.push(b);
+	}
+	const links = [...out.entries()].flatMap(([a, bs]) => bs.map((b) => [a, b] as const));
+
+	// one picture of the sky at time t (in seconds), as HTML
+	function frame(t: number) {
+		const g: Cell[][] = Array.from({ length: H }, () => Array.from({ length: W }, () => [' ', ''] as Cell));
+		const put = (r: number, c: number, cell: Cell) => {
+			r = Math.round(r);
+			c = Math.round(c);
+			if (r >= 0 && r < H && c >= 0 && c < W) g[r][c] = cell;
+		};
+		const at = (r: number, c: number) => {
+			r = Math.round(r);
+			c = Math.round(c);
+			return r >= 0 && r < H && c >= 0 && c < W ? g[r][c] : null;
+		};
+
+		// faraway stars, twinkling
+		for (let i = 0; i < 22; i++) {
+			const c = Math.floor(hash(i, 21) * W);
+			const r = Math.floor(hash(i, 21, 1) * H);
+			const p = hash(i, 21, 2) * 6.3;
+			const v = 0.5 + 0.5 * Math.sin(t * (0.5 + p * 0.15) + p * 3);
+			if (v > 0.3) g[r][c] = [v > 0.88 ? '+' : v > 0.6 ? '·' : '.', v > 0.88 ? 'st2' : 'st'];
+		}
+
+		// the links, faint like the lines between the stars of a constellation
+		for (const [a, b] of links) {
+			const n = Math.ceil(Math.abs(b.x - a.x) / 2);
+			for (let k = 1; k < n; k++) put(a.y + ((b.y - a.y) * k) / n, a.x + ((b.x - a.x) * k) / n, ['·', 'lnk']);
+		}
+
+		// pulses of light, each taking its own path from the first layer to the last
+		const flare = new Map<Node, number>();
+		const arrive = (n: Node, when: number) => {
+			if (when <= t) flare.set(n, Math.max(flare.get(n) || 0, Math.exp(-(t - when) * 2.2)));
+		};
+		for (let k = Math.floor((t - HOP * 4 - 2) / EVERY); k <= Math.floor(t / EVERY); k++) {
+			const t0 = k * EVERY;
+			const first = layer(0);
+			let cur = first[Math.floor(hash(k, 0) * first.length)];
+			arrive(cur, t0);
+			for (let h = 0; h < 4; h++) {
+				const choices = out.get(cur)!;
+				const nx = choices[Math.floor(hash(k, h + 1) * choices.length)];
+				const age = t - (t0 + h * HOP);
+				if (age >= 0 && age < HOP) {
+					const ch = slope(nx.x - cur.x, nx.y - cur.y);
+					for (let j = 0; j < 5; j++) {
+						const s = age / HOP - j * 0.05;
+						if (s < 0.04 || s > 0.96) continue;
+						put(cur.y + (nx.y - cur.y) * s, cur.x + (nx.x - cur.x) * s, j === 0 ? ['*', k % 3 ? 'pls' : 'pls2'] : [ch, j < 3 ? 'trl' : 'trl2']);
+					}
+				}
+				arrive(nx, t0 + (h + 1) * HOP);
+				cur = nx;
+			}
+		}
+
+		// the stars of the network flare as a pulse arrives, gold, and pink in the last layer
+		for (const n of nodes) {
+			const f = flare.get(n) || 0;
+			const last = n.L === 4;
+			if (f > 0.55)
+				for (const [dc, dr] of [[-2, 0], [2, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+					const cell = at(n.y + dr, n.x + dc);
+					if (cell && (cell[0] === ' ' || cell[1] === 'lnk' || cell[1] === 'st')) put(n.y + dr, n.x + dc, ['·', last ? 'hl2' : 'hl']);
+				}
+			put(n.y, n.x, [f > 0.55 ? '@' : f > 0.2 ? 'O' : 'o', f > 0.55 ? (last ? 'of' : 'nf') : f > 0.2 ? (last ? 'om' : 'nm') : 'nd']);
+		}
+
+		// neighbours of the same colour share one span
+		return g
+			.map((row) => {
+				let html = '';
+				let cur = '';
+				let buf = '';
+				const flush = () => {
+					if (buf) html += cur ? `<i class="${cur}">${buf}</i>` : buf;
+					buf = '';
+				};
+				for (const [ch, cls] of row) {
+					if (cls !== cur) {
+						flush();
+						cur = cls;
+					}
+					buf += ch;
+				}
+				flush();
+				return html;
+			})
+			.join('\n');
+	}
+
+	for (const pre of document.querySelectorAll<HTMLPreElement>('.glow-art pre')) {
+		pre.innerHTML = frame(4);
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+		let seen = true;
+		let last = 0;
+		const start = performance.now() - 4000;
+		new IntersectionObserver(([e]) => {
+			seen = e.isIntersecting;
+		}).observe(pre);
+		const tick = (now: number) => {
+			if (seen && !document.hidden && now - last > 70) {
+				last = now;
+				pre.innerHTML = frame((now - start) / 1000);
+			}
+			requestAnimationFrame(tick);
+		};
+		requestAnimationFrame(tick);
+	}
+</script>
+
+<style is:global>
+	/* It sits straight on the page, with no box: in light mode the stars are deep colours on white,
+	   in dark mode they glow on the dark page. It follows the theme switch in the footer. */
+	.glow-art {
+		display: block;
+		max-width: 100%;
+		margin: 1rem 0 0.25rem;
+		/* light mode */
+		--ms-st: #c3c6d4;
+		--ms-st2: #6b7bd6;
+		--ms-st2-glow: 0 0 4px rgba(80, 100, 220, 0.45);
+		--ms-lnk: #d9d6e8;
+		--ms-pls: #0a5cff;
+		--ms-pls-glow: 0 0 5px rgba(10, 92, 255, 0.55), 0 0 10px rgba(10, 92, 255, 0.25);
+		--ms-pls2: #dd1d86;
+		--ms-pls2-glow: 0 0 5px rgba(221, 29, 134, 0.5), 0 0 10px rgba(221, 29, 134, 0.22);
+		--ms-trl: #3d86ff;
+		--ms-trl-glow: 0 0 4px rgba(61, 134, 255, 0.4);
+		--ms-trl2: #a8c6f3;
+		--ms-nd: #cfa968;
+		--ms-nd-glow: none;
+		--ms-nm: #e08600;
+		--ms-nm-glow: 0 0 5px rgba(255, 150, 0, 0.4);
+		--ms-nf: #f07000;
+		--ms-nf-glow: 0 0 5px rgba(255, 140, 0, 0.7), 0 0 12px rgba(255, 170, 0, 0.45);
+		--ms-om: #d6338f;
+		--ms-om-glow: 0 0 5px rgba(214, 51, 143, 0.4);
+		--ms-of: #e0187f;
+		--ms-of-glow: 0 0 5px rgba(255, 40, 150, 0.65), 0 0 12px rgba(255, 60, 160, 0.4);
+		--ms-hl: #e6b760;
+		--ms-hl2: #e893c4;
+	}
+	:root[data-theme='dark'] .glow-art {
+		--ms-st: #5a6488;
+		--ms-st2: #cfd8ff;
+		--ms-st2-glow: 0 0 4px #9fb0ff;
+		--ms-lnk: #34305a;
+		--ms-pls: #fff;
+		--ms-pls-glow: 0 0 6px #9ff, 0 0 12px #2fd0ff;
+		--ms-pls2: #fff;
+		--ms-pls2-glow: 0 0 6px #fbf, 0 0 12px #ff3ec8;
+		--ms-trl: #6fe8ff;
+		--ms-trl-glow: 0 0 5px #2fd0ff;
+		--ms-trl2: #3a7c9a;
+		--ms-nd: #8a7440;
+		--ms-nd-glow: 0 0 3px rgba(255, 184, 74, 0.3);
+		--ms-nm: #ffd66e;
+		--ms-nm-glow: 0 0 5px #ffb84a;
+		--ms-nf: #fff6d8;
+		--ms-nf-glow: 0 0 6px #ffd66e, 0 0 14px rgba(255, 184, 74, 0.8);
+		--ms-om: #ff8fe0;
+		--ms-om-glow: 0 0 5px #ff3ec8;
+		--ms-of: #ffe0f6;
+		--ms-of-glow: 0 0 6px #ff6ad5, 0 0 14px rgba(255, 62, 200, 0.8);
+		--ms-hl: #c9a850;
+		--ms-hl2: #c060a8;
+	}
+	.glow-art pre {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		/* 60 columns of a monospace face are 36em wide; on a phone the type shrinks so all of it fits */
+		font: clamp(7px, calc((100vw - 2.4rem) / 36), 13px) / 1.18 var(--sl-font-mono);
+		width: 60ch;
+		height: calc(18 * 1.18em);
+		overflow: hidden;
+	}
+	.glow-art i {
+		font-style: normal;
+	}
+	.glow-art .st { color: var(--ms-st); }
+	.glow-art .st2 { color: var(--ms-st2); text-shadow: var(--ms-st2-glow); }
+	.glow-art .lnk { color: var(--ms-lnk); }
+	.glow-art .pls { color: var(--ms-pls); text-shadow: var(--ms-pls-glow); }
+	.glow-art .pls2 { color: var(--ms-pls2); text-shadow: var(--ms-pls2-glow); }
+	.glow-art .trl { color: var(--ms-trl); text-shadow: var(--ms-trl-glow); }
+	.glow-art .trl2 { color: var(--ms-trl2); }
+	.glow-art .nd { color: var(--ms-nd); text-shadow: var(--ms-nd-glow); }
+	.glow-art .nm { color: var(--ms-nm); text-shadow: var(--ms-nm-glow); }
+	.glow-art .nf { color: var(--ms-nf); text-shadow: var(--ms-nf-glow); }
+	.glow-art .om { color: var(--ms-om); text-shadow: var(--ms-om-glow); }
+	.glow-art .of { color: var(--ms-of); text-shadow: var(--ms-of-glow); }
+	.glow-art .hl { color: var(--ms-hl); }
+	.glow-art .hl2 { color: var(--ms-hl2); }
+</style>
