@@ -37,6 +37,7 @@ export default defineConfig({
 			head,
 			routeMiddleware: './src/routeData.ts',
 			customCss: [
+				'@fontsource-variable/nunito',
 				'@fontsource-variable/jetbrains-mono',
 				'katex/dist/katex.min.css',
 				'./src/styles/theme.css',

@@ -1,5 +1,5 @@
-/* The site's look: plain black and white. Helvetica (Arial where there is no Helvetica) for everything you read,
-   a monospace only for code, every link underlined.
+/* The site's look: a flat, plain HTML page. Nunito for everything you read, a monospace only for code,
+   links blue and underlined (purple once visited), black and white everywhere else.
    The colours are the --hn-* values in the two blocks below (light first, then dark); everything else
    uses them. The --sl-* values set Starlight's own parts (search, code blocks, boxes) to match. */
 
@@ -14,8 +14,8 @@
 	--hn-text: #000000;
 	--hn-text-soft: #222222;
 	--hn-muted: #666666;
-	--hn-link: #000000;
-	--hn-visited: #000000;
+	--hn-link: #0000ee;
+	--hn-visited: #551a8b;
 	--hn-accent-soft: #e4e4e4;
 	--hn-green: #000000;
 	--hn-green-bg: transparent;
@@ -55,8 +55,8 @@
 	--hn-text: #e8e8e8;
 	--hn-text-soft: #cfcfcf;
 	--hn-muted: #9a9a9a;
-	--hn-link: #ffffff;
-	--hn-visited: #ffffff;
+	--hn-link: #8ab4f8;
+	--hn-visited: #c58af9;
 	--hn-accent-soft: #333333;
 	--hn-green: #e8e8e8;
 	--hn-green-bg: transparent;
@@ -85,9 +85,9 @@
 	--sl-color-bg-inline-code: var(--hn-surface);
 }
 
-/* the type: the system's Helvetica or Arial for writing, JetBrains Mono for code (kept on the site) */
+/* the type: Nunito for writing, JetBrains Mono for code (both kept on the site) */
 :root {
-	--sl-font: Helvetica, Arial, 'Liberation Sans', sans-serif;
+	--sl-font: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--sl-font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	--sl-text-xs: 0.75rem;
 	--sl-text-sm: 0.8125rem;
@@ -148,6 +148,9 @@ body {
 }
 .sl-markdown-content a:not(:where(.not-content *)):hover {
 	text-decoration-thickness: 2px;
+}
+.sl-markdown-content a:not(:where(.not-content *)):visited {
+	color: var(--hn-visited);
 }
 .sl-markdown-content .lead {
 	max-width: 62ch;
@@ -376,28 +379,24 @@ kbd,
 	box-shadow: none !important;
 }
 
-/* search: Starlight's search button, drawn as a field in the sidebar */
+/* search: Starlight's search button, shown as a plain link in the bar on top */
 site-search button[data-open-modal] {
-	display: flex !important;
-	width: 100%;
-	gap: 0.5rem;
-	padding: 0.35rem 0;
+	display: inline !important;
+	width: auto;
+	padding: 0;
 	border: 0;
-	border-bottom: 1px solid var(--hn-text);
 	border-radius: 0;
-	background: var(--hn-bg);
-	color: var(--hn-muted);
-	font: 0.8125rem var(--sl-font);
-}
-site-search button[data-open-modal]:hover {
-	color: var(--hn-text);
+	background: none;
+	color: var(--hn-link);
+	font: 0.9375rem var(--sl-font);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
 }
 site-search button[data-open-modal] > span {
-	display: block !important;
-	flex: 1;
-	text-align: left;
+	display: inline !important;
 }
-site-search button[data-open-modal] kbd {
+site-search button[data-open-modal] :is(svg, kbd) {
 	display: none !important;
 }
 site-search dialog {
@@ -408,12 +407,4 @@ site-search dialog {
 .projects .tag::before,
 .meta .tag::before {
 	content: '· ';
-}
-
-/* the stages in the sidebar read "Settled: solid reference" */
-.legend .tag {
-	color: var(--hn-text);
-}
-.legend .tag::after {
-	content: ':';
 }
