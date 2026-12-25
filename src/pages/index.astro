@@ -8,7 +8,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import MindOfStars from '../components/MindOfStars.astro';
 import { getCollection } from 'astro:content';
 import site from '../data/site.json';
-import { inline, byNewest, byOrder, longDate, isoDate, noteTree, topicAnchor, isPaper } from '../lib/format.mjs';
+import { inline, byNewest, byOrder, longDate, isoDate, noteTree, topicAnchor, isPaper, isAiMade, isAiTopic, AI_MARK } from '../lib/format.mjs';
 
 const research = (await getCollection('docs', (e) => e.id.startsWith('research/') && !e.data.draft)).sort(byOrder);
 const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
@@ -67,7 +67,7 @@ const href = (e) => '/' + e.id + '/';
 				<ul class="topics not-content">
 					{topics.map((t) => (
 						<li>
-							<a href={'/notes/#' + topicAnchor(t.parts)}>{t.name}</a> <span class="n">({t.count})</span>
+							<a href={'/notes/#' + topicAnchor(t.parts)}>{t.name}{isAiTopic(t.name) && <Fragment set:html={AI_MARK} />}</a> <span class="n">({t.count})</span>
 						</li>
 					))}
 				</ul>
@@ -80,7 +80,7 @@ const href = (e) => '/' + e.id + '/';
 		{notes.slice(0, 6).map((n) => (
 			<li>
 				<time datetime={isoDate(n.data.date)}>{longDate(n.data.date)}</time>
-				<a href={href(n)}>{n.data.title}</a>
+				<a href={href(n)}>{n.data.title}{isAiMade(n) && <Fragment set:html={AI_MARK} />}</a>
 			</li>
 		))}
 	</ul>

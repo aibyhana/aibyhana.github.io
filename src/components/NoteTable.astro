@@ -1,6 +1,6 @@
 ---
 // Notes as a table: date, title, topic, stage.
-import { isoDate, longDate, topicName, STAGE_NAME } from '../lib/format.mjs';
+import { isoDate, longDate, topicName, isAiMade, AI_MARK, STAGE_NAME } from '../lib/format.mjs';
 
 const { notes } = Astro.props;
 ---
@@ -23,7 +23,7 @@ const { notes } = Astro.props;
 							<time datetime={isoDate(n.data.date)}>{longDate(n.data.date)}</time>
 						</td>
 						<td>
-							<a href={'/' + n.id + '/'}>{n.data.title}</a>
+							<a href={'/' + n.id + '/'}>{n.data.title}{isAiMade(n) && <Fragment set:html={AI_MARK} />}</a>
 						</td>
 						<td class="topic">{topicName(n.data.topic)}</td>
 						<td>{n.data.status && <span class={'tag ' + n.data.status}>{STAGE_NAME[n.data.status]}</span>}</td>

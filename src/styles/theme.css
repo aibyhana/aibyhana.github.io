@@ -410,3 +410,33 @@ kbd,
 		transition: none;
 	}
 }
+
+/* ---------- "AI generated": a little robot on notes in AI Projects ---------- */
+.robot {
+	width: 1.05em;
+	height: 1.05em;
+	flex: none;
+	vertical-align: -0.15em;
+}
+.ai-mark {
+	display: inline-block;
+	margin-left: 0.4em;
+	color: var(--hn-muted);
+	text-shadow: none;
+}
+.meta .ai-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	white-space: nowrap;
+}
+.meta .ai-label::before {
+	content: '·';
+	margin-right: 0.05em;
+}
+.gh-robot {
+	display: inline-flex;
+	align-self: center;
+	color: var(--hn-muted);
+	font-size: 0.85em;
+}
