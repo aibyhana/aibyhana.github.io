@@ -3,7 +3,7 @@
 // subtopics indented with a thin line on the left, so you can see what is inside what. Notes on
 // papers come first. Every topic keeps an anchor (#code-puzzles-neetcode-250, #papers), so the trail
 // above a note and the home page can point to it.
-import { noteTree, isPaper, isAiMade, isAiTopic, AI_MARK, ROBOT, isoDate, longDate, topicAnchor, STAGE_NAME } from '../lib/format.mjs';
+import { noteTree, isPaper, isAiMade, isAiTopic, AI_MARK, AI_NOTE, ROBOT, isoDate, longDate, topicAnchor, STAGE_NAME } from '../lib/format.mjs';
 
 const { notes } = Astro.props;
 const papers = notes.filter(isPaper);
@@ -29,7 +29,7 @@ const list = (ns) =>
 			'</ul>'
 		: '';
 const sub = (d) => `<div class="sub" id="${topicAnchor(d.parts)}"><h3 class="sh">${esc(d.name)}<span>${d.count}</span></h3>${list(d.notes)}${d.dirs.map(sub).join('')}</div>`;
-const html = groups.map((g) => `<section class="g" id="${g.anchor}"><h2 class="gh">${esc(g.name)}${isAiTopic(g.name) ? `<i class="gh-robot" title="AI generated">${ROBOT}</i>` : ''}<span>${g.count}</span></h2>${list(g.notes)}${g.dirs.map(sub).join('')}</section>`).join('');
+const html = groups.map((g) => `<section class="g" id="${g.anchor}"><h2 class="gh">${esc(g.name)}${isAiTopic(g.name) ? `<i class="gh-robot" title="${AI_NOTE}">${ROBOT}</i>` : ''}<span>${g.count}</span></h2>${list(g.notes)}${g.dirs.map(sub).join('')}</section>`).join('');
 ---
 
 <div class="groups not-content" set:html={html} />
