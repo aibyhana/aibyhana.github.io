@@ -14,7 +14,8 @@ const research = (await getCollection('docs', (e) => e.id.startsWith('research/'
 const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
 // notes on other people's papers have their own section; the topics list the rest
 const papers = notes.filter(isPaper);
-const topics = noteTree(notes.filter((n) => !isPaper(n))).dirs;
+// AI Projects goes last, as on the Notes page
+const topics = noteTree(notes.filter((n) => !isPaper(n))).dirs.sort((a, b) => Number(isAiTopic(a.name)) - Number(isAiTopic(b.name)));
 const intro = String(site.intro || '').split(/\n\s*\n/).filter((p) => p.trim());
 const links = site.links || [];
 const href = (e) => '/' + e.id + '/';
