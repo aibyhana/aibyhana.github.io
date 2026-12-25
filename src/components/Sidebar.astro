@@ -51,10 +51,13 @@ const current = (href) => (path === href ? 'page' : href !== '/' && path.startsW
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.25rem 1.25rem;
-		font-size: 0.9375rem;
+		font-size: 1rem;
 	}
 	.links a {
 		color: var(--hn-link);
+		text-decoration: none;
+	}
+	.links a:hover {
 		text-decoration: underline;
 		text-underline-offset: 2px;
 	}
