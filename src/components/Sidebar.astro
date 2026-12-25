@@ -51,7 +51,7 @@ const current = (href) => (path === href ? 'page' : href !== '/' && path.startsW
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.25rem 1.25rem;
-		font-size: 1rem;
+		font-size: 1.0625rem;
 	}
 	.links a {
 		color: var(--hn-link);
@@ -70,6 +70,10 @@ const current = (href) => (path === href ? 'page' : href !== '/' && path.startsW
 		.top {
 			flex-direction: column;
 			align-items: flex-start;
+		}
+		.links {
+			gap: 0.25rem 1rem;
+			font-size: 1rem;
 		}
 	}
 </style>

@@ -38,6 +38,11 @@ export default defineConfig({
 			routeMiddleware: './src/routeData.ts',
 			customCss: [
 				'@fontsource-variable/nunito',
+				// Georgia's free look-alike, for phones and computers that have no Georgia
+				'@fontsource/gelasio/400.css',
+				'@fontsource/gelasio/400-italic.css',
+				'@fontsource/gelasio/700.css',
+				'@fontsource/gelasio/700-italic.css',
 				'@fontsource-variable/jetbrains-mono',
 				'katex/dist/katex.min.css',
 				'./src/styles/theme.css',
@@ -65,8 +70,8 @@ export default defineConfig({
 					codeBackground: 'var(--hn-code-bg)',
 					codeFontFamily: 'var(--sl-font-mono)',
 					uiFontFamily: 'var(--sl-font)',
-					codeFontSize: '0.875rem',
-					uiFontSize: '0.875rem',
+					codeFontSize: '0.9375rem',
+					uiFontSize: '0.9375rem',
 					frames: {
 						shadowColor: 'transparent',
 						editorTabBarBackground: 'var(--hn-surface)',
