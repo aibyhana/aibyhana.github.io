@@ -1,7 +1,7 @@
 ---
 // The bar along the top of every page: the site's name in Hana's handwriting (src/assets/title.svg),
 // then Home, Research, Notes, About and Search (a plain page, src/pages/search.astro). Starlight calls this
-// part the sidebar; on this site it is a plain line of links on top. The light switch is at the bottom of the
+// part the sidebar; on this site it is a line of links on a flat grey band on top. The light switch is at the bottom of the
 // page (Footer.astro).
 import site from '../data/site.json';
 import titleArt from '../assets/title.svg?raw';
@@ -25,13 +25,14 @@ const current = (href) => (path === href ? 'page' : href !== '/' && path.startsW
 </header>
 
 <style>
+	/* a flat light grey band */
 	.top {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.75rem 1.5rem;
-		padding-bottom: 0.85rem;
-		border-bottom: 1px solid var(--hn-head);
+		gap: 0.5rem 1.25rem;
+		padding: 0.6rem 0.9rem;
+		background: var(--hn-surface);
 	}
 	.brand-name {
 		display: block;
