@@ -47,6 +47,7 @@ export default defineConfig({
 				'./src/styles/theme.css',
 			],
 			components: {
+				Head: './src/components/Head.astro',
 				PageFrame: './src/components/PageFrame.astro',
 				TwoColumnContent: './src/components/TwoColumnContent.astro',
 				ContentPanel: './src/components/ContentPanel.astro',

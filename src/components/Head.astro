@@ -1,0 +1,11 @@
+---
+// Starlight's head, plus the colours of the scheme picked in Settings ("Look"). Classic adds nothing.
+import Default from '@astrojs/starlight/components/Head.astro';
+import site from '../data/site.json';
+import { schemeCss } from '../lib/schemes.mjs';
+
+const css = schemeCss(site.scheme);
+---
+
+<Default />
+{css && <Fragment set:html={`<style id="scheme">${css}</style>`} />}
