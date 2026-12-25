@@ -1,5 +1,6 @@
 # Builds the site and puts it online. It runs by itself after every change on the main branch.
 # One setting has to be made once, in the repo on GitHub: Settings, Pages, Source: "GitHub Actions".
+# Building and putting online are one job on one machine, so there is no second wait for a free machine.
 name: Build and publish the site
 
 on:
@@ -17,29 +18,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          # the whole history, for the lab log on the home page
-          fetch-depth: 0
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          package-manager-cache: false
-      - run: npm install
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-
-  deploy:
-    needs: build
+  publish:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v5

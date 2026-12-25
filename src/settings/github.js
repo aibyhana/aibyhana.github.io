@@ -74,7 +74,7 @@ export function github({ repo, token, branch = 'main' }) {
 					// change is made again on top of the newer tip, so nothing of either is lost
 					await api('PATCH', '/git/refs/heads/' + enc(branch), { sha: commit.sha, force: false });
 					head = { commit: commit.sha, tree: made.sha };
-					return commit.sha;
+					return { sha: commit.sha, date: commit.committer && commit.committer.date };
 				} catch (e) {
 					if (attempt < 2 && (e.status === 409 || e.status === 422)) continue;
 					throw e;

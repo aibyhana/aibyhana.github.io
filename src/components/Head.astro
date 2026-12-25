@@ -8,4 +8,8 @@ const css = schemeCss(site.scheme);
 ---
 
 <Default />
+<script is:inline>
+	// the service worker in public/sw.js: pages show a change as soon as it is published
+	if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+</script>
 {css && <Fragment set:html={`<style id="scheme">${css}</style>`} />}

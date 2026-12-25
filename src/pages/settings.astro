@@ -21,6 +21,10 @@ import '../settings/settings.css';
 		<title>Settings | {site.title}</title>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<script is:inline>
+			// the service worker in public/sw.js: a new Settings shows as soon as it is published
+			if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+		</script>
+		<script is:inline>
 			// the same light or dark as the site (Starlight keeps the choice in starlight-theme)
 			try {
 				const t = localStorage.getItem('starlight-theme');
