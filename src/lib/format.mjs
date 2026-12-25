@@ -70,7 +70,7 @@ export const ROBOT =
 	'<rect x="2.7" y="4.2" width="10.6" height="8.4" rx="2.2"/>' +
 	'<circle cx="5.9" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="10.1" cy="8" r="1" fill="currentColor" stroke="none"/>' +
 	'<path d="M6.3 10.6h3.4"/><path d="M1.2 7.3v2M14.8 7.3v2"/></svg>';
-// what the robot means, in Hana's words: the project is made with AI, the writing is not
-export const AI_NOTE = "The robot means an AI generated project. I don't use AI generation for my text.";
+// what the robot means, in Hana's words
+export const AI_NOTE = "This is an AI generated project. I don't use AI generation for anything else not labelled by a robot.";
 // the robot after a title in a list, read out as "AI generated project"
 export const AI_MARK = `<span class="ai-mark" title="${AI_NOTE}">${ROBOT}<span class="sr-only">AI generated project</span></span>`;

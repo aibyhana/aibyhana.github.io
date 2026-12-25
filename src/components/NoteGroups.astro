@@ -29,7 +29,7 @@ const list = (ns) =>
 			'</ul>'
 		: '';
 const sub = (d) => `<div class="sub" id="${topicAnchor(d.parts)}"><h3 class="sh">${esc(d.name)}<span>${d.count}</span></h3>${list(d.notes)}${d.dirs.map(sub).join('')}</div>`;
-const html = groups.map((g) => `<section class="g" id="${g.anchor}"><h2 class="gh">${esc(g.name)}${isAiTopic(g.name) ? `<i class="gh-robot" title="${AI_NOTE}">${ROBOT}</i>` : ''}<span>${g.count}</span></h2>${list(g.notes)}${g.dirs.map(sub).join('')}</section>`).join('');
+const html = groups.map((g) => `<section class="g" id="${g.anchor}"><h2 class="gh">${esc(g.name)}${isAiTopic(g.name) ? `<i class="gh-robot" aria-hidden="true">${ROBOT}</i>` : ''}<span>${g.count}</span></h2>${isAiTopic(g.name) ? `<p class="ai-key">${esc(AI_NOTE)}</p>` : ''}${list(g.notes)}${g.dirs.map(sub).join('')}</section>`).join('');
 ---
 
 <div class="groups not-content" set:html={html} />
@@ -60,6 +60,12 @@ const html = groups.map((g) => `<section class="g" id="${g.anchor}"><h2 class="g
 		color: var(--hn-muted);
 		font-size: 0.85rem;
 		font-weight: 400;
+	}
+	.groups :global(.ai-key) {
+		margin: -0.15rem 0 0.4rem;
+		padding: 0 0.75rem;
+		color: var(--hn-muted);
+		font-size: 0.95rem;
 	}
 	.groups :global(.g > ul),
 	.groups :global(.g > .sub) {

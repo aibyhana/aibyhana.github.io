@@ -3,7 +3,7 @@
 // between the two. The choice is kept in this browser, and /notes/#by-date opens the dates.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
-import { byNewest, isAiMade, ROBOT, AI_NOTE } from '../../lib/format.mjs';
+import { byNewest } from '../../lib/format.mjs';
 import NoteGroups from '../../components/NoteGroups.astro';
 import NoteTable from '../../components/NoteTable.astro';
 
@@ -12,7 +12,6 @@ const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !
 
 <StarlightPage frontmatter={{ title: 'Notes', description: 'Every note on the site, by topic or by date.', tableOfContents: false, pagefind: false }}>
 	<p class="lead">Each note is about one idea, written in my own words. Seed is an early sketch, Growing is still changing, Settled is a solid reference.</p>
-	{notes.some(isAiMade) && <p class="ai-key"><Fragment set:html={ROBOT} />{AI_NOTE}</p>}
 	<div class="switch not-content" role="group" aria-label="Show the notes">
 		<button type="button" data-show="topic" aria-pressed="true">By topic</button>
 		<button type="button" data-show="date" aria-pressed="false">By date</button>
@@ -54,23 +53,11 @@ const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !
 </script>
 
 <style>
-	.ai-key {
-		display: flex;
-		align-items: baseline;
-		gap: 0.45rem;
-		margin: -0.25rem 0 1rem;
-		color: var(--hn-muted);
-		font-size: 0.95rem;
-	}
-	.ai-key :global(.robot) {
-		align-self: center;
-	}
-	/* the switch reads like the links in the top bar: the view you are on in bold, the other in link blue */
 	.switch {
 		display: flex;
 		align-items: baseline;
 		gap: 1.1rem;
-		margin: 0.25rem 0 1.75rem;
+		margin: 0.9rem 0 1.75rem;
 	}
 	.switch button {
 		padding: 0;
