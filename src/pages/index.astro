@@ -27,7 +27,7 @@ const href = (e) => '/' + e.id + '/';
 	{
 		research.length > 0 && (
 			<>
-				<h2 id="research">Research</h2>
+				<h2 class="band" id="research">Research</h2>
 				<ul class="plain not-content">
 					{research.map((r) => (
 						<li>
@@ -45,7 +45,7 @@ const href = (e) => '/' + e.id + '/';
 	{
 		papers.length > 0 && (
 			<>
-				<h2 id="papers">
+				<h2 class="band" id="papers">
 					Notes on papers
 					{papers.length > 6 && <a href="/notes/#papers">All {papers.length}</a>}
 				</h2>
@@ -64,7 +64,7 @@ const href = (e) => '/' + e.id + '/';
 	{
 		topics.length > 0 && (
 			<>
-				<h2 id="topics">Notes by topic</h2>
+				<h2 class="band" id="topics">Notes by topic</h2>
 				<ul class="topics not-content">
 					{topics.map((t) => (
 						<li>
@@ -76,7 +76,7 @@ const href = (e) => '/' + e.id + '/';
 		)
 	}
 
-	<h2 id="latest">Latest notes</h2>
+	<h2 class="band" id="latest">Latest notes</h2>
 	<ul class="dated not-content">
 		{notes.slice(0, 6).map((n) => (
 			<li>
@@ -90,7 +90,7 @@ const href = (e) => '/' + e.id + '/';
 	{
 		links.length > 0 && (
 			<>
-				<h2 id="elsewhere">Elsewhere</h2>
+				<h2 class="band" id="elsewhere">Elsewhere</h2>
 				<p class="elsewhere not-content">
 					{links.map((l) => (
 						<a href={l.url}>{l.label}</a>
@@ -102,12 +102,25 @@ const href = (e) => '/' + e.id + '/';
 </StarlightPage>
 
 <style>
+	/* section headings sit on the same light grey band as the Notes page's topics */
+	.band {
+		margin: 2.25rem 0 0;
+		padding: 0.45rem 0.75rem;
+		background: var(--hn-surface);
+		color: var(--hn-head);
+		font-size: 1.2rem;
+		align-items: baseline;
+	}
 	.plain,
 	.topics,
 	.dated {
 		margin: 0.5rem 0 0;
-		padding: 0;
+		padding: 0 0.75rem;
 		list-style: none;
+	}
+	.all,
+	.elsewhere {
+		padding: 0 0.75rem;
 	}
 	.plain li {
 		margin: 0 0 0.85rem;
