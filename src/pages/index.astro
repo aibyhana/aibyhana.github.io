@@ -1,23 +1,22 @@
 ---
 // The home page, plain: what Hana works on, her research, a small glowing sky of stars that is also a
 // neural network, her notes on other people's papers, read or replicated (notes filed under a Papers
-// topic, such as AI Safety/Papers), the code puzzles she solved lately, her other newest notes and her links.
+// topic, such as AI Safety/Papers), the code puzzles she solved lately and her links. All notes are on the Notes page.
 // The words come from src/data/site.json (Settings, "Home and About"); whether the stars show comes
 // from there too (Settings, "Look").
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import MindOfStars from '../components/MindOfStars.astro';
 import { getCollection } from 'astro:content';
 import site from '../data/site.json';
-import { inline, byNewest, byOrder, longDate, isoDate, topicParts, topicAnchor, isPaper, isAiMade, AI_MARK } from '../lib/format.mjs';
+import { inline, byNewest, byOrder, longDate, isoDate, topicParts, topicAnchor, isPaper } from '../lib/format.mjs';
 
 const research = (await getCollection('docs', (e) => e.id.startsWith('research/') && !e.data.draft)).sort(byOrder);
 const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !e.data.draft)).sort(byNewest);
 // notes on other people's papers have their own section, and so do the code puzzles (any note filed under
-// Code puzzles, such as Code puzzles/neetcode-250); Latest notes shows the rest, so no puzzle is listed twice
+// Code puzzles, such as Code puzzles/neetcode-250)
 const papers = notes.filter(isPaper);
 const isPuzzle = (n) => (topicParts(n.data.topic)[0] || '').toLowerCase() === 'code puzzles';
 const puzzles = notes.filter(isPuzzle);
-const latest = notes.filter((n) => !isPuzzle(n));
 const intro = String(site.intro || '').split(/\n\s*\n/).filter((p) => p.trim());
 const links = site.links || [];
 const href = (e) => '/' + e.id + '/';
@@ -82,17 +81,6 @@ const href = (e) => '/' + e.id + '/';
 		)
 	}
 
-	<h2 class="band" id="latest">Latest notes</h2>
-	<ul class="dated not-content">
-		{latest.slice(0, 6).map((n) => (
-			<li>
-				<time datetime={isoDate(n.data.date)}>{longDate(n.data.date)}</time>
-				<a href={href(n)}>{n.data.title}{isAiMade(n) && <Fragment set:html={AI_MARK} />}</a>
-			</li>
-		))}
-	</ul>
-	<p class="all not-content"><a href="/notes/">All {notes.length} notes</a></p>
-
 	{
 		links.length > 0 && (
 			<>
@@ -123,7 +111,6 @@ const href = (e) => '/' + e.id + '/';
 		padding: 0 0.75rem;
 		list-style: none;
 	}
-	.all,
 	.elsewhere {
 		padding: 0 0.75rem;
 	}
@@ -148,9 +135,6 @@ const href = (e) => '/' + e.id + '/';
 	}
 	.dated time {
 		font-size: 1rem;
-	}
-	.all {
-		margin-top: 0.6rem;
 	}
 	.elsewhere {
 		margin: 0.5rem 0 0;
