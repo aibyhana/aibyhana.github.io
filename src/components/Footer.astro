@@ -90,12 +90,11 @@ const links = site.links || [];
 	}
 	.pager .dir {
 		color: var(--hn-muted);
-		font-size: 0.75rem;
+		font-size: 0.875rem;
 	}
 	.pager .t {
 		color: var(--hn-link);
-		text-decoration: underline;
-		text-underline-offset: 2px;
+		text-decoration: none;
 		font-size: var(--sl-text-sm);
 		font-weight: 600;
 	}
@@ -108,10 +107,13 @@ const links = site.links || [];
 		padding-top: 1rem;
 		border-top: 1px solid var(--hn-border);
 		color: var(--hn-muted);
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 	}
 	.site-foot a {
 		color: var(--hn-link);
+		text-decoration: none;
+	}
+	.site-foot a:hover {
 		text-decoration: underline;
 		text-underline-offset: 2px;
 	}
@@ -124,8 +126,7 @@ const links = site.links || [];
 		background: none;
 		color: var(--hn-link);
 		font: inherit;
-		text-decoration: underline;
-		text-underline-offset: 2px;
+		text-decoration: none;
 		cursor: pointer;
 	}
 	.theme button[aria-pressed='true'] {

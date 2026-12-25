@@ -65,8 +65,8 @@ export default defineConfig({
 					codeBackground: 'var(--hn-code-bg)',
 					codeFontFamily: 'var(--sl-font-mono)',
 					uiFontFamily: 'var(--sl-font)',
-					codeFontSize: '0.8125rem',
-					uiFontSize: '0.8125rem',
+					codeFontSize: '0.875rem',
+					uiFontSize: '0.875rem',
 					frames: {
 						shadowColor: 'transparent',
 						editorTabBarBackground: 'var(--hn-surface)',

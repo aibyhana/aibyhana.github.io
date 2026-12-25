@@ -11,9 +11,9 @@
 	--hn-border: #cfcfcf;
 	--hn-border-strong: #999999;
 	--hn-head: #000000;
-	--hn-text: #000000;
+	--hn-text: #111111;
 	--hn-text-soft: #222222;
-	--hn-muted: #666666;
+	--hn-muted: #4d4d4d;
 	--hn-link: #0000ee;
 	--hn-visited: #551a8b;
 	--hn-accent-soft: #e4e4e4;
@@ -52,9 +52,9 @@
 	--hn-border: #3a3a3a;
 	--hn-border-strong: #5a5a5a;
 	--hn-head: #ffffff;
-	--hn-text: #e8e8e8;
-	--hn-text-soft: #cfcfcf;
-	--hn-muted: #9a9a9a;
+	--hn-text: #ececec;
+	--hn-text-soft: #d6d6d6;
+	--hn-muted: #b3b3b3;
 	--hn-link: #8ab4f8;
 	--hn-visited: #c58af9;
 	--hn-accent-soft: #333333;
@@ -89,18 +89,18 @@
 :root {
 	--sl-font: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--sl-font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-	--sl-text-xs: 0.75rem;
-	--sl-text-sm: 0.8125rem;
-	--sl-text-base: 0.9375rem;
+	--sl-text-xs: 0.8125rem;
+	--sl-text-sm: 0.9375rem;
+	--sl-text-base: 1.0625rem;
 	--sl-text-lg: 1rem;
 	--sl-text-xl: 1.0625rem;
 	--sl-text-2xl: 1.1875rem;
-	--sl-text-h1: 1.5rem;
-	--sl-text-h2: 1.1rem;
-	--sl-text-h3: 1rem;
-	--sl-text-h4: 0.9375rem;
-	--sl-text-h5: 0.9375rem;
-	--sl-line-height: 1.65;
+	--sl-text-h1: 1.6rem;
+	--sl-text-h2: 1.25rem;
+	--sl-text-h3: 1.1rem;
+	--sl-text-h4: 1.0625rem;
+	--sl-text-h5: 1.0625rem;
+	--sl-line-height: 1.75;
 	--sl-main-pad: 0;
 }
 @media (max-width: 50em) {
@@ -116,7 +116,7 @@ body {
 body {
 	color: var(--hn-text);
 	font-size: var(--sl-text-base);
-	line-height: 1.65;
+	line-height: 1.75;
 }
 ::selection {
 	background: var(--hn-accent-soft);
@@ -133,7 +133,7 @@ body {
 	border: 0;
 	background: none;
 	color: var(--hn-muted);
-	font: 400 0.8125rem/1.5 var(--sl-font);
+	font: 400 0.9375rem/1.5 var(--sl-font);
 	white-space: nowrap;
 }
 
@@ -155,7 +155,7 @@ body {
 .sl-markdown-content .lead {
 	max-width: 62ch;
 	color: var(--hn-text-soft);
-	font-size: 1rem;
+	font-size: 1.125rem;
 }
 .sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
 	color: var(--hn-head);
@@ -177,12 +177,12 @@ body {
 }
 /* the site's own section headings are small and plain */
 .sl-markdown-content > h2 {
-	font-size: 1rem;
+	font-size: 1.0625rem;
 }
 /* a short note or link at the right end of a section heading, such as "All 21 notes" */
 .sl-markdown-content > h2 > :is(span, a) {
 	color: var(--hn-muted);
-	font-size: 0.8125rem;
+	font-size: 0.9375rem;
 	font-weight: 400;
 	letter-spacing: 0;
 	text-decoration: none;
@@ -243,7 +243,7 @@ body {
 .sl-markdown-content table,
 .not-content table.notes {
 	border-collapse: collapse;
-	font-size: 0.875rem;
+	font-size: 0.9375rem;
 }
 .sl-markdown-content table:not(:where(.not-content *)) {
 	display: block;
@@ -271,7 +271,7 @@ body {
 .sl-markdown-content th {
 	border-bottom: 1px solid var(--hn-text) !important;
 	color: var(--hn-head);
-	font-size: 0.8125rem;
+	font-size: 0.875rem;
 	font-weight: 700;
 }
 /* the list of notes on the home and Notes pages: plain lines */
@@ -281,6 +281,9 @@ body {
 }
 .not-content table.notes a {
 	color: var(--hn-link);
+	text-decoration: none;
+}
+.not-content table.notes a:hover {
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }

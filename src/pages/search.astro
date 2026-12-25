@@ -93,7 +93,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 	.count {
 		margin: 1rem 0 0.5rem;
 		color: var(--hn-muted);
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 	}
 	.hits {
 		margin: 0;
@@ -105,6 +105,10 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 	}
 	.hits :global(a) {
 		color: var(--hn-link);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.hits :global(a:hover) {
 		text-decoration: underline;
 		text-underline-offset: 2px;
 	}
@@ -114,7 +118,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 	.hits :global(p) {
 		margin: 0.15rem 0 0;
 		color: var(--hn-muted);
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 	}
 	.hits :global(mark) {
 		background: none;
