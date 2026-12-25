@@ -65,26 +65,36 @@ const notes = (await getCollection('docs', (e) => e.id.startsWith('notes/') && !
 	.ai-key :global(.robot) {
 		align-self: center;
 	}
+	/* the switch reads like the links in the top bar: the view you are on in bold, the other in link blue */
 	.switch {
-		display: inline-flex;
+		display: flex;
+		align-items: baseline;
+		gap: 1.1rem;
 		margin: 0.25rem 0 1.75rem;
-		border: 1px solid var(--hn-border-strong);
 	}
 	.switch button {
-		padding: 0.35rem 0.95rem;
+		padding: 0;
 		border: 0;
 		background: none;
-		color: var(--hn-text);
+		color: var(--hn-link);
 		font: inherit;
-		font-size: 0.95rem;
 		cursor: pointer;
 	}
+	.switch button:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
 	.switch button[aria-pressed='true'] {
-		background: var(--hn-head);
-		color: var(--hn-bg);
+		color: var(--hn-head);
+		font-weight: 700;
+		cursor: default;
+		text-decoration: none;
+	}
+	:root[data-theme='dark'] .switch button[aria-pressed='false'] {
+		text-shadow: 0 0 7px color-mix(in srgb, currentColor 38%, transparent);
 	}
 	.switch button:focus-visible {
 		outline: 2px solid var(--hn-link);
-		outline-offset: 2px;
+		outline-offset: 3px;
 	}
 </style>
