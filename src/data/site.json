@@ -16,6 +16,6 @@
     "google": true,
     "bing": true
   },
-  "stars": false,
-  "scheme": "ink"
+  "stars": true,
+  "scheme": "classic"
 }
