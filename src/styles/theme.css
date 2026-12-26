@@ -568,7 +568,7 @@ kbd,
 	border-bottom: 1px solid var(--hn-border);
 }
 .fellow .work .thumb {
-	grid-row: 1 / span 3;
+	grid-row: 1 / span 4;
 	align-self: center;
 	width: 4.25rem;
 	height: auto;
@@ -959,4 +959,13 @@ html.bare .site-foot {
 }
 .fellow details.work > summary .m {
 	max-width: 36rem;
+}
+/* words in brackets after a card's link, such as (without AI): a quieter line of their own */
+.fellow .work .m.x {
+	font-size: 0.88rem;
+	font-style: italic;
+}
+.fellow .doc-embed figcaption .x {
+	color: var(--hn-muted);
+	font-style: italic;
 }

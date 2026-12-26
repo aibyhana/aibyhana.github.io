@@ -535,7 +535,7 @@ async function open(root, session) {
 			</div>
 			<input class="title" name="title" placeholder="Title" value="${esc(fm.title)}" aria-label="Title" ${OFF}>
 			<textarea name="body" class="body" placeholder="Write the page." aria-label="Text">${esc(item.body)}</textarea>
-			<p class="hint">A link alone on its line shows the thing itself on the page: a PDF, a Google Drive file, Canva slides, one of your notes, or another page of your site such as /life-dashboard/. Words in brackets at the end of the link's words go on the line under its title. A ### heading with a list under it becomes a box, and the boxes sit in a grid. Words in brackets at the end of a list line, such as (accepted, live cohort), become tags. Leave the stamp empty for no stamp.</p>
+			<p class="hint">A link alone on its line shows the thing itself on the page: a PDF, a Google Drive file, Canva slides, one of your notes, or another page of your site such as /life-dashboard/. Words in brackets at the end of the link's words go on the line under its title, and words in brackets after the link, such as (without AI), go on a line of their own. A ### heading with a list under it becomes a box, and the boxes sit in a grid. Words in brackets at the end of a list line, such as (accepted, live cohort), become tags. Leave the stamp empty for no stamp.</p>
 			${end('page')}`;
 		else
 			html = `${top}
