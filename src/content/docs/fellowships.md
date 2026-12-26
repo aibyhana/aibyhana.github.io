@@ -4,6 +4,17 @@ title: So I’ve applied to your AI safety fellowship
 
 <div class="fellow">
 
+<pre class="stamp" aria-hidden="true">.·.·.·.·.·.·.·.·.·.·.
+:                   :
+:   <b class="s-a">o</b>---<b class="s-p">@</b>     <b class="s-b">*</b>     :
+:    \   \   /      :
+:     <b class="s-p">@</b>---<b class="s-b">*</b>-<b class="s-b">+</b>---<b class="s-a">o</b>   :
+:    /     \        :
+:   <b class="s-b">+</b>   <b class="s-a">o</b>---<b class="s-p">@</b>       :
+:                   :
+:  AI Safety  2027  :
+&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;</pre>
+
 Here are my [CV](#cv), [GitHub](https://github.com/aibyhana) and [LinkedIn](https://www.linkedin.com/in/hana-h-ibrahim/).
 
 ## Research interests
