@@ -16,11 +16,7 @@ I researched how to detect shared work between LLM agents in evaluations with Sw
 
 ## Currently working on
 
-I’m currently working on a paper exploring the reliability of AI agents that interact with tools. What do existing evaluations actually tell us about an agent’s ability to make informed decisions and handle real world tasks responsibly when using tools? The broader goal is to have more meaningful ways to evaluate agent capabilities.
-
-## CV
-
-[My CV](https://drive.google.com/file/d/1QiVrqhnAQd8YE_C5gb5k3Yjr0g9kY2_G/view?usp=sharing)
+I’m currently working on a paper exploring the reliability of AI agents that interact with tools. What do existing evaluations actually tell us about an agent’s ability to make informed decisions and handle real world tasks responsibly when using tools? 
 
 ## AI safety background
 
@@ -65,6 +61,10 @@ I’m currently working on a paper exploring the reliability of AI agents that i
 
 Learning, learning, learning!!
 
+## CV
+
+[My CV](https://drive.google.com/file/d/1QiVrqhnAQd8YE_C5gb5k3Yjr0g9kY2_G/view?usp=sharing)
+
 ## Samples of Work
 
 [Finding minima algorithms, detailed handout (June 2024)](/files/finding-minima-algorithms-detailed-handout.pdf) (AI for paraphrasing only)
@@ -75,6 +75,6 @@ Learning, learning, learning!!
 
 ## Fun
 
-[AI life dashboard (It saves me time on everyday decisions, so I have more time for research.)](/life-dashboard/) (AI used) 
+[AI life dashboard (It saves me time on everyday decisions, so I have more time for research.)](/life-dashboard/) (AI used)
 
 [Chocolate and Flowers (An original leetcode style problem I created.)](/notes/chocolate-and-flowers/) (without AI)
