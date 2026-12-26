@@ -11,6 +11,7 @@
 import YAML from 'yaml';
 import { github, why } from './github.js';
 import { SCHEMES, schemeById } from '../lib/schemes.mjs';
+import { STARS_CAPTION } from '../lib/format.mjs';
 
 const DIR = { notes: 'src/content/docs/notes/', research: 'src/content/docs/research/' };
 const ABOUT = 'src/content/docs/about.md';
@@ -597,7 +598,8 @@ async function open(root, session) {
 			<div class="kept" hidden><span>Your unpublished changes from earlier are back.</span><button type="button" class="btn ghost" id="drop">Discard them</button></div>
 			<h2>Mind of stars</h2>
 			<div class="fields">
-				<label class="switch"><input type="checkbox" role="switch" name="stars" ${s.stars !== false ? 'checked' : ''}><span class="knob" aria-hidden="true"></span><span>Show the mind of stars on the home page, above Notes on papers</span></label>
+				<label class="switch"><input type="checkbox" role="switch" name="stars" ${s.stars !== false ? 'checked' : ''}><span class="knob" aria-hidden="true"></span><span>Show the mind of stars on the home page, under the introduction</span></label>
+				${field('The line under the stars. Leave it empty for no line.', `<textarea name="starsCaption" rows="3">${esc(s.starsCaption ?? STARS_CAPTION)}</textarea>`)}
 			</div>
 			<h2>Color schemes</h2>
 			<p class="hint">Each scheme has a light and a dark side. The Light, Dark and Auto switch at the bottom of the site picks between them.</p>
@@ -729,7 +731,7 @@ async function open(root, session) {
 		const v = valuesOf(form);
 		let changes, message, after;
 		if (item.kind === 'look') {
-			const site = { ...S.site, stars: v.stars, scheme: v.scheme || 'classic' };
+			const site = { ...S.site, stars: v.stars, starsCaption: String(v.starsCaption ?? '').trim(), scheme: v.scheme || 'classic' };
 			const name = (SCHEMES.find((x) => x.id === site.scheme) || SCHEMES[0]).name;
 			changes = [{ path: SITE, content: JSON.stringify(site, null, 2) + '\n' }];
 			message = `Update look: ${name} colors, stars ${site.stars ? 'on' : 'off'}`;

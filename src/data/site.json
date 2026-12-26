@@ -25,5 +25,6 @@
     "bing": true
   },
   "stars": true,
+  "starsCaption": "A neural network drawn as a night sky. The stars are neurons in five layers, and the pulses are signals moving through it from left to right.",
   "scheme": "sea"
 }
