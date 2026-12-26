@@ -616,3 +616,7 @@ kbd,
 .fellow .work .doc-embed {
 	margin: 0.75rem;
 }
+.fellow > ul {
+	margin-inline: 0.75rem;
+	padding-inline-start: 1.25rem;
+}
