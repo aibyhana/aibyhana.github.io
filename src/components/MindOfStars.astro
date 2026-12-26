@@ -4,11 +4,15 @@
 // Deep colours on white in light mode, glowing on the dark page in dark mode.
 // It runs at about 14 frames a second, pauses when it is off screen or the tab is hidden,
 // and holds still for people who ask their system for less motion.
+// The line under it comes from src/data/site.json (Settings, "Look"); empty means no line.
+import site from '../data/site.json';
+import { inline, STARS_CAPTION } from '../lib/format.mjs';
+const caption = String(site.starsCaption ?? STARS_CAPTION).trim();
 ---
 
 <div class="glow-art" data-pagefind-ignore>
 	<pre role="img" aria-label="A starry sky that is also a neural network, with pulses of light passing through it"></pre>
-	<p class="glow-caption">A neural network drawn as a night sky. The stars are neurons in five layers, and the pulses are signals moving through it from left to right.</p>
+	{caption && <p class="glow-caption" set:html={inline(caption)} />}
 </div>
 
 <script>

@@ -65,6 +65,9 @@ export const researchStatus = (r) => (r.data.facts || []).find((f) => /^status$/
 
 // a note in AI Projects is something built with AI: its page and every list mark it "AI generated",
 // with a little robot (any note whose topic starts with AI Projects)
+// the line under the mind of stars on the home page, until one is set in Settings (Look)
+export const STARS_CAPTION = "A neural network drawn as a night sky. The stars are neurons in five layers, and the pulses are signals moving through it from left to right.";
+
 export const isAiMade = (n) => (topicParts(n.data.topic)[0] || '').toLowerCase() === 'ai projects';
 export const isAiTopic = (name) => String(name).trim().toLowerCase() === 'ai projects';
 export const ROBOT =
