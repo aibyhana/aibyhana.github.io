@@ -1,6 +1,6 @@
 ---
-// The home page, plain: what Hana works on, her research, a small glowing sky of stars that is also a
-// neural network, her notes on other people's papers, read or replicated (notes filed under a Papers
+// The home page, plain: what Hana works on, a small glowing sky of stars that is also a neural network,
+// her research, her notes on other people's papers, read or replicated (notes filed under a Papers
 // topic, such as AI Safety/Papers), the code puzzles she solved lately and her links. All notes are on the Notes page.
 // The words come from src/data/site.json (Settings, "Home and About"); whether the stars show comes
 // from there too (Settings, "Look").
@@ -25,6 +25,8 @@ const href = (e) => '/' + e.id + '/';
 <StarlightPage frontmatter={{ title: site.headline, description: intro[0] || site.headline, tableOfContents: false, pagefind: false }}>
 	{intro.map((p) => <p class="lead" set:html={inline(p)} />)}
 
+	{site.stars !== false && <MindOfStars />}
+
 	{
 		research.length > 0 && (
 			<>
@@ -40,8 +42,6 @@ const href = (e) => '/' + e.id + '/';
 			</>
 		)
 	}
-
-	{site.stars !== false && <MindOfStars />}
 
 	{
 		papers.length > 0 && (
