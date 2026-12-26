@@ -474,3 +474,11 @@ kbd,
 	color: var(--hn-muted);
 	font-size: 0.95rem;
 }
+/* a live page or a Google Drive file inside the page, same box as the handouts */
+.doc-embed .doc-frame {
+	display: block;
+	width: 100%;
+	height: min(80vh, 56rem);
+	border: 1px solid var(--hn-border);
+	background: var(--hn-surface);
+}
