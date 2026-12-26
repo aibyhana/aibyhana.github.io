@@ -62,6 +62,10 @@ I researched how to detect shared work between LLM agents in evals with Swante S
 
 Learning, learning, learning!!
 
+## CV
+
+[My CV](https://drive.google.com/file/d/1QiVrqhnAQd8YE_C5gb5k3Yjr0g9kY2_G/view?usp=sharing)
+
 ## Other work
 
 [Finding minima algorithms, detailed handout (June 2024)](/files/finding-minima-algorithms-detailed-handout.pdf)
@@ -69,10 +73,6 @@ Learning, learning, learning!!
 [Finding minima algorithms, short handout (June 2024)](/files/finding-minima-algorithms-handout.pdf)
 
 [Humanized AI presentation](https://www.canva.com/design/DAFlKCRuEWI/xgBzp52Sj7ro4dpyQRfFUg/watch)
-
-## CV
-
-[My CV](https://drive.google.com/file/d/1QiVrqhnAQd8YE_C5gb5k3Yjr0g9kY2_G/view?usp=sharing)
 
 ## Fun
 
