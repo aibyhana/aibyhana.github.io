@@ -616,3 +616,60 @@ kbd,
 .fellow .work .doc-embed {
 	margin: 0.75rem;
 }
+.fellow > ul {
+	margin-inline: 0.75rem;
+	padding-inline-start: 1.25rem;
+}
+
+/* the stamp in the corner of the fellowship page, as if the page were a letter: a little network drawn in
+   the mind of stars' style, deep colours on white and glowing in dark mode */
+.fellow .stamp {
+	float: right;
+	margin: -0.5rem 0.5rem 1rem 1.5rem;
+	padding: 0;
+	background: none;
+	border: 0;
+	font: 0.8rem/1.25 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	color: var(--hn-muted);
+	transform: rotate(-4deg);
+	overflow: visible;
+}
+.fellow .stamp b {
+	font-weight: 700;
+}
+.fellow .stamp .s-a {
+	color: #e08600;
+	text-shadow: 0 0 5px rgba(255, 150, 0, 0.4);
+}
+.fellow .stamp .s-p {
+	color: #d6338f;
+	text-shadow: 0 0 5px rgba(214, 51, 143, 0.4);
+}
+.fellow .stamp .s-b {
+	color: #0a5cff;
+	text-shadow: 0 0 5px rgba(10, 92, 255, 0.45);
+}
+:root[data-theme='dark'] .fellow .stamp .s-a {
+	color: #ffd66e;
+	text-shadow: 0 0 6px #ffb84a;
+}
+:root[data-theme='dark'] .fellow .stamp .s-p {
+	color: #ff8fe0;
+	text-shadow: 0 0 6px #ff3ec8;
+}
+:root[data-theme='dark'] .fellow .stamp .s-b {
+	color: #fff;
+	text-shadow: 0 0 6px #9ff, 0 0 12px #2fd0ff;
+}
+.fellow > p:first-of-type {
+	font-size: 1.15rem;
+}
+.fellow .sl-heading-wrapper:has(#research-interests) {
+	clear: both;
+}
+@media (max-width: 30em) {
+	.fellow .stamp {
+		margin: -0.25rem 0 0.75rem 0.75rem;
+		font-size: 0.66rem;
+	}
+}

@@ -4,7 +4,27 @@ title: So I’ve applied to your AI safety fellowship
 
 <div class="fellow">
 
+<pre class="stamp" aria-hidden="true">.·.·.·.·.·.·.·.·.·.·.
+:                   :
+:   <b class="s-a">o</b>---<b class="s-p">@</b>     <b class="s-b">*</b>     :
+:    \   \   /      :
+:     <b class="s-p">@</b>---<b class="s-b">*</b>-<b class="s-b">+</b>---<b class="s-a">o</b>   :
+:    /     \        :
+:   <b class="s-b">+</b>   <b class="s-a">o</b>---<b class="s-p">@</b>       :
+:                   :
+:  AI Safety  2027  :
+&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;·&#x27;</pre>
+
 Here are my [CV](#cv), [GitHub](https://github.com/aibyhana) and [LinkedIn](https://www.linkedin.com/in/hana-h-ibrahim/).
+
+## Research interests
+
+- Model behavior (interpretability)
+- Evaluations
+
+## Currently working on
+
+I’m currently working on a paper exploring the reliability of AI agents that interact with tools. What do existing evaluations actually tell us about an agent’s ability to make informed decisions and handle real world tasks responsibly when using tools? The broader goal is to have more meaningful ways to evaluate agent capabilities.
 
 ## Evals
 
