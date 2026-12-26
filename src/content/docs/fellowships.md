@@ -75,6 +75,6 @@ Learning, learning, learning!!
 
 ## Fun
 
-[AI life dashboard (It saves me time on everyday decisions, so I have more time for research.)](/life-dashboard/)
+[AI life dashboard (It saves me time on everyday decisions, so I have more time for research.)](/life-dashboard/) (AI used) 
 
-[Chocolate and Flowers (An original leetcode style problem I created without AI.)](/notes/chocolate-and-flowers/)
+[Chocolate and Flowers (An original leetcode style problem I created.)](/notes/chocolate-and-flowers/) (without AI)
