@@ -117,6 +117,14 @@ function pageCard(url, words, root, note, extra) {
 <figcaption><a href="${esc(url)}">${note ? 'Open the note' : 'Open it full size'}</a></figcaption></figure></details>`;
 }
 
+// one of the site's own pages, such as /reading/: src/content/docs/reading.md
+function isPage(local, root) {
+	const slug = local.replace(/[?#].*$/, '').replace(/^\/|\/$/g, '');
+	if (!slug || slug.includes('..')) return false;
+	const base = path.join(root, 'src', 'content', 'docs', slug);
+	return ['.md', '.mdx', '/index.md', '/index.mdx'].some((x) => fs.existsSync(base + x));
+}
+
 // what a link alone on its line becomes, or null to leave it a link
 function embed(url, words, root, extra) {
 	let m;
@@ -126,7 +134,7 @@ function embed(url, words, root, extra) {
 	let local = url;
 	for (const h of SITE_HOSTS) if (url.startsWith('https://' + h)) local = url.slice(('https://' + h).length) || '/';
 	if (/^\/notes\/[^/?#]+\/?$/.test(local)) return pageCard(local, words, root, true, extra);
-	if (local.startsWith('/') && !CONTENT.test(local)) return pageCard(local, words, root, false, extra);
+	if (local.startsWith('/') && !CONTENT.test(local) && !isPage(local, root)) return pageCard(local, words, root, false, extra);
 	return null;
 }
 

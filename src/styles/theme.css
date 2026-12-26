@@ -977,3 +977,8 @@ html.bare .site-foot {
 	font-size: 0.9rem;
 	font-style: italic;
 }
+/* a ### heading in a letter page's flow, such as a project's name, lines up with the text under it */
+.fellow > .sl-heading-wrapper.level-h3 {
+	margin-inline: 0.75rem;
+	margin-top: 1.6rem;
+}
