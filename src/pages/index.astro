@@ -1,7 +1,8 @@
 ---
 // The home page, plain: what Hana works on, a small glowing sky of stars that is also a neural network,
 // her research, her notes on other people's papers, read or replicated (notes filed under a Papers
-// topic, such as AI Safety/Papers), the code puzzles she solved lately and her links. All notes are on the Notes page.
+// topic, such as AI Safety/Papers), the code puzzles she solved lately, other work (site.json otherWork: handouts,
+// slides) and her links. All notes are on the Notes page.
 // The words come from src/data/site.json (Settings, "Home and About"); whether the stars show comes
 // from there too (Settings, "Look").
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
@@ -19,6 +20,7 @@ const isPuzzle = (n) => (topicParts(n.data.topic)[0] || '').toLowerCase() === 'c
 const puzzles = notes.filter(isPuzzle);
 const intro = String(site.intro || '').split(/\n\s*\n/).filter((p) => p.trim());
 const links = site.links || [];
+const otherWork = (site.otherWork || []).filter((w) => w.url);
 const href = (e) => '/' + e.id + '/';
 ---
 
@@ -74,6 +76,21 @@ const href = (e) => '/' + e.id + '/';
 						<li>
 							<time datetime={isoDate(n.data.date)}>{longDate(n.data.date)}</time>
 							<a href={href(n)}>{n.data.title}</a>
+						</li>
+					))}
+				</ul>
+			</>
+		)
+	}
+
+	{
+		otherWork.length > 0 && (
+			<>
+				<h2 class="band" id="other-work">Other work</h2>
+				<ul class="plain not-content">
+					{otherWork.map((w) => (
+						<li>
+							<a href={w.url}>{w.label}</a>
 						</li>
 					))}
 				</ul>

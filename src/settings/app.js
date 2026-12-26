@@ -556,6 +556,7 @@ async function open(root, session) {
 			<h2>Sidebar</h2>
 			<div class="fields">
 				${field('The "Links" list, one per line as Label: address', `<textarea name="links" rows="3" placeholder="LinkedIn: https://www.linkedin.com/in/..." ${OFF}>${esc(linesFrom(s.links, 'label', 'url'))}</textarea>`)}
+				${field('The "Other work" list on the home page, one per line as Label: address. A file on the site starts with /files/.', `<textarea name="otherWork" rows="3" placeholder="Seminar handout (2024): /files/handout.pdf" ${OFF}>${esc(linesFrom(s.otherWork, 'label', 'url'))}</textarea>`)}
 			</div>
 			<h2>About page</h2>
 			<textarea name="body" class="body" aria-label="About page">${esc(S.about.body)}</textarea>
@@ -744,6 +745,7 @@ async function open(root, session) {
 				headline: v.headline.trim(),
 				intro: v.intro.trim(),
 				links: linesOf(v.links, 'label', 'url').filter((l) => l.url),
+				otherWork: linesOf(v.otherWork, 'label', 'url').filter((l) => l.url),
 				keepOut: { training: v.training, search: v.search, google: v.google, bing: v.bing },
 			};
 			// the home page no longer shows these, so they are dropped from the file

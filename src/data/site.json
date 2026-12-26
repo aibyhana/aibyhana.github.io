@@ -18,6 +18,20 @@
       "url": "https://www.linkedin.com/in/hana-h-ibrahim/"
     }
   ],
+  "otherWork": [
+    {
+      "label": "Finding minima algorithms, detailed handout (FAU seminar, June 2024)",
+      "url": "/files/finding-minima-algorithms-detailed-handout.pdf"
+    },
+    {
+      "label": "Finding minima algorithms, short handout (June 2024)",
+      "url": "/files/finding-minima-algorithms-handout.pdf"
+    },
+    {
+      "label": "Finding minima algorithms, presentation (Canva)",
+      "url": "https://canva.link/1kbj93zu84z7eld"
+    }
+  ],
   "keepOut": {
     "training": true,
     "search": true,
