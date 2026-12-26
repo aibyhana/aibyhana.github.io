@@ -42,14 +42,55 @@ Output: "25🌼0🍫11🍫11"
 # Starter code
 
 ```python
-class Solution:
-    def encode(self, message: str) -> str:
-        pass
+def encode(message: str) -> str:
+    pass
 
 
-s = Solution()
-assert s.encode("Hi you") == "18🍫17🌼1🍫11🍫5"
-assert s.encode("A zoo") == "25🌼0🍫11🍫11"
-assert s.encode("z") == "0"
+assert encode("Hi you") == "18🍫17🌼1🍫11🍫5"
+assert encode("A zoo") == "25🌼0🍫11🍫11"
+assert encode("z") == "0"
 print("All tests passed!")
+```
+
+# My Solution
+
+```python
+from typing import List
+
+
+def encode (to_code: str) -> str: 
+    to_code = to_code.upper()
+
+    alphabet = {
+        "A": 1, "B": 2, "C": 3, "D": 4, "E": 5, "F": 6, "G": 7,
+        "H": 8, "I": 9, "J": 10, "K": 11, "L": 12, "M": 13, "N": 14,
+        "O": 15, "P": 16, "Q": 17, "R": 18, "S": 19, "T": 20, "U": 21,
+        "V": 22, "W": 23, "X": 24, "Y": 25, "Z": 26,
+    }
+
+    result = []
+    coded = ""
+
+    for c in alphabet: 
+        alphabet[c] = 26 - alphabet[c]
+
+    for c in to_code:
+        if c in alphabet:
+            result.append(alphabet[c])
+        elif c == " ":
+            result.append("🌼")
+
+    for num in range(len(result)): 
+        coded += str(result[num]) 
+        if num < len(result)-1: 
+            if result[num]!="🌼" and result[num+1] != "🌼":
+                coded += "🍫"
+
+    return coded
+
+
+
+to_code = "Hey you." 
+
+print(encode(to_code))
 ```
