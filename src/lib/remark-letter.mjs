@@ -5,7 +5,7 @@
 //   a link alone on its line     the thing itself, shown in the page:
 //     to a PDF                     a card that opens to its pages (pictures in public/files/<name>/page-N.webp
 //                                  when there are some, else the PDF in a frame)
-//     to a Google Drive file       the file in a frame (Drive's preview)
+//     to a Google Drive file       a card that opens to the file (Drive's preview), such as a CV
 //     to Canva slides              a card that opens to the slides
 //     to another page of the site  a card that opens to that page in a frame, such as /life-dashboard/
 //     to a note                    a card that opens to the note, shown bare (no top bar or footer)
@@ -18,6 +18,8 @@
 // The words of a link become the title of what it shows; words in brackets at the end, such as (June 2024),
 // go on the line under the title. Words in brackets after the link, on the same line, such as
 // [Handout (June 2024)](/files/handout.pdf) (without AI), go on a line of their own under that.
+// The page also gets "Last updated" and the date of its newest commit at the top.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -87,9 +89,13 @@ function slidesCard(url, words, m, extra) {
 <figcaption><a href="${esc(url)}">Open it in Canva</a></figcaption></figure></details>`;
 }
 
-const driveFrame = (url, words, id, extra) =>
-	`<figure class="doc-embed"><iframe class="doc-frame cv" src="https://drive.google.com/file/d/${id}/preview" title="${esc(words)}" loading="lazy" allow="autoplay"></iframe>
-<figcaption><a href="${esc(url)}">Open it in Google Drive</a>${extra ? ` <span class="x">(${esc(extra)})</span>` : ''}</figcaption></figure>`;
+// a Google Drive file, such as a CV: a card that opens to Drive's own viewer
+function driveCard(url, words, id, extra) {
+	const { title, note } = split(words);
+	return `<details class="work"><summary><span class="thumb doc-thumb" aria-hidden="true"><span></span></span><span class="t">${esc(title)}</span><span class="m">${esc(note || 'On Google Drive')}</span>${extraLine(extra)}${openSwitch('Read it here')}</summary>
+<figure class="doc-embed"><iframe class="doc-frame cv" src="https://drive.google.com/file/d/${id}/preview" title="${esc(title)}" loading="lazy" allow="autoplay"></iframe>
+<figcaption><a href="${esc(url)}">Open it in Google Drive</a></figcaption></figure></details>`;
+}
 
 // a card's picture: public/files/thumbs/<slug>.webp, or a plain page shape
 function thumbFor(url, root) {
@@ -115,7 +121,7 @@ function pageCard(url, words, root, note, extra) {
 function embed(url, words, root, extra) {
 	let m;
 	if (/\.pdf(?:[?#].*)?$/i.test(url)) return pdfCard(url, words, root, extra);
-	if ((m = url.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/))) return driveFrame(url, words, m[1], extra);
+	if ((m = url.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/))) return driveCard(url, words, m[1], extra);
 	if ((m = url.match(/^https:\/\/(?:www\.)?canva\.com\/design\/([\w-]+)\/([\w-]+)/))) return slidesCard(url, words, m, extra);
 	let local = url;
 	for (const h of SITE_HOSTS) if (url.startsWith('https://' + h)) local = url.slice(('https://' + h).length) || '/';
@@ -156,23 +162,25 @@ function grids(tree) {
 		}
 		if (pairs < 2) continue;
 		const out = [...part.slice(0, first), html('<div class="cards sky">')];
+		const seen = new Set();
 		for (let k = first; k < j; k += 2) {
-			stars(part[k + 1]);
+			stars(part[k + 1], seen);
 			out.push(html(`<section class="card" data-ink="${inkFor(textOf(part[k]), (k - first) / 2)}">`), part[k], part[k + 1], html('</section>'));
 		}
-		out.push(html('</div>'), html(KEY), ...part.slice(j));
+		out.push(html('</div>'), html(key(seen)), ...part.slice(j));
 		charts++;
 		kids.splice(i + 1, part.length, ...out);
 		i += out.length;
 	}
 }
 
-const KEY =
-	'<p class="sky-key" aria-hidden="true"><span><i class="yes"></i>accepted or attended</span><span><i></i>read or taken</span><span><i class="no"></i>not accepted</span></p>';
+// the key under the chart, naming only the kinds of star the chart has
+const KEY_PARTS = { yes: '<span><i class="yes"></i>accepted or attended</span>', plain: '<span><i></i>read or taken</span>', no: '<span><i class="no"></i>not accepted</span>' };
+const key = (seen) => `<p class="sky-key" aria-hidden="true">${['yes', 'plain', 'no'].filter((k) => seen.has(k)).map((k) => KEY_PARTS[k]).join('')}</p>`;
 
 // each line of a constellation: a star in front, its status as a class (s-yes, s-plain or s-no), and words in
 // brackets at the end, such as (accepted, live cohort), written under it
-function stars(list) {
+function stars(list, seen) {
 	for (const item of list.children || []) {
 		const p = (item.children || [])[0];
 		if (!p || p.type !== 'paragraph') continue;
@@ -184,6 +192,7 @@ function stars(list) {
 			words = m[2].split(',').map((t) => t.trim()).filter(Boolean);
 		}
 		const how = words.some((t) => STATUS.test(t)) ? 'yes' : words.some((t) => NOT.test(t)) ? 'no' : 'plain';
+		seen.add(how);
 		item.data = { ...(item.data || {}), hProperties: { className: ['s-' + how] } };
 		p.children.unshift(html(`<span class="star" aria-hidden="true"></span>`));
 		if (words.length)
@@ -214,6 +223,20 @@ function stamp(words) {
 	return `<pre class="stamp" aria-hidden="true">${rows.join('\n')}</pre>`;
 }
 
+// when the page last changed: the date of its newest commit, or nothing if git can't say
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function lastChanged(file, root) {
+	try {
+		const where = file.path || file.history?.[0];
+		if (!where) return '';
+		const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', where], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+		const m = out.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+		return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : '';
+	} catch {
+		return '';
+	}
+}
+
 export default function remarkLetter() {
 	return (tree, file) => {
 		const fm = file.data?.astro?.frontmatter || {};
@@ -235,7 +258,12 @@ export default function remarkLetter() {
 		});
 		charts = 0;
 		grids(tree);
-		tree.children.unshift(html('<div class="fellow">'), ...(fm.stamp ? [html(stamp(fm.stamp))] : []));
+		const when = lastChanged(file, root);
+		tree.children.unshift(
+			html('<div class="fellow">'),
+			...(fm.stamp ? [html(stamp(fm.stamp))] : []),
+			...(when ? [html(`<p class="updated">Last updated ${esc(when)}</p>`)] : [])
+		);
 		tree.children.push(html('</div>'), ...(charts ? [html(LINES)] : []));
 	};
 }
