@@ -969,3 +969,11 @@ html.bare .site-foot {
 	color: var(--hn-muted);
 	font-style: italic;
 }
+/* the date at the top of a letter page, like the date on a letter */
+.fellow > p.updated {
+	margin-top: 0;
+	margin-bottom: 0.6rem;
+	color: var(--hn-muted);
+	font-size: 0.9rem;
+	font-style: italic;
+}
