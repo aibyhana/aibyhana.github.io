@@ -1,7 +1,7 @@
 ---
-title: Who Copied Whom? Tracing Shared Work Between LLM Agents in Evaluations
+title: "Who Copied Whom (Incident Response Sprint): leaks from the transcripts alone"
 sidebar:
-  label: Who Copied Whom?
+  label: Who Copied Whom
   order: 2
 description: Finding text that one agent wrote inside another agent's inputs, from the transcripts alone.
 where: Apart Research and CeSIA AI Incident Response sprint, September 2026
