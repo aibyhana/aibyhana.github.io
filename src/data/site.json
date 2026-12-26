@@ -25,6 +25,6 @@
     "bing": true
   },
   "stars": true,
-  "starsCaption": "This is a neural network with five layers of neurons. The pulses are signals moving through it from left to right.",
+  "starsCaption": "This is a neural network with five layers of neurons. The pulses are signals moving through it.",
   "scheme": "sea"
 }
