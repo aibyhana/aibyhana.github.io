@@ -9,6 +9,12 @@ const css = schemeCss(site.scheme);
 
 <Default />
 <script is:inline>
+	// a page opened with ?bare, as inside a frame on the fellowship page, shows only its title and words, and its
+	// links open in the whole window
+	if (/[?&]bare\b/.test(location.search)) {
+		document.documentElement.classList.add('bare');
+		document.head.appendChild(Object.assign(document.createElement('base'), { target: '_top' }));
+	}
 	// the service worker in public/sw.js: pages show a change as soon as it is published
 	if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 </script>
