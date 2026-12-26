@@ -76,6 +76,6 @@ Learning, learning, learning!!
 
 ## Fun
 
-I created my own [AI life dashboard](/notes/my-life-dashboard/). It saves me time on everyday decisions, so I have more time for research. I also created an [original leetcode style problem](/notes/chocolate-and-flowers/) without AI.
+[AI life dashboard (It saves me time on everyday decisions, so I have more time for research.)](/life-dashboard/)
 
-[Live demo with made-up data](/life-dashboard/)
+[Chocolate and Flowers (An original leetcode style problem I created without AI.)](/notes/chocolate-and-flowers/)

@@ -7,7 +7,9 @@
 //                                  when there are some, else the PDF in a frame)
 //     to a Google Drive file       the file in a frame (Drive's preview)
 //     to Canva slides              a card that opens to the slides
-//     to another page of the site  that page in a frame, such as /life-dashboard/ (not notes, research or About)
+//     to another page of the site  a card that opens to that page in a frame, such as /life-dashboard/
+//     to a note                    a card that opens to the note, shown bare (no top bar or footer)
+//   A card's picture is public/files/thumbs/<last part of the address>.webp when there is one.
 //   a section of ### headings     a star chart: a constellation for each heading that has a list under it,
 //     each with a list            a star for each line of the list, joined by a thin line. A list line ending in
 //                                 (words, more words) gets those words written under it. The star says how it went:
@@ -86,9 +88,25 @@ const driveFrame = (url, words, id) =>
 	`<figure class="doc-embed"><iframe class="doc-frame cv" src="https://drive.google.com/file/d/${id}/preview" title="${esc(words)}" loading="lazy" allow="autoplay"></iframe>
 <figcaption><a href="${esc(url)}">Open it in Google Drive</a></figcaption></figure>`;
 
-const pageFrame = (url, words) =>
-	`<figure class="doc-embed"><iframe class="doc-frame app" src="${esc(url)}" title="${esc(words)}" loading="lazy"></iframe>
-<figcaption>${esc(words)}. <a href="${esc(url)}">Open it full size</a></figcaption></figure>`;
+// a card's picture: public/files/thumbs/<slug>.webp, or a plain page shape
+function thumbFor(url, root) {
+	const slug = url.replace(/[?#].*$/, '').split('/').filter(Boolean).pop() || '';
+	const file = slug && path.join(root, 'public', 'files', 'thumbs', slug + '.webp');
+	if (file && fs.existsSync(file)) {
+		const size = webpSize(file) || { w: 600, h: 830 };
+		return `<img class="thumb" src="/files/thumbs/${slug}.webp" alt="" width="${size.w}" height="${size.h}" loading="lazy" decoding="async">`;
+	}
+	return '<span class="thumb doc-thumb" aria-hidden="true"><span></span></span>';
+}
+
+// another page of the site, or a note: a card that opens to it in a frame
+function pageCard(url, words, root, note) {
+	const { title, note: line } = split(words);
+	const src = note ? url + (url.includes('?') ? '&' : '?') + 'bare' : url;
+	return `<details class="work"><summary>${thumbFor(url, root)}<span class="t">${esc(title)}</span><span class="m">${esc(line || (note ? 'A note' : 'Live demo'))}</span>${openSwitch(note ? 'Read it here' : 'View it here')}</summary>
+<figure class="doc-embed"><iframe class="doc-frame ${note ? 'note' : 'app'}" src="${esc(src)}" title="${esc(title)}" loading="lazy"></iframe>
+<figcaption><a href="${esc(url)}">${note ? 'Open the note' : 'Open it full size'}</a></figcaption></figure></details>`;
+}
 
 // what a link alone on its line becomes, or null to leave it a link
 function embed(url, words, root) {
@@ -98,7 +116,8 @@ function embed(url, words, root) {
 	if ((m = url.match(/^https:\/\/(?:www\.)?canva\.com\/design\/([\w-]+)\/([\w-]+)/))) return slidesCard(url, words, m);
 	let local = url;
 	for (const h of SITE_HOSTS) if (url.startsWith('https://' + h)) local = url.slice(('https://' + h).length) || '/';
-	if (local.startsWith('/') && !CONTENT.test(local)) return pageFrame(local, words);
+	if (/^\/notes\/[^/?#]+\/?$/.test(local)) return pageCard(local, words, root, true);
+	if (local.startsWith('/') && !CONTENT.test(local)) return pageCard(local, words, root, false);
 	return null;
 }
 

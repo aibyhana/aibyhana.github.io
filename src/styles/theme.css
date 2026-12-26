@@ -947,3 +947,16 @@ kbd,
 .fellow .doc-embed figcaption {
 	margin-top: 0.45rem;
 }
+/* a page opened bare, inside a frame on the fellowship page: no top bar, trail, pager or footer */
+html.bare header.top,
+html.bare .crumbs,
+html.bare .pager,
+html.bare .site-foot {
+	display: none !important;
+}
+.fellow .doc-frame.note {
+	height: min(70vh, 40rem);
+}
+.fellow details.work > summary .m {
+	max-width: 36rem;
+}
