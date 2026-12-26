@@ -496,3 +496,123 @@ kbd,
 	height: 100%;
 	border: 0;
 }
+
+/* ---------- the fellowship page (src/content/docs/fellowships.md, inside <div class="fellow">) ----------
+   Section headings on the grey band, as on the home page; the text lined up with the heading text; each
+   piece of other work a card that opens to show it in the page. */
+.fellow > :is(p, figure) {
+	margin-inline: 0.75rem;
+}
+.fellow .sl-heading-wrapper.level-h2 {
+	margin-top: 2.25rem;
+	padding: 0.45rem 0.75rem;
+	background: var(--hn-surface);
+}
+.fellow .sl-heading-wrapper.level-h2 h2 {
+	font-size: 1.2rem;
+}
+.fellow .sl-heading-wrapper + * {
+	margin-top: 0.75rem;
+}
+.fellow .doc-frame.app {
+	height: auto;
+	aspect-ratio: 16 / 10;
+}
+.fellow .doc-frame.cv {
+	height: min(85vh, 62rem);
+}
+@media (max-width: 40em) {
+	.fellow .doc-frame.app {
+		aspect-ratio: auto;
+		height: 75vh;
+	}
+}
+.fellow details.work {
+	margin: 0.75rem 0.75rem 0;
+	padding: 0;
+	border: 1px solid var(--hn-border);
+}
+/* no Starlight arrow or spacing: the card itself says Read it here and Close */
+.fellow details.work > summary {
+	margin: 0;
+	color: inherit;
+	font-weight: 400;
+	display: grid;
+	grid-template-columns: 4.25rem 1fr;
+	column-gap: 1rem;
+	align-content: center;
+	padding: 0.75rem;
+	cursor: pointer;
+	list-style: none;
+}
+.fellow details.work > summary::-webkit-details-marker,
+.fellow details.work > summary::marker {
+	display: none;
+}
+.fellow details.work > summary::before {
+	content: none;
+	display: none;
+}
+.fellow .work > summary > :not(.thumb) {
+	grid-column: 2;
+}
+.fellow .work > summary:hover {
+	background: var(--hn-surface);
+}
+.fellow .work > summary:focus-visible {
+	outline: 2px solid var(--hn-link);
+	outline-offset: -2px;
+}
+.fellow details.work[open] > summary {
+	margin: 0;
+	border-bottom: 1px solid var(--hn-border);
+}
+.fellow .work .thumb {
+	grid-row: 1 / span 3;
+	align-self: center;
+	width: 4.25rem;
+	height: auto;
+	margin: 0;
+	border: 1px solid var(--hn-border);
+	background: #fff;
+}
+.fellow .work .slide-thumb {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1 / 1.38;
+	background: var(--hn-surface);
+}
+.fellow .work .slide-thumb > span {
+	width: 80%;
+	aspect-ratio: 16 / 9;
+	border: 1px solid var(--hn-border-strong);
+	background: var(--hn-bg);
+}
+.fellow .work .t {
+	align-self: end;
+	color: var(--hn-head);
+	font-weight: 700;
+	line-height: 1.3;
+}
+.fellow .work .m {
+	color: var(--hn-muted);
+	font-size: 0.95rem;
+}
+.fellow .work .open {
+	align-self: start;
+	margin-top: 0.15rem;
+	color: var(--hn-link);
+	font-size: 0.95rem;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.fellow .work .open-text,
+.fellow .work[open] .closed-text {
+	display: none;
+}
+.fellow .work[open] .open-text {
+	display: inline;
+}
+.fellow .work .doc-embed {
+	margin: 0.75rem;
+}
