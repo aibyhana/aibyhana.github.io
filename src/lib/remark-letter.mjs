@@ -8,9 +8,10 @@
 //     to a Google Drive file       the file in a frame (Drive's preview)
 //     to Canva slides              a card that opens to the slides
 //     to another page of the site  that page in a frame, such as /life-dashboard/ (not notes, research or About)
-//   a section of ### headings     a grid of boxes, one per heading, when each heading has a list under it.
-//     each with a list            Each box gets a small icon picked from its heading and the number of lines
-//                                 in its list. A list line ending in (words, more words) gets those words as tags.
+//   a section of ### headings     a star chart: a constellation for each heading that has a list under it,
+//     each with a list            a star for each line of the list, joined by a thin line. A list line ending in
+//                                 (words, more words) gets those words written under it. The star says how it went:
+//                                 bright for accepted or attended, a dot for read or taken, a ring for not accepted.
 //
 // The words of a link become the title of what it shows; words in brackets at the end, such as (June 2024),
 // go on the line under the title.
@@ -101,19 +102,20 @@ function embed(url, words, root) {
 	return null;
 }
 
-// a small line icon for a box, picked from the words of its heading (the shapes are in theme.css)
-function iconFor(words) {
+// each constellation's ink, picked from the words of its heading, so a part keeps its colour when lists move
+function inkFor(words, i) {
 	const w = String(words).toLowerCase();
-	if (/read|book|paper/.test(w)) return 'book';
-	if (/course|class|study|learn/.test(w)) return 'cap';
-	if (/fellow|program|scholar/.test(w)) return 'award';
-	if (/event|communit|meetup|conference/.test(w)) return 'people';
-	if (/career|advis|mentor|coach/.test(w)) return 'compass';
-	if (/research|review|hackathon|sprint/.test(w)) return 'flask';
-	return 'star';
+	if (/read|book|paper/.test(w)) return 'amber';
+	if (/course|class|study|learn/.test(w)) return 'blue';
+	if (/fellow|program|scholar/.test(w)) return 'pink';
+	if (/event|communit|meetup|conference/.test(w)) return 'teal';
+	if (/career|advis|mentor|coach/.test(w)) return 'violet';
+	if (/research|review|hackathon|sprint/.test(w)) return 'green';
+	return ['amber', 'blue', 'pink', 'teal', 'violet', 'green'][i % 6];
 }
 
 const STATUS = /^(accepted|attended|invited|live cohort|\d{4}|.*volunteer.*)$/i;
+const NOT = /not accepted|rejected|couldn|declined/i;
 
 // a section of ### headings, each with a list under it, becomes a grid of boxes
 function grids(tree) {
@@ -131,37 +133,47 @@ function grids(tree) {
 			j += 2;
 		}
 		if (pairs < 2) continue;
-		const out = [...part.slice(0, first), html('<div class="cards">')];
+		const out = [...part.slice(0, first), html('<div class="cards sky">')];
 		for (let k = first; k < j; k += 2) {
-			tags(part[k + 1]);
-			const n = (part[k + 1].children || []).length;
-			out.push(html(`<section class="card" data-icon="${iconFor(textOf(part[k]))}" data-n="${n}">`), part[k], part[k + 1], html('</section>'));
+			stars(part[k + 1]);
+			out.push(html(`<section class="card" data-ink="${inkFor(textOf(part[k]), (k - first) / 2)}">`), part[k], part[k + 1], html('</section>'));
 		}
-		out.push(html('</div>'), ...part.slice(j));
+		out.push(html('</div>'), html(KEY), ...part.slice(j));
+		charts++;
 		kids.splice(i + 1, part.length, ...out);
 		i += out.length;
 	}
 }
 
-// "SPAR (not accepted)" -> SPAR with a tag; "(accepted, live cohort)" -> two tags
-function tags(list) {
+const KEY =
+	'<p class="sky-key" aria-hidden="true"><span><i class="yes"></i>accepted or attended</span><span><i></i>read or taken</span><span><i class="no"></i>not accepted</span></p>';
+
+// each line of a constellation: a star in front, its status as a class (s-yes, s-plain or s-no), and words in
+// brackets at the end, such as (accepted, live cohort), written under it
+function stars(list) {
 	for (const item of list.children || []) {
 		const p = (item.children || [])[0];
 		if (!p || p.type !== 'paragraph') continue;
+		let words = [];
 		const last = p.children[p.children.length - 1];
-		if (!last || last.type !== 'text') continue;
-		const m = last.value.match(/^(.*?)\s*\(([^()]+)\)\s*$/s);
-		if (!m) continue;
-		last.value = m[1];
-		const spans = m[2]
-			.split(',')
-			.map((t) => t.trim())
-			.filter(Boolean)
-			.map((t) => `<span class="tag${STATUS.test(t) ? ' yes' : ''}">${esc(t)}</span>`)
-			.join(' ');
-		p.children.push(html(` <span class="tags">${spans}</span>`));
+		const m = last && last.type === 'text' && last.value.match(/^(.*?)\s*\(([^()]+)\)\s*$/s);
+		if (m) {
+			last.value = m[1];
+			words = m[2].split(',').map((t) => t.trim()).filter(Boolean);
+		}
+		const how = words.some((t) => STATUS.test(t)) ? 'yes' : words.some((t) => NOT.test(t)) ? 'no' : 'plain';
+		item.data = { ...(item.data || {}), hProperties: { className: ['s-' + how] } };
+		p.children.unshift(html(`<span class="star" aria-hidden="true"></span>`));
+		if (words.length)
+			p.children.push(
+				html(` <span class="tags">${words.map((t) => `<span class="tag${STATUS.test(t) ? ' yes' : ''}">${esc(t)}</span>`).join(', ')}</span>`)
+			);
 	}
 }
+
+// draws the thin line through each constellation's stars, and again whenever the page's width changes
+const LINES = `<script>(()=>{const N='http://www.w3.org/2000/svg';const draw=()=>{for(const c of document.querySelectorAll('.fellow .sky > .card')){let s=c.querySelector(':scope > svg.links');if(!s){s=document.createElementNS(N,'svg');s.setAttribute('class','links');s.setAttribute('aria-hidden','true');c.prepend(s);s.appendChild(document.createElementNS(N,'polyline'))}const b=c.getBoundingClientRect();const pts=[...c.querySelectorAll('.star')].map(e=>{const r=e.getBoundingClientRect();return (r.left+r.width/2-b.left).toFixed(1)+','+(r.top+r.height/2-b.top).toFixed(1)});s.setAttribute('viewBox','0 0 '+b.width+' '+b.height);s.firstChild.setAttribute('points',pts.join(' '))}};draw();addEventListener('resize',draw);document.fonts&&document.fonts.ready.then(draw);})()</script>`;
+let charts = 0;
 
 // the stamp: a little network in the mind of stars' style, with the page's words at the bottom
 function stamp(words) {
@@ -193,8 +205,9 @@ export default function remarkLetter() {
 			const made = embed(kids[0].url, textOf(kids[0]).trim(), root);
 			return made ? html(made) : n;
 		});
+		charts = 0;
 		grids(tree);
 		tree.children.unshift(html('<div class="fellow">'), ...(fm.stamp ? [html(stamp(fm.stamp))] : []));
-		tree.children.push(html('</div>'));
+		tree.children.push(html('</div>'), ...(charts ? [html(LINES)] : []));
 	};
 }
