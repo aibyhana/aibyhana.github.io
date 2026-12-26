@@ -4,7 +4,7 @@
 //   src/content/docs/notes/*.md      the notes
 //   src/content/docs/research/*.md   the research projects
 //   src/content/docs/about.md        the About page
-//   src/data/site.json               the home page's words, the links, the crawler switches, and the look:
+//   src/data/site.json               the home page's words, the crawler switches, and the look:
 //                                    whether the mind of stars shows, and the colour scheme
 //   public/images/                   pictures pasted into a note
 // Every save is one commit, made with a GitHub token that stays in this browser.
@@ -555,7 +555,6 @@ async function open(root, session) {
 			</div>
 			<h2>Sidebar</h2>
 			<div class="fields">
-				${field('The "Links" list, one per line as Label: address', `<textarea name="links" rows="3" placeholder="LinkedIn: https://www.linkedin.com/in/..." ${OFF}>${esc(linesFrom(s.links, 'label', 'url'))}</textarea>`)}
 			</div>
 			<h2>About page</h2>
 			<textarea name="body" class="body" aria-label="About page">${esc(S.about.body)}</textarea>
@@ -743,11 +742,10 @@ async function open(root, session) {
 				...S.site,
 				headline: v.headline.trim(),
 				intro: v.intro.trim(),
-				links: linesOf(v.links, 'label', 'url').filter((l) => l.url),
 				keepOut: { training: v.training, search: v.search, google: v.google, bing: v.bing },
 			};
 			// the home page no longer shows these, so they are dropped from the file
-			for (const k of ['plan', 'figure', 'figureCaption', 'questions']) delete site[k];
+			for (const k of ['plan', 'figure', 'figureCaption', 'questions', 'links']) delete site[k];
 			const about = { fm: { title: 'About', ...S.about.fm }, body: v.body };
 			changes = [
 				{ path: SITE, content: JSON.stringify(site, null, 2) + '\n' },

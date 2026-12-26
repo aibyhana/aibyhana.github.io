@@ -1,7 +1,8 @@
 ---
 // The home page, plain: what Hana works on, a small glowing sky of stars that is also a neural network,
 // her research, her notes on other people's papers, read or replicated (notes filed under a Papers
-// topic, such as AI Safety/Papers), the code puzzles she solved lately and her links. All notes are on the Notes page.
+// topic, such as AI Safety/Papers) and the code puzzles she solved lately. All notes are on the Notes page; her CV,
+// GitHub and LinkedIn are on the fellowship page (src/content/docs/fellowships.md).
 // The words come from src/data/site.json (Settings, "Home and About"); whether the stars show comes
 // from there too (Settings, "Look").
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
@@ -18,7 +19,6 @@ const papers = notes.filter(isPaper);
 const isPuzzle = (n) => (topicParts(n.data.topic)[0] || '').toLowerCase() === 'code puzzles';
 const puzzles = notes.filter(isPuzzle);
 const intro = String(site.intro || '').split(/\n\s*\n/).filter((p) => p.trim());
-const links = site.links || [];
 const href = (e) => '/' + e.id + '/';
 ---
 
@@ -80,19 +80,6 @@ const href = (e) => '/' + e.id + '/';
 			</>
 		)
 	}
-
-	{
-		links.length > 0 && (
-			<>
-				<h2 class="band" id="elsewhere">Elsewhere</h2>
-				<p class="elsewhere not-content">
-					{links.map((l) => (
-						<a href={l.url}>{l.label}</a>
-					))}
-				</p>
-			</>
-		)
-	}
 </StarlightPage>
 
 <style>
@@ -110,9 +97,6 @@ const href = (e) => '/' + e.id + '/';
 		margin: 0.5rem 0 0;
 		padding: 0 0.75rem;
 		list-style: none;
-	}
-	.elsewhere {
-		padding: 0 0.75rem;
 	}
 	.plain li {
 		margin: 0 0 0.85rem;
@@ -135,12 +119,6 @@ const href = (e) => '/' + e.id + '/';
 	}
 	.dated time {
 		font-size: 1rem;
-	}
-	.elsewhere {
-		margin: 0.5rem 0 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem 1.25rem;
 	}
 	.not-content a {
 		color: var(--hn-link);

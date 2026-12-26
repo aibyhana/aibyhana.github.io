@@ -1,8 +1,8 @@
 ---
-title: So I’ve applied to your AI safety fellowships
+title: So I’ve applied to your AI safety fellowship
 ---
 
-Here are my [CV](https://drive.google.com/file/d/1QiVrqhnAQd8YE_C5gb5k3Yjr0g9kY2_G/view?usp=sharing) and [GitHub](https://github.com/aibyhana).
+Here are my [CV](https://drive.google.com/file/d/1QiVrqhnAQd8YE_C5gb5k3Yjr0g9kY2_G/view?usp=sharing), [GitHub](https://github.com/aibyhana) and [LinkedIn](https://www.linkedin.com/in/hana-h-ibrahim/).
 
 ## Evals
 
@@ -14,6 +14,33 @@ I created my own [AI life dashboard](/notes/my-life-dashboard/). It saves me tim
 
 ## Other work
 
-- [Finding minima algorithms, detailed handout (FAU seminar, June 2024)](/files/finding-minima-algorithms-detailed-handout.pdf)
-- [Finding minima algorithms, short handout (June 2024)](/files/finding-minima-algorithms-handout.pdf)
-- [Finding minima algorithms, presentation (Canva)](https://canva.link/1kbj93zu84z7eld)
+### Finding minima algorithms, detailed handout (June 2024)
+
+<figure class="doc-embed">
+<div class="doc-pages" tabindex="0" role="region" aria-label="Finding minima algorithms, detailed handout, 5 pages. Scroll to read.">
+<img src="/files/finding-minima-algorithms-detailed-handout/page-1.webp" alt="Finding minima algorithms, detailed handout, page 1 of 5" width="1200" height="1632" loading="eager" decoding="async">
+<img src="/files/finding-minima-algorithms-detailed-handout/page-2.webp" alt="Finding minima algorithms, detailed handout, page 2 of 5" width="1200" height="1632" loading="lazy" decoding="async">
+<img src="/files/finding-minima-algorithms-detailed-handout/page-3.webp" alt="Finding minima algorithms, detailed handout, page 3 of 5" width="1200" height="1632" loading="lazy" decoding="async">
+<img src="/files/finding-minima-algorithms-detailed-handout/page-4.webp" alt="Finding minima algorithms, detailed handout, page 4 of 5" width="1200" height="1632" loading="lazy" decoding="async">
+<img src="/files/finding-minima-algorithms-detailed-handout/page-5.webp" alt="Finding minima algorithms, detailed handout, page 5 of 5" width="1200" height="1632" loading="lazy" decoding="async">
+</div>
+<figcaption>5 pages. <a href="/files/finding-minima-algorithms-detailed-handout.pdf">Open the PDF</a></figcaption>
+</figure>
+
+### Finding minima algorithms, short handout (June 2024)
+
+<figure class="doc-embed">
+<div class="doc-pages" tabindex="0" role="region" aria-label="Finding minima algorithms, short handout, 6 pages. Scroll to read.">
+<img src="/files/finding-minima-algorithms-handout/page-1.webp" alt="Finding minima algorithms, short handout, page 1 of 6" width="1200" height="1698" loading="eager" decoding="async">
+<img src="/files/finding-minima-algorithms-handout/page-2.webp" alt="Finding minima algorithms, short handout, page 2 of 6" width="1200" height="1698" loading="lazy" decoding="async">
+<img src="/files/finding-minima-algorithms-handout/page-3.webp" alt="Finding minima algorithms, short handout, page 3 of 6" width="1200" height="1698" loading="lazy" decoding="async">
+<img src="/files/finding-minima-algorithms-handout/page-4.webp" alt="Finding minima algorithms, short handout, page 4 of 6" width="1200" height="1698" loading="lazy" decoding="async">
+<img src="/files/finding-minima-algorithms-handout/page-5.webp" alt="Finding minima algorithms, short handout, page 5 of 6" width="1200" height="1698" loading="lazy" decoding="async">
+<img src="/files/finding-minima-algorithms-handout/page-6.webp" alt="Finding minima algorithms, short handout, page 6 of 6" width="1200" height="1698" loading="lazy" decoding="async">
+</div>
+<figcaption>6 pages. <a href="/files/finding-minima-algorithms-handout.pdf">Open the PDF</a></figcaption>
+</figure>
+
+### Humanized AI presentation
+
+[Open the presentation in Canva](https://canva.link/1kbj93zu84z7eld)

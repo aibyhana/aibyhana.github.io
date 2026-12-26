@@ -1,9 +1,7 @@
 ---
 // The end of a page: the previous and next note (or project), then the site's line with the light switch
 // (Starlight keeps the choice in starlight-theme).
-import site from '../data/site.json';
 const { prev, next } = Astro.locals.starlightRoute.pagination;
-const links = site.links || [];
 ---
 
 {
@@ -28,7 +26,6 @@ const links = site.links || [];
 }
 <footer class="site-foot">
 	<span>Hana Ibrahim</span>
-	{links.map((l) => <a href={l.url}>{l.label}</a>)}
 	<span class="theme" aria-label="Colours">
 		Theme:
 		<button type="button" data-theme-pick="light">Light</button>
