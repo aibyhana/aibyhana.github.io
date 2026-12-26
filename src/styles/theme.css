@@ -673,3 +673,138 @@ kbd,
 		font-size: 0.66rem;
 	}
 }
+
+/* the fellowship page's AI safety background: a ### heading with a list under it becomes a box, the boxes
+   in a grid (src/lib/remark-letter.mjs); words in brackets at the end of a line become tags */
+.fellow > .cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+	gap: 0.75rem;
+	margin: 0.75rem 0.75rem 0;
+}
+.fellow .cards > .card {
+	margin: 0;
+	border: 1px solid var(--hn-border);
+}
+.fellow .card .sl-heading-wrapper.level-h3 {
+	margin: 0;
+	padding: 0.4rem 0.75rem;
+	background: var(--hn-surface);
+}
+.fellow .card h3 {
+	font-size: 1.02rem;
+}
+.fellow .card .sl-anchor-link {
+	display: none;
+}
+.fellow .card .sl-heading-wrapper + ul {
+	margin: 0;
+}
+.fellow .card ul {
+	margin: 0;
+	padding: 0.15rem 0.75rem 0.4rem;
+	list-style: none;
+	font-size: 0.97rem;
+	line-height: 1.45;
+}
+.fellow .card li {
+	margin: 0;
+	padding: 0.4rem 0;
+}
+.fellow .card li + li {
+	border-top: 1px solid var(--hn-border);
+}
+.fellow .tags {
+	display: inline;
+}
+.fellow .tag {
+	display: inline-block;
+	max-width: 100%;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	margin: 0.15rem 0.2rem 0 0;
+	padding: 0 0.35em;
+	border: 1px solid var(--hn-border-strong);
+	color: var(--hn-muted);
+	font-size: 0.82rem;
+	line-height: 1.5;
+}
+.fellow .tag.yes {
+	border-color: currentColor;
+	color: var(--hn-link);
+}
+.fellow > .cards + p {
+	margin-top: 0.9rem;
+	color: var(--hn-muted);
+	font-style: italic;
+}
+/* a PDF with no page pictures: a plain page shape for its card */
+.fellow .work .doc-thumb {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1 / 1.38;
+	background: #fff;
+}
+.fellow .work .doc-thumb > span {
+	width: 60%;
+	height: 50%;
+	background: repeating-linear-gradient(var(--hn-border) 0 1px, transparent 1px 0.4rem);
+}
+
+/* the box icons: line drawings in the link colour, as masks so they follow the colour scheme */
+.fellow .card .sl-heading-wrapper.level-h3 {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding-right: 2.5rem;
+}
+.fellow .card .sl-heading-wrapper.level-h3::before {
+	content: '';
+	flex: none;
+	width: 1.2rem;
+	height: 1.2rem;
+	background: var(--hn-link);
+	-webkit-mask: var(--icon) center / contain no-repeat;
+	mask: var(--icon) center / contain no-repeat;
+}
+:root[data-theme='dark'] .fellow .card .sl-heading-wrapper.level-h3::before {
+	filter: drop-shadow(0 0 4px color-mix(in srgb, var(--hn-link) 60%, transparent));
+}
+/* how many lines the box holds, at the right of its heading */
+.fellow .cards > .card {
+	position: relative;
+}
+.fellow .cards > .card::after {
+	content: attr(data-n);
+	position: absolute;
+	top: 0.45rem;
+	right: 0.75rem;
+	min-width: 1.5rem;
+	padding: 0 0.3rem;
+	border: 1px solid var(--hn-border-strong);
+	color: var(--hn-muted);
+	font-size: 0.85rem;
+	line-height: 1.45;
+	text-align: center;
+}
+.fellow .card[data-icon='book'] {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z'/%3E%3Cpath d='M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3'/%3E%3Cpath d='M9 7h6'/%3E%3C/svg%3E");
+}
+.fellow .card[data-icon='cap'] {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9 12 4.5 21.5 9 12 13.5z'/%3E%3Cpath d='M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11'/%3E%3Cpath d='M21.5 9v5'/%3E%3C/svg%3E");
+}
+.fellow .card[data-icon='award'] {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.5' r='5'/%3E%3Cpath d='M9.2 12.6 8 21l4-2.3 4 2.3-1.2-8.4'/%3E%3C/svg%3E");
+}
+.fellow .card[data-icon='people'] {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Cpath d='M3.5 20c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5'/%3E%3Cpath d='M15.5 5.2a3 3 0 0 1 0 5.6'/%3E%3Cpath d='M17 14.7c2.3.5 3.8 2.5 3.8 5.3'/%3E%3C/svg%3E");
+}
+.fellow .card[data-icon='compass'] {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m15.5 8.5-2 5-5 2 2-5z'/%3E%3C/svg%3E");
+}
+.fellow .card[data-icon='flask'] {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6'/%3E%3Cpath d='M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3'/%3E%3Cpath d='M7.2 15h9.6'/%3E%3C/svg%3E");
+}
+.fellow .card[data-icon='star'] {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 13.9 10l6.6 2-6.6 2-1.9 6.5-1.9-6.5-6.6-2 6.6-2z'/%3E%3C/svg%3E");
+}

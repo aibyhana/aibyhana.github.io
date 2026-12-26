@@ -1690,3 +1690,6 @@ textarea.rich-src {
 .pv-page.pv-dark .pv-nav span:not(.on) {
 	text-shadow: 0 0 7px color-mix(in srgb, currentColor 38%, transparent);
 }
+.m-stamp input {
+	width: 12rem;
+}

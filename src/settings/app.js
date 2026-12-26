@@ -4,6 +4,7 @@
 //   src/content/docs/notes/*.md      the notes
 //   src/content/docs/research/*.md   the research projects
 //   src/content/docs/about.md        the About page
+//   src/content/docs/<name>.md       other pages, such as the fellowship page (fellowships.md), under Pages
 //   src/data/site.json               the home page's words, the crawler switches, and the look:
 //                                    whether the mind of stars shows, and the colour scheme
 //   public/images/                   pictures pasted into a note
@@ -13,7 +14,7 @@ import { github, why } from './github.js';
 import { SCHEMES, schemeById } from '../lib/schemes.mjs';
 import { STARS_CAPTION } from '../lib/format.mjs';
 
-const DIR = { notes: 'src/content/docs/notes/', research: 'src/content/docs/research/' };
+const DIR = { notes: 'src/content/docs/notes/', research: 'src/content/docs/research/', pages: 'src/content/docs/' };
 const ABOUT = 'src/content/docs/about.md';
 const SITE = 'src/data/site.json';
 const IMAGES = 'public/images/';
@@ -196,7 +197,11 @@ let previewCode = null;
 const loadPreview = () => (previewCode ||= import('./preview.js'));
 
 // the files Settings edits, and this browser's copy of them: { repo, branch, files: [{ path, sha }], texts: { sha: text } }
-const wanted = (f) => ((f.path.startsWith(DIR.notes) || f.path.startsWith(DIR.research)) && /\.mdx?$/.test(f.path)) || f.path === ABOUT || f.path === SITE;
+// a page of its own, such as the fellowship page: a file right in src/content/docs, but not About or the 404 page
+const isPage = (p) => /^src\/content\/docs\/[^/]+\.mdx?$/.test(p) && p !== ABOUT && !/\/404\.mdx?$/.test(p);
+// addresses a new page cannot take, because the site uses them
+const RESERVED = new Set(['about', '404', 'notes', 'research', 'settings', 'files', 'images', 'pagefind', 'index', 'build.json']);
+const wanted = (f) => ((f.path.startsWith(DIR.notes) || f.path.startsWith(DIR.research)) && /\.mdx?$/.test(f.path)) || isPage(f.path) || f.path === ABOUT || f.path === SITE;
 function readCache(session) {
 	try {
 		const c = JSON.parse(localStorage.getItem(CACHE));
@@ -250,7 +255,7 @@ const sameFiles = (a, b) => {
 
 async function open(root, session) {
 	const store = github(session);
-	const S = { store, notes: [], research: [], site: {}, about: { fm: {}, body: '' }, view: 'notes', item: null, dirty: false, query: '' };
+	const S = { store, notes: [], research: [], pages: [], site: {}, about: { fm: {}, body: '' }, view: 'notes', item: null, dirty: false, query: '' };
 	root.innerHTML = `<header class="bar">
 		<a class="brand" href="/" aria-label="${esc(root.dataset.title)}">${brandArt(root)}</a><span class="here">Settings</span>
 		<span class="grow"></span>
@@ -265,6 +270,7 @@ async function open(root, session) {
 			<div class="views">
 				<button type="button" data-view="notes">Notes <span class="count"></span></button>
 				<button type="button" data-view="research">Research <span class="count rc"></span></button>
+				<button type="button" data-view="pages">Pages <span class="count pc"></span></button>
 				<button type="button" data-view="home">Home and About</button>
 				<button type="button" data-view="look">Look</button>
 			</div>
@@ -315,12 +321,15 @@ async function open(root, session) {
 	const sorted = (kind) =>
 		kind === 'notes'
 			? [...S.notes].sort((a, b) => isoOf(b.fm.date).localeCompare(isoOf(a.fm.date)) || String(a.fm.title).localeCompare(String(b.fm.title)))
-			: [...S.research].sort((a, b) => (a.fm.sidebar?.order ?? 99) - (b.fm.sidebar?.order ?? 99));
+			: kind === 'pages'
+				? [...S.pages].sort((a, b) => String(a.fm.title).localeCompare(String(b.fm.title)))
+				: [...S.research].sort((a, b) => (a.fm.sidebar?.order ?? 99) - (b.fm.sidebar?.order ?? 99));
 
 	function drawList() {
 		$$('.views button', root).forEach((b) => b.setAttribute('aria-current', String(b.dataset.view === S.view)));
 		$('.views .count', root).textContent = S.notes.length;
 		$('.views .rc', root).textContent = S.research.length;
+		$('.views .pc', root).textContent = S.pages.length;
 		shell.dataset.view = S.view;
 		if (S.view === 'home' || S.view === 'look') {
 			list.innerHTML = '';
@@ -329,7 +338,7 @@ async function open(root, session) {
 		const isNotes = S.view === 'notes';
 		list.innerHTML = `<div class="list-top">
 			${isNotes ? `<input type="search" class="find" placeholder="Search notes" value="${esc(S.query)}" ${OFF}>` : '<span class="grow"></span>'}
-			<button class="btn primary" type="button" id="new">${isNotes ? 'New note' : 'New project'}</button>
+			<button class="btn primary" type="button" id="new">${isNotes ? 'New note' : S.view === 'pages' ? 'New page' : 'New project'}</button>
 		</div><ul class="items"></ul>`;
 		$('#new', list).addEventListener('click', () => openItem({ kind: S.view, path: null, id: null, fm: {}, body: '' }));
 		const find = $('.find', list);
@@ -357,7 +366,14 @@ async function open(root, session) {
 	// one row for a note or project in the list
 	function itemRow(it, waiting, depth) {
 		const marks = (it.fm.draft ? '<span class="tag">Draft</span>' : '') + (waiting[it.path] ? '<span class="tag warn">Not published</span>' : '');
-		const meta = it.kind === 'research' && it.fm.where ? `<span class="m"><span>${esc(it.fm.where)}</span>${marks}</span>` : marks ? `<span class="m">${marks}</span>` : '';
+		const meta =
+			it.kind === 'research' && it.fm.where
+				? `<span class="m"><span>${esc(it.fm.where)}</span>${marks}</span>`
+				: it.kind === 'pages'
+					? `<span class="m"><span>/${esc(it.id)}/</span>${marks}</span>`
+					: marks
+						? `<span class="m">${marks}</span>`
+						: '';
 		return `<li><button type="button" class="item" style="--d:${depth}" data-path="${esc(it.path)}" aria-current="${S.item && S.item.path === it.path}">
 			<span class="t">${esc(it.fm.title || 'Untitled')}</span>${meta}</button></li>`;
 	}
@@ -368,7 +384,7 @@ async function open(root, session) {
 		const waiting = unsaved.all();
 		const items = sorted(S.view).filter((it) => !q || (String(it.fm.title) + ' ' + String(it.fm.topic || '')).toLowerCase().includes(q));
 		if (!items.length) ul.innerHTML = `<li class="empty">${q ? 'No note has that in its title or topic.' : 'Nothing here yet.'}</li>`;
-		else if (S.view === 'research') ul.innerHTML = items.map((it) => itemRow(it, waiting, 0)).join('');
+		else if (S.view !== 'notes') ul.innerHTML = items.map((it) => itemRow(it, waiting, 0)).join('');
 		else {
 			// the notes as folders, by topic, like the Notes page on the site; while searching, every folder is open
 			const root = { dirs: new Map(), notes: [] };
@@ -426,7 +442,7 @@ async function open(root, session) {
 			localStorage.setItem(PREVIEW, JSON.stringify(pvPrefs));
 		} catch {}
 	};
-	const previewable = () => !!(S.item && (S.item.kind === 'notes' || S.item.kind === 'research') && $('form', editor));
+	const previewable = () => !!(S.item && ['notes', 'research', 'pages'].includes(S.item.kind) && $('form', editor));
 	function placePreview() {
 		const on = pvPrefs.show && previewable();
 		shell.classList.toggle('pv-on', on);
@@ -460,14 +476,14 @@ async function open(root, session) {
 		const c = schemeById(S.site.scheme)[pvPrefs.dark ? 'dark' : 'light'];
 		pvPage.classList.toggle('pv-dark', pvPrefs.dark);
 		Object.entries({ bg: c.bg, text: c.text, head: c.head, muted: c.muted, link: c.link, band: c.surface, code: c.codeBg, line: c.border }).forEach(([k, val]) => pvPage.style.setProperty('--pv-' + k, val));
-		const isNote = item.kind === 'notes';
-		const trail = isNote ? ['Notes', ...partsOf(v.topic)] : ['Research'];
+		const isNote = item.kind === 'notes', isPage = item.kind === 'pages';
+		const trail = isNote ? ['Notes', ...partsOf(v.topic)] : isPage ? [] : ['Research'];
 		const stage = (STAGES.find(([id]) => id === v.status) || [])[1];
 		const facts = isNote ? [] : linesOf(v.facts || '', 'label', 'value');
-		pvPage.innerHTML = `<div class="pv-band"><span class="pv-name">${brandArt(root)}</span><span class="pv-nav"><span>Home</span><span${isNote ? '' : ' class="on"'}>Research</span><span${isNote ? ' class="on"' : ''}>Notes</span><span>About</span><span>Search</span></span></div>
-			<p class="pv-trail">${trail.map(esc).join(' › ')}</p>
+		pvPage.innerHTML = `<div class="pv-band"><span class="pv-name">${brandArt(root)}</span><span class="pv-nav"><span>Home</span><span${item.kind === 'research' ? ' class="on"' : ''}>Research</span><span${isNote ? ' class="on"' : ''}>Notes</span><span>About</span><span>Search</span></span></div>
+			${trail.length ? `<p class="pv-trail">${trail.map(esc).join(' › ')}</p>` : ''}
 			<h1 class="pv-title">${esc(v.title || 'Untitled')}</h1>
-			${isNote ? `<p class="pv-meta">${[stage, v.date ? niceDate(v.date) : ''].filter(Boolean).map(esc).join(' · ')}${v.draft ? ' · kept off the site' : ''}</p>${(partsOf(v.topic)[0] || '').toLowerCase() === 'ai projects' ? `<p class="pv-meta">This is an AI generated project. I don't use AI generation for anything else not labelled by a robot.</p>` : ''}` : `<p class="pv-meta">${esc(v.where || '')}</p>`}
+			${isNote ? `<p class="pv-meta">${[stage, v.date ? niceDate(v.date) : ''].filter(Boolean).map(esc).join(' · ')}${v.draft ? ' · kept off the site' : ''}</p>${(partsOf(v.topic)[0] || '').toLowerCase() === 'ai projects' ? `<p class="pv-meta">This is an AI generated project. I don't use AI generation for anything else not labelled by a robot.</p>` : ''}` : isPage ? '' : `<p class="pv-meta">${esc(v.where || '')}</p>`}
 			${facts.length ? `<dl class="pv-facts">${facts.map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join('')}</dl>` : ''}
 			<div class="pv-body"></div>`;
 		const { drawBody } = await loadPreview();
@@ -492,7 +508,7 @@ async function open(root, session) {
 		shell.classList.add('editing');
 		const fm = item.fm, isNew = !item.path;
 		const kept = unsaved.get(keyOf(item));
-		const site = item.kind === 'notes' ? '/notes/' + item.id + '/' : '/research/' + item.id + '/';
+		const site = item.kind === 'notes' ? '/notes/' + item.id + '/' : item.kind === 'pages' ? '/' + item.id + '/' : '/research/' + item.id + '/';
 		const top = `<button type="button" class="btn ghost back">Back to the list</button>
 		<div class="kept" hidden><span>Your unpublished changes from earlier are back.</span><button type="button" class="btn ghost" id="drop">Discard them</button></div>`;
 		const end = (what) =>
@@ -511,6 +527,16 @@ async function open(root, session) {
 			<textarea name="body" class="body" placeholder="Write the note. Type / for headings, code blocks, tables, boxes and more." aria-label="Text">${esc(item.body)}</textarea>
 			<p class="hint">Your writing is kept on this computer as you type. Publish puts it on the site. Type <kbd>/</kbd> for a menu, <kbd>[[</kbd> for a note link, <kbd>$</kbd>…<kbd>$</kbd> for a formula. Focus mode: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</p>
 			${end('note')}`;
+		else if (item.kind === 'pages')
+			html = `${top}
+			<div class="meta">
+				<label class="m-topic m-stamp"><span>Stamp in the corner</span><input name="stamp" placeholder="AI Safety 2027" value="${esc(fm.stamp)}" ${OFF}></label>
+				<label class="check"><input type="checkbox" name="draft" ${fm.draft ? 'checked' : ''}><span>Keep off the site</span></label>
+			</div>
+			<input class="title" name="title" placeholder="Title" value="${esc(fm.title)}" aria-label="Title" ${OFF}>
+			<textarea name="body" class="body" placeholder="Write the page." aria-label="Text">${esc(item.body)}</textarea>
+			<p class="hint">A link alone on its line shows the thing itself on the page: a PDF, a Google Drive file, Canva slides, or another page of your site such as /life-dashboard/. A ### heading with a list under it becomes a box, and the boxes sit in a grid. Words in brackets at the end of a list line, such as (accepted, live cohort), become tags. Leave the stamp empty for no stamp.</p>
+			${end('page')}`;
 		else
 			html = `${top}
 			<input class="title" name="title" placeholder="Title of the project" value="${esc(fm.title)}" aria-label="Title" ${OFF}>
@@ -684,13 +710,13 @@ async function open(root, session) {
 					del.textContent = 'Delete it for good?';
 					setTimeout(() => {
 						delete del.dataset.armed;
-						del.textContent = item.kind === 'notes' ? 'Delete note' : 'Delete project';
+						del.textContent = item.kind === 'notes' ? 'Delete note' : item.kind === 'pages' ? 'Delete page' : 'Delete project';
 					}, 4000);
 					return;
 				}
 				say('Deleting.');
 				try {
-					await store.commit((item.kind === 'notes' ? 'Delete note: ' : 'Delete project: ') + item.fm.title, [{ path: item.path, remove: true }]);
+					await store.commit((item.kind === 'notes' ? 'Delete note: ' : item.kind === 'pages' ? 'Delete page: ' : 'Delete project: ') + item.fm.title, [{ path: item.path, remove: true }]);
 					rememberSaved(session, [{ path: item.path, remove: true }]);
 				} catch (err) {
 					return say(why(err));
@@ -759,13 +785,17 @@ async function open(root, session) {
 		} else {
 			const title = v.title.trim();
 			if (!title) {
-				say(item.kind === 'notes' ? 'Give the note a title first.' : 'Give the project a title first.');
+				say(item.kind === 'notes' ? 'Give the note a title first.' : item.kind === 'pages' ? 'Give the page a title first.' : 'Give the project a title first.');
 				F(form, 'title').focus();
 				return;
 			}
 			const fm = { ...item.fm, title };
 			if (item.kind === 'notes') {
 				Object.assign(fm, { date: v.date || today(), topic: v.topic.trim().replace(/\s*\/\s*/g, '/'), status: v.status });
+			} else if (item.kind === 'pages') {
+				// a page made here is written like a letter too: links alone on a line show what they link to
+				if (fm.letter == null) fm.letter = true;
+				fm.stamp = String(v.stamp || '').trim() || undefined;
 			} else {
 				const sidebar = { ...(fm.sidebar || {}) };
 				sidebar.label = v.label.trim() || undefined;
@@ -776,14 +806,14 @@ async function open(root, session) {
 			fm.draft = v.draft || undefined;
 			let id = item.id;
 			if (!id) {
-				const taken = new Set(S[item.kind].map((it) => it.id));
+				const taken = new Set([...S[item.kind].map((it) => it.id), ...(item.kind === 'pages' ? RESERVED : [])]);
 				const base = slugify(title);
 				id = base;
 				for (let n = 2; taken.has(id); n++) id = base + '-' + n;
 			}
 			const path = DIR[item.kind] + id + '.md';
 			changes = [{ path, content: joinDoc(fm, v.body) }];
-			message = (item.path ? 'Update ' : 'Add ') + (item.kind === 'notes' ? 'note: ' : 'project: ') + title;
+			message = (item.path ? 'Update ' : 'Add ') + (item.kind === 'notes' ? 'note: ' : item.kind === 'pages' ? 'page: ' : 'project: ') + title;
 			after = () => {
 				const isNew = !item.path;
 				unsaved.drop(keyOf(item));
@@ -846,7 +876,7 @@ async function open(root, session) {
 		if (mine === watching && !S.dirty) say('Published. GitHub is taking longer than usual to build the site.');
 	}
 
-	/* ---------- switching between Notes, Research, Home and Look ---------- */
+	/* ---------- switching between Notes, Research, Pages, Home and Look ---------- */
 	function show(view) {
 		if (!editorCode) setTimeout(loadEditor, 200);
 		S.view = view;
@@ -857,7 +887,7 @@ async function open(root, session) {
 			view === 'home' ? openHome() : openLook();
 		} else {
 			shell.classList.remove('editing');
-			editor.innerHTML = `<p class="empty">Pick ${view === 'notes' ? 'a note' : 'a project'} on the left, or start a new one.</p>`;
+			editor.innerHTML = `<p class="empty">Pick ${view === 'notes' ? 'a note' : view === 'pages' ? 'a page' : 'a project'} on the left, or start a new one.</p>`;
 			S.item = null;
 			S.dirty = false;
 			publishBtn.disabled = true;
@@ -871,15 +901,15 @@ async function open(root, session) {
 	// fill S from the files and their texts, keeping the same objects for notes already here, so an open
 	// note stays the one in the list
 	function take(files, texts) {
-		const old = new Map([...S.notes, ...S.research].map((it) => [it.path, it]));
-		const next = { notes: [], research: [] };
+		const old = new Map([...S.notes, ...S.research, ...S.pages].map((it) => [it.path, it]));
+		const next = { notes: [], research: [], pages: [] };
 		for (const f of files) {
 			const text = texts[f.sha];
 			if (text == null) continue;
 			if (f.path === SITE) S.site = JSON.parse(text);
 			else if (f.path === ABOUT) S.about = splitDoc(text);
 			else {
-				const kind = f.path.startsWith(DIR.notes) ? 'notes' : 'research';
+				const kind = f.path.startsWith(DIR.notes) ? 'notes' : f.path.startsWith(DIR.research) ? 'research' : 'pages';
 				const { fm, body } = splitDoc(text);
 				const fresh = { kind, path: f.path, id: f.path.slice(DIR[kind].length).replace(/\.mdx?$/, ''), fm, body };
 				next[kind].push(old.has(f.path) ? Object.assign(old.get(f.path), fresh) : fresh);
@@ -887,6 +917,7 @@ async function open(root, session) {
 		}
 		S.notes = next.notes;
 		S.research = next.research;
+		S.pages = next.pages;
 	}
 	const cached = readCache(session);
 	if (cached) {
