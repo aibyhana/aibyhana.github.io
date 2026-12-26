@@ -24,9 +24,12 @@ export const topicAnchor = (parts) => parts.map(slugify).join('-');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// one line of Markdown: [links](https://...), **bold**, *italic* and `code`. Enough for short texts from site.json.
+// Short text from Settings (the home intro, a project's facts): Markdown links, bold, italics and code,
+// and also plain HTML links such as <a href="/about">more</a>. Any other HTML shows as typed.
+const HTML_LINK = /&lt;a\s+href=(?:&quot;|')((?:https?:\/\/|\/|#|mailto:)(?:[^&'\s]|&amp;)*)(?:&quot;|')\s*&gt;(.+?)&lt;\/a&gt;/gi;
 export function inline(md) {
 	return esc(md)
+		.replace(HTML_LINK, (_, u, t) => `<a href="${u}">${t}</a>`)
 		.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}">${t}</a>`)
 		.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
 		.replace(/\*([^*]+)\*/g, '<em>$1</em>')
