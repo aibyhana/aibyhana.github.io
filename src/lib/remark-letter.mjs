@@ -16,7 +16,8 @@
 //                                 bright for accepted or attended, a dot for read or taken, a ring for not accepted.
 //
 // The words of a link become the title of what it shows; words in brackets at the end, such as (June 2024),
-// go on the line under the title.
+// go on the line under the title. Words in brackets after the link, on the same line, such as
+// [Handout (June 2024)](/files/handout.pdf) (without AI), go on a line of their own under that.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -50,10 +51,12 @@ function split(words) {
 	return m ? { title: m[1], note: m[2] } : { title: words.trim(), note: '' };
 }
 
+const extraLine = (extra) => (extra ? `<span class="m x">${esc(extra)}</span>` : '');
+
 const openSwitch = (closed, open) =>
 	`<span class="open"><span class="closed-text">${closed}</span><span class="open-text">Close</span></span>`;
 
-function pdfCard(url, words, root) {
+function pdfCard(url, words, root, extra) {
 	const { title, note } = split(words);
 	const m = url.match(/^\/files\/([^/]+)\.pdf$/i);
 	const dir = m && path.join(root, 'public', 'files', m[1]);
@@ -73,20 +76,20 @@ function pdfCard(url, words, root) {
 		thumb = '<span class="thumb doc-thumb" aria-hidden="true"><span></span></span>';
 		inside = `<iframe class="doc-frame" src="${esc(url)}" title="${esc(title)}" loading="lazy"></iframe>`;
 	}
-	return `<details class="work"><summary>${thumb}<span class="t">${esc(title)}</span><span class="m">${esc(meta)}</span>${openSwitch('Read it here')}</summary>
+	return `<details class="work"><summary>${thumb}<span class="t">${esc(title)}</span><span class="m">${esc(meta)}</span>${extraLine(extra)}${openSwitch('Read it here')}</summary>
 <figure class="doc-embed">${inside}<figcaption><a href="${esc(url)}">Open the PDF</a></figcaption></figure></details>`;
 }
 
-function slidesCard(url, words, m) {
+function slidesCard(url, words, m, extra) {
 	const { title, note } = split(words);
-	return `<details class="work"><summary><span class="thumb slide-thumb" aria-hidden="true"><span></span></span><span class="t">${esc(title)}</span><span class="m">${esc(note || 'Slides, on Canva')}</span>${openSwitch('View it here')}</summary>
+	return `<details class="work"><summary><span class="thumb slide-thumb" aria-hidden="true"><span></span></span><span class="t">${esc(title)}</span><span class="m">${esc(note || 'Slides, on Canva')}</span>${extraLine(extra)}${openSwitch('View it here')}</summary>
 <figure class="doc-embed"><div class="slides"><iframe src="https://www.canva.com/design/${m[1]}/${m[2]}/view?embed" title="${esc(title)}" loading="lazy" allowfullscreen allow="fullscreen"></iframe></div>
 <figcaption><a href="${esc(url)}">Open it in Canva</a></figcaption></figure></details>`;
 }
 
-const driveFrame = (url, words, id) =>
+const driveFrame = (url, words, id, extra) =>
 	`<figure class="doc-embed"><iframe class="doc-frame cv" src="https://drive.google.com/file/d/${id}/preview" title="${esc(words)}" loading="lazy" allow="autoplay"></iframe>
-<figcaption><a href="${esc(url)}">Open it in Google Drive</a></figcaption></figure>`;
+<figcaption><a href="${esc(url)}">Open it in Google Drive</a>${extra ? ` <span class="x">(${esc(extra)})</span>` : ''}</figcaption></figure>`;
 
 // a card's picture: public/files/thumbs/<slug>.webp, or a plain page shape
 function thumbFor(url, root) {
@@ -100,24 +103,24 @@ function thumbFor(url, root) {
 }
 
 // another page of the site, or a note: a card that opens to it in a frame
-function pageCard(url, words, root, note) {
+function pageCard(url, words, root, note, extra) {
 	const { title, note: line } = split(words);
 	const src = note ? url + (url.includes('?') ? '&' : '?') + 'bare' : url;
-	return `<details class="work"><summary>${thumbFor(url, root)}<span class="t">${esc(title)}</span><span class="m">${esc(line || (note ? 'A note' : 'Live demo'))}</span>${openSwitch(note ? 'Read it here' : 'View it here')}</summary>
+	return `<details class="work"><summary>${thumbFor(url, root)}<span class="t">${esc(title)}</span><span class="m">${esc(line || (note ? 'A note' : 'Live demo'))}</span>${extraLine(extra)}${openSwitch(note ? 'Read it here' : 'View it here')}</summary>
 <figure class="doc-embed"><iframe class="doc-frame ${note ? 'note' : 'app'}" src="${esc(src)}" title="${esc(title)}" loading="lazy"></iframe>
 <figcaption><a href="${esc(url)}">${note ? 'Open the note' : 'Open it full size'}</a></figcaption></figure></details>`;
 }
 
 // what a link alone on its line becomes, or null to leave it a link
-function embed(url, words, root) {
+function embed(url, words, root, extra) {
 	let m;
-	if (/\.pdf(?:[?#].*)?$/i.test(url)) return pdfCard(url, words, root);
-	if ((m = url.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/))) return driveFrame(url, words, m[1]);
-	if ((m = url.match(/^https:\/\/(?:www\.)?canva\.com\/design\/([\w-]+)\/([\w-]+)/))) return slidesCard(url, words, m);
+	if (/\.pdf(?:[?#].*)?$/i.test(url)) return pdfCard(url, words, root, extra);
+	if ((m = url.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/))) return driveFrame(url, words, m[1], extra);
+	if ((m = url.match(/^https:\/\/(?:www\.)?canva\.com\/design\/([\w-]+)\/([\w-]+)/))) return slidesCard(url, words, m, extra);
 	let local = url;
 	for (const h of SITE_HOSTS) if (url.startsWith('https://' + h)) local = url.slice(('https://' + h).length) || '/';
-	if (/^\/notes\/[^/?#]+\/?$/.test(local)) return pageCard(local, words, root, true);
-	if (local.startsWith('/') && !CONTENT.test(local)) return pageCard(local, words, root, false);
+	if (/^\/notes\/[^/?#]+\/?$/.test(local)) return pageCard(local, words, root, true, extra);
+	if (local.startsWith('/') && !CONTENT.test(local)) return pageCard(local, words, root, false, extra);
 	return null;
 }
 
@@ -220,8 +223,14 @@ export default function remarkLetter() {
 		tree.children = tree.children.map((n) => {
 			if (n.type !== 'paragraph') return n;
 			const kids = n.children.filter((c) => !(c.type === 'text' && !c.value.trim()));
-			if (kids.length !== 1 || kids[0].type !== 'link') return n;
-			const made = embed(kids[0].url, textOf(kids[0]).trim(), root);
+			if (!kids.length || kids[0].type !== 'link') return n;
+			let extra = '';
+			if (kids.length === 2) {
+				const after = kids[1].type === 'text' && kids[1].value.match(/^\s*\(([^()]+)\)\s*$/);
+				if (!after) return n;
+				extra = after[1].trim();
+			} else if (kids.length > 2) return n;
+			const made = embed(kids[0].url, textOf(kids[0]).trim(), root, extra);
 			return made ? html(made) : n;
 		});
 		charts = 0;
