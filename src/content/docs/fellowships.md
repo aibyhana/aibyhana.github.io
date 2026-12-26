@@ -67,9 +67,9 @@ Learning, learning, learning!!
 
 ## Samples of Work
 
-[Finding minima algorithms, detailed handout (June 2024)](/files/finding-minima-algorithms-detailed-handout.pdf)
+[Finding minima algorithms, detailed handout (June 2024)](/files/finding-minima-algorithms-detailed-handout.pdf) (AI for paraphrasing only)
 
-[Finding minima algorithms, short handout (June 2024)](/files/finding-minima-algorithms-handout.pdf) (without AI) 
+[Finding minima algorithms, short handout (June 2024)](/files/finding-minima-algorithms-handout.pdf) (without AI)
 
 [Humanized AI presentation](https://www.canva.com/design/DAFlKCRuEWI/xgBzp52Sj7ro4dpyQRfFUg/watch) (without AI)
 
