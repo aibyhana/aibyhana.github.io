@@ -664,8 +664,14 @@ kbd,
 .fellow > p:first-of-type {
 	font-size: 1.15rem;
 }
-.fellow .sl-heading-wrapper:has(#research-interests) {
+.fellow .sl-heading-wrapper.level-h2 {
 	clear: both;
+}
+/* on a phone, the photo and the stamp make one row at the top, and the words start under them */
+@media (max-width: 34em) {
+	.portrait.small ~ .fellow > p.updated {
+		clear: both;
+	}
 }
 @media (max-width: 30em) {
 	.fellow .stamp {

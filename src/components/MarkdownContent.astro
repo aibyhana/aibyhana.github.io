@@ -1,5 +1,6 @@
 ---
-// The text of a page. A page with a photo in its front matter (the About page) shows it beside the text.
+// The text of a page. A page with a photo in its front matter (the About page) shows it beside the text;
+// on a letter page (the fellowship page) it is smaller and on the left, across from the stamp.
 // Under a note: the notes that link to it with [[its title]].
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import { getCollection } from 'astro:content';
@@ -21,7 +22,15 @@ if (entry.id?.startsWith('notes/')) {
 ---
 
 <Default>
-	{entry.data.photo && <img class="portrait" src={entry.data.photo} alt={entry.data.title === 'About' ? 'Hana Ibrahim' : ''} width="600" height="771" />}
+	{entry.data.photo && (
+		<img
+			class:list={['portrait', { small: entry.data.letter }]}
+			src={entry.data.photo}
+			alt={entry.data.title === 'About' || entry.data.letter ? 'Hana Ibrahim' : ''}
+			width="600"
+			height="771"
+		/>
+	)}
 	<slot />
 </Default>
 {
@@ -48,12 +57,22 @@ if (entry.id?.startsWith('notes/')) {
 		margin: 0.35rem 0 1rem 1.75rem;
 		border: 0 !important;
 	}
+	.portrait.small {
+		float: left;
+		width: 8rem;
+		margin: 0.35rem 1.5rem 0.75rem 0.75rem;
+	}
 	@media (max-width: 34em) {
 		.portrait {
 			float: none;
 			display: block;
 			width: 11rem;
 			margin: 0 0 1.25rem;
+		}
+		.portrait.small {
+			float: left;
+			width: 7rem;
+			margin: 0 1rem 1.25rem 0.75rem;
 		}
 	}
 	.backlinks {

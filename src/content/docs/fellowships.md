@@ -1,6 +1,7 @@
 ---
 title: So I’ve applied to your AI safety fellowship
 letter: true
+photo: /images/hana.jpg
 stamp: AI Safety 2027
 ---
 
