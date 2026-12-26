@@ -87,10 +87,4 @@ def encode (to_code: str) -> str:
                 coded += "🍫"
 
     return coded
-
-
-
-to_code = "Hey you." 
-
-print(encode(to_code))
 ```
