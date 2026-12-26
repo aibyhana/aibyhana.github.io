@@ -482,3 +482,17 @@ kbd,
 	border: 1px solid var(--hn-border);
 	background: var(--hn-surface);
 }
+/* slides from Canva, at their 16:9 shape */
+.doc-embed .slides {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	border: 1px solid var(--hn-border);
+	background: var(--hn-surface);
+}
+.doc-embed .slides iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}

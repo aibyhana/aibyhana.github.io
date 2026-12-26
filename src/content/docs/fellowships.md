@@ -53,4 +53,9 @@ I created my own [AI life dashboard](/notes/my-life-dashboard/). It saves me tim
 
 ### Humanized AI presentation
 
-[Open the presentation in Canva](https://canva.link/1kbj93zu84z7eld)
+<figure class="doc-embed">
+<div class="slides">
+<iframe src="https://www.canva.com/design/DAFlKCRuEWI/xgBzp52Sj7ro4dpyQRfFUg/view?embed" title="Humanized AI presentation" loading="lazy" allowfullscreen allow="fullscreen"></iframe>
+</div>
+<figcaption><a href="https://www.canva.com/design/DAFlKCRuEWI/xgBzp52Sj7ro4dpyQRfFUg/watch">Open the presentation in Canva</a></figcaption>
+</figure>
