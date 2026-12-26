@@ -5,7 +5,7 @@ topic: Code puzzles/My Problems
 status: settled
 ---
 
-This is my own NeetCode-style problem. I made it up, so you won't find it on NeetCode.
+This is my own NeetCode-style problem. I made it up, so you won't find it on NeetCode. It's based on the encode and decode algorithm from [[Encode and Decode Strings]].
 
 **Easy** · Strings, Hash Map
 
