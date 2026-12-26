@@ -1,5 +1,5 @@
 ---
-// "Mind of stars", on the home page above Research: a starry sky drawn in text characters that is also
+// "Mind of stars", on the home page under the intro, with a line under it saying what it is: a starry sky drawn in text characters that is also
 // a small neural network. Pulses of light run from layer to layer, and each star flares as one arrives.
 // Deep colours on white in light mode, glowing on the dark page in dark mode.
 // It runs at about 14 frames a second, pauses when it is off screen or the tab is hidden,
@@ -8,6 +8,7 @@
 
 <div class="glow-art" data-pagefind-ignore>
 	<pre role="img" aria-label="A starry sky that is also a neural network, with pulses of light passing through it"></pre>
+	<p class="glow-caption">A neural network drawn as a night sky. The stars are neurons in five layers, and the pulses are signals moving through it from left to right.</p>
 </div>
 
 <script>
@@ -178,6 +179,14 @@
 </script>
 
 <style is:global>
+	/* the line under the stars that says what they are */
+	.glow-caption {
+		margin: 0.35rem 0 0;
+		color: var(--hn-muted);
+		font-size: 0.95rem;
+		line-height: 1.5;
+		text-shadow: none;
+	}
 	/* It sits straight on the page, with no box: in light mode the stars are deep colours on white,
 	   in dark mode they glow on the dark page. It follows the theme switch in the footer. */
 	.glow-art {
