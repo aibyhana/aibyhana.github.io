@@ -23,12 +23,12 @@ I researched how to detect shared work between LLM agents in evals with Swante S
 
 ### Reading
 
-- Superintelligence
-- Effective Altruism
-- The Precipice
-- 80,000 Hours, how to have a fulfilling career
+- Superintelligence: Paths, Dangers, Strategies
+- Moral Ambition: Stop Wasting Your Talent and Start Making a Difference
+- The Precipice: Existential Risk and the Future of Humanity
+- 80,000 Hours: How to Have a Fulfilling Career That Does Good
 - Human Compatible: Artificial Intelligence and the Problem of Control
-- Intro to AI Safety book (the first chapters)
+- Introduction to AI Safety, Ethics, and Society (the first chapters)
 - Papers
 - LessWrong and the alignment blog
 
