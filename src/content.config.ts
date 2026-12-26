@@ -2,6 +2,7 @@
 //   notes/<name>.md     a note. Its topic decides where it sits in the sidebar.
 //   research/<name>.md  a research project.
 //   about.md            the About page.
+//   fellowships.md      the page for AI safety fellowship reviewers, written like a letter.
 // Settings (/settings/) writes these files. They can also be edited by hand.
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
@@ -22,6 +23,10 @@ export const collections = {
 				facts: z.array(z.object({ label: z.string(), value: z.string() })).optional(),
 				// a picture beside the text (the About page has Hana's photo)
 				photo: z.string().optional(),
+				// a page written like a letter (the fellowship page): links alone on a line show what they link to,
+				// and a stamp with these words sits in the corner (src/lib/remark-letter.mjs)
+				letter: z.boolean().optional(),
+				stamp: z.string().optional(),
 			}),
 		}),
 	}),

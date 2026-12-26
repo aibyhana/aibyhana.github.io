@@ -8,6 +8,7 @@ import remarkMath from 'remark-math';
 import remarkBreaks from 'remark-breaks';
 import rehypeKatex from 'rehype-katex';
 import remarkNotes from './src/lib/remark-notes.mjs';
+import remarkLetter from './src/lib/remark-letter.mjs';
 import { site, sidebar, redirects, noteIndex } from './src/lib/content.mjs';
 
 const keep = site.keepOut || {};
@@ -26,7 +27,7 @@ export default defineConfig({
 	markdown: {
 		processor: unified({
 			// remark-breaks: a line break typed in a note shows as one, as it did on the old site
-			remarkPlugins: [remarkMath, remarkBreaks, [remarkNotes, { noteIndex }]],
+			remarkPlugins: [remarkMath, remarkBreaks, [remarkNotes, { noteIndex }], remarkLetter],
 			rehypePlugins: [rehypeKatex],
 		}),
 	},
