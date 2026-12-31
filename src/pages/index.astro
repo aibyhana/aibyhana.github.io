@@ -19,10 +19,26 @@ const papers = notes.filter(isPaper);
 const isPuzzle = (n) => (topicParts(n.data.topic)[0] || '').toLowerCase() === 'code puzzles';
 const puzzles = notes.filter(isPuzzle);
 const intro = String(site.intro || '').split(/\n\s*\n/).filter((p) => p.trim());
+const notice = site.announcement;
 const href = (e) => '/' + e.id + '/';
 ---
 
 <StarlightPage frontmatter={{ title: site.headline, description: intro[0] || site.headline, tableOfContents: false, pagefind: false }}>
+	{
+		/* a short notice from site.json; it hides itself once "until" has passed */
+		notice?.text && (
+			<>
+				<p class="notice not-content" role="note" data-until={notice.until}>{notice.text}</p>
+				<script is:inline>
+					{
+						const el = document.querySelector('.notice');
+						if (Date.now() >= Date.parse(el.dataset.until)) el.remove();
+					}
+				</script>
+			</>
+		)
+	}
+
 	{intro.map((p) => <p class="lead" set:html={inline(p)} />)}
 
 	{site.stars !== false && <MindOfStars />}
@@ -83,6 +99,13 @@ const href = (e) => '/' + e.id + '/';
 </StarlightPage>
 
 <style>
+	.notice {
+		margin: 0 0 1.5rem;
+		padding: 0.6rem 0.75rem;
+		border: 1px solid var(--hn-border-strong);
+		background: var(--hn-surface);
+		color: var(--hn-text);
+	}
 	/* section headings sit on the same light grey band as the Notes page's topics */
 	.band {
 		margin: 2.25rem 0 0;
